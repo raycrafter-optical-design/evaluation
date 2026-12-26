@@ -10,7 +10,9 @@ from typing import Callable
 
 import numpy as np
 
-from evaluation_tools.differences import worst_absolute
+from evaluation_tools.differences import largest, worst_absolute
+from evaluation_tools.from_raycrafter.mtf_cutoff import ENDS_EARLY
+from evaluation_tools.from_zemax.mtf_at_zemax_frequencies import COMPARED_AT, ZEMAX_FREQUENCIES
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.definitions import SAME_RAYS_SUFFIX
 from evaluation_tools.pages.diffraction_rows import (
@@ -667,7 +669,7 @@ def huygens_numbers(entry: dict, strehl: dict) -> dict:
     numbers = {"fft_vs_huygens": max(entry["zemax_fft_vs_huygens"].values())}
     if "outside_zemax_range" in entry:
         numbers["outside_range"] = max(entry["outside_zemax_range"].values())
-    difference = max(huygens["tangential"], huygens["sagittal"])
+    difference = largest([huygens["tangential"], huygens["sagittal"]])
     if entry.get("huygens_unexplained"):  # scored against the FFT MTF (evaluation #264)
         return numbers | {
             "huygens_unexplained_difference": difference,
@@ -695,6 +697,20 @@ def zemax_curve_read(entry: dict, strehl: dict) -> str | None:
     comparison read (``zemax_reference.mtf_to_compare``); None for a comparison made before it
     was recorded."""
     return mtf_reference_entry(entry, strehl).get("zemax_curve", {}).get("read")
+
+
+def frequencies_note(numbers: list[tuple[dict, dict]]) -> str:
+    """At which frequencies an MTF row's differences are taken: those Zemax printed where its own
+    MTF is the reference, if the comparison was made there (raycrafter #440), else RayCrafter's."""
+    against_zemax = [
+        entry for _, entry in numbers if "exact_difference" not in exact_numbers(entry.get("exact"))
+    ]
+    printed = [entry for entry in against_zemax if COMPARED_AT in entry]
+    if not printed:
+        return "At RayCrafter's own frequencies."
+    if len(printed) == len(numbers):
+        return f"At {ZEMAX_FREQUENCIES}."
+    return f"At {ZEMAX_FREQUENCIES}; against the exact MTF, at RayCrafter's own."
 
 
 def mtf_reference_entry(entry: dict, strehl: dict) -> dict:
@@ -747,7 +763,7 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
             [
                 {
                     "field": f"{field['field']:g} {unit}",
-                    "difference": max(entry["tangential"], entry["sagittal"]),
+                    "difference": largest([entry["tangential"], entry["sagittal"]]),
                     "residual": field.get("pupil_mapping_residual", float("nan")),
                     "strehl_fails": strehl_fails(field.get("strehl", {})),
                     "density_spread": field.get("pupil_density_spread", float("nan")),
@@ -757,22 +773,34 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
                 }
                 for field, entry in numbers
             ],
-            join_notes(f"{DETAIL_MARK}At RayCrafter's own frequencies.", note),
+            join_notes(f"{DETAIL_MARK}{frequencies_note(numbers)}", note),
         )
         references = [
             mtf_reference_entry(entry, field.get("strehl", {})) for field, entry in numbers
         ]
         cutoffs = [entry["cutoff_per_mm"] for entry in references if "cutoff_per_mm" in entry]
+        cutoff_label = label + ", cutoff frequency, every field"
+        early = [
+            f"{field['field']:g} {unit}"
+            for (field, _), entry in zip(numbers, references, strict=True)
+            if entry.get("cutoff_not_comparable") == ENDS_EARLY
+        ]
+        early_note = f"Not compared at {', '.join(early)}: {ENDS_EARLY}" if early else ""
+        if early and not cutoffs:
+            rows.append(not_given(cutoff_label, early_note))
         if cutoffs:
             rows.append(
                 row(
-                    label + ", cutoff frequency, every field",
+                    cutoff_label,
                     relative_percent(cutoffs),
                     tolerances.MTF_CUTOFF,
-                    "Of the fields where Zemax's table reaches beyond the cutoff. "
-                    "Cycles/mm, RayCrafter then Zemax: "
-                    + "; ".join(f"{c['raycrafter']:.0f} and {c['zemax']:.0f}" for c in cutoffs)
-                    + CUTOFF_READ_NOTE,
+                    join_notes(
+                        early_note,
+                        "Of the fields where Zemax's table reaches beyond the cutoff. "
+                        "Cycles/mm, RayCrafter then Zemax: "
+                        + "; ".join(f"{c['raycrafter']:.0f} and {c['zemax']:.0f}" for c in cutoffs)
+                        + CUTOFF_READ_NOTE,
+                    ),
                 )
             )
     rows += geometric_mtf_rows(

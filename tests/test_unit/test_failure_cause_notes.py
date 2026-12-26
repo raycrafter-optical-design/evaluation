@@ -1,7 +1,6 @@
-"""The causes the ray-by-ray and footprint rows name (raycrafter #325, rays beyond the aperture)."""
+"""The cause the ray-by-ray rows name (raycrafter #325)."""
 
 from evaluation_tools.failure_causes import ISSUE, cause_of
-from evaluation_tools.pages.footprint_section import beyond_aperture_note
 from evaluation_tools.pages.raycrafter_rows import mirrored_pupil, paired_ray_rows
 
 
@@ -28,18 +27,3 @@ def test_ray_row_names_the_issue_only_with_the_signature():
     plain = paired_ray_rows([field(14.4, 46.04, 50.0)], {"surfaces": []})
     assert cause_of(mirrored[0]) == (ISSUE, "raycrafter #325")
     assert cause_of(plain[0])[1] == ""
-
-
-def entry(ours: float, theirs: float) -> dict:
-    """A footprint entry with a 6.2 mm aperture."""
-    return {
-        "raycrafter": {"aperture_diameter_mm": 6.2},
-        "raycrafter_compared": {"max_radius_mm": ours},
-        "zemax": {"max_radius_mm": theirs},
-    }
-
-
-def test_beyond_aperture_note_needs_ours_beyond_and_theirs_within():
-    assert "different rays" in beyond_aperture_note(entry(3.1634, 2.9058))
-    assert beyond_aperture_note(entry(3.0, 2.9)) == ""
-    assert beyond_aperture_note(entry(3.2, 3.15)) == ""

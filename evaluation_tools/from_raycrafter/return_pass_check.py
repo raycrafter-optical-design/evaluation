@@ -14,6 +14,7 @@ and ``fields.csv`` and says pass or fail:
    no break there (no calculation of ours is in this one);
 4. each field's chief ray lands at RayCrafter's x and y, signs included.
 
+A return pass through a beam splitter cube has other mirrors: ``cube_pass_check``.
 The rays, spot, wavefront, MTF and footprints are compared by ``compare_zemax``. Run on any
 machine once Zemax has been run on both designs::
 

@@ -114,12 +114,18 @@ def test_the_plan_names_the_extra_fields(capsys):
 
 
 def test_folded_designs_without_layouts_are_the_ones_listed(tmp_path):
-    for name, has in (("fold_a", True), ("fold_b", False), ("not_folded", False)):
+    for name, has in (
+        ("fold_a", True),
+        ("fold_b", False),
+        ("cube_turns_c", False),
+        ("cube_straight_on", False),
+        ("not_folded", False),
+    ):
         folder = tmp_path / name
         (folder / "Zemax_layouts").mkdir(parents=True)
         if has:
             (folder / "Zemax_layouts" / "layouts.json").write_text(json.dumps({}))
-    assert zemax_settings.designs_without_layouts([tmp_path]) == ["fold_b"]
+    assert zemax_settings.designs_without_layouts([tmp_path]) == ["cube_turns_c", "fold_b"]
 
 
 def test_black_boxes_without_a_layout_are_listed_too(tmp_path):

@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev264+g783099b8b",
-  "raycrafter_commit": "783099b8b6fb6c628a046bf8200d22e958a65c39",
+  "raycrafter": "0.1.9.dev59+g8cec54990",
+  "raycrafter_commit": "8cec549904e4ae41d2c379ac3c83204b858d2889",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -602,17 +602,23 @@
      {
       "field": 1,
       "raycrafter": 121,
-      "zemax": 121
+      "zemax": 121,
+      "raycrafter_through": 121,
+      "zemax_through": 121
      },
      {
       "field": 2,
       "raycrafter": 121,
-      "zemax": 121
+      "zemax": 121,
+      "raycrafter_through": 121,
+      "zemax_through": 121
      },
      {
       "field": 3,
       "raycrafter": 121,
-      "zemax": 121
+      "zemax": 121,
+      "raycrafter_through": 121,
+      "zemax_through": 121
      }
     ],
     "worst_difference_mm": 6.34014430176053e-14
@@ -641,14 +647,29 @@
     ]
    },
    "zemax": {
-    "x_min_mm": -1.644731,
-    "x_max_mm": 1.644731,
-    "y_min_mm": -1.644731,
-    "y_max_mm": 2.904614,
-    "max_radius_mm": 2.905837,
-    "surface": 3
+    "x_min_mm": -1.6447309101643977,
+    "x_max_mm": 1.6447309097711782,
+    "y_min_mm": -1.6447309101643977,
+    "y_max_mm": 3.033977028260928,
+    "max_radius_mm": 3.0981764968929406
    },
-   "zemax_source": "the Footprint Diagram's printed numbers",
+   "zemax_source": "its rim rays that get through the surface, as an aperture stops others",
+   "as_printed": {
+    "raycrafter": {
+     "x_min_mm": -1.6447307292899132,
+     "x_max_mm": 1.6447307292899132,
+     "y_min_mm": -1.6447307292899132,
+     "y_max_mm": 3.1634210846054853,
+     "max_radius_mm": 3.1634210846054853
+    },
+    "zemax": {
+     "x_min_mm": -1.644731,
+     "x_max_mm": 1.644731,
+     "y_min_mm": -1.644731,
+     "y_max_mm": 2.904614,
+     "max_radius_mm": 2.905837
+    }
+   },
    "zemax_printed": {
     "x_min_mm": -1.644731,
     "x_max_mm": 1.644731,
@@ -661,15 +682,15 @@
     "x_min_mm": -1.6447307292899132,
     "x_max_mm": 1.6447307292899132,
     "y_min_mm": -1.6447307292899132,
-    "y_max_mm": 3.1634210846054853,
-    "max_radius_mm": 3.1634210846054853
+    "y_max_mm": 3.0339768715224253,
+    "max_radius_mm": 3.098176330615188
    },
    "differences_mm": {
-    "x_min_mm": 2.7071008679158126e-07,
-    "x_max_mm": -2.7071008679158126e-07,
-    "y_min_mm": 2.7071008679158126e-07,
-    "y_max_mm": 0.2588070846054853,
-    "max_radius_mm": 0.2575840846054853
+    "x_min_mm": 1.8087448450110344e-07,
+    "x_max_mm": -1.8048126504410789e-07,
+    "y_min_mm": 1.8087448450110344e-07,
+    "y_max_mm": -1.5673850262132305e-07,
+    "max_radius_mm": -1.6627775245581233e-07
    },
    "rim_rays": {
     "rays_paired": 363,
@@ -677,17 +698,23 @@
      {
       "field": 1,
       "raycrafter": 121,
-      "zemax": 121
+      "zemax": 121,
+      "raycrafter_through": 121,
+      "zemax_through": 121
      },
      {
       "field": 2,
       "raycrafter": 121,
-      "zemax": 121
+      "zemax": 121,
+      "raycrafter_through": 121,
+      "zemax_through": 121
      },
      {
       "field": 3,
       "raycrafter": 121,
-      "zemax": 121
+      "zemax": 121,
+      "raycrafter_through": 106,
+      "zemax_through": 106
      }
     ],
     "worst_difference_mm": 2.228372092521948e-07
@@ -722,7 +749,7 @@
     "y_max_mm": 7.2000189062647655,
     "max_radius_mm": 7.248490502282579
    },
-   "zemax_source": "its rim rays traced to the surface, the ones that reach it (some rim rays are stopped before it, and Zemax's printed numbers do not say whether they count those)",
+   "zemax_source": "its rim rays that get through the surface, as an aperture stops others",
    "zemax_printed": {
     "x_min_mm": -7.200019,
     "x_max_mm": 7.200019,
@@ -746,22 +773,28 @@
     "max_radius_mm": -7.036953242334221e-07
    },
    "rim_rays": {
-    "rays_paired": 121,
+    "rays_paired": 293,
     "rim_rays_reaching": [
      {
       "field": 1,
       "raycrafter": 121,
-      "zemax": 121
+      "zemax": 121,
+      "raycrafter_through": 121,
+      "zemax_through": 121
      },
      {
       "field": 2,
       "raycrafter": 98,
-      "zemax": 98
+      "zemax": 98,
+      "raycrafter_through": 98,
+      "zemax_through": 98
      },
      {
       "field": 3,
       "raycrafter": 74,
-      "zemax": 74
+      "zemax": 74,
+      "raycrafter_through": 74,
+      "zemax_through": 74
      }
     ],
     "worst_difference_mm": 8.879666611832141e-07

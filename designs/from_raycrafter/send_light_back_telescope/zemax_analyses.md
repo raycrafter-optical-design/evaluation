@@ -87,3 +87,5 @@ and stops the same number of rays. That is not a Zemax result: a rule of Zemax's
 **Checked before the run:** a ray trace of these files in plain numpy (`tests/test_unit/plain_zmx_trace.py`, neither RayCrafter nor Optiland), put in place of Zemax's output, matches on every row but the Partial predicted above.
 
 **Other outcomes:** the design's own file off: a fault of the request, not of a build. One kind of error off in its chief ray: a sign or a pivot, in `build_files` or in RayCrafter's `perturbation` (`return_pass_errors` for a lens met twice). Single errors right and whole builds off: the order in which RayCrafter applies them.
+
+**Since the run (RayCrafter 8cec5499, 2026-12-26):** RayCrafter turns a tilted source as one body, as Zemax does; with the source misplaced the chief rays are Zemax's to 6.8e-14 mm. The predictions above are left as they were written.

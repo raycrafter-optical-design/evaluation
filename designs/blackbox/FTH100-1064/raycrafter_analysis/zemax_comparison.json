@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev264+g783099b8b",
-  "raycrafter_commit": "783099b8b6fb6c628a046bf8200d22e958a65c39"
+  "raycrafter": "0.1.9.dev59+g8cec54990",
+  "raycrafter_commit": "8cec549904e4ae41d2c379ac3c83204b858d2889"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "surrogate": {
@@ -67,8 +67,8 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0029034455888949373,
-     "sagittal": 0.0029047486316607363
+     "tangential": 0.002906560151957227,
+     "sagittal": 0.002906492185867804
     },
     "exact_mtf_worst_difference": {
      "slope_miss_of_limit": 4.597444618235581e-06,
@@ -119,8 +119,8 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.003620892405339693,
-     "sagittal": 0.002101534656799353
+     "tangential": 0.0036247969404618607,
+     "sagittal": 0.0021088024350102152
     },
     "exact_mtf_worst_difference": {
      "slope_miss_of_limit": 4.28402713340443e-05,
@@ -190,8 +190,8 @@
      "why": "table only 1.67 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0052818215442064775,
-     "sagittal": 0.002094202793458899
+     "tangential": 0.005284966989379192,
+     "sagittal": 0.002100067412216633
     },
     "exact_mtf_worst_difference": {
      "not_computed": "Zemax could not trace 73 of its 331 rays there",

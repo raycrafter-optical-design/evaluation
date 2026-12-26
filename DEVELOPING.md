@@ -104,6 +104,8 @@ evaluation_tools/
     pupil_overlap.py         its integral: a pupil's overlap with itself, between its edges
     zemax_light.py           its edges: Zemax's rays taken back through the apertures of saved_by_zemax.zmx
     exact_mtf_comparison.py  RayCrafter's and Zemax's MTFs against it, for both comparisons
+    mtf_at_zemax_frequencies.py   RayCrafter's MTF at the frequencies Zemax printed, where Zemax's own FFT or Huygens MTF is
+                             the reference (raycrafter #440)
     optiland_fields.py       Optiland given the fields Zemax is given where the settings set them (`own_fields.set_fields`)
     image_height_angles.py   the beam angle of a field given as a real image height (RayCrafter's chief
                              ray lands there), and RayCrafter's rays at Zemax's pupil points at that angle
@@ -248,6 +250,10 @@ evaluation_tools/
                              #588): their .raycrafter
     return_pass_check.py     from Zemax's run of those two: whether the axis is back behind the tilted mirror's second break,
                              and the chief rays land at RayCrafter's x and y
+    beam_splitter_cube_designs.py   a cube that turns focusing light, and one met twice on a return pass (raycrafter #592):
+                             their .raycrafter
+    cube_pass_check.py       from Zemax's run of those two: whether the cube is one cube in space, the image where RayCrafter
+                             has it, and the chief rays at RayCrafter's x and y
     huygens_defocus_check.py Zemax's PSFs out of focus (`huygens_defocus`) against the numbers predicted (raycrafter #558)
     vergent_beam_seidel_designs.py   a beam with vergence launched in front of an LA1509-A, converging and through a
                              focus (raycrafter #539): their .raycrafter

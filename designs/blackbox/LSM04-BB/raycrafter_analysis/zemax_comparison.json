@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev264+g783099b8b",
-  "raycrafter_commit": "783099b8b6fb6c628a046bf8200d22e958a65c39"
+  "raycrafter": "0.1.9.dev59+g8cec54990",
+  "raycrafter_commit": "8cec549904e4ae41d2c379ac3c83204b858d2889"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "surrogate": {
@@ -228,8 +228,8 @@
      "why": "table only 1.51 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.003126027309172108,
-     "sagittal": 0.003127673642068951
+     "tangential": 0.003130644702788954,
+     "sagittal": 0.003132077286060908
     },
     "exact_mtf_worst_difference": {
      "slope_miss_of_limit": 3.5312453557001245e-06,
@@ -441,8 +441,8 @@
      "why": "table only 1.51 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0031092973088918674,
-     "sagittal": 0.002986514194566303
+     "tangential": 0.0031128079141743425,
+     "sagittal": 0.0029949236889387776
     },
     "exact_mtf_worst_difference": {
      "slope_miss_of_limit": 3.0257589414764534e-06,
@@ -658,8 +658,8 @@
      "why": "table only 1.51 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.002898267347804684,
-     "sagittal": 0.002678785063574385
+     "tangential": 0.0029023146862951488,
+     "sagittal": 0.0026826775021207006
     },
     "exact_mtf_worst_difference": {
      "slope_miss_of_limit": 3.3175383686395123e-06,

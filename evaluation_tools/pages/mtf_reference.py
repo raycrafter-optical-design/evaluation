@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import math
 
+from evaluation_tools.differences import largest
 from evaluation_tools.from_zemax import exact_mtf
 from evaluation_tools.pages.rows import with_detail
 from evaluation_tools.pages.strehl_reference import fields_text
@@ -41,7 +42,7 @@ def exact_numbers(exact: dict | None) -> dict:
     if "not_computed" in exact:
         return {"exact_refused": (exact["refused_by"], exact["not_computed"])}
     return {
-        "exact_difference": max(exact["tangential"], exact["sagittal"]),
+        "exact_difference": largest([exact["tangential"], exact["sagittal"]]),
         "exact": exact,
     }
 

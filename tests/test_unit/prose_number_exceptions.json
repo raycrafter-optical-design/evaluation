@@ -99,11 +99,17 @@
   "0.4790": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores",
   "0.4724": "a RayCrafter probe at the pinned commit (review of PR #166), not stored in the analysis files: RayCrafter's map RMS, waves, at another sampling (trace_wavefronts, 64 or 513 rays across) or Zemax's on-axis map (Zemax_reference_output, field_+0_deg/wavefront_map_grid.csv), which no row scores"
  },
+ "spider_bar_off_centre_ideal_f5": {
+  "18.2": "cycles/mm: the shift of the pupil by the bar's width, 1 mm / (550 nm x 100 mm), arithmetic from the design",
+  "18.6": "cycles/mm: Zemax's frequency nearest above that kink (fft_mtf_curves.csv), where the row's difference is",
+  "0.8639": "of the MTF on the axis at 18.56 cycles/mm (2026-12-26, raycrafter #413): the overlap integral of a round 20 mm pupil with the bar",
+  "0.8678": "of the MTF on the axis at 18.56 cycles/mm (2026-12-26, raycrafter #413): Bench.mtf(0, frequencies=...)",
+  "0.8618": "of the MTF on the axis at 18.56 cycles/mm (2026-12-26, raycrafter #413): Zemax's fft_mtf_curves.csv"
+ },
  "mtf_far_from_focus_f10": {
   "13.9": "waves of defocus, W020 = h^2/2 (1/f - 1/R) / wavelength, arithmetic from the design (Zemax's Z4 agrees)",
   "0.017": "the largest difference of Zemax's Huygens MTF from the exact curve (h/R, zemax_analyses.md), up to 6 cycles/mm, in the run of 2026-12-24",
-  "0.054": "the largest difference of Zemax's Huygens MTF from the exact curve (h/R, zemax_analyses.md), up to 6 cycles/mm, in the run of 2026-12-23",
-  "0.019": "the largest difference of Zemax's Geometric MTF from the exact curve (0.0189 at 3.2 cycles/mm, 2 J1(x)/x times the diffraction limit; zemax_analyses.md, evaluation #256)"
+  "0.054": "the largest difference of Zemax's Huygens MTF from the exact curve (h/R, zemax_analyses.md), up to 6 cycles/mm, in the run of 2026-12-23"
  },
  "mtf_far_from_focus_f50": {
   "0.3167": "the exact Strehl ratio of this pure defocus, sinc squared of W020 (evaluation #243)",

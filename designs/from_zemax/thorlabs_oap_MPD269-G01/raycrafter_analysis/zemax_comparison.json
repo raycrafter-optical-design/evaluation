@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev264+g783099b8b",
-  "raycrafter_commit": "783099b8b6fb6c628a046bf8200d22e958a65c39"
+  "raycrafter": "0.1.9.dev59+g8cec54990",
+  "raycrafter_commit": "8cec549904e4ae41d2c379ac3c83204b858d2889"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -232,12 +232,12 @@
      "why": "table only 0.94 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0036829563278618638,
-     "sagittal": 0.0069047750190537605
+     "tangential": 0.0036829743992600195,
+     "sagittal": 0.006906591072381299
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0036829563278618638,
-     "sagittal": 0.0069047750190537605
+     "tangential": 0.0036829743992600195,
+     "sagittal": 0.006906591072381299
     },
     "exact_mtf_worst_difference": {
      "not_computed": "counting every ray the same moves the MTF by 0.0119, more than the match limit 0.005",
@@ -453,12 +453,12 @@
      "why": "table only 0.94 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.0035148957356754273,
-     "sagittal": 0.005542090356490732
+     "tangential": 0.003513452219529256,
+     "sagittal": 0.005550013427247043
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.0035148957356754273,
-     "sagittal": 0.005542090356490732
+     "tangential": 0.003513452219529256,
+     "sagittal": 0.005550013427247043
     },
     "exact_mtf_worst_difference": {
      "not_computed": "counting every ray the same moves the MTF by 0.0109, more than the match limit 0.005",
@@ -676,12 +676,12 @@
      "why": "table only 0.94 times finer"
     },
     "mtf_worst_difference": {
-     "tangential": 0.005291011563897413,
-     "sagittal": 0.00479127897187176
+     "tangential": 0.005306633712124059,
+     "sagittal": 0.004815547180805846
     },
     "all_wavelengths_mtf_worst_difference": {
-     "tangential": 0.005291011563897413,
-     "sagittal": 0.00479127897187176
+     "tangential": 0.005306633712124059,
+     "sagittal": 0.004815547180805846
     },
     "exact_mtf_worst_difference": {
      "not_computed": "counting every ray the same moves the MTF by 0.0101, more than the match limit 0.005",

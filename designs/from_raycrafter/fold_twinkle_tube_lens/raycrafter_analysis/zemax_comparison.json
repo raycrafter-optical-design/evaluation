@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev264+g783099b8b",
-  "raycrafter_commit": "783099b8b6fb6c628a046bf8200d22e958a65c39",
+  "raycrafter": "0.1.9.dev59+g8cec54990",
+  "raycrafter_commit": "8cec549904e4ae41d2c379ac3c83204b858d2889",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -374,9 +374,10 @@
    "pupil_mapping_residual": 7.5155390651094545e-06,
    "pupil_density_spread": 1.0000910817185495,
    "mtf": {
-    "tangential": 0.0028620047943974936,
-    "frequencies_compared": 100,
-    "sagittal": 0.0028639314133361293,
+    "compared_at": "the frequencies Zemax printed",
+    "tangential": 0.002883492191239484,
+    "frequencies_compared": 289,
+    "sagittal": 0.0028836918123821,
     "cutoff_per_mm": {
      "zemax": 12.501781077460508,
      "raycrafter": 12.585708642114957
@@ -391,9 +392,10 @@
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.0028620047943974936,
-    "frequencies_compared": 100,
-    "sagittal": 0.0028639314133361293,
+    "compared_at": "the frequencies Zemax printed",
+    "tangential": 0.002883492191239484,
+    "frequencies_compared": 289,
+    "sagittal": 0.0028836918123821,
     "cutoff_per_mm": {
      "zemax": 12.501781077460508,
      "raycrafter": 12.585708642114957
@@ -646,9 +648,10 @@
    "pupil_mapping_residual": 5.173624750071434e-05,
    "pupil_density_spread": 1.0003391821666907,
    "mtf": {
-    "tangential": 0.0025585462895632016,
-    "frequencies_compared": 100,
-    "sagittal": 0.0025856097665744315,
+    "compared_at": "the frequencies Zemax printed",
+    "tangential": 0.002561372728853706,
+    "frequencies_compared": 287,
+    "sagittal": 0.0025970517259762127,
     "cutoff_per_mm": {
      "zemax": 12.462466939770081,
      "raycrafter": 12.493648650497434
@@ -663,9 +666,10 @@
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.0025585462895632016,
-    "frequencies_compared": 100,
-    "sagittal": 0.0025856097665744315,
+    "compared_at": "the frequencies Zemax printed",
+    "tangential": 0.002561372728853706,
+    "frequencies_compared": 287,
+    "sagittal": 0.0025970517259762127,
     "cutoff_per_mm": {
      "zemax": 12.462466939770081,
      "raycrafter": 12.493648650497434
@@ -918,9 +922,10 @@
    "pupil_mapping_residual": 5.522941217631441e-05,
    "pupil_density_spread": 1.0004035868805443,
    "mtf": {
-    "tangential": 0.002614960992034232,
-    "frequencies_compared": 100,
-    "sagittal": 0.0027398162682321647,
+    "compared_at": "the frequencies Zemax printed",
+    "tangential": 0.002616937299035893,
+    "frequencies_compared": 262,
+    "sagittal": 0.0027442304844726706,
     "cutoff_per_mm": {
      "zemax": 11.30672044339894,
      "raycrafter": 11.38200485622154
@@ -935,9 +940,10 @@
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.002614960992034232,
-    "frequencies_compared": 100,
-    "sagittal": 0.0027398162682321647,
+    "compared_at": "the frequencies Zemax printed",
+    "tangential": 0.002616937299035893,
+    "frequencies_compared": 262,
+    "sagittal": 0.0027442304844726706,
     "cutoff_per_mm": {
      "zemax": 11.30672044339894,
      "raycrafter": 11.38200485622154
@@ -1150,7 +1156,7 @@
     "y_max_mm": 2.1950316051928884,
     "max_radius_mm": 2.1950316051928884
    },
-   "zemax_source": "its rim rays traced to the surface, the ones that reach it (some rim rays are stopped before it, and Zemax's printed numbers do not say whether they count those)",
+   "zemax_source": "its rim rays that get through the surface, as an aperture stops others",
    "zemax_printed": {
     "x_min_mm": -2.195,
     "x_max_mm": 2.195,
@@ -1174,25 +1180,31 @@
     "max_radius_mm": -3.8126213297573486e-10
    },
    "rim_rays": {
-    "rays_paired": 121,
+    "rays_paired": 221,
     "rim_rays_reaching": [
      {
       "field": 1,
       "raycrafter": 121,
-      "zemax": 121
+      "zemax": 121,
+      "raycrafter_through": 121,
+      "zemax_through": 121
      },
      {
       "field": 2,
       "raycrafter": 57,
-      "zemax": 57
+      "zemax": 57,
+      "raycrafter_through": 57,
+      "zemax_through": 57
      },
      {
       "field": 3,
       "raycrafter": 43,
-      "zemax": 43
+      "zemax": 43,
+      "raycrafter_through": 43,
+      "zemax_through": 43
      }
     ],
-    "worst_difference_mm": 1.067893742893049e-14
+    "worst_difference_mm": 4.95134600001457e-10
    }
   }
  ],
