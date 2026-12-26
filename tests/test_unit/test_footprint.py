@@ -527,6 +527,9 @@ def test_the_designs_footprint_settings_name_real_raycrafter_surfaces():
         # The light sent back through the same lenses (raycrafter #588)
         "send_light_back_telescope",
         "send_light_back_tilted",
+        # A beam splitter cube that turns the light (raycrafter #592)
+        "cube_turns_focusing_light",
+        "cube_return_pass_tilted_mirror",
     }
     for entries in chosen.values():
         assert all({"surface", "label", "raycrafter"} <= set(entry) for entry in entries)

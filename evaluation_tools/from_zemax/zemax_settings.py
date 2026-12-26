@@ -346,20 +346,23 @@ def pending_designs(parents: list[Path] = DESIGNS) -> list[str]:
     )
 
 
+# Designs made in RayCrafter whose layout Zemax is asked for: folded, or with a cube that turns
+# the light. ``layouts.json`` also holds the outline Zemax has for each mirror.
+FOLDED_DESIGNS = ("fold_*", "cube_turns_*", "cube_return_*")
+
+
 def designs_without_layouts(parents: list[Path] = DESIGNS) -> list[str]:
-    """The folded designs made in RayCrafter (``fold_*``) and the black-box lenses (``designs/
+    """The folded designs made in RayCrafter (``FOLDED_DESIGNS``) and the black-box lenses (``designs/
     blackbox/``) that have no ``Zemax_layouts/layouts.json``, or one that says no picture could
     be saved: ``save_zemax_layouts.py`` is the
     Zemax step for them, apart from the reference run."""
-    candidates = [path for parent in parents for path in parent.glob("fold_*")]
-    candidates += [
-        path for parent in parents if parent.name == "blackbox" for path in parent.glob("*")
-    ]
+    folded = {path for parent in parents for name in FOLDED_DESIGNS for path in parent.glob(name)}
+    boxes = {path for parent in parents if parent.name == "blackbox" for path in parent.glob("*")}
     return sorted(
         path.name
-        for path in candidates
+        for path in folded | boxes
         if path.is_dir()
-        and (path.name.startswith("fold_") or (path / "design.json").exists())
+        and (path in folded or (path / "design.json").exists())
         and not has_layout_picture(path / "Zemax_layouts" / "layouts.json")
     )
 

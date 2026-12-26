@@ -1,0 +1,21 @@
+{
+ "name": "cube_turns_focusing_light",
+ "group": "folds",
+ "title": "A beam splitter cube that turns focusing light",
+ "summary": "An AC254-100-A and, 50 mm behind it in its focusing beam, a 10 mm N-SF1 beam splitter cube that turns the light to +y; the image is in air beyond the cube's side. An 8 mm beam at 632.8 nm, fields 0, 1.5 and 3 degrees; the cube cuts 2 % of the last.",
+ "tests": "A cube that turns the light (raycrafter #592): the export writes its diagonal as a mirror inside the cube's glass, between two coordinate breaks. Zemax must keep the glass behind the mirror, turn the light to the side the design says, and cut the same rays at the cube's faces.",
+ "raycrafter_issues": [
+  592
+ ],
+ "raycrafter_project": "cube_turns_focusing_light.raycrafter",
+ "zmx": "cube_turns_focusing_light.zmx",
+ "wavelengths_um": [
+  0.6328
+ ],
+ "lede": "A beam splitter cube turns the light inside its glass (raycrafter #592). Zemax must keep the glass behind the diagonal, find the image on the side RayCrafter has it, and lose the same rays at the cube.",
+ "findings": [],
+ "export_leaves_out": [
+  "- how beam splitter cubes share the light, and their polarisation (a diagonal that turns the light is written as a mirror, which turns all of it)"
+ ],
+ "compare_zmx_round_trip": true
+}

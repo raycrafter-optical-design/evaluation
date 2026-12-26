@@ -1,0 +1,24 @@
+{
+ "name": "cube_return_pass_tilted_mirror",
+ "group": "folds",
+ "title": "Out through a beam splitter cube and back, turned by it",
+ "summary": "Light goes straight through a 12.7 mm N-BK7 beam splitter cube and an AC254-100-A to a flat mirror tilted by 1.3 degrees, comes back through the lens off the axis, and the cube turns it out of its side to an AC254-150-A. A 6 mm beam at 632.8 nm, fields 0 and 1 degree.",
+ "tests": "A cube met twice (raycrafter #592, #588): the file holds it as a block of glass on the way out and as a cube with a mirror inside on the way back. Both must be one cube in space, and the image must be where RayCrafter has it.",
+ "raycrafter_issues": [
+  592,
+  588
+ ],
+ "raycrafter_project": "cube_return_pass_tilted_mirror.raycrafter",
+ "zmx": "cube_return_pass_tilted_mirror.zmx",
+ "wavelengths_um": [
+  0.6328
+ ],
+ "lede": "The same beam splitter cube is met twice, straight on and turned (raycrafter #592). In Zemax its two passes must be one cube in space, the light must leave on the side RayCrafter says, and the same rays must be lost at its edges.",
+ "findings": [],
+ "export_leaves_out": [
+  "- how beam splitter cubes share the light, and their polarisation (a diagonal that turns the light is written as a mirror, which turns all of it)",
+  "- the link between the two passes of the return pass (the lenses on the way back ARE in the file, as separate surfaces with no pickups: moving one no longer moves the other)",
+  "- the diagonal of beam splitter cubes the light goes straight through (each is written as its block of glass, and comes back as a square plate)"
+ ],
+ "compare_zmx_round_trip": true
+}

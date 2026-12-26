@@ -55,6 +55,7 @@ from evaluation_tools.from_zemax.zemax_archive import is_black_box, opened_lens_
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     BLACK_BOX_DESIGNS,
     DESIGNS,
+    FOLDED_DESIGNS,
     find_design,
     load_settings,
 )
@@ -99,7 +100,13 @@ BOX_ATTEMPTS = [
 
 def default_designs() -> list[str]:
     """The names of the folded designs made in RayCrafter, and of every black-box lens."""
-    folded = [path.name for root in DESIGNS for path in root.glob("fold_*") if path.is_dir()]
+    folded = [
+        path.name
+        for root in DESIGNS
+        for pattern in FOLDED_DESIGNS
+        for path in root.glob(pattern)
+        if path.is_dir()
+    ]
     boxes = [path.name for path in BLACK_BOX_DESIGNS.glob("*") if (path / "design.json").exists()]
     return sorted(folded) + sorted(boxes)
 
