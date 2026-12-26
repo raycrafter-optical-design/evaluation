@@ -12,6 +12,8 @@ NOTHING = 1e-4
 # into noise long before (raycrafter #391: the f/5 sphere, 5e-4 or less beyond 140 of 363).
 READABLE_AT = 0.9
 READABLE_ABOVE = 1e-3
+# A round pupil's MTF without aberrations falls below this only in the last 5 % before the cutoff
+LIMIT_NEAR_THE_CUTOFF = 1e-2
 
 
 def zemax_cutoff_per_mm(curves: list[tuple[np.ndarray, np.ndarray]]) -> float | None:
@@ -78,3 +80,19 @@ def cutoff_is_readable(curves: list[tuple[np.ndarray, np.ndarray]], cutoff_per_m
         if np.any(np.asarray(values)[band] > READABLE_ABOVE):
             return True
     return False
+
+
+def ends_before_the_cutoff(limits_at_the_end: list[float]) -> bool:
+    """True where RayCrafter's curve ends while an MTF without aberrations is still well above
+    nothing there, so that its last frequency is not the cutoff.
+
+    Far from focus RayCrafter gives its curve only as far as there is something to show, a few
+    percent of the way (raycrafter #440: 22 of 826 cycles/mm on oap_built_90deg at 1 degree, where
+    the limit is still 0.96). Elsewhere its curve ends at the cutoff, where the limit is 0 to 1e-4.
+
+    Parameters
+    ----------
+    limits_at_the_end : list of float
+        RayCrafter's diffraction limit, tangential and sagittal, at the last frequency of its curve.
+    """
+    return min(limits_at_the_end) > LIMIT_NEAR_THE_CUTOFF

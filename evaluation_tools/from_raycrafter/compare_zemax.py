@@ -69,6 +69,7 @@ from evaluation_tools.from_raycrafter.image_rays import (
 )
 from evaluation_tools.from_raycrafter.mtf_cutoff import (
     cutoff_is_readable,
+    ends_before_the_cutoff,
     stops_on_a_null,
     zemax_cutoff_per_mm,
 )
@@ -227,7 +228,7 @@ def element_faces(element: dict) -> list[dict[str, Any]]:
 def with_square_faces(element: dict) -> dict:
     """A beam splitter cube with the ``rectangle_mm`` of its faces, as a square window has it;
     any other element as it is."""
-    if element["type"] != folds.CUBE_TYPE:
+    if element.get("type") != folds.CUBE_TYPE:
         return element
     return {**element, "rectangle_mm": [element["size_mm"], element["size_mm"]]}
 
@@ -1458,6 +1459,13 @@ class Comparison:
         if cutoff is not None and not cutoff_is_readable(their_curves, cutoff):
             result["cutoff_not_comparable"] = (
                 "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
+            )
+        elif cutoff is not None and ends_before_the_cutoff(
+            [float(ours.limit_tangential[-1]), float(ours.limit_sagittal[-1])]
+        ):
+            result["cutoff_not_comparable"] = (
+                "RayCrafter's curve ends well before the cutoff, where little is left to show "
+                "(far from focus, raycrafter #440)"
             )
         elif cutoff is not None and stops_on_a_null(their_curves, our_cutoff):
             result["cutoff_not_comparable"] = (
