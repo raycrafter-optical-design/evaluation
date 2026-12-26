@@ -88,7 +88,8 @@ def build_landing(entries: list[dict], root: Path, records: list[dict] | None = 
         "a fail as a discrepancy or a failure), "
         'then the evidence. <a href="upstream/index.html">Upstream issues found</a> lists what we '
         "found in Optiland and where each report stands.</p>\n"
-        f"</section>\n\n{LEGEND}\n\n" + progress_section.summary_html(progress.load(root))
+        f"</section>\n\n{LEGEND}\n\n"
+        + progress_section.summary_html(progress.with_gaps_held(progress.load(root)))
     )
     page = site_frame.render_page(
         key="home",
