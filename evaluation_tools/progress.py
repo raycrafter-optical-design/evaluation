@@ -296,6 +296,27 @@ def refused_now(root: Path) -> set[str]:
     }
 
 
+def with_gaps_held(points: list[dict]) -> list[dict]:
+    """The points with a design that is missing for a while kept at its last counts until it is back.
+
+    A design exported again by a newer RayCrafter has no verdict until Zemax has been run on the new
+    file. Left out meanwhile, it made the charts dip (from 116 designs to 44 on 22 December) though
+    no result had changed. A design that never comes back is not held: it was removed.
+    """
+    last_seen = {design: at for at, point in enumerate(points) for design in point["designs"]}
+    held: list[dict] = []
+    before: dict[str, dict] = {}
+    for at, point in enumerate(points):
+        waiting = {
+            design: counts
+            for design, counts in before.items()
+            if design not in point["designs"] and last_seen[design] > at
+        }
+        before = waiting | point["designs"]
+        held.append(point | {"designs": before})
+    return held
+
+
 def with_refusals(points: list[dict], refused: set[str]) -> list[dict]:
     """The points with Optiland's result on each ``refused`` design as one Fail at every date.
 

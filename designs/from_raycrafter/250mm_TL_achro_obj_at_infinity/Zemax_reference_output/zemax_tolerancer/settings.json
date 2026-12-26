@@ -1,0 +1,21 @@
+{
+ "quick_focus_moved_image_mm": -0.042216728982566565,
+ "SetupMode": "Sensitivity",
+ "SetupChange": "LinearDifference",
+ "SetupCache": "RecomputeAll",
+ "Criterion": "RMSWavefront",
+ "CriterionSampling": "10",
+ "CriterionComp": "NONSEQOptimizeAll",
+ "CriterionField": "UserDefined",
+ "NumberOfRuns": "0",
+ "NumberToSave": "0",
+ "OpenDataViewer": "False",
+ "OutputFile": "tolerancing.TXT",
+ "SaveTolDataFile": "True",
+ "TolDataFile": "tolerancing.ZTD",
+ "CriterionCycle_as_it_comes": "0",
+ "IsForceRayAimingUsed_as_it_comes": "False",
+ "SetupPolynomial_as_it_comes": "None",
+ "ErrorMessage": "None",
+ "ResultFilename": "tolerancing.TXT"
+}

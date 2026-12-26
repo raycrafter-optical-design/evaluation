@@ -2043,12 +2043,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|MTF (all wavelengths), every field": {
-"delta": 7.426585805468894e-05,
+"delta": 7.426585724529993e-05,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|MTF (one wavelength), every field": {
-"delta": 7.426585805468894e-05,
+"delta": 7.426585724529993e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -2058,7 +2058,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|RMS spot against focus, every field": {
-"delta": 9.90690792564717e-12,
+"delta": 9.735153201195785e-12,
 "result": "match",
 "route_b": 0.1
 },
@@ -2068,7 +2068,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|RMS wavefront against field": {
-"delta": 1.3900905426744714e-10,
+"delta": 1.3916717778172938e-10,
 "result": "match",
 "route_b": 0.001
 },
@@ -2098,7 +2098,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Strehl ratio, every field": {
-"delta": 0.002774742329163471,
+"delta": 0.0027747423339478106,
 "result": "match",
 "route_b": 0.005
 },
@@ -2113,39 +2113,79 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing builds, a lens decentred: RMS wavefront per field": {
-"delta": 2.915681271975501e-07,
+"delta": 2.9156927788820397e-07,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing builds, a lens thicker or thinner: RMS wavefront per field": {
-"delta": 2.3106871432920784e-07,
+"delta": 2.3106638680214786e-07,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing builds, a lens tilted: RMS wavefront per field": {
-"delta": 3.9557109743348917e-07,
+"delta": 3.955740250916051e-07,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing builds, a lens wedged: RMS wavefront per field": {
-"delta": 2.430950023502021e-07,
+"delta": 2.430948837228719e-07,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing builds, a lens's focal length off: RMS wavefront per field": {
-"delta": 2.6726424845469055e-07,
+"delta": 2.6726917096153713e-07,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing builds, the design as built: RMS wavefront per field": {
-"delta": 2.112001774579042e-07,
+"delta": 2.1119780629907936e-07,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing builds: refocus of each build (where the worst field is least bad)": {
-"delta": 0.00010295338601995496,
+"delta": 0.00010295338681576283,
 "result": "match",
 "route_b": 0.0001
+},
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing, Zemax's own sensitivity table: RMS wavefront on the axis, back surface tilted about x by \u00b10.2 deg (TSTX)": {
+"delta": 2.3287847622510682e-09,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing, Zemax's own sensitivity table: RMS wavefront on the axis, back surface tilted about y by \u00b10.2 deg (TSTY)": {
+"delta": 2.328939444073974e-09,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing, Zemax's own sensitivity table: RMS wavefront on the axis, lens decentred in x by \u00b14 mm (TEDX)": {
+"delta": 1.3996136076499521e-08,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing, Zemax's own sensitivity table: RMS wavefront on the axis, lens decentred in y by \u00b14 mm (TEDY)": {
+"delta": 1.398213111958313e-08,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing, Zemax's own sensitivity table: RMS wavefront on the axis, lens tilted about x by \u00b11 deg (TETX)": {
+"delta": 2.0826034230481127e-09,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing, Zemax's own sensitivity table: RMS wavefront on the axis, lens tilted about y by \u00b11 deg (TETY)": {
+"delta": 2.076918997895305e-09,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing, Zemax's own sensitivity table: RMS wavefront on the axis, the design": {
+"delta": 2.1532180798783385e-08,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Tolerancing, Zemax's own sensitivity table: RMS wavefront on the axis, thickness by \u00b11 mm (TTHI)": {
+"delta": 6.761849760672511e-11,
+"result": "match",
+"route_b": 0.001
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
 "delta": 0.0,
@@ -2153,7 +2193,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 6.172182447430896e-09,
+"delta": 6.171592468844078e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -13243,7 +13283,7 @@
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Chief ray at the image, every field": {
-"delta": 7.105427357601002e-15,
+"delta": 1.1102230246251565e-15,
 "result": "match",
 "route_b": 1e-06
 },
@@ -13258,42 +13298,42 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Footprint at surface 14 (AC254-050-A on the way back, the face met first): largest radius": {
-"delta": 4.8803718632571965e-06,
+"delta": 4.8803715330563665e-06,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Footprint at surface 14 (AC254-050-A on the way back, the face met first): ray X and Y limits": {
-"delta": 6.056200476613977e-06,
+"delta": 6.0562004303858606e-06,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Footprint at surface 14 (AC254-050-A on the way back, the face met first): rim rays, one by one": {
-"delta": 8.046234139332911e-14,
+"delta": 6.56039947016484e-14,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Footprint at surface 20 (AC254-150-A, front): largest radius": {
-"delta": 3.92626740758334e-06,
+"delta": 3.926267923621001e-06,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Footprint at surface 20 (AC254-150-A, front): ray X and Y limits": {
-"delta": 3.92626740758334e-06,
+"delta": 3.926267923621001e-06,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Footprint at surface 20 (AC254-150-A, front): rim rays, one by one": {
-"delta": 1.3515383107405635e-13,
+"delta": 1.0834373209716086e-13,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|MTF (all wavelengths), every field": {
-"delta": 1.16345784123284e-05,
+"delta": 1.163432111439544e-05,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|MTF (one wavelength), every field": {
-"delta": 1.16345784123284e-05,
+"delta": 1.163432111439544e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -13303,7 +13343,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|RMS spot against focus, every field": {
-"delta": 2.5473678324022932e-11,
+"delta": 3.982172849108051e-11,
 "result": "match",
 "route_b": 0.1
 },
@@ -13313,22 +13353,22 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|RMS wavefront against field": {
-"delta": 4.191576460921276e-10,
+"delta": 4.31459371702525e-10,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Ray fans, tangential and sagittal": {
-"delta": 7.149836278586008e-14,
+"delta": 6.59472476627343e-14,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Rays at the image, ray by ray: position": {
-"delta": 8.113231543836542e-14,
+"delta": 1.0410269504641203e-13,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Rays at the image, ray by ray: slope": {
-"delta": 1.0616569802386138e-15,
+"delta": 1.0294147869787314e-15,
 "result": "match",
 "route_b": 1e-08
 },
@@ -13338,12 +13378,12 @@
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Round trip: chief ray at the image, every field": {
-"delta": 6.217248937900877e-15,
+"delta": 1.9984014443252818e-15,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Round trip: rays at the image, ray by ray: position": {
-"delta": 8.305566500553537e-14,
+"delta": 1.0632912874375294e-13,
 "result": "match",
 "route_b": 1e-06
 },
@@ -13358,7 +13398,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Strehl ratio, every field": {
-"delta": 7.267659960741302e-05,
+"delta": 7.267659866583287e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -13372,13 +13412,43 @@
 "result": "match",
 "route_b": 1e-09
 },
+"raycrafter|from_raycrafter/send_light_back_telescope|Tolerancing on a folded return path, every error at once: RMS wavefront per field": {
+"delta": 8.123417606474212e-06,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/send_light_back_telescope|Tolerancing on a folded return path, one error at a time: RMS wavefront per field": {
+"delta": 1.6123304240663744e-05,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/send_light_back_telescope|Tolerancing, whole builds, the design as built: RMS wavefront per field": {
+"delta": 1.3593450367312132e-05,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/send_light_back_telescope|Tolerancing, whole builds: chief ray of every field at the image": {
+"delta": 4.486463541936114e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/send_light_back_telescope|Tolerancing, whole builds: chief ray of every field at the image, the source misplaced too": {
+"delta": 8.820143728112511e-06,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/send_light_back_telescope|Tolerancing, whole builds: refocus of each build": {
+"delta": 0.000246527161736676,
+"result": "match",
+"route_b": 0.0001
+},
 "raycrafter|from_raycrafter/send_light_back_telescope|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 4.972548749007627e-09,
+"delta": 4.899860623970016e-09,
 "result": "match",
 "route_b": 0.001
 },
@@ -13953,12 +14023,12 @@
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Distortion, f-tan": {
-"delta": 2.7984900881870833e-08,
+"delta": 2.7985008713149462e-08,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Distortion, f-theta": {
-"delta": 1.5700008531085996e-08,
+"delta": 1.5700131768443815e-08,
 "result": "match",
 "route_b": 0.005
 },
@@ -13988,7 +14058,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|MTF (all wavelengths), every field": {
-"delta": 1.16693726057715e-05,
+"delta": 1.1669372640438214e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -13998,7 +14068,7 @@
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|MTF (one wavelength), every field": {
-"delta": 1.16693726057715e-05,
+"delta": 1.1669372640438214e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -14008,7 +14078,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|RMS spot against focus, every field": {
-"delta": 2.6330899042725484e-08,
+"delta": 2.633102238544583e-08,
 "result": "match",
 "route_b": 0.1
 },
@@ -14018,7 +14088,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|RMS wavefront against field": {
-"delta": 1.5536311473440811e-10,
+"delta": 1.5591368387329885e-10,
 "result": "match",
 "route_b": 0.001
 },
@@ -14048,7 +14118,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Strehl ratio, every field": {
-"delta": 4.620018787915292e-05,
+"delta": 4.620018672707449e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -14062,43 +14132,83 @@
 "result": "match",
 "route_b": 1e-09
 },
+"raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing Monte Carlo, build by build: RMS wavefront per field": {
+"delta": 7.335857612839058e-05,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing builds with a gap shimmed: RMS wavefront per field": {
+"delta": 8.305044128764649e-05,
+"result": "match",
+"route_b": 0.001
+},
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing builds, a gap longer or shorter: RMS wavefront per field": {
-"delta": 6.253745229826968e-08,
+"delta": 6.253040553492323e-08,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing builds, a lens decentred: RMS wavefront per field": {
-"delta": 1.4131428385973088e-07,
+"delta": 1.4131559399228888e-07,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing builds, a lens thicker or thinner: RMS wavefront per field": {
-"delta": 9.023552263558166e-08,
+"delta": 9.024885151177886e-08,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing builds, a lens tilted: RMS wavefront per field": {
-"delta": 1.2089087634680612e-07,
+"delta": 1.2092500528519678e-07,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing builds, a lens wedged: RMS wavefront per field": {
-"delta": 1.5942887954169954e-07,
+"delta": 1.594240557033222e-07,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing builds, a lens's focal length off: RMS wavefront per field": {
-"delta": 8.486417055024453e-08,
+"delta": 8.486639668792151e-08,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing builds, the design as built: RMS wavefront per field": {
-"delta": 3.032608428352873e-08,
+"delta": 3.034428314651824e-08,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing builds: refocus of each build (where the worst field is least bad)": {
-"delta": 5.205177694378449e-05,
+"delta": 5.205175687805763e-05,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing, the shimmed gap: RMS wavefront that Zemax's best gap would gain (focal length)": {
+"delta": 2.1070177500491505e-07,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing, the shimmed gap: RMS wavefront that Zemax's best gap would gain (whole build)": {
+"delta": 5.990097879521317e-09,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing, whole builds, the design as built: RMS wavefront per field": {
+"delta": 3.034428314651824e-08,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing, whole builds: chief ray of every field at the image": {
+"delta": 4.521866281009272e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing, whole builds: chief ray of every field at the image, the source misplaced too": {
+"delta": 0.0023583642452663306,
+"result": "partial",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing, whole builds: refocus of each build": {
+"delta": 0.00026106823205829244,
 "result": "match",
 "route_b": 0.0001
 },
@@ -14108,7 +14218,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 5.682477835500244e-09,
+"delta": 5.681427481252221e-09,
 "result": "match",
 "route_b": 0.001
 },
