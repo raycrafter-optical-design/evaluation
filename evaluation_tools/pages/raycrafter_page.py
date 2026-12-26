@@ -66,6 +66,10 @@ from evaluation_tools.pages.rows import (
 from evaluation_tools.pages.seidel_ideal_section import seidel_ideal_rows
 from evaluation_tools.pages.seidel_section import seidel_rows
 from evaluation_tools.pages.spider_section import spider_rows
+from evaluation_tools.pages.tolerancing_builds_section import (
+    builds_rows,
+    sensitivity_rows,
+)
 from evaluation_tools.pages.tolerancing_section import tolerancing_rows
 from evaluation_tools.pages.working_conditions import conditions_of
 from evaluation_tools.pages.zemax_run_page import (
@@ -199,6 +203,8 @@ def verdict_rows(results: dict) -> list[dict]:
     rows += zmx_round_trip_rows(results.get("zmx_round_trip"))
     rows += spider_rows(results.get("spider"))
     rows += tolerancing_rows(results.get("tolerancing"))
+    rows += builds_rows(results.get("tolerancing_builds"))
+    rows += sensitivity_rows(results.get("tolerancing_sensitivity"))
     if "per_ray_opd" in results:  # the ideal-lens probe (raycrafter #217)
         rows += opd_probe_rows(results["per_ray_opd"])
     if "distortion" in results:

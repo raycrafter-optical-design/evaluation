@@ -104,5 +104,85 @@
   "scan_reach_mm": 0.4,
   "scan_step_mm": 0.02,
   "reason": "raycrafter #257 stage A: RayCrafter's tolerance builds, one error at a time, and their refocus, against Zemax's RMS wavefront through focus at RayCrafter's 13 field points; see evaluation_tools/from_raycrafter/tolerancing_designs.py"
+ },
+ "zemax_tolerancer": {
+  "file": "zemax_tolerancer/on_axis.zmx",
+  "compensator_surface": 4,
+  "compensator_reach_mm": 5.0,
+  "sampling": 10,
+  "operands": [
+   {
+    "type": "TEDX",
+    "surfaces": [
+     2,
+     4
+    ],
+    "size": 4.0
+   },
+   {
+    "type": "TEDY",
+    "surfaces": [
+     2,
+     4
+    ],
+    "size": 4.0
+   },
+   {
+    "type": "TETX",
+    "surfaces": [
+     2,
+     4
+    ],
+    "size": 1.0
+   },
+   {
+    "type": "TETY",
+    "surfaces": [
+     2,
+     4
+    ],
+    "size": 1.0
+   },
+   {
+    "type": "TSTX",
+    "surfaces": [
+     4
+    ],
+    "size": 0.2
+   },
+   {
+    "type": "TSTY",
+    "surfaces": [
+     4
+    ],
+    "size": 0.2
+   },
+   {
+    "type": "TTHI",
+    "surfaces": [
+     2,
+     4
+    ],
+    "size": 1.0
+   }
+  ],
+  "saved": [
+   {
+    "type": "TETX",
+    "surfaces": [
+     2,
+     4
+    ],
+    "size": 1.0
+   },
+   {
+    "type": "TSTX",
+    "surfaces": [
+     4
+    ],
+    "size": 0.2
+   }
+  ],
+  "reason": "raycrafter #257 stage B: Zemax's own sensitivity table for one lens and a beam on its axis, beside RayCrafter's builds; see evaluation_tools/from_raycrafter/tolerancing_sensitivity.py"
  }
 }

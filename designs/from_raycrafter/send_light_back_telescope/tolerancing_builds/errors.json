@@ -1,0 +1,205 @@
+[
+ {
+  "file": "send_light_back_telescope.zmx",
+  "kind": "design",
+  "errors": {}
+ },
+ {
+  "file": "tolerancing_builds/lens1_decentre_x.zmx",
+  "kind": "single",
+  "errors": {
+   "0": {
+    "decentre_x_mm": 0.5
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/lens1_tilt_y.zmx",
+  "kind": "single",
+  "errors": {
+   "0": {
+    "tilt_y_deg": 0.5
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/lens1_wedge_x.zmx",
+  "kind": "single",
+  "errors": {
+   "0": {
+    "wedge_x_deg": 0.2
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/lens1_centre_thickness.zmx",
+  "kind": "single",
+  "errors": {
+   "0": {
+    "centre_thickness_mm": 0.3
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/lens2_decentre_y.zmx",
+  "kind": "single",
+  "errors": {
+   "1": {
+    "decentre_y_mm": 0.3
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/lens2_tilt_x.zmx",
+  "kind": "single",
+  "errors": {
+   "1": {
+    "tilt_x_deg": 0.5
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/lens2_wedge_y.zmx",
+  "kind": "single",
+  "errors": {
+   "1": {
+    "wedge_y_deg": 0.2
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/lens2_gap.zmx",
+  "kind": "single",
+  "errors": {
+   "1": {
+    "gap_mm": 0.3
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/lens2_focal_length.zmx",
+  "kind": "single",
+  "errors": {
+   "1": {
+    "focal_length_percent": 1.0
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/mirror_tilt_x.zmx",
+  "kind": "single",
+  "errors": {
+   "3": {
+    "tilt_x_deg": 0.2
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/mirror_tilt_y.zmx",
+  "kind": "single",
+  "errors": {
+   "3": {
+    "tilt_y_deg": 0.2
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/lens3_decentre_x.zmx",
+  "kind": "single",
+  "errors": {
+   "7": {
+    "decentre_x_mm": 0.3
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/lens3_tilt_x.zmx",
+  "kind": "single",
+  "errors": {
+   "7": {
+    "tilt_x_deg": 0.5
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/lens3_wedge_y.zmx",
+  "kind": "single",
+  "errors": {
+   "7": {
+    "wedge_y_deg": 0.2
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/all_together.zmx",
+  "kind": "together",
+  "errors": {
+   "-1": {
+    "decentre_x_mm": 0.1,
+    "decentre_y_mm": -0.1,
+    "tilt_x_deg": 0.08
+   },
+   "0": {
+    "decentre_x_mm": 0.3,
+    "decentre_y_mm": -0.2,
+    "tilt_x_deg": 0.3,
+    "tilt_y_deg": -0.4,
+    "wedge_x_deg": 0.1,
+    "wedge_y_deg": 0.05,
+    "centre_thickness_mm": 0.2,
+    "gap_mm": -0.1,
+    "focal_length_percent": 0.5
+   },
+   "1": {
+    "decentre_x_mm": -0.1,
+    "tilt_x_deg": 0.2,
+    "tilt_y_deg": 0.4,
+    "wedge_y_deg": -0.1
+   },
+   "3": {
+    "tilt_x_deg": 0.1,
+    "tilt_y_deg": -0.1
+   },
+   "7": {
+    "decentre_y_mm": 0.2,
+    "tilt_x_deg": -0.2,
+    "tilt_y_deg": 0.3,
+    "wedge_x_deg": 0.1
+   }
+  }
+ },
+ {
+  "file": "tolerancing_builds/all_together_2.zmx",
+  "kind": "together",
+  "errors": {
+   "-1": {
+    "decentre_y_mm": 0.1,
+    "tilt_y_deg": -0.08
+   },
+   "0": {
+    "decentre_x_mm": -0.2,
+    "tilt_y_deg": 0.3,
+    "wedge_y_deg": -0.1,
+    "gap_mm": 0.1
+   },
+   "1": {
+    "decentre_x_mm": 0.2,
+    "decentre_y_mm": 0.1,
+    "tilt_x_deg": -0.3,
+    "wedge_x_deg": 0.1,
+    "centre_thickness_mm": -0.2,
+    "gap_mm": -0.1,
+    "focal_length_percent": -0.5
+   },
+   "3": {
+    "tilt_x_deg": -0.1,
+    "tilt_y_deg": -0.05
+   },
+   "7": {
+    "decentre_x_mm": -0.2,
+    "tilt_y_deg": -0.3,
+    "centre_thickness_mm": 0.2
+   }
+  }
+ }
+]

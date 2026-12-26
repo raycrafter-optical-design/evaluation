@@ -8,7 +8,7 @@ Run on the Windows PC that has OpticStudio, with OpticStudio closed::
 
     uv run run_zemax_session.py --list     # only print the steps, and why each is waiting
     uv run run_zemax_session.py            # do them
-    uv run run_zemax_session.py <design> ...   # only what is waiting for the designs named
+    uv run run_zemax_session.py <design> ...   # only what is waiting for those, in that order
 
 The steps, in this order:
 
@@ -169,7 +169,8 @@ def waiting_steps(
 
 
 def steps_of(steps: list[Step], names: list[str]) -> list[Step]:
-    """The steps that are of the designs named, all of them if none is; ``--pending`` becomes a
+    """The steps that are of the designs named, all of them if none is, in the order the designs
+    are named (so that a step never tried before can be left to the end); ``--pending`` becomes a
     run of those designs alone.
 
     Raises
@@ -190,7 +191,9 @@ def steps_of(steps: list[Step], names: list[str]) -> list[Step]:
                 chosen.append(Step(step.folder, [script, *pending], "no run with these settings"))
         elif any(name in rest for name in names):
             chosen.append(step)
-    return chosen
+    return sorted(
+        chosen, key=lambda step: min(names.index(name) for name in names if name in step.arguments)
+    )
 
 
 def run_step(step: Step, log) -> bool:

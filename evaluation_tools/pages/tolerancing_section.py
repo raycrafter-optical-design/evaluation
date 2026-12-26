@@ -39,7 +39,7 @@ def _label(kind: str) -> str:
     return f"Tolerancing builds, {KIND_WORDS.get(kind, kind)}: RMS wavefront per field"
 
 
-def _missing(files: list[dict[str, Any]]) -> list[str]:
+def missing_files(files: list[dict[str, Any]]) -> list[str]:
     """The files for which Zemax gave no number somewhere (no curve, or RayCrafter's plane or a
     field's best focus outside Zemax's scan): each is a Fail, not left out."""
     return [
@@ -119,7 +119,7 @@ def tolerancing_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
                 ),
             )
         ]
-    missing = _missing(files)
+    missing = missing_files(files)
     if missing:
         return [
             failed(

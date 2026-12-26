@@ -789,3 +789,25 @@ uv run run_zemax_session.py send_light_back_telescope send_light_back_tilted imm
   `uv run python -m evaluation_tools.from_raycrafter.huygens_defocus_check` says whether RayCrafter's fix is confirmed.
 
 Each design's `zemax_analyses.md` has the numbers expected and the pass rule.
+
+## Tolerancing, stage B (raycrafter #257)
+
+Written on 2026-12-26. Two added steps on three designs that have been run before; nothing of the earlier runs is replaced.
+About 2 minutes (stage A took 0.8 s a file, and there are 64):
+
+```
+uv run run_zemax_session.py tolerancing_scan_lens_D send_light_back_telescope 250mm_TL_achro_obj_at_infinity --list
+uv run run_zemax_session.py tolerancing_scan_lens_D send_light_back_telescope 250mm_TL_achro_obj_at_infinity
+```
+
+- They run in the order named: the two that must work first, the untried one last.
+- `tolerancing_builds` on the first two: stage A's step, which has run, on other files. A file that fails is named and the
+  others go on.
+- `zemax_tolerancer` on the third (`zemax_tolerancer.py`): Zemax's own Tolerancing tool, **driven by script for the first
+  time**. Every cell of the tolerance editor and every setting is read back, and a name the API does not have stops the step
+  with those it has. It works on a copy in a temporary folder, as Zemax writes beside the lens. If it fails, commit what it
+  wrote (`..._failed.json` says why; `tolerance_editor.csv`, `settings.json`, `report.txt` how far it came) and do not run it
+  again: the first two designs do not depend on it. If it is not done after 5 minutes, press Ctrl+C: the first two are kept.
+
+Afterwards, on any machine, `uv run python -m evaluation_tools.from_raycrafter.compare_zemax` with the three names, then
+`build_summary.py`: the rows are on the designs' pages. Each design's `zemax_analyses.md` has the predictions and the pass rule.

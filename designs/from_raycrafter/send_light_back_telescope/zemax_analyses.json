@@ -49,5 +49,83 @@
     "surface": 0
    }
   }
- ]
+ ],
+ "tolerancing_builds": {
+  "files": [
+   "send_light_back_telescope.zmx",
+   "tolerancing_builds/lens1_decentre_x.zmx",
+   "tolerancing_builds/lens1_tilt_y.zmx",
+   "tolerancing_builds/lens1_wedge_x.zmx",
+   "tolerancing_builds/lens1_centre_thickness.zmx",
+   "tolerancing_builds/lens2_decentre_y.zmx",
+   "tolerancing_builds/lens2_tilt_x.zmx",
+   "tolerancing_builds/lens2_wedge_y.zmx",
+   "tolerancing_builds/lens2_gap.zmx",
+   "tolerancing_builds/lens2_focal_length.zmx",
+   "tolerancing_builds/mirror_tilt_x.zmx",
+   "tolerancing_builds/mirror_tilt_y.zmx",
+   "tolerancing_builds/lens3_decentre_x.zmx",
+   "tolerancing_builds/lens3_tilt_x.zmx",
+   "tolerancing_builds/lens3_wedge_y.zmx",
+   "tolerancing_builds/all_together.zmx",
+   "tolerancing_builds/all_together_2.zmx"
+  ],
+  "fields_deg": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.25
+   ],
+   [
+    0.0,
+    -0.25
+   ],
+   [
+    0.25,
+    0.0
+   ],
+   [
+    -0.25,
+    0.0
+   ],
+   [
+    0.0,
+    0.5
+   ],
+   [
+    0.0,
+    -0.5
+   ],
+   [
+    0.5,
+    0.0
+   ],
+   [
+    -0.5,
+    0.0
+   ],
+   [
+    0.3535578780658471,
+    0.3535578780658471
+   ],
+   [
+    -0.3535578780658471,
+    0.3535578780658471
+   ],
+   [
+    0.3535578780658471,
+    -0.3535578780658471
+   ],
+   [
+    -0.3535578780658471,
+    -0.3535578780658471
+   ]
+  ],
+  "scan_reach_mm": 2.0,
+  "scan_step_mm": 0.2,
+  "reason": "raycrafter #257 stage B: whole builds of RayCrafter's tolerance analysis, and builds met on a return pass, against Zemax's chief rays and RMS wavefront through focus; see evaluation_tools/from_raycrafter/tolerancing_builds.py"
+ }
 }

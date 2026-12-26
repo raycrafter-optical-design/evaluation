@@ -54,6 +54,12 @@ Added to a design already run (``--only <step>``, like ``pop``), where its setti
     Copies of the design with one build error each, their RMS wavefront through focus at
     RayCrafter's tolerancing field points (``zemax_tolerancing.py``, raycrafter #257); done with
     the first run of a new design too.
+``tolerancing_builds/``
+    The same for whole builds (every error at once) and for a design whose light is sent back
+    through its lenses (``from_raycrafter/tolerancing_builds.py``, raycrafter #257, stage B).
+``zemax_tolerancer/``
+    Zemax's own sensitivity table for a few errors of one lens, the image distance the
+    compensator (``zemax_tolerancer.py``, raycrafter #257, stage B).
 ``tangent_plane_image/``
     A curved image replaced, field by field, by its tangent plane at the chief ray (a coordinate
     break and a flat image), with Zemax's two MTFs and its Huygens PSF there
@@ -208,6 +214,8 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     STOP_ON_GALVO,
     TANGENT_PLANE_IMAGE,
     TOLERANCING,
+    TOLERANCING_BUILDS,
+    ZEMAX_TOLERANCER,
     angle_label,
     beam_analyses,
     chosen_configurations,
@@ -227,6 +235,7 @@ from evaluation_tools.from_zemax.zemax_spider import do_spider, spider_plan  # n
 from evaluation_tools.from_zemax.zemax_tangent_plane import (  # noqa: E402
     do_tangent_plane_image,
 )
+from evaluation_tools.from_zemax.zemax_tolerancer import do_zemax_tolerancer  # noqa: E402
 from evaluation_tools.from_zemax.zemax_tolerancing import do_tolerancing  # noqa: E402
 from evaluation_tools.from_zemax.zemax_variants import (  # noqa: E402
     do_finite_object,
@@ -1186,6 +1195,24 @@ def do_tolerancing_step(run: Run, source: Path) -> None:
     do_tolerancing(run, run.settings, source.parent, lambda path: open_design(run, path))
 
 
+def do_tolerancing_builds_step(run: Run, source: Path) -> None:
+    """The same for whole builds, and builds of a design that sends the light back, that the
+    ``tolerancing_builds`` settings name (raycrafter #257, stage B)."""
+    do_tolerancing(
+        run,
+        run.settings,
+        source.parent,
+        lambda path: open_design(run, path),
+        TOLERANCING_BUILDS,
+    )
+
+
+def do_zemax_tolerancer_step(run: Run, source: Path) -> None:
+    """Zemax's own sensitivity table for the operands of the ``zemax_tolerancer`` settings
+    (``zemax_tolerancer.py``, raycrafter #257, stage B)."""
+    do_zemax_tolerancer(run, run.settings, source.parent, lambda path: open_design(run, path))
+
+
 def do_light_sheet_step(run: Run, source: Path) -> None:
     """POP through the copies of the design with the image moved that its ``light_sheet``
     settings name (``zemax_light_sheet.py``, raycrafter #439); the files are beside the design's
@@ -1501,6 +1528,8 @@ def do_design(
         PROBE: lambda: do_probe_step(run, source),
         PERTURBED: lambda: do_perturbed_step(run, source),
         TOLERANCING: lambda: do_tolerancing_step(run, source),
+        TOLERANCING_BUILDS: lambda: do_tolerancing_builds_step(run, source),
+        ZEMAX_TOLERANCER: lambda: do_zemax_tolerancer_step(run, source),
         LIGHT_SHEET: lambda: do_light_sheet_step(run, source),
         MTF_REFERENCE: lambda: do_mtf_reference_step(run, source),
         FINITE_OBJECT: lambda: do_finite_object_step(run, source),
@@ -1600,6 +1629,8 @@ ADDED_STEP_FUNCTIONS = {
     PROBE: do_probe_step,
     PERTURBED: do_perturbed_step,
     TOLERANCING: do_tolerancing_step,
+    TOLERANCING_BUILDS: do_tolerancing_builds_step,
+    ZEMAX_TOLERANCER: do_zemax_tolerancer_step,
     LIGHT_SHEET: do_light_sheet_step,
     MTF_REFERENCE: do_mtf_reference_step,
     FINITE_OBJECT: do_finite_object_step,
@@ -1723,7 +1754,8 @@ def main() -> int:
         "of place; light_sheet: POP through a line focus; mtf_reference: Huygens and finer "
         "FFT MTF of chosen fields; finite_object: the object at a finite distance, each ray "
         "aiming in turn; stop_on_galvo: the galvo scan with the stop on the galvo; tolerancing: "
-        "copies with one build error each, through focus; tangent_plane_image: a curved image "
+        "copies with one build error each, through focus; tolerancing_builds: whole builds, the "
+        "same way; zemax_tolerancer: Zemax's own sensitivity table; tangent_plane_image: a curved image "
         "replaced by its tangent plane at the chief ray, MTFs and PSF there; "
         "relative_illumination: Zemax's Relative Illumination; each where "
         "its zemax_analyses.json asks for it); the run is not replaced",
