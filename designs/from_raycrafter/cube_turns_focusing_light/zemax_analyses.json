@@ -1,0 +1,54 @@
+{
+ "zmx": "cube_turns_focusing_light.zmx",
+ "as_exported": {
+  "field_type": "Angle",
+  "fields_y": [
+   0.0,
+   1.5,
+   3.0
+  ],
+  "afocal_image_space": false,
+  "wavelengths_um": [
+   0.6328
+  ],
+  "aperture_type": "EntrancePupilDiameter",
+  "aperture_value": 8.0
+ },
+ "sampling": {
+  "ray_rings": 40,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 1.5,
+  "mtf_max_per_mm": 100.0,
+  "focus_range_mm": 1.0,
+  "fft_psf": true,
+  "skip": [
+   "field_curvature_distortion_f_tan",
+   "field_curvature_distortion_f_theta",
+   "grid_distortion",
+   "rms_spot_vs_field",
+   "rms_wavefront_vs_field",
+   "strehl_vs_field"
+  ]
+ },
+ "footprint": [
+  {
+   "surface": 5,
+   "label": "Beam splitter cube, the face the light enters",
+   "raycrafter": {
+    "element": 1,
+    "surface": 0
+   }
+  },
+  {
+   "surface": 9,
+   "label": "Beam splitter cube, the side face the light leaves by",
+   "raycrafter": {
+    "element": 1,
+    "surface": 1
+   }
+  }
+ ]
+}

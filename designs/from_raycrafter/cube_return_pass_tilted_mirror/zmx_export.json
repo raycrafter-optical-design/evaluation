@@ -1,0 +1,11 @@
+{
+ "raycrafter": "cube_return_pass_tilted_mirror.raycrafter",
+ "raycrafter_sha256": "cf9d3b6995bf96d741942652f7a3c61b81a12b2fa6294d225a8988a830d2e74f",
+ "zmx": "cube_return_pass_tilted_mirror.zmx",
+ "zmx_sha256": "16a010c2f3434d5e2e3fc13cb2583d7ec70437c40aefa7d8144dfe3310a61bbf",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.9.dev59+g8cec54990",
+  "raycrafter_commit": "8cec549904e4ae41d2c379ac3c83204b858d2889"
+ }
+}

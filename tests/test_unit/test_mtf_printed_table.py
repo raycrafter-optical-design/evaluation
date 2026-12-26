@@ -115,6 +115,7 @@ def test_the_cutoff_is_read_from_the_plotted_series_where_the_mtf_is_read_from_t
         unavailable_reason="",
     )
     ours.tangential = ours.sagittal = np.clip(1 - ours.frequency / 344.0, 0.0, None)
+    ours.limit_tangential = ours.limit_sagittal = ours.tangential  # its curve ends at the cutoff
     table_frequency = np.array([0.0, 288.0, 299.4, 299.6, 299.8, 300.0])
     table_values = np.array([1.0, 5e-3, 4.8e-4, 1.4e-4, 7.5e-5, 9.0e-5])
     series_frequency = np.array([0.0, 288.0, 298.0, 299.0, 300.0])

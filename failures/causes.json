@@ -31,7 +31,7 @@
   "raycrafter #406": {"name": "two near-zero divergences compared relatively", "kind": "definition"},
   "raycrafter #409": {"name": "Zemax's FFT MTF of an off-axis parabola", "kind": "zemax"},
   "raycrafter #257": {
-   "name": "a tilted source: its tilt added to each field's angles, not turned as one body (fixed on RayCrafter dev, from the next pin)",
+   "name": "a tilted source: its tilt added to each field's angles, not turned as one body (fixed in RayCrafter 5d3d185d)",
    "kind": "optics"
   },
   "raycrafter #425": {"name": "Zemax's axis behind a tilted plate", "kind": "definition"},

@@ -85,6 +85,7 @@ from evaluation_tools.from_zemax.image_height_angles import (
     stopped_at_pupil_points,
 )
 from evaluation_tools.from_zemax.make_zemax_reference import FIELD_SCAN_POINTS
+from evaluation_tools.from_zemax.mtf_at_zemax_frequencies import at_zemax_frequencies
 from evaluation_tools.from_zemax.optiland_fields import fields_set_for_zemax
 from evaluation_tools.from_zemax.optiland_fields import settings_of as zemax_settings_of
 from evaluation_tools.from_zemax.psf_sections import FieldToDraw, psf_section_results
@@ -442,11 +443,12 @@ def worst(ours: np.ndarray, theirs: np.ndarray) -> float:
 
 
 def compare_mtf(result: Any, theirs: dict) -> dict:
-    """Worst difference of an MTF at RayCrafter's own frequencies, as far as Zemax's curve goes
+    """Worst difference of an MTF at the frequencies ``result`` has, as far as Zemax's curve goes
     (as ``from_raycrafter/compare_zemax.py`` does), or why there is none.
 
-    Zemax's curves are finely sampled (a fraction of a cycle/mm); RayCrafter's has 101 points to
-    its cutoff, which on a strongly aberrated system is several cycles/mm apart. Drawing a
+    They are Zemax's own (``mtf_at_zemax_frequencies``), or for several wavelengths RayCrafter's.
+    RayCrafter's curve has some 101 points to its cutoff, which on a strongly aberrated system is
+    several cycles/mm apart. Drawing a
     straight line between RayCrafter's points and reading it at Zemax's frequencies would score
     the line, not RayCrafter (0.23 on LSM54-850-in-system, where its own points agree to 0.006).
     """
@@ -771,27 +773,33 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
             fan.pupil, fan.tangential_error, pupil, theirs_um
         )
         ours_mtf = bench.mtf(index)
+        # RayCrafter's MTF at the frequencies Zemax printed (raycrafter #440); that of all the
+        # wavelengths is the same where there is one, and else only at RayCrafter's own.
+        single = one_wavelength(bench)
+        at_zemax = at_zemax_frequencies(bench, index, ours_mtf)
         if (details / "fft_mtf_curves.csv").exists():
             # How uneven Zemax's own pupil mapping is, which its FFT MTF assumes is linear (#86).
             entry["pupil_mapping_residual"] = zemax.pupil_mapping_residual(rays[number["field"]])
             entry["pupil_density_spread"] = zemax.pupil_density_spread(rays[number["field"]])
             # Zemax's printed table where it is its plotted series, only finer (#263, #275)
             theirs, entry["mtf_zemax_curve"] = zemax.mtf_to_compare(details, "fft")
-            entry["mtf_worst_difference"] = compare_mtf(ours_mtf, theirs)
+            at_fft = at_zemax(theirs)
+            entry["mtf_worst_difference"] = compare_mtf(at_fft, theirs)
             if len(wavelengths_um) == 1:  # Zemax's MTF is of one wavelength
                 entry["all_wavelengths_mtf_worst_difference"] = compare_mtf(
-                    bench.polychromatic_mtf(index), theirs
+                    at_fft if single else bench.polychromatic_mtf(index), theirs
                 )
             if (details / "huygens_mtf_curves.csv").exists() and not is_geometric(ours_mtf):
                 # Zemax's Huygens MTF follows the rays' directions, not a linear mapping (#86).
                 huygens, entry["huygens_mtf_zemax_curve"] = zemax.mtf_to_compare(details, "huygens")
-                entry["huygens_mtf_worst_difference"] = compare_mtf(ours_mtf, huygens)
+                at_huygens = at_zemax(huygens)
+                entry["huygens_mtf_worst_difference"] = compare_mtf(at_huygens, huygens)
                 entry["zemax_fft_vs_huygens_mtf"] = zemax.fft_huygens_difference(theirs, huygens)
                 entry["huygens_mtf_outside_zemax_range"] = zemax.outside_zemax_range(
-                    ours_mtf, theirs, huygens
+                    at_fft, theirs, huygens
                 )
                 # Both Zemax numbers and RayCrafter's where they differ most, for the notes.
-                entry["zemax_two_methods_mtf"] = mtf_two_methods(ours_mtf, theirs, huygens)
+                entry["zemax_two_methods_mtf"] = mtf_two_methods(at_fft, theirs, huygens)
                 reason = huygens_mtf_untrusted_reason(
                     run["settings"]["sampling"],
                     int(number["field"]),
@@ -801,7 +809,7 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                     entry["huygens_mtf_untrusted"] = reason
                 if len(wavelengths_um) == 1:
                     entry["huygens_all_wavelengths_mtf_worst_difference"] = compare_mtf(
-                        bench.polychromatic_mtf(index), huygens
+                        at_huygens if single else bench.polychromatic_mtf(index), huygens
                     )
             else:
                 huygens = None
@@ -810,9 +818,7 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
                 entry["exact_mtf_worst_difference"] = against_exact(
                     ours_mtf, details, theirs, huygens
                 )
-            if one_wavelength(bench) and "tangential" in entry.get(
-                "all_wavelengths_mtf_worst_difference", {}
-            ):
+            if single and "tangential" in entry.get("all_wavelengths_mtf_worst_difference", {}):
                 entry["exact_all_wavelengths_mtf_worst_difference"] = against_exact(
                     bench.polychromatic_mtf(index), details, theirs, huygens
                 )

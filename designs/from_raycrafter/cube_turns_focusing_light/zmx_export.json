@@ -1,0 +1,11 @@
+{
+ "raycrafter": "cube_turns_focusing_light.raycrafter",
+ "raycrafter_sha256": "278c14677463d2a3d3d7cb1fb03e834c9605dbf7217d8a9e189122e7858376f6",
+ "zmx": "cube_turns_focusing_light.zmx",
+ "zmx_sha256": "d8b21531e26946eee624b3e1406ac720ac1fa4ef878dd798fb1bcfbbe7181f02",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.9.dev59+g8cec54990",
+  "raycrafter_commit": "8cec549904e4ae41d2c379ac3c83204b858d2889"
+ }
+}

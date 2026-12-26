@@ -69,6 +69,7 @@ from evaluation_tools.from_raycrafter.image_rays import (
 )
 from evaluation_tools.from_raycrafter.mtf_cutoff import (
     cutoff_is_readable,
+    ends_before_the_cutoff,
     stops_on_a_null,
     zemax_cutoff_per_mm,
 )
@@ -120,6 +121,12 @@ from evaluation_tools.from_zemax.extra_fields import read_extra_fields
 from evaluation_tools.from_zemax.huygens_trust import (
     huygens_mtf_unexplained_reason,
     huygens_mtf_untrusted_reason,
+)
+from evaluation_tools.from_zemax.mtf_at_zemax_frequencies import (
+    COMPARED_AT,
+    ZEMAX_FREQUENCIES,
+    MtfAt,
+    at_zemax_frequencies,
 )
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.zemax_settings import FIELD_UNITS, angle_label
@@ -188,7 +195,9 @@ def radius_of(rays: dict[str, np.ndarray]) -> np.ndarray:
 def element_faces(element: dict) -> list[dict[str, Any]]:
     """The faces of an element that the project does not list surface by surface.
 
-    A window is a flat plate: its front, its ``thickness_mm`` of ``material``, and its back.
+    A window is a flat plate: its front, its ``thickness_mm`` of ``material``, and its back. A beam
+    splitter cube is one as long as it is wide, whether it turns the light or not (raycrafter
+    #592): its diagonal is compared among the mirrors (``folds.project_mirrors``).
     A curved mirror is its face as the light meets it: radius ``-radius_mm`` (Zemax's and
     Optiland's sign for light along +z; the project's ``radius_mm`` is positive when concave)
     and its conic. Anything else (an aperture, an ideal lens) is one flat surface.
@@ -202,17 +211,26 @@ def element_faces(element: dict) -> list[dict[str, Any]]:
                 "conic": element.get("conic", 0.0),
             }
         ]
-    if element["type"] == "window":
+    if element["type"] in ("window", folds.CUBE_TYPE):
+        length = "size_mm" if element["type"] == folds.CUBE_TYPE else "thickness_mm"
         return [
             {
                 "radius_mm": None,
-                "thickness_after_mm": element["thickness_mm"],
+                "thickness_after_mm": element[length],
                 "material_after": element["material"],
                 "conic": 0.0,
             },
             {"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0},
         ]
     return [{"radius_mm": None, "thickness_after_mm": 0.0, "material_after": "air", "conic": 0.0}]
+
+
+def with_square_faces(element: dict) -> dict:
+    """A beam splitter cube with the ``rectangle_mm`` of its faces, as a square window has it;
+    any other element as it is."""
+    if element.get("type") != folds.CUBE_TYPE:
+        return element
+    return {**element, "rectangle_mm": [element["size_mm"], element["size_mm"]]}
 
 
 def is_black_box(element: dict) -> bool:
@@ -288,7 +306,11 @@ def project_surfaces(project: dict) -> list[dict[str, Any]]:
     it; a flat mirror is no surface here (take it out first, ``folds.without_flat_mirrors``).
     """
     rows: list[dict[str, Any]] = []
-    elements = [element for element in project["elements"] if not folds.is_open_aperture(element)]
+    elements = [
+        with_square_faces(element)
+        for element in project["elements"]
+        if not folds.is_open_aperture(element)
+    ]
     for number, element in enumerate(elements):
         last = number == len(elements) - 1
         next_z = project["image_z_mm"] if last else entry_z_mm(elements[number + 1])
@@ -1183,9 +1205,16 @@ class Comparison:
         # How uneven Zemax's own pupil mapping is, which its FFT MTF assumes is linear (#86).
         result["pupil_mapping_residual"] = zemax.pupil_mapping_residual(traced)
         result["pupil_density_spread"] = zemax.pupil_density_spread(traced)
-        result["mtf"] = self.zemax_mtf(index, lit_bench.mtf(lit_index))
+        ours = lit_bench.mtf(lit_index)
+        at_zemax = at_zemax_frequencies(lit_bench, lit_index, ours)
+        result["mtf"] = self.zemax_mtf(index, ours, at_zemax=at_zemax)
+        # The same curve for one wavelength; for several, RayCrafter gives it at its own points only
+        single = one_wavelength(self.bench)
         result["all_wavelengths_mtf"] = self.zemax_mtf(
-            index, lit_bench.polychromatic_mtf(lit_index), exact=one_wavelength(self.bench)
+            index,
+            lit_bench.polychromatic_mtf(lit_index),
+            exact=single,
+            at_zemax=at_zemax if single else None,
         )
         # RayCrafter's geometric MTF only against Zemax's Geometric MTF (raycrafter #551, WP8).
         geometric = geometric_mtf_entry(
@@ -1193,15 +1222,21 @@ class Comparison:
             lit_index,
             self.details(index),
             self.run["settings"],
-            is_geometric(lit_bench.mtf(lit_index)),
+            is_geometric(ours),
         )
         if geometric:
             result["geometric_mtf"] = geometric
         return result
 
-    def zemax_mtf(self, index: int, ours: Any, exact: bool = True) -> dict[str, Any]:
+    def zemax_mtf(
+        self, index: int, ours: Any, exact: bool = True, at_zemax: MtfAt | None = None
+    ) -> dict[str, Any]:
         """One of RayCrafter's MTFs of a field against Zemax's FFT MTF, where there is one to
-        compare with, and (``exact``) against the exact MTF of Zemax's rays (evaluation #265)."""
+        compare with, and (``exact``) against the exact MTF of Zemax's rays (evaluation #265).
+
+        ``at_zemax`` gives RayCrafter's MTF at the frequencies of a curve of Zemax's, for the
+        comparisons with Zemax's own MTFs (raycrafter #440); without it ``ours`` is compared at
+        its own."""
         curves = self.details(index) / "fft_mtf_curves.csv"
         if not curves.exists():
             return {"not_run": "Zemax was not asked for an MTF"}
@@ -1213,7 +1248,8 @@ class Comparison:
             return instead_of_diffraction(ours)
         # Zemax's printed table where it is its plotted series, only finer (#263, #275)
         fft, fft_read = zemax.mtf_to_compare(self.details(index), "fft")
-        result = self.mtf(ours, fft, cutoff_from=zemax.curves(curves))
+        at_fft = ours if at_zemax is None else at_zemax(fft)
+        result = self.mtf(ours, fft, cutoff_from=zemax.curves(curves), compared=at_fft)
         if "tangential" in result:
             result["zemax_curve"] = fft_read
         # Zemax's Huygens MTF, where it was asked for: it makes no assumption about the pupil
@@ -1222,7 +1258,12 @@ class Comparison:
         huygens = None
         if huygens_path.exists() and "tangential" in result:
             huygens, huygens_read = zemax.mtf_to_compare(self.details(index), "huygens")
-            result["huygens"] = self.mtf(ours, huygens, cutoff_from=zemax.curves(huygens_path))
+            result["huygens"] = self.mtf(
+                ours,
+                huygens,
+                cutoff_from=zemax.curves(huygens_path),
+                compared=ours if at_zemax is None else at_zemax(huygens),
+            )
             if "tangential" in result["huygens"]:
                 result["huygens"]["zemax_curve"] = huygens_read
             reason = huygens_mtf_untrusted_reason(
@@ -1238,9 +1279,9 @@ class Comparison:
             result["zemax_fft_vs_huygens"] = zemax.fft_huygens_difference(fft, huygens)
             # Whether RayCrafter lies between Zemax's two curves, which weight the pupil
             # differently where its ray density in direction cosine varies (#86).
-            result["outside_zemax_range"] = zemax.outside_zemax_range(ours, fft, huygens)
+            result["outside_zemax_range"] = zemax.outside_zemax_range(at_fft, fft, huygens)
             # Both Zemax numbers and RayCrafter's where they differ most, for the notes.
-            result["zemax_two_methods"] = mtf_two_methods(ours, fft, huygens)
+            result["zemax_two_methods"] = mtf_two_methods(at_fft, fft, huygens)
         if exact and "tangential" in result:
             result["exact"] = against_exact(ours, self.details(index), fft, huygens)
         # Zemax's Geometric MTF (rays only), where it was asked for (raycrafter #176), against
@@ -1368,9 +1409,18 @@ class Comparison:
             "raycrafter_equal_amplitude": float(equal.strehl[0][-1 if angle_deg else 0]),
         } | converged
 
-    def mtf(self, ours: Any, theirs: dict, cutoff_from: dict | None = None) -> dict[str, Any]:
-        """Worst difference of an MTF at RayCrafter's frequencies, as far as Zemax's go, and
+    def mtf(
+        self,
+        ours: Any,
+        theirs: dict,
+        cutoff_from: dict | None = None,
+        compared: Any = None,
+    ) -> dict[str, Any]:
+        """Worst difference of an MTF at the frequencies of ``compared``, as far as Zemax's go, and
         the cutoff of Zemax's curves ``cutoff_from`` (``theirs`` if not given).
+
+        ``compared`` is the same MTF of RayCrafter's at Zemax's frequencies
+        (``mtf_at_zemax_frequencies``, raycrafter #440); ``ours``, at RayCrafter's own, if not given.
 
         The cutoff is read from Zemax's plotted series even where the difference is read from
         its finer printed table (``zemax_reference.mtf_to_compare``): the rules that read it
@@ -1385,13 +1435,18 @@ class Comparison:
         if self.afocal:
             return {"not_comparable": "Zemax's is in cycles/mrad and RayCrafter's in cycles/mm"}
         result: dict[str, Any] = {}
+        if compared is None or compared is ours:
+            compared = ours
+        else:
+            result[COMPARED_AT] = ZEMAX_FREQUENCIES
         for name in ("tangential", "sagittal"):
             frequency, values = theirs[name.capitalize()]
-            inside = ours.frequency <= frequency[-1]
+            inside = compared.frequency <= frequency[-1]
+            at_mm = compared.frequency[inside]
             result[name] = worst(
-                getattr(ours, name)[inside], np.interp(ours.frequency[inside], frequency, values)
+                getattr(compared, name)[inside], np.interp(at_mm, frequency, values)
             )
-            result["frequencies_compared"] = int(inside.sum()) - 1  # it is 1 at zero by definition
+            result["frequencies_compared"] = int(np.sum(at_mm > 0))  # it is 1 at 0 by definition
         # Where the curve ends: a rim that cuts the cone lowers it (raycrafter #142). Both curves
         # are read by the same rule, where they reach nothing (raycrafter #391: RayCrafter's own
         # end, the cone's edge, lies about 0.2 % beyond that), and only where Zemax's still
@@ -1404,6 +1459,13 @@ class Comparison:
         if cutoff is not None and not cutoff_is_readable(their_curves, cutoff):
             result["cutoff_not_comparable"] = (
                 "Zemax's curve fades into noise well before its cutoff (an aberrated pupil)"
+            )
+        elif cutoff is not None and ends_before_the_cutoff(
+            [float(ours.limit_tangential[-1]), float(ours.limit_sagittal[-1])]
+        ):
+            result["cutoff_not_comparable"] = (
+                "RayCrafter's curve ends well before the cutoff, where little is left to show "
+                "(far from focus, raycrafter #440)"
             )
         elif cutoff is not None and stops_on_a_null(their_curves, our_cutoff):
             result["cutoff_not_comparable"] = (

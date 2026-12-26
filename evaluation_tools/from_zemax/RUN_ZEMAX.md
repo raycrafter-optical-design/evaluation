@@ -811,3 +811,20 @@ uv run run_zemax_session.py tolerancing_scan_lens_D send_light_back_telescope 25
 
 Afterwards, on any machine, `uv run python -m evaluation_tools.from_raycrafter.compare_zemax` with the three names, then
 `build_summary.py`: the rows are on the designs' pages. Each design's `zemax_analyses.md` has the predictions and the pass rule.
+
+## A beam splitter cube that turns the light (raycrafter #592)
+
+Written on 2026-12-26. Two new designs: an ordinary run, then Zemax's layout pictures, which also record the outline Zemax
+holds for each mirror. A few minutes together:
+
+```
+uv run run_zemax_session.py cube_turns_focusing_light cube_return_pass_tilted_mirror --list
+uv run run_zemax_session.py cube_turns_focusing_light cube_return_pass_tilted_mirror
+```
+
+`--list` names three steps. No file run here before had a mirror with glass on both sides of it. If a design fails, commit
+what was written; the other goes on without it.
+
+Afterwards, on any machine, `uv run python -m evaluation_tools.from_raycrafter.cube_pass_check` says whether the cube and
+the image stand where RayCrafter has them, and `uv run python -m evaluation_tools.from_raycrafter.compare_zemax` with the two
+names compares the rest. Each design's `zemax_analyses.md` has the numbers expected and the pass rule.

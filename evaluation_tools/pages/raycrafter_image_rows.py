@@ -11,6 +11,7 @@ from typing import Callable
 import numpy as np
 
 from evaluation_tools.differences import worst_absolute
+from evaluation_tools.from_zemax.mtf_at_zemax_frequencies import COMPARED_AT, ZEMAX_FREQUENCIES
 from evaluation_tools.pages import tolerances
 from evaluation_tools.pages.definitions import SAME_RAYS_SUFFIX
 from evaluation_tools.pages.diffraction_rows import (
@@ -697,6 +698,20 @@ def zemax_curve_read(entry: dict, strehl: dict) -> str | None:
     return mtf_reference_entry(entry, strehl).get("zemax_curve", {}).get("read")
 
 
+def frequencies_note(numbers: list[tuple[dict, dict]]) -> str:
+    """At which frequencies an MTF row's differences are taken: those Zemax printed where its own
+    MTF is the reference, if the comparison was made there (raycrafter #440), else RayCrafter's."""
+    against_zemax = [
+        entry for _, entry in numbers if "exact_difference" not in exact_numbers(entry.get("exact"))
+    ]
+    printed = [entry for entry in against_zemax if COMPARED_AT in entry]
+    if not printed:
+        return "At RayCrafter's own frequencies."
+    if len(printed) == len(numbers):
+        return f"At {ZEMAX_FREQUENCIES}."
+    return f"At {ZEMAX_FREQUENCIES}; against the exact MTF, at RayCrafter's own."
+
+
 def mtf_reference_entry(entry: dict, strehl: dict) -> dict:
     """The comparison of a field's MTF that is scored: with Zemax's Huygens MTF where there is one
     that can be trusted, else with its FFT MTF (``entry`` itself)."""
@@ -757,7 +772,7 @@ def mtf_rows(fields: list[dict], afocal: bool, unit: str = "deg") -> list[dict]:
                 }
                 for field, entry in numbers
             ],
-            join_notes(f"{DETAIL_MARK}At RayCrafter's own frequencies.", note),
+            join_notes(f"{DETAIL_MARK}{frequencies_note(numbers)}", note),
         )
         references = [
             mtf_reference_entry(entry, field.get("strehl", {})) for field, entry in numbers
