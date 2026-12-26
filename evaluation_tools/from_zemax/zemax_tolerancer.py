@@ -14,7 +14,9 @@ the axis; the criterion RMS Wavefront; one compensator, the thickness in front o
 error at - and + its size; no Monte Carlo. Steps:
 
 1. The file is copied to a temporary folder and opened there, as Zemax writes its results beside
-   the lens. All fields but the first are deleted. The status must be Okay.
+   the lens. All fields but the first are deleted, and Quick Focus puts the image at the best RMS
+   wavefront of that one, so that the nominal criterion is of a focused lens whether or not Zemax
+   moves its compensators for it. The status must be Okay.
 2. The tolerance editor is filled: ``COMP``, then the operands. Every cell is read back
    (``tolerance_editor.csv``, with Zemax's own name of each cell, so that a cell that means
    something else than was thought shows).
@@ -28,21 +30,27 @@ error at - and + its size; no Monte Carlo. Steps:
 
 NOT YET RUN IN ZEMAX: written without OpticStudio from ZOSPy 2.2.0's stubs of the API
 (``ITolerancing``, ``IToleranceDataViewer``, ``IToleranceDataEditor``) and Ansys's example 14.
-Every name is looked up before it is used, and a missing one stops the step with those there are.
-What each step wrote before a failure is kept: with ``tolerance_editor.csv``, ``settings.json``
-and ``report.txt`` a failure can be understood without another run.
+That files are named without a folder, and results counted from 0, is as Ansys's forum shows it
+(community.zemax.com, "How to save all tolerancing data"). Every name is looked up before it is
+used, and a missing one stops the step with those there are. What each step wrote before a failure
+is kept, and the failure itself in ``<step>_failed.json`` (logs are not in git): with those,
+``tolerance_editor.csv``, ``settings.json`` and ``report.txt`` a failure can be understood without
+another run. The PC's folders are taken out of every text, as they name its user.
 """
 
 from __future__ import annotations
 
 import logging
+import math
 import shutil
 import tempfile
 import time
 from collections.abc import Callable
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
+from evaluation_tools.from_zemax.zemax_perturbed import wavefront_criterion
+from evaluation_tools.from_zemax.zemax_settings import without_folder
 from evaluation_tools.from_zemax.zemax_variants import require_okay
 from evaluation_tools.from_zemax.zemax_windows import plain
 
@@ -120,12 +128,17 @@ def set_and_read(run: Any, tool: Any, name: str, value: Any) -> str:
     return str(found)
 
 
-def _cell_name(row: Any, number: int) -> str:
-    """Zemax's own name of a parameter's cell, or why it cannot be read."""
+def _read(getter: Callable[[], Any]) -> Any:
+    """A cell of the editor, or why it cannot be read: a row may have cells it does not use."""
     try:
-        return str(getattr(row, f"Param{number}Cell").Header)
-    except Exception as error:  # noqa: BLE001  (for the record only)
+        return plain(getter())
+    except Exception as error:  # noqa: BLE001  (those that were set are checked by the caller)
         return f"unreadable: {error}"
+
+
+def _is(found: Any, wanted: float) -> bool:
+    """Whether a number read back is the one that was set, but for rounding."""
+    return isinstance(found, (int, float)) and math.isclose(found, wanted, rel_tol=1e-9)
 
 
 def fill_editor(run: Any, operands: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -146,7 +159,8 @@ def fill_editor(run: Any, operands: list[dict[str, Any]]) -> list[dict[str, Any]
             raise RuntimeError(f"a row of the tolerance editor could not be removed ({before})")
     rows = []
     for number, operand in enumerate(operands, start=1):
-        row = editor.GetOperandAt(number) if number == 1 else editor.AddOperand()
+        there = number <= editor.NumberOfOperands  # the row that stayed
+        row = editor.GetOperandAt(number) if there else editor.AddOperand()
         if not row.ChangeType(member(types, operand["type"])):
             raise RuntimeError(f"row {number} was not made {operand['type']}")
         for parameter, value in enumerate(operand["numbers"], start=1):
@@ -157,17 +171,20 @@ def fill_editor(run: Any, operands: list[dict[str, Any]]) -> list[dict[str, Any]
         found = {
             "row": number,
             "type": str(row.Type),
-            **{f"param{n}": plain(getattr(row, f"Param{n}")) for n in (1, 2, 3)},
-            "min": plain(float(row.Min)),
-            "max": plain(float(row.Max)),
-            **{f"param{n}_is": _cell_name(row, n) for n in (1, 2, 3)},
+            **{f"param{n}": _read(lambda n=n: getattr(row, f"Param{n}")) for n in (1, 2, 3)},
+            "min": _read(lambda: float(row.Min)),
+            "max": _read(lambda: float(row.Max)),
+            **{
+                f"param{n}_is": _read(lambda n=n: str(getattr(row, f"Param{n}Cell").Header))
+                for n in (1, 2, 3)
+            },
         }
         rows.append(found)
         wrong = found["type"] != operand["type"] or any(
             found[f"param{n}"] != int(value) for n, value in enumerate(operand["numbers"], start=1)
         )
         if "min" in operand:
-            wrong = wrong or (found["min"], found["max"]) != (operand["min"], operand["max"])
+            wrong = wrong or not all(_is(found[end], operand[end]) for end in ("min", "max"))
         if wrong:
             raise RuntimeError(f"row {number} was set to {operand} and reads back as {found}")
     if editor.NumberOfOperands != len(operands):
@@ -198,42 +215,40 @@ def editor_rows(plan: dict[str, Any], operands: list[dict[str, Any]], save: bool
     return rows
 
 
-def run_tolerancing(run: Any, plan: dict[str, Any]) -> dict[str, Any]:
-    """Run the Tolerancing tool on the editor's rows (module docstring); return its settings as
-    read back, and what it said of itself."""
+def run_tolerancing(run: Any, plan: dict[str, Any], found: dict[str, Any]) -> None:
+    """Run the Tolerancing tool on the editor's rows (module docstring). Its settings as read
+    back, and what it said of itself, are put into ``found`` as they come, so that they are there
+    if it fails."""
     names = run.zos.ZOSAPI.Tools.Tolerancing
     tool = run.oss.Tools.OpenTolerancing()
     if tool is None:
         raise RuntimeError("the Tolerancing tool did not open (is another tool open?)")
     try:
-        found = {
-            name: set_and_read(run, tool, name, value)
-            for name, value in (
-                ("SetupMode", member(names.SetupModes, "Sensitivity")),
-                ("SetupChange", member(names.SetupChanges, "LinearDifference")),
-                ("SetupCache", member(names.SetupCaches, "RecomputeAll")),
-                ("Criterion", member(names.Criterions, "RMSWavefront")),
-                ("CriterionSampling", int(plan["sampling"])),
-                ("CriterionComp", member(names.CriterionComps, "OptimizeAll_DLS")),
-                ("CriterionField", member(names.CriterionFields, "UserDefined")),
-                ("NumberOfRuns", 0),
-                ("NumberToSave", 0),
-                ("OpenDataViewer", False),
-                ("OutputFile", REPORT_FILE),  # names alone: Zemax writes beside the lens
-                ("SaveTolDataFile", True),
-                ("TolDataFile", DATA_FILE),
-            )
-        }
+        for name, value in (
+            ("SetupMode", member(names.SetupModes, "Sensitivity")),
+            ("SetupChange", member(names.SetupChanges, "LinearDifference")),
+            ("SetupCache", member(names.SetupCaches, "RecomputeAll")),
+            ("Criterion", member(names.Criterions, "RMSWavefront")),
+            ("CriterionSampling", int(plan["sampling"])),
+            ("CriterionComp", member(names.CriterionComps, "OptimizeAll_DLS")),
+            ("CriterionField", member(names.CriterionFields, "UserDefined")),
+            ("NumberOfRuns", 0),
+            ("NumberToSave", 0),
+            ("OpenDataViewer", False),
+            ("OutputFile", REPORT_FILE),  # names alone: Zemax writes beside the lens
+            ("SaveTolDataFile", True),
+            ("TolDataFile", DATA_FILE),
+        ):
+            found[name] = set_and_read(run, tool, name, value)
         for name in ("CriterionCycle", "IsForceRayAimingUsed", "SetupPolynomial"):  # left alone
             found[f"{name}_as_it_comes"] = str(getattr(tool, name, "not there"))
         tool.RunAndWaitForCompletion()
-        found["ErrorMessage"] = str(getattr(tool, "ErrorMessage", ""))
-        found["ResultFilename"] = str(tool.ResultFilename)
+        found["ErrorMessage"] = without_folder(str(getattr(tool, "ErrorMessage", "")))
+        found["ResultFilename"] = PureWindowsPath(str(tool.ResultFilename)).name
         if hasattr(tool, "Succeeded") and not tool.Succeeded:
             raise RuntimeError(f"the Tolerancing tool did not succeed: {found['ErrorMessage']}")
     finally:
         tool.Close()
-    return found
 
 
 def _written(folder: Path, name: str) -> Path:
@@ -248,6 +263,15 @@ def _written(folder: Path, name: str) -> Path:
             there = sorted(path.name for path in folder.rglob("*"))
             raise RuntimeError(f"Zemax wrote no {name} beside the lens, only {there}")
         time.sleep(0.2)
+
+
+def _keep_text(run: Any, source: Path, relative: str) -> None:
+    """Keep a text Zemax wrote as UTF-8 (it writes UTF-16), without the PC's folders."""
+    raw = source.read_bytes()
+    wide = raw.startswith((b"\xff\xfe", b"\xfe\xff"))
+    text = raw.decode("utf-16") if wide else raw.decode("utf-8-sig", errors="replace")
+    text = without_folder(text.replace("\r\n", "\n"))
+    run.path(relative).write_text(text, encoding="utf-8", newline="\n")
 
 
 def read_sensitivity(run: Any, data_file: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -265,6 +289,8 @@ def read_sensitivity(run: Any, data_file: Path) -> tuple[dict[str, Any], list[di
     try:
         viewer.FileName = str(data_file)
         viewer.RunAndWaitForCompletion()
+        if hasattr(viewer, "Succeeded") and not viewer.Succeeded:
+            raise RuntimeError(f"the Tolerance Data Viewer did not succeed: {viewer.ErrorMessage}")
         data = viewer.SensitivityData
         if data is None or data.NumberOfCriteria < 1:
             raise RuntimeError(f"{data_file.name} holds no sensitivity data")
@@ -301,8 +327,10 @@ def read_sensitivity(run: Any, data_file: Path) -> tuple[dict[str, Any], list[di
         viewer.Close()
 
 
-def _open_on_axis(run: Any, source: Path, folder: Path, open_file: Callable[[Path], Any]) -> None:
-    """Open a copy of the file in ``folder`` with its first field alone, and check its status."""
+def _open_on_axis(run: Any, source: Path, folder: Path, open_file: Callable[[Path], Any]) -> float:
+    """Open a copy of the file in ``folder`` with its first field alone, put its image at the best
+    RMS wavefront (Quick Focus, called as ``zemax_tolerancing`` calls it) and check its status;
+    return how far the image was moved (mm)."""
     copied = folder / source.name
     shutil.copyfile(source, copied)
     try:
@@ -313,6 +341,28 @@ def _open_on_axis(run: Any, source: Path, folder: Path, open_file: Callable[[Pat
     while fields.NumberOfFields > 1:
         fields.DeleteFieldAt(fields.NumberOfFields)
     require_okay(run, f"{FOLDER} {source.name}, its first field alone")
+    last = run.oss.LDE.GetSurfaceAt(run.oss.LDE.NumberOfSurfaces - 2)
+    before_mm = float(last.Thickness)
+    tool = run.oss.Tools.OpenQuickFocus()
+    try:
+        tool.Criterion = wavefront_criterion(run)[0]
+        tool.UseCentroid = True
+        tool.RunAndWaitForCompletion()
+    finally:
+        tool.Close()
+    require_okay(run, f"{FOLDER} {source.name}, after Quick Focus")
+    return float(last.Thickness) - before_mm
+
+
+def _failure_kept(run: Any, part: str, function: Callable[[], None]) -> None:
+    """Do one part of the step; if it fails, keep why beside its output, as logs are not in git."""
+    try:
+        function()
+    except Exception as error:
+        said = without_folder(f"{type(error).__name__}: {error}")
+        run.write_json(f"{FOLDER}/{part}_failed.json", {"error": said})
+        LOG.error("%s %s: %s", FOLDER, part, said)
+        raise
 
 
 def do_zemax_tolerancer(
@@ -323,9 +373,14 @@ def do_zemax_tolerancer(
     plan = tolerancer_plan(settings)
     LOG.info("==== %s", FOLDER)
     source = design_dir / plan["file"]
-    run.attempt(f"{FOLDER} sensitivity", lambda: _sensitivity(run, plan, source, open_file))
-    if plan.get("saved"):
-        run.attempt(f"{FOLDER} saved systems", lambda: _saved(run, plan, source, open_file))
+    for part, function in (("sensitivity", _sensitivity), ("saved", _saved)):
+        if part == "sensitivity" or plan.get("saved"):
+            run.attempt(
+                f"{FOLDER} {part}",
+                lambda part=part, function=function: _failure_kept(
+                    run, part, lambda: function(run, plan, source, open_file)
+                ),
+            )
 
 
 def _sensitivity(
@@ -333,19 +388,24 @@ def _sensitivity(
 ) -> None:
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
         folder = Path(temporary)
-        _open_on_axis(run, source, folder, open_file)
+        found: dict[str, Any] = {
+            "quick_focus_moved_image_mm": _open_on_axis(run, source, folder, open_file)
+        }
         rows = fill_editor(run, editor_rows(plan, plan["operands"], save=False))
         run.write_csv(f"{FOLDER}/tolerance_editor.csv", rows)
-        run.write_json(f"{FOLDER}/settings.json", run_tolerancing(run, plan))
+        try:
+            run_tolerancing(run, plan, found)
+        finally:
+            run.write_json(f"{FOLDER}/settings.json", found)
         try:  # the report is a second copy of the numbers: without it the step goes on
-            shutil.copyfile(_written(folder, REPORT_FILE), run.path(f"{FOLDER}/report.txt"))
+            _keep_text(run, _written(folder, REPORT_FILE), f"{FOLDER}/report.txt")
         except (OSError, RuntimeError) as error:
             run.warn(f"{FOLDER}: no text report: {error}")
         nominal, table = read_sensitivity(run, _written(folder, DATA_FILE))
         run.write_json(f"{FOLDER}/nominal.json", nominal)
         run.write_csv(f"{FOLDER}/sensitivity.csv", table)
         asked = [each["type"] for each in plan["operands"]]
-        if [row["type"] for row in table] != asked:
+        if sorted(row["type"] for row in table) != sorted(asked):  # the order may be Zemax's
             raise RuntimeError(f"the table is of {[row['type'] for row in table]}, not {asked}")
         LOG.info("nominal %s %s waves, %d operands", *list(nominal.values())[:2], len(table))
 
@@ -355,7 +415,7 @@ def _saved(run: Any, plan: dict[str, Any], source: Path, open_file: Callable[[Pa
         folder = Path(temporary)
         _open_on_axis(run, source, folder, open_file)
         fill_editor(run, editor_rows(plan, plan["saved"], save=True))
-        run_tolerancing(run, plan)
+        run_tolerancing(run, plan, {})
         kept = [path for path in sorted(folder.rglob(SAVED_FILES)) if path.is_file()]
         for path in kept:
             shutil.copyfile(path, run.path(f"{FOLDER}/saved/{path.name}"))

@@ -362,10 +362,27 @@ def compare(design: stage_a.ToleranceDesign) -> dict[str, Any]:
             build["zemax_least_mean_variance"] = least_mean_variance(fields)
     return {
         "files": builds,
+        "moved_since_prediction": moved_since_prediction(design.folder, builds),
         "field_check": stage_a.field_check(
             design.folder, entries[0]["file"], settings[FOLDER]["fields_deg"], OUTPUT
         ),
         "shims": shim_results(builds),
+    }
+
+
+def moved_since_prediction(folder: Path, builds: list[dict[str, Any]]) -> dict[str, float]:
+    """How far RayCrafter's numbers are now from those written before the Zemax run: the largest
+    change of a field's RMS wavefront (waves) and of a refocus (mm)."""
+    predicted = {
+        each["file"]: each
+        for each in json.loads((folder / PREDICTIONS_FILE).read_text(encoding="utf-8"))
+    }
+    return {
+        key: max(
+            float(np.max(np.abs(np.subtract(build[key], predicted[build["file"]][key]))))
+            for build in builds
+        )
+        for key in ("rms_wavefront_waves", "refocus_fine_mm")
     }
 
 
@@ -431,9 +448,18 @@ def compare_builds(design_dir: Path) -> dict[str, Any] | None:
 
 
 # ------------------------------------------------------------------------------- writing ---
+def refuse_after_a_run(output: Path) -> None:
+    """Stop if Zemax's output is there: the files are what it was given, and a prediction written
+    after the run is none."""
+    if output.is_dir():
+        raise SystemExit(f"{output} is there: its files and predictions stay as they were run")
+
+
 def write_builds(design: stage_a.ToleranceDesign) -> int:
     """Write a design's files, errors, predictions, settings and the section of its
-    ``zemax_analyses.md``; return how many files Zemax is asked for."""
+    ``zemax_analyses.md``; return how many files Zemax is asked for. Not once Zemax has been run
+    (``refuse_after_a_run``)."""
+    refuse_after_a_run(design.folder / OUTPUT)
     state = stage_a.design_state(design)
     entries = build_entries(design, state)
     predictions = [raycrafter_build(state, entry) for entry in entries]
@@ -533,10 +559,14 @@ def builds_section(
         "**Pass** (`pages/tolerancing_builds_section.py`, the site's own tolerances): RMS wavefront of "
         "every field within `RMS_WAVEFRONT` (1e-3 waves); refocus within `BEST_FOCUS` (a hundredth "
         "of the depth of focus); chief rays within `RAY_POSITION` (a hundredth of the Airy "
-        "radius), but for the builds with the source tilted: **Partial is predicted there** (scan "
-        "lens D up to 2.4e-3 mm, the return path 9e-6 mm), as RayCrafter adds the source's tilt to "
-        "each field's x and y angles and Zemax turns the source as one body; with that allowed "
-        "for, they must agree as the others do"
+        "radius). RayCrafter adds the source's tilt to each field's x and y angles and Zemax turns "
+        "the source as one body, so where the source is tilted "
+        + (
+            "**a Partial is predicted** (up to 2.4e-3 mm)"
+            if shims
+            else "9e-6 mm is predicted, still a match (the fields are only 0.5 deg)"
+        )
+        + "; with that allowed for, they must agree as the others do"
         + ("; Zemax's best gap gains less than `RMS_WAVEFRONT` over RayCrafter's" if shims else "")
         + ".",
         "",

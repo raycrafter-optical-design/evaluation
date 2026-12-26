@@ -33,6 +33,7 @@ from evaluation_tools.from_raycrafter.tolerancing_builds import (
     add_settings,
     evaluate,
     own_text,
+    refuse_after_a_run,
     write_section,
 )
 
@@ -129,14 +130,21 @@ def compare_sensitivity(design_dir: Path) -> dict[str, Any] | None:
     output = design_dir / OUTPUT
     if not output.is_dir():
         return {"not_run": f"Zemax has not been run with the {FOLDER} step yet", **ours}
-    table = stage_a.csv_rows(output / "sensitivity.csv")
-    given = [(row["type"], *(_number(row[key]) for key in ("min", "max"))) for row in table]
-    asked = [(each["type"], -each["size"], each["size"]) for each in OPERANDS]
-    if given != asked or not (output / "nominal.json").exists():
+    # Each kind of operand is asked for once, so its row is found by its name, in any order
+    table = {row["type"]: row for row in stage_a.csv_rows(output / "sensitivity.csv")}
+    given = {
+        kind: tuple(_number(row[key]) for key in ("min", "max")) for kind, row in table.items()
+    }
+    asked = {each["type"]: (-each["size"], each["size"]) for each in OPERANDS}
+    as_asked = given.keys() == asked.keys() and all(
+        np.allclose(given[kind], asked[kind], rtol=1e-9, atol=0.0) for kind in asked
+    )
+    if not as_asked or not (output / "nominal.json").exists():
         return {**ours, "missing": f"Zemax's table is {given or 'not there'}, not what was asked"}
     nominal = json.loads((output / "nominal.json").read_text(encoding="utf-8"))["nominal"]
     nominal = math.nan if nominal is None else float(nominal)
-    for mine, row in zip(ours["operands"], table, strict=True):
+    for mine in ours["operands"]:
+        row = table[mine["type"]]
         for word in ("min", "max"):
             mine[f"zemax_rms_at_{word}"] = nominal + _number(row[f"change_at_{word}"])
     return {**ours, "zemax_nominal": nominal}
@@ -155,6 +163,7 @@ def tolerancer_file() -> str:
 def write_sensitivity() -> None:
     """Write the achromat's file, predictions, settings and section of ``zemax_analyses.md``."""
     design = stage_a.BY_NAME[ACHROMAT]
+    refuse_after_a_run(design.folder / OUTPUT)
     (design.folder / FOLDER).mkdir(exist_ok=True)
     (design.folder / SETTINGS["file"]).write_text(tolerancer_file(), encoding="utf-8", newline="\n")
     table = raycrafter_table()
@@ -177,7 +186,8 @@ def section(table: Mapping[str, Any]) -> str:
         "",
         f"**Predictions** (RayCrafter, RMS wavefront refocused, waves): the design "
         f"{table['nominal']:.6f}. Zemax's number is its nominal criterion plus its estimated "
-        "change.",
+        "change. The script first puts the image at the on-axis best with Quick Focus "
+        "(predicted: -0.042 mm).",
         "",
         "| Operand | Size | At − | At + | Turned about the middle instead, at + |",
         "|---|---|---|---|---|",
@@ -196,9 +206,11 @@ def section(table: Mapping[str, Any]) -> str:
         "would give. The lens files Zemax saves of its own tilted systems (`saved/`) show which "
         "it does.",
         "",
-        "**Pass:** each within `RMS_WAVEFRONT` (1e-3 waves). **If the step fails** (a name of the "
-        "API, a setting that does not take), `tolerance_editor.csv`, `settings.json` and "
-        "`report.txt` say how far it came.",
+        "**Pass:** each within `RMS_WAVEFRONT` (1e-3 waves). **Other outcomes:** 0.061 for `TEDX` "
+        "and `TEDY`, 0.34 for the tilts and 0.25 for `TSTX` and `TSTY` would mean that Zemax's "
+        "criterion is taken from the chief ray, not the centroid. **If the step fails** (a name of "
+        "the API, a setting that does not take), `sensitivity_failed.json`, `tolerance_editor.csv`, "
+        "`settings.json` and `report.txt` say why and how far it came.",
         "",
     ]
     return "\n".join(lines)

@@ -105,7 +105,7 @@ the focal length 1 % short). The points at the largest angle have their chief ra
 
 ([raycrafter #257](https://github.com/raycrafter-optical-design/raycrafter/issues/257), stage B; `--only zemax_tolerancer`.) Zemax's Tolerancing tool in Sensitivity mode on this lens and the beam on its axis alone, where no average over fields enters: the criterion is the RMS wavefront, the image distance is the one compensator, and there is no Monte Carlo. `on_axis.zmx` is the export with the stop on a plane of its own, or Zemax would move the beam with the lens. **The tool has not been driven by script here before**, so this lens, whose answer is known, is its first use.
 
-**Predictions** (RayCrafter, RMS wavefront refocused, waves): the design 0.014685. Zemax's number is its nominal criterion plus its estimated change.
+**Predictions** (RayCrafter, RMS wavefront refocused, waves): the design 0.014685. Zemax's number is its nominal criterion plus its estimated change. The script first puts the image at the on-axis best with Quick Focus (predicted: -0.042 mm).
 
 | Operand | Size | At − | At + | Turned about the middle instead, at + |
 |---|---|---|---|---|
@@ -119,4 +119,4 @@ the focal length 1 % short). The points at the largest angle have their chief ra
 
 `TETX` and `TETY` turn the lens about its front vertex, by Zemax's documentation; RayCrafter turns it about the middle of its thickness. The predictions allow for it (the middle's move goes in as a decentre), and the last column is what a turn about the middle would give. The lens files Zemax saves of its own tilted systems (`saved/`) show which it does.
 
-**Pass:** each within `RMS_WAVEFRONT` (1e-3 waves). **If the step fails** (a name of the API, a setting that does not take), `tolerance_editor.csv`, `settings.json` and `report.txt` say how far it came.
+**Pass:** each within `RMS_WAVEFRONT` (1e-3 waves). **Other outcomes:** 0.061 for `TEDX` and `TEDY`, 0.34 for the tilts and 0.25 for `TSTX` and `TSTY` would mean that Zemax's criterion is taken from the chief ray, not the centroid. **If the step fails** (a name of the API, a setting that does not take), `sensitivity_failed.json`, `tolerance_editor.csv`, `settings.json` and `report.txt` say why and how far it came.

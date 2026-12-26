@@ -139,7 +139,7 @@ def builds_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
     ):
         if chosen:
             rows.append(_chief_ray_row(label, chosen))
-    rows.append(_refocus_row(files))
+    rows.append(_refocus_row(files, entry["moved_since_prediction"]))
     rows += [_shim_row(each) for each in entry["shims"]]
     return rows
 
@@ -152,7 +152,7 @@ def _chief_ray_row(label: str, files: list[dict[str, Any]]) -> dict[str, Any]:
         left = max(each["chief_ray_difference_source_as_one_body_mm"] for each in files)
         source = (
             ". RayCrafter adds a source's tilt to each field's x and y angles; Zemax turns the "
-            f"source as one body, and with that allowed for {left:.2g} mm is left"
+            f"source as one body, and with that allowed for {left:.2g} mm is left ({ISSUE})"
         )
     return row(
         label,
@@ -168,7 +168,7 @@ def _chief_ray_row(label: str, files: list[dict[str, Any]]) -> dict[str, Any]:
     )
 
 
-def _refocus_row(files: list[dict[str, Any]]) -> dict[str, Any]:
+def _refocus_row(files: list[dict[str, Any]], moved: dict[str, float]) -> dict[str, Any]:
     def difference(each: dict[str, Any]) -> float:
         return abs(each["zemax_refocus_mm"] - each["refocus_fine_mm"])
 
@@ -181,7 +181,10 @@ def _refocus_row(files: list[dict[str, Any]]) -> dict[str, Any]:
             f"{len(files)} files; the largest difference is {_name(worst)}'s: Zemax "
             f"{worst['zemax_refocus_mm']:+.5f} mm, RayCrafter {worst['refocus_fine_mm']:+.5f} mm",
             "Where the worst field is least bad, along the light: on Zemax's curves through "
-            "focus, and RayCrafter's own refocus run on to 1e-5 mm, as it stops at 1e-3 mm.",
+            "focus, and RayCrafter's own refocus run on to 1e-5 mm, as it stops at 1e-3 mm. "
+            "RayCrafter's numbers are within "
+            f"{moved['refocus_fine_mm']:.1g} mm (refocus) and {moved['rms_wavefront_waves']:.1g} "
+            "waves (RMS) of those written down before the Zemax run.",
         ),
     )
 

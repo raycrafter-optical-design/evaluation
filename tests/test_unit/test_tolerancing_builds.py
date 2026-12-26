@@ -15,7 +15,9 @@ from evaluation_tools.from_raycrafter import tolerancing_builds as B
 from evaluation_tools.from_raycrafter import tolerancing_designs as stage_a
 from evaluation_tools.from_raycrafter.build_files import with_build
 from evaluation_tools.from_zemax import zemax_settings, zemax_tolerancing
+from evaluation_tools.note_length import MAX_VISIBLE_CHARACTERS
 from evaluation_tools.pages import tolerances
+from evaluation_tools.pages.rows import summary_of
 from evaluation_tools.pages.tolerancing_builds_section import (
     CHIEF_RAYS,
     CHIEF_RAYS_SOURCE,
@@ -171,6 +173,7 @@ def test_an_independent_trace_in_place_of_zemax_matches_on_every_row(copied) -> 
     assert source["result"] == ("partial" if design is SCAN_LENS_D else "match")
     one_body = "chief_ray_difference_source_as_one_body_mm"
     assert max(each.get(one_body, 0.0) for each in B.compare(design)["files"]) < 1e-6
+    assert all(len(summary_of(row["note"])) <= MAX_VISIBLE_CHARACTERS for row in rows)
     others = {row["label"]: row["result"] for row in rows if row is not source}
     assert set(others.values()) == {"match"}, others
     assert any(row["label"] == CHIEF_RAYS for row in rows)
@@ -205,6 +208,16 @@ def test_a_file_zemax_gave_nothing_for_is_a_fail_and_the_others_are_compared(
 
     assert failed["result"] == "fail" and files[-1] in failed["note"]
     assert rest and all(row["result"] == "match" for row in rest)
+
+
+def test_nothing_is_written_again_once_zemax_has_run(tmp_path, monkeypatch) -> None:
+    folder = _copy(SEND_BACK, tmp_path, ("lens2_tilt_x",))
+    monkeypatch.setattr(stage_a, "FROM_RAYCRAFTER", tmp_path)
+    before = (folder / B.PREDICTIONS_FILE).read_bytes()
+    (folder / B.OUTPUT).mkdir(parents=True)
+    with pytest.raises(SystemExit, match="stay as they were run"):
+        B.write_builds(SEND_BACK)
+    assert (folder / B.PREDICTIONS_FILE).read_bytes() == before
 
 
 def test_a_run_that_wrote_nothing_is_a_fail(tmp_path, monkeypatch) -> None:

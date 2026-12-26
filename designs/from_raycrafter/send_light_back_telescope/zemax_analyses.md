@@ -82,7 +82,7 @@ and stops the same number of rays. That is not a Zemax result: a rule of Zemax's
 | `all_together.zmx` | +1.99393 | 0.02306 | 0.02659 | +0.56187, -0.34888 |
 | `all_together_2.zmx` | -1.52794 | 0.02325 | 0.02842 | -1.38855, -0.22766 |
 
-**Pass** (`pages/tolerancing_builds_section.py`, the site's own tolerances): RMS wavefront of every field within `RMS_WAVEFRONT` (1e-3 waves); refocus within `BEST_FOCUS` (a hundredth of the depth of focus); chief rays within `RAY_POSITION` (a hundredth of the Airy radius), but for the builds with the source tilted: **Partial is predicted there** (scan lens D up to 2.4e-3 mm, the return path 9e-6 mm), as RayCrafter adds the source's tilt to each field's x and y angles and Zemax turns the source as one body; with that allowed for, they must agree as the others do.
+**Pass** (`pages/tolerancing_builds_section.py`, the site's own tolerances): RMS wavefront of every field within `RMS_WAVEFRONT` (1e-3 waves); refocus within `BEST_FOCUS` (a hundredth of the depth of focus); chief rays within `RAY_POSITION` (a hundredth of the Airy radius). RayCrafter adds the source's tilt to each field's x and y angles and Zemax turns the source as one body, so where the source is tilted 9e-6 mm is predicted, still a match (the fields are only 0.5 deg); with that allowed for, they must agree as the others do.
 
 **Checked before the run:** a ray trace of these files in plain numpy (`tests/test_unit/plain_zmx_trace.py`, neither RayCrafter nor Optiland), put in place of Zemax's output, matches on every row but the Partial predicted above.
 

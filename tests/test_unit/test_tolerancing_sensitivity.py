@@ -68,7 +68,7 @@ class Editor:
 class Tool:
     """The Tolerancing tool: writes its report and data beside the lens, and a file for SAVE."""
 
-    ResultFilename, ErrorMessage, Succeeded = "", "", True
+    ResultFilename, ErrorMessage, Succeeded = r"C:\Users\someone\Temp\tolerancing.TXT", "", True
     CriterionCycle, IsForceRayAimingUsed, SetupPolynomial = "Auto", False, "None"
     SetupMode = SetupChange = SetupCache = Criterion = CriterionComp = CriterionField = None
     CriterionSampling = NumberOfRuns = NumberToSave = OutputFile = TolDataFile = None
@@ -80,7 +80,8 @@ class Tool:
     def RunAndWaitForCompletion(self) -> None:  # noqa: N802
         folder = self.run.opened[-1].parent
         for name in self.run.tool_writes:
-            (folder / name).write_text("made by Zemax")
+            text = "File : C:\\Users\\someone\\Temp\\lens.zmx\r\nmade by Zemax\r\n"
+            (folder / name).write_bytes(text.encode("utf-16"))
         if any(row.Type == "SAVE" for row in self.run.oss.TDE.rows):
             (folder / "TSAV_MIN_0001.ZMX").write_text("a perturbed lens")
 
@@ -124,6 +125,22 @@ class Viewer:
         """Nothing is held open."""
 
 
+class QuickFocus:
+    """Quick Focus: moves the image of a file with one field only."""
+
+    Criterion = UseCentroid = None
+
+    def __init__(self, oss) -> None:
+        self.oss = oss
+
+    def RunAndWaitForCompletion(self) -> None:  # noqa: N802
+        assert self.oss.SystemData.Fields.NumberOfFields == 1
+        self.oss.last.Thickness -= 0.042
+
+    def Close(self) -> None:  # noqa: N802
+        """Nothing is held open."""
+
+
 class Fields:
     """Three fields."""
 
@@ -154,14 +171,21 @@ class FakeRun:
         self.zos = SimpleNamespace(
             ZOSAPI=SimpleNamespace(
                 Editors=SimpleNamespace(TDE=SimpleNamespace(ToleranceOperandType=types)),
-                Tools=SimpleNamespace(Tolerancing=self.names),
+                Tools=SimpleNamespace(
+                    Tolerancing=self.names,
+                    General=SimpleNamespace(
+                        QuickFocusCriterion=SimpleNamespace(RMSWavefront="RMSWavefront")
+                    ),
+                ),
             )
         )
         self.oss = SimpleNamespace(
+            LDE=SimpleNamespace(NumberOfSurfaces=6, GetSurfaceAt=lambda _number: self.oss.last),
             Tools=SimpleNamespace(
+                OpenQuickFocus=lambda: QuickFocus(self.oss),
                 OpenTolerancing=self._open_tool,
                 OpenToleranceDataViewer=lambda: Viewer(self.oss.TDE.rows),
-            )
+            ),
         )
 
     def _open_tool(self) -> Tool:
@@ -171,6 +195,7 @@ class FakeRun:
     def open_file(self, path: Path) -> None:
         self.opened.append(path)
         self.oss.TDE = Editor()
+        self.oss.last = SimpleNamespace(Thickness=241.3)
         self.oss.SystemData = SimpleNamespace(Fields=Fields())
 
     def attempt(self, step, function) -> None:
@@ -222,7 +247,12 @@ def test_the_step_keeps_the_table_the_report_and_the_saved_lenses(run) -> None:
     table = stage_a.csv_rows(folder / "sensitivity.csv")
     assert [float(row["change_at_max"]) for row in table] == pytest.approx([0.4, 0.02])
     assert json.loads((folder / "nominal.json").read_text())["nominal"] == 0.0147
-    assert (folder / "report.txt").exists() and (folder / "saved/TSAV_MIN_0001.ZMX").exists()
+    assert (folder / "saved/TSAV_MIN_0001.ZMX").exists()
+    # The PC's folders, which name its user, are left out of what is committed
+    assert (folder / "report.txt").read_text(encoding="utf-8") == "File : lens.zmx\nmade by Zemax\n"
+    settings = json.loads((folder / "settings.json").read_text())
+    assert settings["ResultFilename"] == "tolerancing.TXT"
+    assert settings["quick_focus_moved_image_mm"] == pytest.approx(-0.042)
     # The design's own file is never opened, as Zemax writes beside the one it has open
     assert all(path.parent != run.output.parent for path in run.opened)
     assert all(tool.closed for tool in run.tools)
@@ -239,6 +269,32 @@ def test_a_setting_that_does_not_take_stops_the_step(run, monkeypatch) -> None:
     monkeypatch.setattr(Tool, "SetupMode", property(lambda _s: "SkipSensitivity", lambda _s, _v: 0))
     _do(run)
     assert "SetupMode was set to Sensitivity and reads back as SkipSensitivity" in run.failed[0][1]
+
+
+def test_a_failure_leaves_its_reason_and_the_settings_so_far_in_files_git_takes(
+    run, monkeypatch
+) -> None:
+    def stopped(_self) -> None:
+        raise OSError(r"cannot write C:\Users\someone\Temp\tolerancing.ZTD")
+
+    monkeypatch.setattr(Tool, "RunAndWaitForCompletion", stopped)
+    folder = _do(run)
+    assert len(run.failed) == 2  # both parts were tried
+    for part in ("sensitivity", "saved"):
+        said = json.loads((folder / f"{part}_failed.json").read_text())["error"]
+        assert said == "OSError: cannot write tolerancing.ZTD"
+    assert json.loads((folder / "settings.json").read_text())["Criterion"] == "RMSWavefront"
+
+
+def test_a_cell_a_row_does_not_use_need_not_be_readable(run, monkeypatch) -> None:
+    def unused(_self):
+        raise ValueError("not used by this operand")
+
+    monkeypatch.setattr(Row, "Param3", property(unused, lambda _s, _v: None), raising=False)
+    folder = _do(run)
+    assert run.failed == []
+    editor = stage_a.csv_rows(folder / "tolerance_editor.csv")
+    assert editor[0]["param3"] == "unreadable: not used by this operand"
 
 
 def test_a_row_that_reads_back_otherwise_stops_the_step(run, monkeypatch) -> None:
@@ -310,6 +366,22 @@ def test_raycrafters_own_numbers_match_and_another_pivot_does_not(copied) -> Non
     assert {label for label, result in results.items() if result != "match"} == {
         label for label in results if "TETX" in label or "TETY" in label
     }
+
+
+def test_a_table_in_another_order_is_compared_operand_by_operand(copied) -> None:
+    ours = S.raycrafter_table()
+    _table(copied, {**ours, "operands": ours["operands"][::-1]})
+    rows = sensitivity_rows(S.compare_sensitivity(copied))
+    assert all(row["result"] == "match" for row in rows)
+
+
+def test_the_predictions_are_not_written_again_once_zemax_has_run(copied, monkeypatch) -> None:
+    before = (copied / S.PREDICTIONS_FILE).read_bytes()
+    (copied / S.OUTPUT).mkdir(parents=True)
+    monkeypatch.setattr(stage_a, "FROM_RAYCRAFTER", copied.parent)
+    with pytest.raises(SystemExit, match="stay as they were run"):
+        S.write_sensitivity()
+    assert (copied / S.PREDICTIONS_FILE).read_bytes() == before
 
 
 def test_a_table_of_other_operands_or_none_is_a_fail(copied) -> None:

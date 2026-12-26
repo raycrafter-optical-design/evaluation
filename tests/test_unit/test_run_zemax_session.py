@@ -148,6 +148,12 @@ def test_only_the_steps_of_the_designs_named_are_done(monkeypatch):
         ["make_zemax_reference.py", "third", "--only", "pop"],
     ]
     assert run_zemax_session.steps_of(steps, ["fourth"]) == []
+    # In the order named: a step never tried before can be left to the end
+    chosen = run_zemax_session.steps_of(steps, ["third", "SL50-2P2"])
+    assert [step.arguments[0] for step in chosen] == [
+        "make_zemax_reference.py",
+        "sample_blackbox.py",
+    ]
 
 
 def test_a_misspelt_design_is_refused():
