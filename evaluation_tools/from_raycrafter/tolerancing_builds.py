@@ -41,7 +41,7 @@ from typing import Any
 import numpy as np
 
 from evaluation_tools.from_raycrafter import tolerancing_designs as stage_a
-from evaluation_tools.from_raycrafter.build_files import SOURCE, Part, turned_xy, with_build
+from evaluation_tools.from_raycrafter.build_files import SOURCE, Part, with_build
 from evaluation_tools.from_zemax.zemax_text import split_surfaces
 
 FOLDER = "tolerancing_builds"  # beside the design's file, the settings' key, the output's folder
@@ -263,29 +263,9 @@ def raycrafter_build(state, entry: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
-def turned_as_one_body(light, errors: Mapping[str, float]):
-    """A beam of a source moved and turned as one body, as Zemax's coordinate break turns it.
-    RayCrafter's ``moved_light`` adds the tilt to each field's x and y angles, which differs for a
-    field off the axis, in the product of the tilt and the squared field angle."""
-    slopes = [math.tan(math.radians(a)) for a in (light.angle_x_deg, light.angle_deg)]
-    turn = turned_xy(errors.get("tilt_x_deg", 0.0), errors.get("tilt_y_deg", 0.0))
-    x, y, z = turn @ np.array([*slopes, 1.0])
-    return replace(
-        light,
-        offset_x_mm=light.offset_x_mm + errors.get("decentre_x_mm", 0.0),
-        offset_mm=light.offset_mm + errors.get("decentre_y_mm", 0.0),
-        angle_x_deg=math.degrees(math.atan2(x, z)),
-        angle_deg=math.degrees(math.atan2(y, z)),
-        pivot_z_mm=None,
-    )
-
-
-def chief_rays_mm(
-    state, entry: Mapping[str, Any], moved_mm: float, source_as_one_body: bool = False
-) -> np.ndarray:
+def chief_rays_mm(state, entry: Mapping[str, Any], moved_mm: float) -> np.ndarray:
     """RayCrafter's chief ray at the image (x, y in mm; one row a grid field) of a build, its
-    image plane ``moved_mm`` along the light from where the build put it; its source's tilt as
-    RayCrafter applies it, or ``source_as_one_body`` (``turned_as_one_body``)."""
+    image plane ``moved_mm`` along the light from where the build put it."""
     from raycrafter.core.evaluation_plane import evaluated_state
     from raycrafter.core.optic_builder import build_optic
     from raycrafter.core.perturbation import ElementErrors, moved_light, perturbed
@@ -298,9 +278,7 @@ def chief_rays_mm(
     middle = np.zeros(1)
     landed = []
     for light in _grid(state).lights:
-        if SOURCE in errors and source_as_one_body:
-            light = turned_as_one_body(light, errors_of(entry)[SOURCE])
-        elif SOURCE in errors:
+        if SOURCE in errors:
             light = moved_light(light, errors[SOURCE])
         rays = trace_rays(optic, launch_rays(build, light, optic, middle, middle))
         landed.append([float(np.ravel(rays.x)[0]), float(np.ravel(rays.y)[0])])
@@ -353,11 +331,7 @@ def compare(design: stage_a.ToleranceDesign) -> dict[str, Any]:
         theirs = np.array([zemax_chief[number] for number in numbers])
         ours = chief_rays_mm(state, entry, moved_mm)
         build["chief_ray_difference_mm"] = float(np.hypot(*(ours - theirs).T).max())
-        if str(SOURCE) in entry["errors"]:  # the rest of the build, apart from the source's tilt
-            ours = chief_rays_mm(state, entry, moved_mm, source_as_one_body=True)
-            build["chief_ray_difference_source_as_one_body_mm"] = float(
-                np.hypot(*(ours - theirs).T).max()
-            )
+        build["source_misplaced"] = str(SOURCE) in entry["errors"]
         if "shim" in entry:
             build["zemax_least_mean_variance"] = least_mean_variance(fields)
     return {
@@ -559,20 +533,15 @@ def builds_section(
         "**Pass** (`pages/tolerancing_builds_section.py`, the site's own tolerances): RMS wavefront of "
         "every field within `RMS_WAVEFRONT` (1e-3 waves); refocus within `BEST_FOCUS` (a hundredth "
         "of the depth of focus); chief rays within `RAY_POSITION` (a hundredth of the Airy "
-        "radius). RayCrafter adds the source's tilt to each field's x and y angles and Zemax turns "
-        "the source as one body, so where the source is tilted "
-        + (
-            "**a Partial is predicted** (up to 2.4e-3 mm)"
-            if shims
-            else "9e-6 mm is predicted, still a match (the fields are only 0.5 deg)"
-        )
-        + "; with that allowed for, they must agree as the others do"
+        "radius). RayCrafter turns a tilted source as one body, as Zemax does (since its commit "
+        "5d3d185d; before, it added the tilt to each field's angles, up to 2.4e-3 mm off on scan "
+        "lens D), so the builds with the source misplaced must agree as the others do"
         + ("; Zemax's best gap gains less than `RMS_WAVEFRONT` over RayCrafter's" if shims else "")
         + ".",
         "",
         "**Checked before the run:** a ray trace of these files in plain numpy "
         "(`tests/test_unit/plain_zmx_trace.py`, neither RayCrafter nor Optiland), put in place of "
-        "Zemax's output, matches on every row but the Partial predicted above.",
+        "Zemax's output, matches on every row.",
         "",
         "**Other outcomes:** the design's own file off: a fault of the request, not of a build. "
         "One kind of error off in its chief ray: a sign or a pivot, in `build_files` or in "

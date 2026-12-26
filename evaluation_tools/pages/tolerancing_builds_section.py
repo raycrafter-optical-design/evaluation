@@ -132,10 +132,9 @@ def builds_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
                 ),
             )
         )
-    source = "chief_ray_difference_source_as_one_body_mm"  # only where the source has an error
     for label, chosen in (
-        (CHIEF_RAYS, [each for each in files if source not in each]),
-        (CHIEF_RAYS_SOURCE, [each for each in files if source in each]),
+        (CHIEF_RAYS, [each for each in files if not each["source_misplaced"]]),
+        (CHIEF_RAYS_SOURCE, [each for each in files if each["source_misplaced"]]),
     ):
         if chosen:
             rows.append(_chief_ray_row(label, chosen))
@@ -147,13 +146,6 @@ def builds_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
 def _chief_ray_row(label: str, files: list[dict[str, Any]]) -> dict[str, Any]:
     worst = max(files, key=lambda each: each["chief_ray_difference_mm"])
     moved = max(files, key=lambda each: math.hypot(*each["axis_chief_ray_mm"]))
-    source = ""
-    if label == CHIEF_RAYS_SOURCE:
-        left = max(each["chief_ray_difference_source_as_one_body_mm"] for each in files)
-        source = (
-            ". RayCrafter adds a source's tilt to each field's x and y angles; Zemax turns the "
-            f"source as one body, and with that allowed for {left:.2g} mm is left ({ISSUE})"
-        )
     return row(
         label,
         worst["chief_ray_difference_mm"],
@@ -161,7 +153,7 @@ def _chief_ray_row(label: str, files: list[dict[str, Any]]) -> dict[str, Any]:
         with_detail(
             f"{len(files)} files; the largest difference is {_name(worst)}'s. The errors move the "
             f"ray on the axis by up to {math.hypot(*moved['axis_chief_ray_mm']):.3f} mm "
-            f"({_name(moved)}){source}",
+            f"({_name(moved)}, {ISSUE})",
             "Each at the plane where Zemax's Quick Focus left the image. A wrong sign, or a turn "
             "about another point, shows here first.",
         ),

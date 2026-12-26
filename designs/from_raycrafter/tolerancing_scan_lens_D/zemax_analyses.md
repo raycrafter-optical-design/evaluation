@@ -129,57 +129,57 @@ from Zemax's. The field check holds to 5e-16. Every row of the standard set matc
 | File | Refocus (mm) | RMS on axis (waves) | Largest RMS (waves) | Chief ray on axis, x and y (mm) |
 |---|---|---|---|---|
 | `tolerancing_scan_lens_D.zmx` | -0.01540 | 0.00346 | 0.00971 | +0.00000, +0.00000 |
-| `monte_carlo_001.zmx` | -1.56701 | 0.07820 | 0.07835 | +0.22826, +0.01139 |
-| `monte_carlo_002.zmx` | +0.73372 | 0.05087 | 0.06444 | +0.01907, -0.08010 |
+| `monte_carlo_001.zmx` | -1.56701 | 0.07820 | 0.07833 | +0.22826, +0.01139 |
+| `monte_carlo_002.zmx` | +0.73379 | 0.05086 | 0.06443 | +0.01907, -0.08010 |
 | `monte_carlo_003.zmx` | -1.90737 | 0.04624 | 0.04962 | +0.04035, -0.06227 |
 | `monte_carlo_004.zmx` | -0.46705 | 0.00337 | 0.01764 | +0.12062, +0.06415 |
 | `monte_carlo_005.zmx` | -0.19452 | 0.02594 | 0.04597 | -0.00368, +0.01983 |
-| `monte_carlo_006.zmx` | +1.81338 | 0.08078 | 0.08078 | -0.05730, -0.07368 |
-| `monte_carlo_007.zmx` | +2.13895 | 0.07173 | 0.07976 | +0.26981, +0.05671 |
+| `monte_carlo_006.zmx` | +1.81335 | 0.08078 | 0.08078 | -0.05730, -0.07368 |
+| `monte_carlo_007.zmx` | +2.13893 | 0.07173 | 0.07977 | +0.26981, +0.05671 |
 | `monte_carlo_008.zmx` | +0.69682 | 0.04010 | 0.04140 | -0.10585, -0.04243 |
-| `monte_carlo_009.zmx` | -1.24986 | 0.00345 | 0.04101 | +0.01280, +0.07360 |
+| `monte_carlo_009.zmx` | -1.24987 | 0.00345 | 0.04101 | +0.01280, +0.07360 |
 | `monte_carlo_010.zmx` | -1.19869 | 0.01420 | 0.02150 | +0.01322, +0.04435 |
 | `monte_carlo_011.zmx` | +0.97046 | 0.01285 | 0.02840 | -0.16235, +0.02332 |
 | `monte_carlo_012.zmx` | +1.63489 | 0.04787 | 0.05464 | +0.08265, -0.08271 |
 | `monte_carlo_013.zmx` | -0.06083 | 0.01340 | 0.02254 | +0.19532, -0.24466 |
-| `monte_carlo_014.zmx` | -0.13902 | 0.01299 | 0.01694 | -0.01741, +0.11464 |
+| `monte_carlo_014.zmx` | -0.13904 | 0.01299 | 0.01695 | -0.01741, +0.11464 |
 | `monte_carlo_015.zmx` | +0.38999 | 0.01585 | 0.02141 | -0.02164, -0.03747 |
-| `monte_carlo_016.zmx` | +1.54363 | 0.07523 | 0.07523 | +0.01296, +0.05193 |
+| `monte_carlo_016.zmx` | +1.54354 | 0.07525 | 0.07525 | +0.01296, +0.05193 |
 | `monte_carlo_017.zmx` | +0.70915 | 0.05640 | 0.07006 | +0.06468, -0.02485 |
 | `monte_carlo_018.zmx` | -0.38982 | 0.03950 | 0.03951 | +0.05866, -0.18837 |
 | `monte_carlo_019.zmx` | -1.00224 | 0.07615 | 0.07621 | -0.26123, +0.15995 |
 | `monte_carlo_020.zmx` | -2.26988 | 0.07852 | 0.07950 | -0.06923, +0.06063 |
-| `monte_carlo_021.zmx` | +0.23278 | 0.03329 | 0.03440 | -0.07156, +0.02736 |
+| `monte_carlo_021.zmx` | +0.23280 | 0.03329 | 0.03439 | -0.07156, +0.02736 |
 | `monte_carlo_022.zmx` | -1.11540 | 0.06125 | 0.07122 | +0.17873, +0.10943 |
 | `monte_carlo_023.zmx` | -0.36306 | 0.02263 | 0.02790 | +0.12273, -0.07706 |
 | `monte_carlo_024.zmx` | -1.31466 | 0.01032 | 0.03262 | -0.03887, +0.07556 |
 | `monte_carlo_025.zmx` | -1.20094 | 0.03966 | 0.04378 | -0.15525, -0.09208 |
 | `monte_carlo_026.zmx` | +1.24488 | 0.05953 | 0.05953 | +0.09546, -0.00519 |
-| `monte_carlo_027.zmx` | +1.48039 | 0.05169 | 0.06151 | -0.14453, +0.19357 |
+| `monte_carlo_027.zmx` | +1.48036 | 0.05170 | 0.06152 | -0.14453, +0.19357 |
 | `monte_carlo_028.zmx` | +1.62124 | 0.00522 | 0.02715 | -0.03613, -0.10934 |
-| `monte_carlo_029.zmx` | +0.29275 | 0.00402 | 0.01575 | -0.07897, -0.06333 |
+| `monte_carlo_029.zmx` | +0.29280 | 0.00402 | 0.01575 | -0.07897, -0.06333 |
 | `monte_carlo_030.zmx` | -0.14730 | 0.02923 | 0.03237 | -0.01653, +0.06986 |
 | `monte_carlo_031.zmx` | -0.84482 | 0.06216 | 0.06222 | +0.10254, -0.08306 |
-| `monte_carlo_032.zmx` | +0.80064 | 0.00733 | 0.02631 | -0.14059, -0.18810 |
-| `monte_carlo_033.zmx` | -0.65297 | 0.06397 | 0.06402 | +0.00480, +0.26840 |
-| `monte_carlo_034.zmx` | -0.65791 | 0.00922 | 0.01912 | -0.07189, +0.23831 |
-| `monte_carlo_035.zmx` | +2.88968 | 0.07142 | 0.07438 | -0.17497, -0.29365 |
+| `monte_carlo_032.zmx` | +0.80064 | 0.00733 | 0.02632 | -0.14059, -0.18810 |
+| `monte_carlo_033.zmx` | -0.65282 | 0.06400 | 0.06401 | +0.00480, +0.26840 |
+| `monte_carlo_034.zmx` | -0.65793 | 0.00923 | 0.01914 | -0.07189, +0.23831 |
+| `monte_carlo_035.zmx` | +2.88960 | 0.07144 | 0.07439 | -0.17497, -0.29365 |
 | `monte_carlo_036.zmx` | +1.68581 | 0.03648 | 0.04436 | -0.20568, -0.01642 |
 | `monte_carlo_037.zmx` | -1.09431 | 0.05949 | 0.05956 | -0.14226, +0.01742 |
-| `monte_carlo_038.zmx` | -1.57858 | 0.08641 | 0.08660 | -0.09242, +0.01124 |
+| `monte_carlo_038.zmx` | -1.57862 | 0.08640 | 0.08659 | -0.09242, +0.01124 |
 | `monte_carlo_039.zmx` | -0.15121 | 0.01768 | 0.02246 | +0.01548, +0.09315 |
 | `monte_carlo_040.zmx` | +0.70866 | 0.02631 | 0.03076 | +0.12441, -0.13361 |
 | `shim_focal_length_less.zmx` | +0.71750 | 0.04211 | 0.04215 | +0.00000, +0.00000 |
 | `shim_focal_length_at.zmx` | -0.46575 | 0.00392 | 0.00962 | +0.00000, +0.00000 |
 | `shim_focal_length_more.zmx` | -1.58690 | 0.04432 | 0.04446 | +0.00000, +0.00000 |
-| `shim_whole_build_less.zmx` | +1.08381 | 0.05772 | 0.06233 | +0.23394, +0.01216 |
+| `shim_whole_build_less.zmx` | +1.08381 | 0.05772 | 0.06237 | +0.23394, +0.01216 |
 | `shim_whole_build_at.zmx` | -0.06130 | 0.00653 | 0.03284 | +0.23151, +0.01186 |
 | `shim_whole_build_more.zmx` | -1.10733 | 0.06192 | 0.06199 | +0.22920, +0.01148 |
 
-Over the 40 Monte Carlo builds, the largest RMS of any field has 10th, 50th and 90th percentiles 0.0212, 0.0441 and 0.0785 waves. RayCrafter shims the gap behind lens 2 by: focal_length -0.357 mm, whole_build -0.729 mm. The files `_less` and `_more` have it 0.5 mm to either side.
+Over the 40 Monte Carlo builds, the largest RMS of any field has 10th, 50th and 90th percentiles 0.0212, 0.0441 and 0.0784 waves. RayCrafter shims the gap behind lens 2 by: focal_length -0.357 mm, whole_build -0.729 mm. The files `_less` and `_more` have it 0.5 mm to either side.
 
-**Pass** (`pages/tolerancing_builds_section.py`, the site's own tolerances): RMS wavefront of every field within `RMS_WAVEFRONT` (1e-3 waves); refocus within `BEST_FOCUS` (a hundredth of the depth of focus); chief rays within `RAY_POSITION` (a hundredth of the Airy radius). RayCrafter adds the source's tilt to each field's x and y angles and Zemax turns the source as one body, so where the source is tilted **a Partial is predicted** (up to 2.4e-3 mm); with that allowed for, they must agree as the others do; Zemax's best gap gains less than `RMS_WAVEFRONT` over RayCrafter's.
+**Pass** (`pages/tolerancing_builds_section.py`, the site's own tolerances): RMS wavefront of every field within `RMS_WAVEFRONT` (1e-3 waves); refocus within `BEST_FOCUS` (a hundredth of the depth of focus); chief rays within `RAY_POSITION` (a hundredth of the Airy radius). RayCrafter turns a tilted source as one body, as Zemax does (since its commit 5d3d185d; before, it added the tilt to each field's angles, up to 2.4e-3 mm off on scan lens D), so the builds with the source misplaced must agree as the others do; Zemax's best gap gains less than `RMS_WAVEFRONT` over RayCrafter's.
 
-**Checked before the run:** a ray trace of these files in plain numpy (`tests/test_unit/plain_zmx_trace.py`, neither RayCrafter nor Optiland), put in place of Zemax's output, matches on every row but the Partial predicted above.
+**Checked before the run:** a ray trace of these files in plain numpy (`tests/test_unit/plain_zmx_trace.py`, neither RayCrafter nor Optiland), put in place of Zemax's output, matches on every row.
 
 **Other outcomes:** the design's own file off: a fault of the request, not of a build. One kind of error off in its chief ray: a sign or a pivot, in `build_files` or in RayCrafter's `perturbation` (`return_pass_errors` for a lens met twice). Single errors right and whole builds off: the order in which RayCrafter applies them.

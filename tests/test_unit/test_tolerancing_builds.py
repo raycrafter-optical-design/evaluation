@@ -168,15 +168,14 @@ def test_an_independent_trace_in_place_of_zemax_matches_on_every_row(copied) -> 
     plain_zemax_output(design, folder / B.OUTPUT, files)
     rows = _rows(design)
 
-    # Known: RayCrafter does not turn a source as one body; all the rest of the build agrees
-    source = next(row for row in rows if row["label"] == CHIEF_RAYS_SOURCE)
-    assert source["result"] == ("partial" if design is SCAN_LENS_D else "match")
-    one_body = "chief_ray_difference_source_as_one_body_mm"
-    assert max(each.get(one_body, 0.0) for each in B.compare(design)["files"]) < 1e-6
+    # A tilted source turns as one body in RayCrafter too: before its commit 5d3d185d this row was
+    # a Partial on scan lens D, 2.4e-3 mm off
+    source = [each for each in B.compare(design)["files"] if each["source_misplaced"]]
+    assert source and max(each["chief_ray_difference_mm"] for each in source) < 1e-6
     assert all(len(summary_of(row["note"])) <= MAX_VISIBLE_CHARACTERS for row in rows)
-    others = {row["label"]: row["result"] for row in rows if row is not source}
-    assert set(others.values()) == {"match"}, others
-    assert any(row["label"] == CHIEF_RAYS for row in rows)
+    results = {row["label"]: row["result"] for row in rows}
+    assert set(results.values()) == {"match"}, results
+    assert {CHIEF_RAYS, CHIEF_RAYS_SOURCE} <= set(results)
     assert any(row["label"].startswith(SHIM) for row in rows) == (design is SCAN_LENS_D)
 
 

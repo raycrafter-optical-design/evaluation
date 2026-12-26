@@ -79,11 +79,11 @@ and stops the same number of rays. That is not a Zemax result: a rule of Zemax's
 | `lens3_decentre_x.zmx` | +0.11934 | 0.01170 | 0.01170 | +0.30037, +0.00000 |
 | `lens3_tilt_x.zmx` | +0.09154 | 0.01251 | 0.01251 | +0.00000, -0.00093 |
 | `lens3_wedge_y.zmx` | +0.09348 | 0.01269 | 0.01270 | -0.34353, +0.00000 |
-| `all_together.zmx` | +1.99393 | 0.02306 | 0.02659 | +0.56187, -0.34888 |
+| `all_together.zmx` | +1.99392 | 0.02306 | 0.02659 | +0.56187, -0.34888 |
 | `all_together_2.zmx` | -1.52794 | 0.02325 | 0.02842 | -1.38855, -0.22766 |
 
-**Pass** (`pages/tolerancing_builds_section.py`, the site's own tolerances): RMS wavefront of every field within `RMS_WAVEFRONT` (1e-3 waves); refocus within `BEST_FOCUS` (a hundredth of the depth of focus); chief rays within `RAY_POSITION` (a hundredth of the Airy radius). RayCrafter adds the source's tilt to each field's x and y angles and Zemax turns the source as one body, so where the source is tilted 9e-6 mm is predicted, still a match (the fields are only 0.5 deg); with that allowed for, they must agree as the others do.
+**Pass** (`pages/tolerancing_builds_section.py`, the site's own tolerances): RMS wavefront of every field within `RMS_WAVEFRONT` (1e-3 waves); refocus within `BEST_FOCUS` (a hundredth of the depth of focus); chief rays within `RAY_POSITION` (a hundredth of the Airy radius). RayCrafter turns a tilted source as one body, as Zemax does (since its commit 5d3d185d; before, it added the tilt to each field's angles, up to 2.4e-3 mm off on scan lens D), so the builds with the source misplaced must agree as the others do.
 
-**Checked before the run:** a ray trace of these files in plain numpy (`tests/test_unit/plain_zmx_trace.py`, neither RayCrafter nor Optiland), put in place of Zemax's output, matches on every row but the Partial predicted above.
+**Checked before the run:** a ray trace of these files in plain numpy (`tests/test_unit/plain_zmx_trace.py`, neither RayCrafter nor Optiland), put in place of Zemax's output, matches on every row.
 
 **Other outcomes:** the design's own file off: a fault of the request, not of a build. One kind of error off in its chief ray: a sign or a pivot, in `build_files` or in RayCrafter's `perturbation` (`return_pass_errors` for a lens met twice). Single errors right and whole builds off: the order in which RayCrafter applies them.
