@@ -1,0 +1,663 @@
+System/Prescription Data
+
+File : cube_return_pass_tilted_mirror.zmx
+Title: 
+Date : 26/12/2026
+
+
+GENERAL LENS DATA:
+
+Surfaces                : 	              21
+Stop                    : 	               1
+System Aperture         : 	Entrance Pupil Diameter = 	6
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT INFRARED MISC 
+Ray Aiming              :	Off
+Apodization             : 	Uniform, factor = 	   0.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Auto
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	       -204.1733	(in air at system temperature and pressure)
+Effective Focal Length  :	       -204.1733	(in image space)
+Back Focal Length       :	        190.2882
+Total Track             :	          275.02
+Image Space F/#         :	        34.02888
+Paraxial Working F/#    :	        34.02888
+Working F/#             :	        33.92682
+Image Space NA          :	      0.01469181
+Object Space NA         :	           3e-10
+Stop Radius             :	               3
+Paraxial Image Height   :	        3.563858
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	               6
+Entrance Pupil Position :	               0
+Exit Pupil Diameter     :	        4.522927
+Exit Pupil Position     :	       -152.9939
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	               1
+Primary Wavelength [µm] :	          0.6328
+Angular Magnification   :	       -1.328017
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 2
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 2 	      0.000000 	      1.000000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 2 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 1
+Units: µm
+ #       	Value       	Weight
+ 1 	      0.632800 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	      -203.2
+B = 	    -0.09079
+C = 	    -0.09079
+D = 	      -203.1
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+ STO	 STANDARD	       Infinity	             40	                     	             6	             0	             6	              0	 
+   2	 STANDARD	       Infinity	           12.7	                N-BK7	      17.96051	             0	      17.96051	              0	 
+   3	 STANDARD	       Infinity	             30	                     	      17.96051	             0	      17.96051	              0	 
+   4	 STANDARD	          62.75	              4	                N-BK7	          25.4	             0	          25.4	              0	 AC254-100-A
+   5	 STANDARD	         -45.71	            2.5	                  SF5	          25.4	             0	          25.4	              0	 
+   6	 STANDARD	        -128.23	             90	                     	          25.4	             0	          25.4	              0	 
+   7	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+   8	 STANDARD	       Infinity	              0	               MIRROR	          25.4	             0	          25.4	              0	 
+   9	 COORDBRK	              -	            -90	                     	             -	             -	             -	              -	 
+  10	 STANDARD	        -128.23	           -2.5	                  SF5	          25.4	             0	          25.4	              0	 AC254-100-A
+  11	 STANDARD	         -45.71	             -4	                N-BK7	          25.4	             0	          25.4	              0	 
+  12	 STANDARD	          62.75	            -30	                     	          25.4	             0	          25.4	              0	 
+  13	 STANDARD	       Infinity	          -6.35	                N-BK7	      17.96051	             0	      17.96051	              0	 
+  14	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+  15	 STANDARD	       Infinity	              0	               MIRROR	      21.99705	             0	      21.99705	              0	 Beam splitter cube diagonal
+  16	 COORDBRK	              -	           6.35	                     	             -	             -	             -	              -	 
+  17	 STANDARD	       Infinity	             25	                     	      17.96051	             0	      17.96051	              0	 
+  18	 STANDARD	          91.62	            5.7	                N-BK7	          25.4	             0	          25.4	              0	 AC254-150-A
+  19	 STANDARD	         -66.68	            2.2	                  SF5	          25.4	             0	          25.4	              0	 
+  20	 STANDARD	         -197.7	         189.42	                     	          25.4	             0	          25.4	              0	 
+ IMA	 STANDARD	       Infinity	               	                     	      7.832211	             0	      7.832211	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface STO STANDARD 
+
+Surface   2 STANDARD 
+Aperture                 : Rectangular Aperture
+X Half Width             :             6.35
+Y Half Width             :             6.35
+
+Surface   3 STANDARD 
+Aperture                 : Rectangular Aperture
+X Half Width             :             6.35
+Y Half Width             :             6.35
+
+Surface   4 STANDARD AC254-100-A
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface   5 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface   6 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface   7 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :       0.65008367
+Tilt About Y             :       -1.1258089
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface   8 STANDARD 
+Mirror Substrate         : Curved, Thickness = 5.08000E-01
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface   9 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :      -0.65008367
+Tilt About Y             :        1.1258089
+Tilt About Z             :                0
+Order                    : Tilt then decenter
+
+Surface  10 STANDARD AC254-100-A
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface  11 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface  12 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface  13 STANDARD 
+Aperture                 : Rectangular Aperture
+X Half Width             :             6.35
+Y Half Width             :             6.35
+
+Surface  14 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :               45
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  15 STANDARD Beam splitter cube diagonal
+Aperture                 : Rectangular Aperture
+X Half Width             :        8.9802561
+Y Half Width             :             6.35
+
+Surface  16 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :               45
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  17 STANDARD 
+Aperture                 : Rectangular Aperture
+X Half Width             :             6.35
+Y Half Width             :             6.35
+
+Surface  18 STANDARD AC254-150-A
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface  19 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface  20 STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :             12.7
+
+Surface IMA STANDARD 
+ 
+EDGE THICKNESS DATA:
+
+Surf        	 X-Edge        	 Y-Edge
+ STO 	     40.000000 	     40.000000
+   2 	     12.700000 	     12.700000
+   3 	     31.298617 	     31.298617
+   4 	      0.901679 	      0.901679
+   5 	      3.669245 	      3.669245
+   6 	     90.630459 	     90.630459
+   7 	      0.000000 	      0.000000
+   8 	      0.000000 	      0.000000
+   9 	    -90.630459 	    -90.630459
+  10 	     -3.669245 	     -3.669245
+  11 	     -0.901679 	     -0.901679
+  12 	    -31.298617 	    -31.298617
+  13 	     -6.350000 	     -6.350000
+  14 	      0.000000 	      0.000000
+  15 	      0.000000 	      0.000000
+  16 	      6.350000 	      6.350000
+  17 	     25.884481 	     25.884481
+  18 	      3.594914 	      3.594914
+  19 	      3.012267 	      3.012267
+  20 	    189.828338 	    189.828338
+ IMA 	      0.000000 	      0.000000
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   2      : Fixed
+ Semi Diameter   3      : Fixed
+ Semi Diameter   4      : Fixed
+ Semi Diameter   5      : Fixed
+ Semi Diameter   6      : Fixed
+ Semi Diameter   8      : Fixed
+ Semi Diameter  10      : Fixed
+ Semi Diameter  11      : Fixed
+ Semi Diameter  12      : Fixed
+ Semi Diameter  13      : Fixed
+ Semi Diameter  15      : Fixed
+ Semi Diameter  17      : Fixed
+ Semi Diameter  18      : Fixed
+ Semi Diameter  19      : Fixed
+ Semi Diameter  20      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000272 at wavelength 0.632800 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   0.63280000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	
+   1 	                       	  20.00 	    1.00  	  1.0000000000	
+   2 	                 N-BK7 	  20.00 	    1.00  	  1.5150891983	 step 0.5 available        
+   3 	                       	  20.00 	    1.00  	  1.0000000000	
+   4 	                 N-BK7 	  20.00 	    1.00  	  1.5150891983	 step 0.5 available        
+   5 	                   SF5 	  20.00 	    1.00  	  1.6684568001	 lead containing glass type        
+   6 	                       	  20.00 	    1.00  	  1.0000000000	
+   7 	               <CRD BRK>        	        	  1.0000000000	
+   8 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+   9 	               <CRD BRK>        	        	  1.0000000000	
+  10 	                   SF5 	  20.00 	    1.00  	  1.6684568001	 lead containing glass type        
+  11 	                 N-BK7 	  20.00 	    1.00  	  1.5150891983	 step 0.5 available        
+  12 	                       	  20.00 	    1.00  	  1.0000000000	
+  13 	                 N-BK7 	  20.00 	    1.00  	  1.5150891983	 step 0.5 available        
+  14 	               <CRD BRK>        	        	  1.5150891983	 step 0.5 available        
+  15 	                MIRROR 	  20.00 	    1.00  	  1.5150891983	
+  16 	               <CRD BRK>        	        	  1.5150891983	
+  17 	                       	  20.00 	    1.00  	  1.0000000000	
+  18 	                 N-BK7 	  20.00 	    1.00  	  1.5150891983	 step 0.5 available        
+  19 	                   SF5 	  20.00 	    1.00  	  1.6684568001	 lead containing glass type        
+  20 	                       	  20.00 	    1.00  	  1.0000000000	
+  21 	                       	  20.00 	    1.00  	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                         	  0.0000000000
+  2  	                 N-BK7   	  7.1000000000	 step 0.5 available        
+  3  	                         	  0.0000000000
+  4  	                 N-BK7   	  7.1000000000	 step 0.5 available        
+  5  	                   SF5   	  8.2000000000	 lead containing glass type        
+  6  	                         	  0.0000000000
+  7 	               <CRD BRK>  	  0.0000000000
+  8  	                MIRROR   	  0.0000000000
+  9 	               <CRD BRK>  	  0.0000000000
+ 10  	                   SF5   	  8.2000000000	 lead containing glass type        
+ 11  	                 N-BK7   	  7.1000000000	 step 0.5 available        
+ 12  	                         	  0.0000000000
+ 13  	                 N-BK7   	  7.1000000000	 step 0.5 available        
+ 14 	               <CRD BRK>  	  7.1000000000	 step 0.5 available        
+ 15  	                MIRROR   	  0.0000000000
+ 16 	               <CRD BRK>  	  0.0000000000
+ 17  	                         	  0.0000000000
+ 18  	                 N-BK7   	  7.1000000000	 step 0.5 available        
+ 19  	                   SF5   	  8.2000000000	 lead containing glass type        
+ 20  	                         	  0.0000000000
+ 21  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.000000000E+01 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.270000000E+01 	  0.000000000E+00
+
+  4 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	AC254-100-A
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.270000000E+01 	  0.000000000E+00
+
+  5 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.670000000E+01 	  0.000000000E+00
+
+  6 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.920000000E+01 	  0.000000000E+00
+
+  7 	  0.9998069632 	  0.0000000000 	 -0.0196478072 	  0.000000000E+00 	  6.500836663E-01 	
+    	 -0.0002229212 	  0.9999356337 	 -0.0113436668 	  0.000000000E+00 	 -1.125808872E+00
+    	  0.0196465426 	  0.0113458570 	  0.9997426093 	  1.792000000E+02 	  0.000000000E+00
+
+  8 	  0.9998069632 	  0.0000000000 	 -0.0196478072 	  0.000000000E+00 	  6.500836663E-01 	
+    	 -0.0002229212 	  0.9999356337 	 -0.0113436668 	  0.000000000E+00 	 -1.125808872E+00
+    	  0.0196465426 	  0.0113458570 	  0.9997426093 	  1.792000000E+02 	  0.000000000E+00
+
+  9 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.792000000E+02 	  0.000000000E+00
+
+ 10 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	AC254-100-A
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  4.683753385E-16 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.920000000E+01 	  0.000000000E+00
+
+ 11 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  4.813857646E-16 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.670000000E+01 	  0.000000000E+00
+
+ 12 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  5.022024463E-16 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.270000000E+01 	  0.000000000E+00
+
+ 13 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  6.583275591E-16 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.270000000E+01 	  0.000000000E+00
+
+ 14 	  0.7071067812 	  0.0000000000 	  0.7071067812 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  6.913740414E-16 	  4.500000000E+01
+    	 -0.7071067812 	  0.0000000000 	  0.7071067812 	  4.635000000E+01 	  0.000000000E+00
+
+ 15 	  0.7071067812 	  0.0000000000 	  0.7071067812 	  0.000000000E+00 	  0.000000000E+00 	Beam splitter cube diagonal
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  6.913740414E-16 	  4.500000000E+01
+    	 -0.7071067812 	  0.0000000000 	  0.7071067812 	  4.635000000E+01 	  0.000000000E+00
+
+ 16 	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  6.913740414E-16 	  9.000000000E+01
+    	 -1.0000000000 	  0.0000000000 	  0.0000000000 	  4.635000000E+01 	  0.000000000E+00
+
+ 17 	  0.0000000000 	  0.0000000000 	  1.0000000000 	  6.350000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  6.913740414E-16 	  9.000000000E+01
+    	 -1.0000000000 	  0.0000000000 	  0.0000000000 	  4.635000000E+01 	  0.000000000E+00
+
+ 18 	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.135000000E+01 	  0.000000000E+00 	AC254-150-A
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  6.913740414E-16 	  9.000000000E+01
+    	 -1.0000000000 	  0.0000000000 	  0.0000000000 	  4.635000000E+01 	  0.000000000E+00
+
+ 19 	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.705000000E+01 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  6.913740414E-16 	  9.000000000E+01
+    	 -1.0000000000 	  0.0000000000 	  0.0000000000 	  4.635000000E+01 	  0.000000000E+00
+
+ 20 	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.925000000E+01 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  6.913740414E-16 	  9.000000000E+01
+    	 -1.0000000000 	  0.0000000000 	  0.0000000000 	  4.635000000E+01 	  0.000000000E+00
+
+ 21 	  0.0000000000 	  0.0000000000 	  1.0000000000 	  2.286700000E+02 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  6.913740414E-16 	  9.000000000E+01
+    	 -1.0000000000 	  0.0000000000 	  0.0000000000 	  4.635000000E+01 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	
+  2              	-              	-              	- 	
+  3              	-              	-              	- 	
+  4 	  0.0000000000 	  0.0000000000 	145.4500000000 	AC254-100-A
+  5 	  0.0000000000 	  0.0000000000 	 40.9900000000 	
+  6 	  0.0000000000 	  0.0000000000 	-39.0300000000 	
+  7              	-              	-              	- 	
+  8              	-              	-              	- 	
+  9              	-              	-              	- 	
+ 10 	  0.0000000000 	  0.0000000000 	-39.0300000000 	AC254-100-A
+ 11 	  0.0000000000 	  0.0000000000 	 40.9900000000 	
+ 12 	  0.0000000000 	  0.0000000000 	145.4500000000 	
+ 13              	-              	-              	- 	
+ 14              	-              	-              	- 	
+ 15              	-              	-              	- 	Beam splitter cube diagonal
+ 16              	-              	-              	- 	
+ 17              	-              	-              	- 	
+ 18 	122.9700000000 	  0.0000000000 	 46.3500000000 	AC254-150-A
+ 19 	-29.6300000000 	  0.0000000000 	 46.3500000000 	
+ 20 	-158.4500000000 	  0.0000000000 	 46.3500000000 	
+ 21              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Element surf   2 to 3   	      2.048383 	      2.510000 	      5.141441
+Element surf   4 to 5   	      1.246058 	      2.510000 	      3.127605
+Element surf   5 to 6   	      1.560080 	      4.070000 	      6.349527
+Element surf  10 to 11  	      1.560080 	      4.070000 	      6.349527
+Element surf  11 to 12  	      1.246058 	      2.510000 	      3.127605
+Element surf  13 to 14  	      0.000000 	      2.510000 	      0.000000
+Element surf  14 to 15  	      0.000000 	      0.000000 	      0.000000
+Element surf  16 to 17  	      0.000000 	      0.000000 	      0.000000
+Element surf  18 to 19  	      2.356216 	      2.510000 	      5.914101
+Element surf  19 to 20  	      1.319631 	      4.070000 	      5.370898
+Total Mass:                                           	     35.380704
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    0.632800    	
+#	            Field       	Tan       	Sag
+1	        0.0000 (deg):	  33.9362 	  33.9175
+2	        1.0000 (deg):	  33.9023 	  33.8654
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	0.632800	(Primary)
+Focal Length          : 	         204.173296 	        -204.173296
+Focal Planes          : 	        -271.145584 	           0.868160
+Principal Planes      : 	        -475.318880 	         205.041457
+Anti-Principal Planes : 	         -66.972288 	        -203.305136
+Nodal Planes          : 	        -475.318880 	         205.041457
+Anti-Nodal Planes     : 	         -66.972288 	        -203.305136
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   3 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   4 STANDARD         AC254-100-A
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   5 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   6 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   7 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   8 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   9 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  10 STANDARD         AC254-100-A
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  11 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  12 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  13 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  14 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  15 STANDARDBeam splitter cube dia
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  16 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  17 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  18 STANDARD         AC254-150-A
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  19 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  20 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  cube_return_pass_tilted_mirror.zmx
+Glass Catalogs
+  SCHOTT.AGF
+  INFRARED.AGF
+  MISC.AGF
+Coating Data
+  COATING.DAT
+ABg Data
+  ABG_DATA.DAT

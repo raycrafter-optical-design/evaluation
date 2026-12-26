@@ -1,0 +1,45 @@
+{
+ "zmx": "cube_turns_focusing_light.zmx",
+ "zmx_sha256": "d8b21531e26946eee624b3e1406ac720ac1fa4ef878dd798fb1bcfbbe7181f02",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "mirrors": [
+  {
+   "surface": 7,
+   "semi_diameter_mm": 8.660254037844387,
+   "aperture_type": "RectangularAperture",
+   "XHalfWidth": 5.0,
+   "YHalfWidth": 7.0710678118654755
+  }
+ ],
+ "views_rotation_deg": {
+  "view_x0_y0": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "view_x0_y90": [
+   0.0,
+   90.0,
+   0.0
+  ],
+  "view_x90_y0": [
+   90.0,
+   0.0,
+   0.0
+  ],
+  "view_oblique": [
+   30.0,
+   -45.0,
+   0.0
+  ]
+ },
+ "views_saved": [
+  "view_x0_y0",
+  "view_x0_y90",
+  "view_x90_y0",
+  "view_oblique"
+ ]
+}
