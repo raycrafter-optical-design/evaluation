@@ -2043,12 +2043,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|MTF (all wavelengths), every field": {
-"delta": 7.426585724529993e-05,
+"delta": 9.504477945943002e-05,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/250mm_TL_achro_obj_at_infinity|MTF (one wavelength), every field": {
-"delta": 7.426585724529993e-05,
+"delta": 9.504477945943002e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -13413,7 +13413,7 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Tolerancing on a folded return path, every error at once: RMS wavefront per field": {
-"delta": 8.123417606474212e-06,
+"delta": 8.123086819338682e-06,
 "result": "match",
 "route_b": 0.001
 },
@@ -13433,12 +13433,12 @@
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Tolerancing, whole builds: chief ray of every field at the image, the source misplaced too": {
-"delta": 8.820143728112511e-06,
+"delta": 6.803774246291576e-14,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/send_light_back_telescope|Tolerancing, whole builds: refocus of each build": {
-"delta": 0.000246527161736676,
+"delta": 0.0002431226607924053,
 "result": "match",
 "route_b": 0.0001
 },
@@ -14133,12 +14133,12 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing Monte Carlo, build by build: RMS wavefront per field": {
-"delta": 7.335857612839058e-05,
+"delta": 3.53759146869137e-05,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing builds with a gap shimmed: RMS wavefront per field": {
-"delta": 8.305044128764649e-05,
+"delta": 3.737605546969697e-05,
 "result": "match",
 "route_b": 0.001
 },
@@ -14203,12 +14203,12 @@
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing, whole builds: chief ray of every field at the image, the source misplaced too": {
-"delta": 0.0023583642452663306,
-"result": "partial",
+"delta": 2.3756074835610195e-13,
+"result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Tolerancing, whole builds: refocus of each build": {
-"delta": 0.00026106823205829244,
+"delta": 0.00023697009099143962,
 "result": "match",
 "route_b": 0.0001
 },
