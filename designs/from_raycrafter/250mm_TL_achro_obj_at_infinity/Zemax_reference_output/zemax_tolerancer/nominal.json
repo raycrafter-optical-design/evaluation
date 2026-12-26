@@ -1,0 +1,12 @@
+{
+ "criterion": "RMSWavefront",
+ "nominal": 0.014685346177232262,
+ "compensators": [
+  {
+   "type": "COMP",
+   "min": 240.63204267498114,
+   "max": 241.9304491635713,
+   "mean": 241.26112369537861
+  }
+ ]
+}

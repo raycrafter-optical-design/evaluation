@@ -1,0 +1,71 @@
+Analysis of Tolerances
+
+File : on_axis.zmx
+Title: 
+Date : 26/12/2026
+
+
+Units are Millimeters.
+All changes are computed using linear differences.
+
+All compensators will be optimized using Damped Least Squares.
+
+WARNING: Solves should be removed prior to tolerancing. Semi-diameters should be fixed.
+
+Compensator: Thickness   4, Min =    -5.0000, Max =     5.0000
+
+WARNING: RAY AIMING IS OFF. Very loose tolerances may not be computed accurately.
+
+Criterion           : RMS Wavefront Error in waves
+Mode                : Sensitivities
+Sampling            : 10
+Optimization Cycles : Automatic mode
+Nominal Criterion   : 0.01468535
+Test Wavelength     : 0.5550
+
+Fields: User Defined Angle in degrees
+ #   	X-Field     	Y-Field     	Weight  	  VDX 	  VDY 	  VCX 	  VCY
+ 1 	   0.000E+00 	   0.000E+00 	   1.000E+00 	 0.000 	 0.000 	 0.000 	 0.000
+
+Sensitivity Analysis:
+
+            			   |-----------	---- Minimum ----	----------|	  |------------	---- Maximum ----	----------|
+Type           			      Value   	    Criterion      	 Change       	  Value   	    Criterion    	  Change
+TEDX 	  2 	  4 	   -4.00000000 	    0.01664857 	    0.00196322 	    4.00000000 	    0.01664857 	    0.00196322
+TEDY 	  2 	  4 	   -4.00000000 	    0.01664857 	    0.00196322 	    4.00000000 	    0.01664857 	    0.00196322
+TETX 	  2 	  4 	   -1.00000000 	    0.14213044 	    0.12744509 	    1.00000000 	    0.14213044 	    0.12744509
+TETY 	  2 	  4 	   -1.00000000 	    0.14213044 	    0.12744509 	    1.00000000 	    0.14213044 	    0.12744509
+TSTX 	  4 	 	       -0.20000000 	    0.08399557 	    0.06931022 	    0.20000000 	    0.08399557 	    0.06931022
+TSTY 	  4 	 	       -0.20000000 	    0.08399557 	    0.06931022 	    0.20000000 	    0.08399557 	    0.06931022
+TTHI 	  2 	  4 	   -1.00000000 	    0.01160488 	   -0.00308047 	    1.00000000 	    0.01777340 	    0.00308806
+
+Worst offenders:
+Type           			       Value   	    Criterion      	  Change
+TETY 	  2 	  4 	   -1.00000000 	    0.14213044 	    0.12744509
+TETY 	  2 	  4 	    1.00000000 	    0.14213044 	    0.12744509
+TETX 	  2 	  4 	   -1.00000000 	    0.14213044 	    0.12744509
+TETX 	  2 	  4 	    1.00000000 	    0.14213044 	    0.12744509
+TSTY 	  4 	 	       -0.20000000 	    0.08399557 	    0.06931022
+TSTY 	  4 	 	        0.20000000 	    0.08399557 	    0.06931022
+TSTX 	  4 	 	       -0.20000000 	    0.08399557 	    0.06931022
+TSTX 	  4 	 	        0.20000000 	    0.08399557 	    0.06931022
+TTHI 	  2 	  4 	    1.00000000 	    0.01777340 	    0.00308806
+TEDY 	  2 	  4 	   -4.00000000 	    0.01664857 	    0.00196322
+
+
+Estimated Performance Changes based upon Root-Sum-Square method:
+Nominal RMS Wavefront       :	    0.01468535
+Estimated change            :	    0.20520608
+Estimated RMS Wavefront     :	    0.21989143
+
+Compensator Statistics:
+ Thickness Surf 4:
+Nominal            :	      241.281248
+Minimum            :	      240.632043
+Maximum            :	      241.930449
+Mean               :	      241.261124
+Standard Deviation :	        0.246977
+
+
+
+End of Run.
