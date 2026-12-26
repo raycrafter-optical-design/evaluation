@@ -30,6 +30,10 @@
   "raycrafter #325": {"name": "pupil labelled the other way round", "kind": "definition"},
   "raycrafter #406": {"name": "two near-zero divergences compared relatively", "kind": "definition"},
   "raycrafter #409": {"name": "Zemax's FFT MTF of an off-axis parabola", "kind": "zemax"},
+  "raycrafter #257": {
+   "name": "a tilted source: its tilt added to each field's angles, not turned as one body (fixed on RayCrafter dev, from the next pin)",
+   "kind": "optics"
+  },
   "raycrafter #425": {"name": "Zemax's axis behind a tilted plate", "kind": "definition"},
   "raycrafter #440": {"name": "no MTF or Strehl where the wavefront is too steep", "kind": "optics"},
   "raycrafter #510": {"name": "Zemax's phase at an ideal lens", "kind": "definition"},
