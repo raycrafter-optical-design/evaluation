@@ -1220,6 +1220,26 @@ Changing only the reader's tilt order would break order-flag-1 breaks and Optila
 **Decision:** where a design made in RayCrafter sends a Gaussian beam onto a scanning mirror, its wavefront, PSF, Strehl ratio and MTF come from the bench as saved, at the scan position at rest (`scan_configurations.scanning_fields_at_rest`), not from the bench with its scanners stopped. An afocal bench's Strehl ratio, the Zernike terms and the f-number stay with the stopped bench.
 **Why:** stopping the scanners makes RayCrafter cut the beam at its 1/e^2 radius; the bench as saved, like the exported file, launches it to 1.5 radii and lets the apertures cut it. Shown without any MTF: Zemax's Wavefront Map and RayCrafter's light the same 1389 nodes on the bench as saved, and 592 differ with the scanners stopped. No verdict or tolerance moved. The three exceptions: the afocal sweep swings field 0, which is not at rest; RayCrafter gives no Zernike terms for a cut beam; the f-number is a definition either way.
 
+## 2026-12-25: A second Zemax session by name; what decides out of focus (raycrafter #588, #558)
+**Decision:** `run_zemax_session.py <design> ...` does only what is waiting for the designs named. On
+`immersion_object_under_coverslip` the planar Huygens integral and the stop moved to the lens decide; Zemax's Auto on the
+file as exported is recorded and not judged. `send_light_back_tilted` is at its own best focus, not the other design's.
+**Why:** the first session (the black boxes) may still be waiting and must neither be repeated nor started by this one. Auto
+sums on the sphere of an exit pupil 1.4 mm from the image, the very fault #558 is about. At the other design's image plane
+the tilted one would be 1.8 mm out of focus, and its Strehl ratio and MTF would test little.
+
 ## 2026-12-25: The off-axis Strehl guard (c) accepts Zemax's planar Huygens sum (#275)
 **Decision:** guard (c) holds if Zemax's PSF is given back by the sum over the reference sphere or over a plane, at the same limits; the reference stays the sphere's converged value.
 **Why:** Zemax's Auto setting may sum over a plane (#288); the guard checks that wave, directions and units were read right, and either sum does. Guard (a) was deliberately not widened to cut pupils: an aperture 0.5 % too small at 4 degrees puts no ray on the wrong side, yet moves the Strehl ratio by 0.0053.
+
+## 2026-12-25: `wide_fields` is not a step of the Zemax run any more
+**Decision:** `wide_fields` stays in the black boxes' settings, read by `sample_blackbox.py` alone; the step of
+`make_zemax_reference.py` is gone, and nothing waits for it.
+**Why:** it failed for all five boxes: a ray at a field beyond the file's own has a normalised field above 1, which is
+refused. The sampling widens the largest field first and traces the same fields already. Rejected: widening in the run
+too, as the results of a run are of the vendor's file as it is.
+**Supersedes:** in part, 2026-12-25: Black boxes sampled wider, and one command for the Zemax PC (raycrafter #575).
+
+## 2026-12-26: Five black boxes fitted again, one polynomial order higher (raycrafter #575)
+**Decision:** the new fits of SL50-2P2, Cousa, TL200-2P2, LSM04-BB and LSM54-850 replace the old ones, over the whole of each new range. They use `--transfer-order 8` (Cousa 12), one above the automatic choice. For every fit the clipping polynomial is now of order 7 (was 4), with the edge of the domain labelled as the sampled rays around it (`edge_rays`).
+**Why:** the automatic orders passed #33's limits but were up to 2.3 times worse (RMS) than the old fits inside the old range. One order higher is 3 to 10 times better there. A higher clipping order alone passed stray rays in the corners of the domain, where few rays are sampled. The orders were chosen on the same test rays the errors are quoted from; the margins are far larger than such a choice can explain.

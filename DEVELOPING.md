@@ -119,6 +119,8 @@ evaluation_tools/
                              numpy only, as the Zemax PC has no scipy)
     zemax_variants.py        that run's variants that check Zemax's own status after a change: the Huygens integral (`sampling.huygens_integral`, #288),
                              the object at a finite distance (`finite_object`, raycrafter #572), the stop moved (`stop_on_galvo`, #269)
+    zemax_huygens_defocus.py that run's Huygens PSFs with the image out of focus, the integral or the stop changed (`huygens_defocus`,
+                             `--only`, raycrafter #558)
     zemax_tangent_plane.py   that run's test of a curved image replaced by its tangent plane at a field's chief ray
                              (`tangent_plane_image`, `--only`, #264): a coordinate break and a flat image, checked by Zemax's own geometry
     zemax_relative_illumination.py  the opt-in Relative Illumination step (`"relative_illumination"`, `--only`, #194; Zemax ignores its ray density)
@@ -152,7 +154,7 @@ evaluation_tools/
     zemax_inserted_surfaces.py  lenses inserted behind a black box before the run (a box in a system, evaluation #34)
     zemax_replaced_glass.py  a glass of the vendor's file replaced by a model glass before the run (Cousa's SEAWATER by water)
     run_zemax_session.py     every Zemax step that is waiting, in one command: boxes sampled, --pending, --only, pictures
-    zemax_wide_fields.py     rays at fields beyond a file's own (--only wide_fields), for the edge of a box's sampling
+    zemax_wide_fields.py     a box's fields beyond its own file, near the edge of its sampling: read by sample_blackbox.py
     save_zemax_layouts.py    pictures of Zemax's layout (3D, or 2D for a black box), by a person on the Zemax PC
     zemax_reference.py       reads that run
     huygens_trust.py         whether a Huygens MTF's grid (window, frequency step) is fine enough to score (#86)
@@ -240,6 +242,11 @@ evaluation_tools/
                              stop), and an aperture in front of the source plane (raycrafter #552): their .raycrafter
     partly_filled_stop_designs.py   stops the fields fill to 0.6 of their radius: a lens's back face, an aperture in front
                              of and behind a lens, an off-axis parabola's disc (raycrafter #564): their .raycrafter
+    return_pass_designs.py   the light sent back through a telescope and a fold, the return mirror square and tilted (raycrafter
+                             #588): their .raycrafter
+    return_pass_check.py     from Zemax's run of those two: whether the axis is back behind the tilted mirror's second break,
+                             and the chief rays land at RayCrafter's x and y
+    huygens_defocus_check.py Zemax's PSFs out of focus (`huygens_defocus`) against the numbers predicted (raycrafter #558)
     vergent_beam_seidel_designs.py   a beam with vergence launched in front of an LA1509-A, converging and through a
                              focus (raycrafter #539): their .raycrafter
     zmx_round_trip.py        RayCrafter's import of the exported .zmx against Zemax, at Zemax's pupil points: chief rays,

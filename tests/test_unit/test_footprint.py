@@ -524,6 +524,9 @@ def test_the_designs_footprint_settings_name_real_raycrafter_surfaces():
         "partly_filled_stop_lens_back_face",
         "partly_filled_stop_aperture_in_front",
         "partly_filled_stop_aperture_behind",
+        # The light sent back through the same lenses (raycrafter #588)
+        "send_light_back_telescope",
+        "send_light_back_tilted",
     }
     for entries in chosen.values():
         assert all({"surface", "label", "raycrafter"} <= set(entry) for entry in entries)

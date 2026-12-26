@@ -79,8 +79,19 @@ def set_huygens_integral(run: Run) -> None:
     it back, and check Zemax's status. Nothing is done where the settings do not ask: the file
     keeps its own (``Auto``)."""
     member = huygens_integral_member(run.settings["sampling"])
-    if member is None:
-        return
+    if member is not None:
+        hold_member(run, member)
+
+
+def hold_huygens_integral(run: Run, setting: str) -> None:
+    """As ``set_huygens_integral``, for one setting by its name in the settings (``Auto``,
+    ``ForcePlanar``, ``ForceSpherical``)."""
+    hold_member(run, huygens_integral_member({"huygens_integral": setting}))
+
+
+def hold_member(run: Run, member: str) -> None:
+    """Set the Huygens integral to ``member`` of Zemax's enumeration, read it back, and check
+    Zemax's status and rays."""
     advanced = run.oss.SystemData.Advanced
     settings_type = run.zos.ZOSAPI.SystemData.HuygensIntegralSettings
     advanced.HuygensIntegralMethod = getattr(settings_type, member)

@@ -32,6 +32,67 @@
    ]
   }
  },
- "mirrors": [],
- "views_saved": []
+ "mirrors": [
+  {
+   "surface": 5,
+   "semi_diameter_mm": 9.985281374238571,
+   "aperture_type": "EllipticalAperture",
+   "XHalfWidth": 6.3,
+   "YHalfWidth": 11.0
+  },
+  {
+   "surface": 10,
+   "semi_diameter_mm": 7.500000000000002,
+   "aperture_type": "RectangularAperture",
+   "XHalfWidth": 12.0,
+   "YHalfWidth": 15.0
+  }
+ ],
+ "attempts": [
+  {
+   "name": "cross_section",
+   "unfolded": false,
+   "fields_set": false,
+   "worked": false,
+   "status": "Okay",
+   "error": "RuntimeError: The system viewer export tool failed to run.",
+   "zemax_message": "Cannot perform 2D Layout on non-axial system!"
+  },
+  {
+   "name": "cross_section_unfolded",
+   "unfolded": true,
+   "fields_set": true,
+   "worked": false,
+   "status": "Okay",
+   "error": "RuntimeError: The system viewer export tool failed to run.",
+   "zemax_message": "Cannot perform 2D Layout on non-axial system!"
+  },
+  {
+   "name": "cross_section_unfolded_file_field",
+   "unfolded": true,
+   "fields_set": false,
+   "worked": false,
+   "status": "Okay",
+   "error": "RuntimeError: The system viewer export tool failed to run.",
+   "zemax_message": "Cannot perform 2D Layout on non-axial system!"
+  },
+  {
+   "name": "side_view_3d",
+   "unfolded": false,
+   "fields_set": false,
+   "worked": true,
+   "status": "Okay"
+  },
+  {
+   "name": "side_view_3d_unfolded",
+   "unfolded": true,
+   "fields_set": true,
+   "worked": true,
+   "status": "Okay"
+  }
+ ],
+ "views_saved": [
+  "side_view_3d",
+  "side_view_3d_unfolded"
+ ]
 }

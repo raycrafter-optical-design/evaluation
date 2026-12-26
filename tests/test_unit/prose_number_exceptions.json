@@ -133,19 +133,16 @@
   "0.908": "the cosine of the image surface's tilt at the 10 degree chief ray (slope -0.463, from the file's surface): Zemax's geometric MTF is RayCrafter's at this times the frequency (evaluation #264)"
  },
  "immersion_object_under_coverslip": {
-  "0.959": "the on-axis Huygens Strehl ratio of the #288 test with Zemax's integral forced to planar (superseded/2026-12-24_huygens_integral_test/Zemax_reference_output/as_exported/field_+0_mm/huygens_psf.txt); not the reference"
+  "0.2524": "the peak of Zemax's planar Huygens PSF 1 mm out of focus (Zemax_reference_output/huygens_defocus/planar/defocus_+1_mm_grid.csv); printed by huygens_defocus_check.py",
+  "0.2599": "RayCrafter's Strehl ratio 1 mm out of focus, printed by huygens_defocus_check.py (raycrafter #558); run it again when the pin moves"
  },
  "scan_system_SL50_TL200_Cousa": {
   "0.357": "Zemax's Huygens Strehl ratio at the corner scan positions (as_exported_configurations/configuration_{1,3,9,11}/field_+0_deg/huygens_psf.txt)",
-  "4.4": "RMS spot (um) of Zemax's own rays at the corner scan positions (area-weighted, as_exported_configurations/rays_at_image.csv)",
   "0.28": "RayCrafter's Strehl ratio at scan position (0, +10) (Bench.psf): no row scores the scan positions' Strehl ratio",
-  "14.11": "degrees, the corner beam's angle at the SL50-2P2, from raycrafter #575",
-  "13.80": "degrees, the field the SL50-2P2 surrogate was fitted to, from raycrafter #575",
   "7.35": "mm, Zemax's entrance pupil (aperture_value of zemax_analyses.json)",
   "4.9": "mm, the beam's width, the project's own setting",
   "1.0212": "0.6808 x 1.5: arithmetic on Zemax's f-number, which the table holds",
-  "0.358": "as 0.357: the Strehl ratio at the other two corner scan positions",
-  "4.6": "as 4.4: the largest of the four corner scan positions"
+  "0.358": "as 0.357: the Strehl ratio at the other two corner scan positions"
  },
  "curved_mirror_sphere_f5": {
   "0.948": "the transfer of Zemax's own rays at 0.5 degrees, tangential, 1 cycle/mm, worked out for evaluation #253 (Zemax's own rays_at_image.csv fitted in the pupil and integrated over it); no analysis file holds it",
@@ -182,8 +179,7 @@
  "fold_periscope": {
   "17.8": "cycles/mm, the frequency the pass rule of raycrafter #581 reads",
   "0.711": "the share of the light the rim passes, from the review of evaluation #266 (zemax_analyses.md)",
-  "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
-  "0.098": "as 0.096, with the rim's own diffraction (raycrafter #581)"
+  "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it"
  },
  "fold_out_of_plane": {
   "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it"

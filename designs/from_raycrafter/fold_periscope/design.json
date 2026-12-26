@@ -28,7 +28,7 @@
      "Strehl ratio, every field"
     ]
    },
-   "detail": "<!--more-->With the diffraction at the second doublet's rim put in as well, the rays give 0.098."
+   "detail": "<!--more-->With the diffraction at the second doublet's rim as well it is 0.109 in Zemax's Physical Optics Propagation: the highest point of its PSF over the PSF's power, from <code>Zemax_reference_output/pop/field_2_irradiance.csv.gz</code> (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/581\">raycrafter #581</a>)."
   },
   {
    "what": "RayCrafter: MTF at 2 deg leaves out the diffraction at the second doublet's rim.",

@@ -1,0 +1,34 @@
+{
+ "name": "send_light_back_tilted",
+ "group": "folds",
+ "title": "Light sent back by a tilted mirror",
+ "summary": "The bench of send_light_back_telescope with the return mirror tilted by 2 degrees towards 30 degrees, so the light comes back 4 degrees off the axis, through the lenses off their centres, and lands 5.1 mm off the axis. The fold mirror cuts 16 % of the axial beam on the way back. The image is at its own best focus.",
+ "tests": "The tilted return mirror (raycrafter #588): the export puts it between two coordinate breaks, the second with the negated angles and the order flag 1, the first such break run in Zemax. The axis behind must be back exactly, and the chief rays land at RayCrafter's x and y.",
+ "raycrafter_issues": [
+  588
+ ],
+ "raycrafter_project": "send_light_back_tilted.raycrafter",
+ "zmx": "send_light_back_tilted.zmx",
+ "wavelengths_um": [
+  0.5876
+ ],
+ "lede": "The return mirror is tilted and the axis must stay (raycrafter #588). Zemax undoes the tilt behind the mirror to rounding, lands the light where RayCrafter does, in x and in y, and loses the same rays at the fold mirror. Every row matches but the f-number, which the two programs define differently for a clipped beam.",
+ "not_working": [
+  {
+   "what": "Focal length and f-number: the f-number (Fail, expected).",
+   "cause": "RayCrafter divides the focal length by the circle with the area of the light that gets through: the fold mirror cuts 16 % of the axial beam on the way back, so f/40.85. Zemax divides it by the beam as set, 4 mm: f/37.49. The focal lengths agree.",
+   "name": "f-number of the clipped beam against Zemax's pupil",
+   "kind": "definition",
+   "rows": {
+    "raycrafter": [
+     "Focal length and f-number"
+    ]
+   }
+  }
+ ],
+ "findings": [],
+ "export_leaves_out": [
+  "- the link between the two passes of the return pass (the lenses on the way back ARE in the file, as separate surfaces with no pickups: moving one no longer moves the other)"
+ ],
+ "compare_zmx_round_trip": true
+}

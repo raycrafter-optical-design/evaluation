@@ -9,6 +9,7 @@ from evaluation_tools.blackbox import fit_blackbox, surrogate_file
 from evaluation_tools.blackbox.fit_blackbox import (
     box_length_mm,
     choose_order,
+    edge_rays,
     largest,
     launched,
     own_field_angles_deg,
@@ -173,6 +174,21 @@ def test_no_ray_is_blocked_far_from_every_blocked_ray_sampled():
     assert list(blocked) == [False, True]
 
 
+def test_the_edge_of_the_domain_is_labelled_as_the_sampled_rays_around_it():
+    """In the domain's corners, where few rays fall, a clipping polynomial once passed rays that
+    every ray around them says are stopped."""
+    invariants = Invariants(RADIUS_MM, SINE)
+    rays = random_rays(20_000, 5)
+
+    edge, blocked = edge_rays(invariants, rays, thin_lens(rays)[2])
+
+    assert invariants.inside(edge).all()
+    assert blocked.any() and not blocked.all()
+    assert np.mean(blocked == thin_lens(edge)[2]) > 0.98
+    outward_corner = np.isclose(edge[:, 2], SINE) & np.isclose(edge[:, 0], RADIUS_MM)
+    assert outward_corner.any() and blocked[outward_corner].all()
+
+
 def test_a_vignetted_ray_counts_as_blocked():
     # Zemax gives a ray vignetted by a surface aperture error 0 and that surface's number
     data = {"w1_fit_error": np.array([0, 6, 0, 0]), "w1_fit_vignette": np.array([0, 0, 3, 0])}
@@ -228,6 +244,25 @@ def test_the_check_against_zemaxs_reference_rays_runs_and_finds_the_lens_right()
     }
     info["reference_wide"] = [{"wavelength": 1, "field": 1, "hx": 1.0, "hy": 0.0, "um": 0.8}]
     assert reference_check(surrogate, info, wide, "reference_wide")["image_max_mm"] < 1e-6
+
+    # A ray vignetted behind the box's output plane (surface 2 here) did get through the box; one
+    # vignetted there or before did not
+    info["output_surface"] = 2
+    wide["reference_wide_w1_f1_vignette"] = np.where(blocked, 0, [0, 4, 0])
+    behind = reference_check(surrogate, info, wide, "reference_wide")
+    assert behind["rays_wrongly_passed_or_blocked"] == 0
+    assert (
+        behind["rays_compared"] == int((~blocked).sum()) - 1
+    )  # it has no image position to compare
+    wide["reference_wide_w1_f1_vignette"] = np.where(blocked, 0, [0, 2, 0])
+    before = reference_check(surrogate, info, wide, "reference_wide")
+    assert before["rays_wrongly_passed_or_blocked"] == 1
+
+    # Zemax gives no ray at all of a field whose chief ray is stopped: nothing to judge by
+    wide["reference_wide_w1_f1_error"] = np.full(3, 6)
+    none = reference_check(surrogate, info, wide, "reference_wide")
+    assert none["rays"] == none["rays_wrongly_passed_or_blocked"] == 0
+    assert none["fields_without_rays"] == 1
 
 
 def test_the_files_own_fields_are_the_angles_zemax_was_given(tmp_path, monkeypatch):

@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev206+g082c8a17a",
-  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e"
+  "raycrafter": "0.1.8.dev264+g783099b8b",
+  "raycrafter_commit": "783099b8b6fb6c628a046bf8200d22e958a65c39"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -491,6 +491,7 @@
       0.0,
       4e-08
      ],
+     "collimated": false,
      "raycrafter_waves": [
       -6.929882819119557e-12,
       -1.4875378720899977e-12,
@@ -544,6 +545,7 @@
       -0.2989821,
       -4161.020351
      ],
+     "collimated": false,
      "raycrafter_waves": [
       0.5121235406849332,
       -5.369232835269533e-13,

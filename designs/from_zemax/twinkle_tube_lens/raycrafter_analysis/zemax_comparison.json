@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev206+g082c8a17a",
-  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e"
+  "raycrafter": "0.1.8.dev264+g783099b8b",
+  "raycrafter_commit": "783099b8b6fb6c628a046bf8200d22e958a65c39"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "import_notes": [
@@ -510,6 +510,7 @@
      "zemax_converged_even_weight": 0.9999993592905134,
      "zemax_converged_rim_spread": 0.0,
      "zemax_converged_fit_waves": 0.0,
+     "zemax_converged_grid_sum": "spherical",
      "zemax_converged_grid_rms": 2.201100230557187e-05,
      "zemax_converged_grid_peak_off": 5.3174686875934185e-11,
      "zemax_converged_density_spread": 1.0000460958247277,
@@ -734,6 +735,7 @@
      "zemax_converged_even_weight": 0.9999954379805339,
      "zemax_converged_rim_spread": 0.0,
      "zemax_converged_fit_waves": 0.0,
+     "zemax_converged_grid_sum": "spherical",
      "zemax_converged_grid_rms": 2.99757754560453e-05,
      "zemax_converged_grid_peak_off": 1.1580819636591855e-09,
      "zemax_converged_density_spread": 1.0000472208183522,
@@ -958,6 +960,7 @@
      "zemax_converged_even_weight": 0.9999820129465237,
      "zemax_converged_rim_spread": 0.0,
      "zemax_converged_fit_waves": 0.0,
+     "zemax_converged_grid_sum": "spherical",
      "zemax_converged_grid_rms": 4.4371136703139605e-05,
      "zemax_converged_grid_peak_off": 9.358908759082851e-09,
      "zemax_converged_density_spread": 1.0000481268917896,
@@ -1182,6 +1185,7 @@
      "zemax_converged_even_weight": 0.9999487994598453,
      "zemax_converged_rim_spread": 0.0,
      "zemax_converged_fit_waves": 0.0,
+     "zemax_converged_grid_sum": "spherical",
      "zemax_converged_grid_rms": 6.527134877771785e-05,
      "zemax_converged_grid_peak_off": 4.3438804220308214e-08,
      "zemax_converged_density_spread": 1.0000486946122287,
@@ -1558,6 +1562,7 @@
       0.0,
       0.0
      ],
+     "collimated": false,
      "raycrafter_waves": [
       -6.758377868171701e-05,
       -4.472580712223641e-12,
@@ -1611,6 +1616,7 @@
       0.0,
       0.0
      ],
+     "collimated": false,
      "raycrafter_waves": [
       2.74214379318604e-05,
       -1.5676543143845801e-12,
@@ -1664,6 +1670,7 @@
       0.0,
       0.0
      ],
+     "collimated": false,
      "raycrafter_waves": [
       0.0003120384064094885,
       -3.1836160461468722e-12,
@@ -1717,6 +1724,7 @@
       0.0,
       0.0
      ],
+     "collimated": false,
      "raycrafter_waves": [
       0.0007850692995750748,
       -4.189233610584749e-12,
@@ -1770,6 +1778,7 @@
       0.0,
       0.0
      ],
+     "collimated": false,
      "raycrafter_waves": [
       0.00144451758985507,
       -4.390460321800198e-12,
@@ -2496,6 +2505,7 @@
      "zemax_converged_even_weight": 0.9999909473453018,
      "zemax_converged_rim_spread": 0.0,
      "zemax_converged_fit_waves": 0.0,
+     "zemax_converged_grid_sum": "spherical",
      "zemax_converged_grid_rms": 0.00010166298043892107,
      "zemax_converged_grid_peak_off": -2.333162663070709e-09,
      "zemax_converged_density_spread": 1.0000460753673344,
@@ -2715,7 +2725,7 @@
      "pixel_um": 4.0,
      "exit_pupil_position_mm": 648.8479044047237,
      "zemax_converged_off_axis": true,
-     "zemax_converged_not_computed": "the same sum on Zemax's own pupil grid does not give its Huygens PSF back: RMS 4.4e-04 of the peak (limit 0.0003), peak -0.0000 off (limit 0.001)",
+     "zemax_converged_not_computed": "the same sum on Zemax's own pupil grid does not give its Huygens PSF back: over the reference sphere RMS 4.4e-04 of the peak, peak -0.0000 off; over a plane RMS 3.6e-04, peak +0.0000 off (limits 0.0003 and 0.001)",
      "zemax_converged_refused_by": "its PSF not reproduced",
      "raycrafter": 0.9998704501728222,
      "raycrafter_peak": 0.9998723055753328,
@@ -2933,7 +2943,7 @@
      "pixel_um": 4.0,
      "exit_pupil_position_mm": 648.8479044047237,
      "zemax_converged_off_axis": true,
-     "zemax_converged_not_computed": "the same sum on Zemax's own pupil grid does not give its Huygens PSF back: RMS 1.0e-03 of the peak (limit 0.0003), peak -0.0000 off (limit 0.001)",
+     "zemax_converged_not_computed": "the same sum on Zemax's own pupil grid does not give its Huygens PSF back: over the reference sphere RMS 1.0e-03 of the peak, peak -0.0000 off; over a plane RMS 8.3e-04, peak -0.0000 off (limits 0.0003 and 0.001)",
      "zemax_converged_refused_by": "its PSF not reproduced",
      "raycrafter": 0.9993561155683313,
      "raycrafter_peak": 0.9993602606653095,
@@ -3151,7 +3161,7 @@
      "pixel_um": 4.0,
      "exit_pupil_position_mm": 648.8479044047237,
      "zemax_converged_off_axis": true,
-     "zemax_converged_not_computed": "the same sum on Zemax's own pupil grid does not give its Huygens PSF back: RMS 1.8e-03 of the peak (limit 0.0003), peak -0.0000 off (limit 0.001)",
+     "zemax_converged_not_computed": "the same sum on Zemax's own pupil grid does not give its Huygens PSF back: over the reference sphere RMS 1.8e-03 of the peak, peak -0.0000 off; over a plane RMS 1.5e-03, peak -0.0000 off (limits 0.0003 and 0.001)",
      "zemax_converged_refused_by": "its PSF not reproduced",
      "raycrafter": 0.9979728935589453,
      "raycrafter_peak": 0.9979801824032359,
@@ -3530,6 +3540,7 @@
       0.0,
       0.0
      ],
+     "collimated": false,
      "raycrafter_waves": [
       -6.758392671903458e-05,
       -4.453120481970193e-12,
@@ -3583,6 +3594,7 @@
       0.0,
       0.0
      ],
+     "collimated": false,
      "raycrafter_waves": [
       -0.0008356598414783494,
       3.547615489578618e-12,
@@ -3636,6 +3648,7 @@
       0.0,
       0.0
      ],
+     "collimated": false,
      "raycrafter_waves": [
       -0.003142629706315358,
       -3.1318603599184603e-12,
@@ -3689,6 +3702,7 @@
       0.0,
       0.0
      ],
+     "collimated": false,
      "raycrafter_waves": [
       -0.006996759596969038,
       -3.788086603647464e-12,
@@ -3742,6 +3756,7 @@
       0.0,
       0.0
      ],
+     "collimated": false,
      "raycrafter_waves": [
       -0.01241195688125785,
       -7.4076361858155e-12,

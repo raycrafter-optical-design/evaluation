@@ -1,0 +1,21 @@
+{
+ "name": "send_light_back_telescope",
+ "group": "folds",
+ "title": "Light sent back through a telescope and a fold",
+ "summary": "A 2:1 telescope (Thorlabs AC254-100-A, then AC254-050-A turned round), a half-inch fold mirror at 45 degrees and a flat mirror that sends the light back through all of them; an AC254-150-A focuses it. A 4 mm beam at 587.6 nm, 0 and 0.5 degrees, the image at the best focus.",
+ "tests": "RayCrafter's \"Send the light back\" (raycrafter #588): the export writes the lenses met on the way back as surfaces of their own. Zemax must trace the same rays through them, and through the fold mirror met a second time.",
+ "raycrafter_issues": [
+  588
+ ],
+ "raycrafter_project": "send_light_back_telescope.raycrafter",
+ "zmx": "send_light_back_telescope.zmx",
+ "wavelengths_um": [
+  0.5876
+ ],
+ "lede": "The light goes through the lenses and the fold mirror twice, by RayCrafter's \"Send the light back\" (raycrafter #588). Zemax finds each lens where it was on the way out, and every row matches: rays, spots, footprints, wavefront, Strehl ratio and MTF.",
+ "findings": [],
+ "export_leaves_out": [
+  "- the link between the two passes of the return pass (the lenses on the way back ARE in the file, as separate surfaces with no pickups: moving one no longer moves the other)"
+ ],
+ "compare_zmx_round_trip": true
+}

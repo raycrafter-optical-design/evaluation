@@ -278,6 +278,13 @@ Seidel sums take the beam as it reaches the lens since #539: `"compare_seidel_id
 S5, CL and CT against Zemax's.
 `python -m evaluation_tools.from_raycrafter.vergent_beam_seidel_designs` rebuilds their projects.
 
+`send_light_back_telescope` and `send_light_back_tilted` (added 2026-12-25, raycrafter #588, group "Folds") send the light
+back through the same lenses: a 2:1 telescope (AC254-100-A, AC254-050-A turned round), a fold mirror, a flat return mirror,
+all of them again, then an AC254-150-A. In the second the return mirror is tilted by 2 degrees towards 30 degrees, between
+two coordinate breaks of which the second has the order flag 1; the axis must be back exactly
+(`from_raycrafter/return_pass_check.py` decides) and the fold mirror cuts 16 % of the axial beam on the way back.
+Run in Zemax on 2026-12-25. `python -m evaluation_tools.from_raycrafter.return_pass_designs` rebuilds their projects.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev206+g082c8a17a",
-  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e",
+  "raycrafter": "0.1.8.dev264+g783099b8b",
+  "raycrafter_commit": "783099b8b6fb6c628a046bf8200d22e958a65c39",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -706,9 +706,9 @@
     "zemax_converged_off_axis": true,
     "zemax_converged_not_computed": "8140 of Zemax's 27937 rays are stopped or lost there, and its output does not say where the rim cuts the pupil",
     "zemax_converged_refused_by": "rays stopped",
-    "raycrafter": 0.09491777501790959,
-    "raycrafter_peak": 0.0951704207495557,
-    "raycrafter_equal_amplitude": 0.0899909591115992,
+    "raycrafter": 0.09532193692027423,
+    "raycrafter_peak": 0.09556020596232377,
+    "raycrafter_equal_amplitude": 0.09039034775179014,
     "zemax_wavefront_map_strehl": 0.09129212378517713
    },
    "pupil_mapping_residual": 0.00972919941032769,

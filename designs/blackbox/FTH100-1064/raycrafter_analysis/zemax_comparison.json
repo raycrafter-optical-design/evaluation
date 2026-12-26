@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev206+g082c8a17a",
-  "raycrafter_commit": "082c8a17afcaaea64d67e82adabcbb1c01ae417e"
+  "raycrafter": "0.1.8.dev264+g783099b8b",
+  "raycrafter_commit": "783099b8b6fb6c628a046bf8200d22e958a65c39"
  },
  "raycrafter_branch": "dev (not the release on PyPI)",
  "surrogate": {
@@ -141,6 +141,7 @@
      "zemax_converged_even_weight": 0.8780338154469212,
      "zemax_converged_rim_spread": 0.0,
      "zemax_converged_fit_waves": 1.79e-06,
+     "zemax_converged_grid_sum": "spherical",
      "zemax_converged_grid_rms": 3.0206041703550615e-05,
      "zemax_converged_grid_peak_off": 1.7227740958802862e-05,
      "zemax_converged_density_spread": 1.0062947808311067,
@@ -203,9 +204,9 @@
      "zemax_converged_off_axis": true,
      "zemax_converged_not_computed": "73 of Zemax's 331 rays are stopped or lost there, and its output does not say where the rim cuts the pupil",
      "zemax_converged_refused_by": "rays stopped",
-     "raycrafter": 0.6932438836477884,
-     "raycrafter_peak": 0.693610256820294,
-     "raycrafter_equal_amplitude": 0.6931520298955813,
+     "raycrafter": 0.693772578895172,
+     "raycrafter_peak": 0.6941437423753803,
+     "raycrafter_equal_amplitude": 0.6936810998376777,
      "zemax_wavefront_map_strehl": 0.6413300009556492
     }
    }
@@ -780,13 +781,13 @@
      "strehl": 0.699219976243
     },
     "raycrafter": {
-     "peak_offset_um": 1.1861187776423958,
-     "fwhm_um": 13.380038472906902,
-     "strehl": 0.6932438836477884
+     "peak_offset_um": 1.1872580506160866,
+     "fwhm_um": 13.379164732930949,
+     "strehl": 0.693772578895172
     },
     "raycrafter_equal_amplitude": {
-     "peak_offset_um": 1.188396810093432,
-     "fwhm_um": 13.379447809865466
+     "peak_offset_um": 1.189534436316282,
+     "fwhm_um": 13.37857389086906
     },
     "raycrafter_declined": null
    }

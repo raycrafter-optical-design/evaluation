@@ -77,8 +77,12 @@ TANGENT_PLANE_IMAGE = "tangent_plane_image"
 # Zemax's Relative Illumination of a design already run (``zemax_relative_illumination.py``,
 # evaluation #194): opt-in and added like POP.
 RELATIVE_ILLUMINATION = "relative_illumination"
-# Rays at fields beyond the file's own (``zemax_wide_fields.py``): opt-in and added like POP.
+# Fields beyond a black box's own file, which ``sample_blackbox.py`` traces
+# (``zemax_wide_fields.py``): read by the sampling only, so asking for them needs no run.
 WIDE_FIELDS = "wide_fields"
+# Huygens PSFs with the image out of focus, the integral or the stop changed
+# (``zemax_huygens_defocus.py``, raycrafter #558): opt-in and added like POP.
+HUYGENS_DEFOCUS = "huygens_defocus"
 # Steps that ``--only`` adds to a design already run, and that do not make it pending.
 ADDED_STEPS = (
     POP,
@@ -96,7 +100,7 @@ ADDED_STEPS = (
     TOLERANCING,
     TANGENT_PLANE_IMAGE,
     RELATIVE_ILLUMINATION,
-    WIDE_FIELDS,
+    HUYGENS_DEFOCUS,
 )
 # Zemax's setting of the Huygens integral (System Explorer, Advanced): the name in a design's
 # ``sampling.huygens_integral``, and the member of ZOSAPI's ``HuygensIntegralSettings`` it sets.
@@ -251,9 +255,9 @@ def pending_reason(design_dir: Path) -> str | None:
     current = {
         key: value
         for key, value in json.loads(settings_path.read_text(encoding="utf-8")).items()
-        if key not in ADDED_STEPS
+        if key not in (*ADDED_STEPS, WIDE_FIELDS)
     }
-    earlier = {key: value for key, value in used.items() if key not in ADDED_STEPS}
+    earlier = {key: value for key, value in used.items() if key not in (*ADDED_STEPS, WIDE_FIELDS)}
     # An analysis added to ``skip`` asks Zemax for nothing new: the run already holds more than
     # the settings now want (cylinder_pcx's Wavefront Map, whose sampling Zemax called too low).
     # Only a skip that loses names makes a run pending.
@@ -509,6 +513,31 @@ def relative_illumination_plan(settings: dict[str, Any]) -> dict[str, Any]:
     if not counts(fields):
         raise SystemExit("relative_illumination: 'field_density' must be a whole number.")
     return {"ray_densities": list(densities), "field_density": fields}
+
+
+def huygens_defocus_plan(settings: dict[str, Any]) -> dict[str, Any]:
+    """The design's ``huygens_defocus`` settings, checked (``zemax_huygens_defocus.py`` says what
+    each is).
+
+    Raises
+    ------
+    SystemExit
+        If a value is missing, or a variant asks for something that is not known.
+    """
+    plan = settings[HUYGENS_DEFOCUS]
+    needed = ("field", "defocus_mm", "variants", "huygens_pupil", "huygens_image")
+    missing = [key for key in (*needed, "huygens_image_delta_um") if not plan.get(key)]
+    if missing:
+        raise SystemExit(f"huygens_defocus: {', '.join(missing)} missing.")
+    for name, variant in plan["variants"].items():
+        unknown = set(variant) - {"huygens_integral", "stop_surface"}
+        if unknown:
+            raise SystemExit(f"huygens_defocus: {name} asks for {sorted(unknown)}, not known.")
+        huygens_integral_member(variant)
+        surface = variant.get("stop_surface", 1)
+        if not isinstance(surface, int) or isinstance(surface, bool) or surface < 1:
+            raise SystemExit(f"huygens_defocus: {name}'s stop_surface must be a surface number.")
+    return plan
 
 
 def wavelength_number(sampling: dict[str, Any]) -> int:
@@ -951,11 +980,14 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 "run in Zemax"
             )
             continue
-        if name == WIDE_FIELDS:
-            fields = "; ".join(f"({x:g}, {y:g})" for x, y in settings[WIDE_FIELDS]["fields"])
+        if name == HUYGENS_DEFOCUS:
+            plan = huygens_defocus_plan(settings)
             print(
-                f"    rays at fields beyond the file's own, (x, y) = {fields}: {WIDE_FIELDS}/ (or "
-                f"alone, on a design already run: --only {WIDE_FIELDS})"
+                f"    Huygens PSF of field {plan['field']} ({plan['huygens_pupil']} pupil, "
+                f"{plan['huygens_image']} image) with the image moved by "
+                f"{', '.join(f'{each:+g}' for each in plan['defocus_mm'])} mm, for each of "
+                f"{', '.join(plan['variants'])}: {HUYGENS_DEFOCUS}/ (or alone, on a design "
+                f"already run: --only {HUYGENS_DEFOCUS})"
             )
             continue
         if name == POP:
