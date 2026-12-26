@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Parabolic scan engine built by hand from catalogue parts · RayCrafter evaluation</title>
+<link rel="stylesheet" href="https://raycrafter.org/theme/theme.css">
+<link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+<script src="https://raycrafter.org/theme/topbar.js" data-section="validation"></script>
+<div class="wrap">
+<nav class="rail" aria-label="Contents">
+  <p><a href="../../../../index.html">All designs</a></p>
+  <ol>
+    <li><a href="#layout">The design</a></li>
+    <li><a href="#tested">What is tested</a></li>
+    <li><a href="#verdict">RayCrafter against Zemax</a></li>
+    <li><a href="#rays">Rays</a></li>
+    <li><a href="#plots">RayCrafter's own plots</a></li>
+    <li><a href="#numbers">The numbers behind the rows</a></li>
+    <li><a href="#lens-data">Lens data</a></li>
+    <li><a href="#zemax-run">How Zemax was run</a></li>
+    <li><a href="#reproduce">Reproduce</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <p class="eyebrow">Made in RayCrafter</p>
+  <h1>Parabolic scan engine built by hand from catalogue parts</h1>
+  <div class="downloads">
+    <a class="download" href="../parabolic_scan_engine_catalogue.raycrafter" download="parabolic_scan_engine_catalogue.raycrafter" data-repo-path="designs/from_raycrafter/parabolic_scan_engine_catalogue/parabolic_scan_engine_catalogue.raycrafter"><span class="download-kind">RayCrafter bench</span><span class="download-name">parabolic_scan_engine_catalogue.raycrafter</span></a>
+    <a class="download" href="../parabolic_scan_engine_catalogue.zmx" download="parabolic_scan_engine_catalogue.zmx" data-repo-path="designs/from_raycrafter/parabolic_scan_engine_catalogue/parabolic_scan_engine_catalogue.zmx"><span class="download-kind">.zmx exported by RayCrafter</span><span class="download-name">parabolic_scan_engine_catalogue.zmx</span></a>
+    <div class="open-in-raycrafter" hidden data-repo-path="designs/from_raycrafter/parabolic_scan_engine_catalogue/parabolic_scan_engine_catalogue.raycrafter"></div>
+  </div>
+  <p class="lede">RayCrafter's example "Parabolic scan engine (catalogue parts)": the parabolic scan engine of parabolic_scan_engine built by hand from two Thorlabs MPD249-P01 off-axis parabolas (90 degrees, RFL 101.6 mm) between a QS7X-AG and a QS7Y-AG galvo, 1, 2, 2 and 1 RFL apart; a 5 mm beam at 790 nm; each galvo -10 to +10 degrees optical in 5 steps (25 scan positions); a 20 mm back aperture.</p>
+  <div class="meta">
+    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/783099b8b6fb6c628a046bf8200d22e958a65c39">783099b8</a></span>
+    <span>Zemax <b>24.1.3</b></span>
+    <span>λ <b>0.79 µm</b></span>
+    <span>Zemax run <b>2026-12-22 23:08</b></span>
+  </div>
+</header>
+
+
+
+<section id="layout">
+  <h2>The design</h2>
+  <p>RayCrafter&#x27;s example &quot;Parabolic scan engine (catalogue parts)&quot;: the parabolic scan engine of parabolic_scan_engine built by hand from two Thorlabs MPD249-P01 off-axis parabolas (90 degrees, RFL 101.6 mm) between a QS7X-AG and a QS7Y-AG galvo, 1, 2, 2 and 1 RFL apart; a 5 mm beam at 790 nm; each galvo -10 to +10 degrees optical in 5 steps (25 scan positions); a 20 mm back aperture.</p>
+
+  <figure id="fig-layout"><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram."></div><figcaption>RayCrafter&#x27;s own ray diagram.</figcaption></figure>
+</section>
+
+<section id="tested">
+  <h2>What is tested</h2>
+  <p>A PSE built from catalogue parts, as a user builds it (raycrafter #483, #495): every chief ray meets the second galvo&#x27;s face within 3 um (its pivot is 0.5 mm behind the face), and the beam leaves every configuration nearly perfect. The galvos&#x27; polygon plates are written as their enclosing rectangles; nothing is cut.</p>
+  <p>Issue: <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/367">raycrafter #367</a>, <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/451">raycrafter #451</a>, <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/481">raycrafter #481</a>, <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/483">raycrafter #483</a>, <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/495">raycrafter #495</a>.</p>
+</section>
+
+<section id="verdict">
+  <h2>RayCrafter against Zemax</h2>
+  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/783099b8b6fb6c628a046bf8200d22e958a65c39">783099b8</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>The <code>.zmx</code> was exported at
+  <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/92b19748771213eaaa5a8ed03c82953e33561d2d">92b19748</a>.</p>
+  <p>RayCrafter opens the project itself; Zemax (OpticStudio
+  24.1.3) the <code>.zmx</code> RayCrafter exported from it.
+  So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
+  the largest difference over every field (0°).</p>
+  <div class="tally"><div><b style="color:var(--ok)">15</b><span>matching</span></div><div><b style="color:var(--warn)">1</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div></div>
+  <p class="src">Not matching (partial, fail, Zemax unsure), and the rows that match only through a Zemax shortcut.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Scale</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr id="row-raycrafter-angular-magnification-size"><td><a class="row-link" href="#numbers">Angular magnification (size)</a><span class="src">Zemax&#x27;s from its paraxial pupils, RayCrafter&#x27;s from real rays; RayCrafter&#x27;s sign says whether the image is inverted</span></td><td class="num">0.02256 %</td><td class="num"><span class="scale" title="Match within 0.01 %, partial within 1 %"><span class="scale-value">S = 1 %</span></span></td><td><span class="chip warn">Partial</span></td></tr>
+  </tbody></table></div>
+  <p class="table-note">S is the smallest difference that matters: Match within S / 100 (or the numerical precision), Partial within S, Fail beyond: a Discrepancy up to 10 × S, a Failure beyond that or with no number. Hover a scale for its match limit, a Fail for its multiple of S.</p>
+  <details class="drilldown"><summary>15 more rows, all matching</summary>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Scale</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr id="row-raycrafter-zemax-reads-the-aperture-fields-wavelength-and-afocal-setting-that-were-meant"><td><a class="row-link" href="#zemax-run">Zemax reads the aperture, fields, wavelength and afocal setting that were meant</a></td><td class="num">0 warnings</td><td class="num"><span class="scale" title="Match within 0 warnings, partial within 0 warnings"><span class="scale-value">S = 0 warnings</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-surfaces-thicknesses-gaps-and-semi-diameters"><td><a class="row-link" href="#lens-data">Surfaces: thicknesses, gaps and semi-diameters</a><span class="src">The project file against the lens data Zemax holds</span></td><td class="num">2.84e−14 mm</td><td class="num"><span class="scale" title="Match within 1e−08 mm, partial within 1e−06 mm"><span class="scale-value">S = 1e−06 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-surfaces-curvatures-and-conics"><td><a class="row-link" href="#lens-data">Surfaces: curvatures and conics</a><span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num"><span class="scale" title="Match within 1e−11, partial within 1e−09"><span class="scale-value">S = 1e−09</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-fold-mirrors-4-distance-along-the-light"><td><a class="row-link" href="#fig-layout">Fold mirrors (4): distance along the light</a></td><td class="num">2.84e−14 mm</td><td class="num"><span class="scale" title="Match within 1e−08 mm, partial within 1e−06 mm"><span class="scale-value">S = 1e−06 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-rays-at-the-image-ray-by-ray-position"><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: position</a><span class="src">The rays that both programs trace and get through: 331 at 0</span></td><td class="num">1.44e−13 mm</td><td class="num"><span class="scale" title="Match within 1e−05 mm, partial within 0.001 mm"><span class="scale-value">S = 0.001 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-rays-at-the-image-ray-by-ray-slope"><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: slope</a><span class="src">dx/dz and dy/dz</span></td><td class="num">1.79e−15</td><td class="num"><span class="scale" title="Match within 1e−07, partial within 1e−05"><span class="scale-value">S = 1e−05</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-share-of-the-pupil-s-rays-that-get-through-the-apertures"><td><a class="row-link" href="#fig-spots">Share of the pupil&#x27;s rays that get through the apertures</a><span class="src">RayCrafter&#x27;s vignetting analysis against the range that Zemax&#x27;s rings of rays allow: at 0, RayCrafter 100.0 %, Zemax 100.0 to 100.0 % (331 of 331 rays through)</span></td><td class="num">0 % points</td><td class="num"><span class="scale" title="Match within 0.5 % points, partial within 2 % points"><span class="scale-value">S = 2 % points</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-chief-ray-at-the-image-every-field"><td><a class="row-link" href="#fig-ray_differences">Chief ray at the image, every field</a></td><td class="num">4.8e−14 mm</td><td class="num"><span class="scale" title="Match within 1e−05 mm, partial within 0.001 mm"><span class="scale-value">S = 0.001 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-divergence-of-the-leaving-light-every-field"><td><a class="row-link" href="#fig-spots">Divergence of the leaving light, every field</a><span class="src">RayCrafter: RMS angle to the mean direction. Zemax: its RMS spot radius, which is an angle when the image space is afocal</span></td><td class="num">1.26e−08 %</td><td class="num"><span class="scale" title="Match within 0.1 %, partial within 10 %"><span class="scale-value">S = 10 %</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-divergence-of-the-leaving-light-every-field-raycrafter-s-definition-on-zemax-s-own-rays"><td><a class="row-link" href="#fig-spots">Divergence of the leaving light, every field, RayCrafter&#x27;s definition on Zemax&#x27;s own rays</a><span class="src">RayCrafter&#x27;s definition (RMS angle to the mean direction) on Zemax&#x27;s own traced rays, against RayCrafter&#x27;s at the same pupil points, summed with the same weights: only the rays differ (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/270">evaluation #270</a>)</span></td><td class="num">3.59e−10 %</td><td class="num"><span class="scale" title="Match within 0.1 %, partial within 10 %"><span class="scale-value">S = 10 %</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-strehl-ratio-every-field"><td><a class="row-link" href="#numbers">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on Zemax&#x27;s Huygens pixels</span><details class="more"><summary>More detail</summary>Read as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals. On the axis (0 deg) the reference is Zemax&#x27;s Huygens figure, 0.998: no value converged from its OPD was worked out, as the OPD fans are not the same in every direction: not round the axis.</details></td><td class="num">4.46e−05</td><td class="num"><span class="scale" title="Match within 0.005, partial within 0.05"><span class="scale-value">S = 0.05</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-scan-positions-chief-ray-at-the-image-x-and-y"><td><a class="row-link" href="#numbers">Scan positions: chief ray at the image, x and y</a><span class="src">Each of Zemax&#x27;s 25 configurations (scan positions) against RayCrafter&#x27;s field at the same scan angles</span></td><td class="num">9.84e−09 mm</td><td class="num"><span class="scale" title="Match within 1e−05 mm, partial within 0.001 mm"><span class="scale-value">S = 0.001 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-scan-positions-divergence-of-the-leaving-light"><td><a class="row-link" href="#numbers">Scan positions: divergence of the leaving light</a><span class="src">Each of Zemax&#x27;s 25 configurations (scan positions) against RayCrafter&#x27;s field at the same scan angles. Both: RMS angle to the beam&#x27;s mean direction. Zemax: its afocal RMS spot radius, less the stretch of a tilted beam on a flat surface, from its own rays</span></td><td class="num">0 %</td><td class="num"><span class="scale" title="Match within 0.1 %, partial within 10 %"><span class="scale-value">S = 10 %</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-scan-positions-rays-at-the-image-ray-by-ray"><td><a class="row-link" href="#fig-ray_differences">Scan positions: rays at the image, ray by ray</a><span class="src">Each of Zemax&#x27;s 25 configurations (scan positions) against RayCrafter&#x27;s field at the same scan angles</span></td><td class="num">9.84e−09 mm</td><td class="num"><span class="scale" title="Match within 1e−05 mm, partial within 0.001 mm"><span class="scale-value">S = 0.001 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-zernike-terms-z2-to-z21-zernike-standard"><td><a class="row-link" href="#numbers">Zernike terms Z2 to Z21 (Zernike Standard)</a><span class="src">1 fields, the largest difference of any term: Z14 at 0 deg. Piston (Z1) is not scored.</span><details class="more"><summary>More detail</summary>0 deg: RayCrafter Z1 -0.00787, Z2 -0.00000, Z3 0.00058, Z4 -0.00682, Z5 0.00000, Z6 0.00002, Z7 0.00033, Z8 0.00000, Z9 -0.00000, Z10 -0.00000, Z11 -0.00176, Z12 0.00001, Z13 -0.00000, Z14 -0.00000, Z15 0.00000, Z16 0.00000, Z17 0.00007, Z18 -0.00000, Z19 -0.00000, Z20 0.00000, Z21 0.00000; Zemax Z1 -0.00787, Z2 0.00000, Z3 0.00058, Z4 -0.00682, Z5 0.00000, Z6 0.00002, Z7 0.00033, Z8 0.00000, Z9 -0.00000, Z10 0.00000, Z11 -0.00176, Z12 0.00001, Z13 0.00000, Z14 0.00000, Z15 0.00000, Z16 0.00000, Z17 0.00007, Z18 0.00000, Z19 -0.00000, Z20 0.00000, Z21 0.00000 (as_exported/field_+0_deg/zernike_standard.txt)</details></td><td class="num">8.55e−09 waves</td><td class="num"><span class="scale" title="Match within 0.001 waves, partial within 0.01 waves, or 1 % of Zemax&#x27;s value if larger"><span class="scale-value">S = 0.01 waves*</span></span></td><td><span class="chip ok">Match</span></td></tr>
+  </tbody></table></div>
+  <p class="table-note">S is the smallest difference that matters: Match within S / 100 (or the numerical precision), Partial within S, Fail beyond: a Discrepancy up to 10 × S, a Failure beyond that or with no number. Hover a scale for its match limit, a Fail for its multiple of S. * S is 1 % of Zemax&#x27;s own value where that is larger.</p>
+  </details>
+  <div class="callout info"><strong class="h">Not compared</strong><p><strong>Fold mirrors: half widths of the outline</strong>: Not compared: no Zemax_layouts/layouts.json</p><p><strong>RMS wavefront, every field</strong>: RayCrafter gives none for 1 of 1<details class="more"><summary>More detail</summary>Its reason: “No diffraction image: the output is collimated (see the Strehl ratio against field angle)”</details></p></div>
+
+</section>
+
+
+<section id="rays">
+  <h2>Rays</h2>
+  <p>Both programs trace a hexapolar pupil, with the first point of each ring at +x, so the rays
+  that both trace can be paired one by one: RayCrafter's spot diagram (6 rings) with Zemax's ray trace
+  (10 rings). With Afocal Image Space ticked Zemax's trace ends on the exit pupil, so its rays are carried on to the image plane.</p>
+  <div class="pair">
+  <figure id="fig-spots" class="wide"><div class="plate"><img src="../raycrafter_analysis/figs/spots.png" alt="Spot diagrams about the chief ray: Zemax&#x27;s rays (red rings) and RayCrafter&#x27;s (blue dots); where they agree each dot sits in a ring."></div><figcaption>Spot diagrams about the chief ray: Zemax&#x27;s rays (red rings) and RayCrafter&#x27;s (blue dots); where they agree each dot sits in a ring.</figcaption></figure>
+  <figure id="fig-ray_differences"><div class="plate"><img src="../raycrafter_analysis/figs/ray_differences.png" alt="The rays both programs trace: worst difference at the image, against field."></div><figcaption>The rays both programs trace: worst difference at the image, against field.</figcaption></figure>
+  </div>
+</section>
+
+<section id="plots">
+  <h2>RayCrafter's own plots</h2>
+  <p>What RayCrafter's window and report draw, with Zemax's points over them (open markers).</p>
+  <p>RayCrafter draws none of its plots against field angle or frequency for this design (one field on the axis, collimated light).</p>
+</section>
+
+
+<section id="numbers">
+  <h2>The numbers behind the rows</h2>
+  <p>For the rows that have no plot of their own. Zemax's values are from our own run;
+  RayCrafter's from its analysis of the project.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>First order</th><th class="num">Zemax</th><th class="num">RayCrafter</th></tr></thead>
+  <tbody>
+      <tr><td>angular magnification</td><td class="num">1</td><td class="num">-1</td></tr>
+  </tbody></table></div>
+  <div class="scroll"><table id="numbers-fields">
+  <thead><tr><th class="num">Field</th><th class="num">Chief ray, Zemax (mm)</th>
+  <th class="num">Chief ray, RayCrafter (mm)</th><th class="num">Share through, Zemax (%)</th>
+  <th class="num">Share through, RayCrafter (%)</th><th class="num">RMS spot, Zemax (mm)</th>
+  <th class="num">RMS spot, RayCrafter (mm)</th>
+  <th class="num">Strehl, Zemax</th><th class="num">Strehl, RayCrafter</th>
+  <th class="num">Worst ray position difference (mm)</th>
+  <th class="num">Worst ray slope difference</th></tr></thead>
+  <tbody>
+      <tr><td class="num">0°</td><td class="num">6.987e-14</td><td class="num">2.187e-14</td><td class="num">100</td><td class="num">100</td><td class="num">none</td><td class="num">none</td><td class="num">0.998</td><td class="num">0.998</td><td class="num">1.436e-13</td><td class="num">1.792e-15</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="lens-data">
+  <h2>Lens data</h2>
+  <p>The radius and thickness in the project file beside the radius Zemax holds, with Zemax's
+  catalogue and index for each glass.</p>
+  <div class="scroll"><table>
+  <thead><tr><th class="num">Zemax #</th><th>Type</th><th class="num">Radius, RayCrafter (mm)</th><th class="num">Radius, Zemax (mm)</th><th class="num">Thickness (mm)</th><th>Glass</th><th class="num">Semi-diameter (mm)</th></tr></thead>
+  <tbody>
+      <tr><td class="num">10</td><td>Standard</td><td class="num">-101.6</td><td class="num">-101.6</td><td class="num">203.2</td><td class="mono">MIRROR <span class="src">AMTIR, n = 1.000000</span></td><td class="num">25.4</td></tr>
+      <tr><td class="num">13</td><td>Standard</td><td class="num">-101.6</td><td class="num">-101.6</td><td class="num">116.6</td><td class="mono">MIRROR <span class="src">AMTIR, n = 1.000000</span></td><td class="num">25.4</td></tr>
+      <tr><td class="num">22</td><td>Standard</td><td class="num">∞</td><td class="num">∞</td><td class="num">1</td><td class="mono"></td><td class="num">10</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  2026-12-22 23:08, on <code>parabolic_scan_engine_catalogue.zmx</code> exactly as exported
+  (0 failed steps). <code>zmx_export.json</code> ties
+  that file to the project, and the run refuses a file that does not fit it. What is asked for, and
+  why: <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_raycrafter/parabolic_scan_engine_catalogue/zemax_analyses.md">zemax_analyses.md</a>; every file:
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_raycrafter/parabolic_scan_engine_catalogue/Zemax_reference_output">Zemax_reference_output</a>.</p>
+</section>
+
+<section id="reproduce" style="border-bottom:0">
+  <h2>Reproduce</h2>
+<pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
+uv run python -m evaluation_tools.from_raycrafter.export_zmx --check parabolic_scan_engine_catalogue
+uv run python -m evaluation_tools.from_raycrafter.compare_zemax parabolic_scan_engine_catalogue
+uv run python -m evaluation_tools.build_summary</pre>
+  <p>16 quantities compared.</p>
+</section>
+
+
+<section id="progress">
+  <details class="drilldown"><summary>Progress</summary>
+  <p>This design's past results, scored with today's rules.</p>
+<div class="progress-charts"><script type="application/json">{"times":[1797896047000,1797949004000,1797984704000,1798114015000],"end":1798282703000,"controls":[],"charts":[{"title":"RayCrafter: rows not matching Zemax","short":"RayCrafter","group":"rows","whole":true,"lines":[{"name":"Failures","colour":"#b3261e"},{"name":"Discrepancies","colour":"#9a4a0c","dashed":true},{"name":"partial","colour":"#d98a00"}],"views":{"":[[0,0,0,0],[0,0,0,0],[2,2,1,1]]}}]}</script><noscript><p>The charts need JavaScript.</p></noscript></div>
+  </details>
+</section>
+
+<footer>Generated 2026-12-26 by <code>evaluation_tools/pages/raycrafter_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>.</footer>
+</main>
+</div>
+
+
+<script src="../../../../lightbox.js"></script>
+<script src="../../../../open_in_raycrafter.js"></script>
+<script src="../../../../progress_charts.js"></script>
+</body>
+</html>

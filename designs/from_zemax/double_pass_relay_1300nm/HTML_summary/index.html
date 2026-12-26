@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Double-pass relay at 1.3 um (two paths) · RayCrafter evaluation</title>
+<link rel="stylesheet" href="https://raycrafter.org/theme/theme.css">
+<link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+<script src="https://raycrafter.org/theme/topbar.js" data-section="validation"></script>
+<div class="wrap">
+<nav class="rail" aria-label="Contents">
+  <p><a href="../../../../index.html">All designs</a></p>
+  <ol>
+    <li><a href="#layout">System layout</a></li>
+    <li><a href="#side-by-side">Optiland and RayCrafter against Zemax</a></li>
+    <li><a href="#verdict-optiland">Optiland against Zemax</a></li>
+    <li><a href="#verdict-raycrafter">RayCrafter against Zemax</a></li>
+    <li><a href="#raycrafter-plots">RayCrafter: its own plots</a></li>
+    <li><a href="#issues">Loading the file</a></li>
+    <li><a href="#lens-data">Lens data</a></li>
+    <li><a href="#zemax-run">How Zemax was run</a></li>
+    <li><a href="#reproduce">Reproduce</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <p class="eyebrow">Made in Zemax</p>
+  <h1>Double-pass relay at 1.3 um (two paths)</h1>
+  <div class="downloads">
+    <a class="download" href="../back%20prop%20start.zmx" download="back prop start.zmx" data-repo-path="designs/from_zemax/double_pass_relay_1300nm/back prop start.zmx"><span class="download-kind">.zmx the design was made in</span><span class="download-name">back prop start.zmx</span></a>
+  </div>
+  <p class="lede">A user's system in which the light meets the same lenses twice, in two configurations. RayCrafter's rays land within 1e-6 mm of our Zemax run's in both. It gives <strong>no PSF or Strehl ratio</strong>, as the light leaves collimated (Fail); its Zernike terms match Zemax's where both measure from a plane. Optiland cannot load the file (<a href="../../../../upstream/index.html#problem-57">conic pickup from a flat surface</a>).</p><details class="more"><summary>More detail</summary>The return lenses are pickups of the outward ones. RayCrafter follows them, and the curvatures each configuration changes, since <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/585">raycrafter #585</a>. The 3 mm beam arrives 3.76 mm across in configuration 1 and 3.61 mm in configuration 2, wider than the image's clear aperture of 3 mm.</details>
+  <div class="meta">
+    <span>optiland <b>0.7.1</b></span>
+    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/783099b8b6fb6c628a046bf8200d22e958a65c39">783099b8</a></span>
+    <span>λ <b>1.3 µm</b></span>
+    <span>Zemax run <b>2026-12-25 13:46</b></span>
+    <span>Zemax <b>24.1.3</b> (our run)</span>
+  </div>
+</header>
+
+<section id="not-working" style="padding-block:1.4rem .4rem;border-bottom:0"><div class="callout"><strong class="h">Not working on this page</strong><p class="spawn-summary"><b>2 problems → 2 Fails</b></p><ul><li class="problem"><div><b><a href="../../../../upstream/index.html#problem-57">conic pickup from a flat surface</a></b> <span class="kind">file</span></div><div><span class="spawn">1 problem → 1 Fail</span>: Optiland: <a title="Import of the file as authored: gives no number (Optiland&#x27;s reader crashed: AttributeError: &#x27;Plane&#x27; object has no attribute &#x27;k&#x27;)" class="row-link" href="#verdict-optiland">Import of the file as authored</a></div><div class="why">Its reader crashes at a flat surface that picks up the conic constant of another flat surface: Optiland's flat surface has none. </div></li><li class="problem"><div><b>RayCrafter: no PSF or Strehl ratio of collimated light</b> <span class="kind">optics</span></div><div><span class="spawn">1 problem → 1 Fail</span>: RayCrafter: <a title="Wavefront, PSF and Strehl: gives no number (No diffraction image: the output is collimated (see the Strehl ratio against field angle))" class="row-link" href="#verdict-raycrafter">Wavefront</a></div><div class="why">The light leaves nearly collimated, and RayCrafter gives no diffraction image of collimated light. The image plane of the file is 500 mm on, where the beam is 3.61 mm across (evaluation #5). </div></li></ul><p class="src">Every Fail of the tables below, against our own Zemax run, grouped by problem.</p></div></section>
+
+
+
+<section id="layout">
+  <h2>System layout</h2>
+  <figure id="fig-layout"><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter&#x27;s own ray diagram, as Optiland refuses the file. Light travels from left to right."></div><figcaption>RayCrafter&#x27;s own ray diagram, as Optiland refuses the file. Light travels from left to right.</figcaption></figure>
+</section>
+
+
+<section id="side-by-side">
+  <h2>Optiland and RayCrafter against Zemax</h2>
+  <p>One row per quantity, each against our own Zemax run. A result links to its row in that tool's table below, with its note and scale. A dash: the tool has no such row here (its tooltip says why).</p>
+  <div class="tallies">
+  <p class="tally-name">Optiland</p>
+  <div class="tally"><div><b style="color:var(--ok)">0</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing: 1 Failure</span></div></div>
+  <p class="tally-name">RayCrafter</p>
+  <div class="tally"><div><b style="color:var(--ok)">10</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">1</b><span>failing: 1 Failure</span></div><div><b style="color:var(--muted)">2</b><span>different definition</span></div></div>
+  </div>
+  <div class="scroll"><table class="side-by-side">
+  <thead><tr><th>Quantity</th><th>Optiland</th><th>RayCrafter</th><th>Cause</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a class="row-link" href="#verdict-optiland">Import of the file as authored</a></th><td class="tool-cell" data-label="Optiland"><div class="entry"><a href="#row-optiland-import-of-the-file-as-authored" title="Import of the file as authored"><span class="chip bad" title="Fail, no number">Failure</span> <span class="diff">refused</span></a></div></td><td class="tool-cell" data-label="RayCrafter"><span class="missing" title="RayCrafter&#x27;s table has no row for this quantity on this design (it was not asked for here, or the tool gives none)">—</span></td><td class="cause-cell" data-label="Cause"><div class="cause"><a href="../../../../upstream/index.html#problem-57">conic pickup from a flat surface</a></div></td></tr>
+    <tr><th scope="row"><a class="row-link" href="#verdict-raycrafter">Strehl ratio</a></th><td class="tool-cell" data-label="Optiland"><span class="missing" title="Optiland refuses the file, so nothing else of it is compared">—</span></td><td class="tool-cell" data-label="RayCrafter"><div class="entry"><a href="#row-raycrafter-wavefront-psf-and-strehl" title="Wavefront, PSF and Strehl"><span class="chip bad" title="Fail, no number">Failure</span></a></div></td><td class="cause-cell" data-label="Cause"><div class="cause">RayCrafter: no PSF or Strehl ratio of collimated light</div></td></tr>
+    <tr><th scope="row"><a class="row-link" href="#lens-data">Seidel coefficients</a></th><td class="tool-cell" data-label="Optiland"><span class="missing" title="Optiland refuses the file, so nothing else of it is compared">—</span></td><td class="tool-cell" data-label="RayCrafter"><div class="entry"><a href="#row-raycrafter-seidel-sums-s1-to-s5" title="Seidel sums S1 to S5; scale S = 1e−05 mm"><span class="chip definition">Different definition</span> <span class="diff">0.02054 mm</span></a></div></td><td class="cause-cell" data-label="Cause"><div class="cause"><span class="no-cause">no cause recorded</span></div></td></tr>
+    <tr><th scope="row"><a class="row-link" href="#verdict-raycrafter">Zernike coefficients</a></th><td class="tool-cell" data-label="Optiland"><span class="missing" title="Optiland refuses the file, so nothing else of it is compared">—</span></td><td class="tool-cell" data-label="RayCrafter"><div class="entry"><a href="#row-raycrafter-zernike-terms-z2-to-z21-zernike-standard" title="Zernike terms Z2 to Z21 (Zernike Standard); scale S = 0.01 waves*"><span class="chip definition">Different definition</span> <span class="diff">0.3565 waves</span></a></div><div class="entry"><a href="#row-raycrafter-zernike-terms-z2-to-z21-zemax-s-afocal-image-space-ticked" title="Zernike terms Z2 to Z21, Zemax&#x27;s Afocal Image Space ticked; scale S = 0.01 waves*"><span class="chip ok">Match</span> <span class="diff">2.11e−09 waves</span></a><span class="variant">a plane in both</span></div></td><td class="cause-cell" data-label="Cause"><div class="cause">Linked issue (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/5">evaluation #5</a>)</div></td></tr>
+  </tbody></table></div>
+  <details class="drilldown"><summary>9 more quantities, matching in every tool that scores them</summary>
+  <div class="scroll"><table class="side-by-side">
+  <thead><tr><th>Quantity</th><th>Optiland</th><th>RayCrafter</th><th>Cause</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a class="row-link" href="#lens-data">Refractive index of each glass</a></th><td class="tool-cell" data-label="Optiland"><span class="missing" title="Optiland refuses the file, so nothing else of it is compared">—</span></td><td class="tool-cell" data-label="RayCrafter"><div class="entry"><a href="#row-raycrafter-refractive-index-of-each-glass" title="Refractive index of each glass; scale S = 0.0001"><span class="chip ok">Match</span> <span class="diff">2.22e−16</span></a></div></td><td class="cause-cell" data-label="Cause"></td></tr>
+    <tr><th scope="row"><a class="row-link" href="#verdict-raycrafter">Focal length and f-number</a></th><td class="tool-cell" data-label="Optiland"><span class="missing" title="Optiland refuses the file, so nothing else of it is compared">—</span></td><td class="tool-cell" data-label="RayCrafter"><div class="entry"><a href="#row-raycrafter-focal-length-and-f-number" title="Focal length and f-number; scale S = 1 %"><span class="chip ok">Match</span> <span class="diff">4.37e−11 %</span></a></div></td><td class="cause-cell" data-label="Cause"></td></tr>
+    <tr><th scope="row"><a class="row-link" href="#verdict-raycrafter">Rays at the image, position</a></th><td class="tool-cell" data-label="Optiland"><span class="missing" title="Optiland refuses the file, so nothing else of it is compared">—</span></td><td class="tool-cell" data-label="RayCrafter"><div class="entry"><a href="#row-raycrafter-rays-at-the-image-ray-by-ray-position" title="Rays at the image, ray by ray: position; scale S = 4.875 mm"><span class="chip ok">Match</span> <span class="diff">1.08e−12 mm</span></a></div></td><td class="cause-cell" data-label="Cause"></td></tr>
+    <tr><th scope="row"><a class="row-link" href="#verdict-raycrafter">Rays at the image, direction</a></th><td class="tool-cell" data-label="Optiland"><span class="missing" title="Optiland refuses the file, so nothing else of it is compared">—</span></td><td class="tool-cell" data-label="RayCrafter"><div class="entry"><a href="#row-raycrafter-rays-at-the-image-ray-by-ray-slope" title="Rays at the image, ray by ray: slope; scale S = 1e−05"><span class="chip ok">Match</span> <span class="diff">9.06e−16</span></a></div></td><td class="cause-cell" data-label="Cause"></td></tr>
+    <tr><th scope="row"><a class="row-link" href="#verdict-raycrafter">Chief ray at the image</a></th><td class="tool-cell" data-label="Optiland"><span class="missing" title="Optiland refuses the file, so nothing else of it is compared">—</span></td><td class="tool-cell" data-label="RayCrafter"><div class="entry"><a href="#row-raycrafter-chief-ray-at-the-image-every-field" title="Chief ray at the image, every field; scale S = 4.875 mm"><span class="chip ok">Match</span> <span class="diff">1.41e−14 mm</span></a></div></td><td class="cause-cell" data-label="Cause"></td></tr>
+    <tr><th scope="row"><a class="row-link" href="#fig-ray_fan">Ray fan</a></th><td class="tool-cell" data-label="Optiland"><span class="missing" title="Optiland refuses the file, so nothing else of it is compared">—</span></td><td class="tool-cell" data-label="RayCrafter"><div class="entry"><a href="#row-raycrafter-ray-fan-tangential-every-field" title="Ray fan (tangential), every field; scale S = 4.875 mm"><span class="chip ok">Match</span> <span class="diff">8.02e−13 mm</span></a></div></td><td class="cause-cell" data-label="Cause"></td></tr>
+    <tr><th scope="row"><a class="row-link" href="#fig-ray_fan">Rays stopped in one program only</a></th><td class="tool-cell" data-label="Optiland"><span class="missing" title="Optiland refuses the file, so nothing else of it is compared">—</span></td><td class="tool-cell" data-label="RayCrafter"><div class="entry"><a href="#row-raycrafter-ray-fan-pupil-points-with-a-ray-in-one-program-only-every-field" title="Ray fan: pupil points with a ray in one program only, every field; scale S = 1 %"><span class="chip ok">Match</span> <span class="diff">0 %</span></a></div></td><td class="cause-cell" data-label="Cause"></td></tr>
+    <tr><th scope="row"><a class="row-link" href="#verdict-raycrafter">RMS spot of Zemax&#x27;s rays</a></th><td class="tool-cell" data-label="Optiland"><span class="missing" title="Optiland refuses the file, so nothing else of it is compared">—</span></td><td class="tool-cell" data-label="RayCrafter"><div class="entry"><a href="#row-raycrafter-rms-spot-of-the-same-rays" title="RMS spot of the same rays; scale S = 10 %"><span class="chip ok">Match</span> <span class="diff">0 %</span></a></div></td><td class="cause-cell" data-label="Cause"></td></tr>
+    <tr><th scope="row"><a class="row-link" href="#verdict-raycrafter">Wavefront, point by point</a></th><td class="tool-cell" data-label="Optiland"><span class="missing" title="Optiland refuses the file, so nothing else of it is compared">—</span></td><td class="tool-cell" data-label="RayCrafter"><div class="entry"><a href="#row-raycrafter-opd-of-every-ray" title="OPD of every ray; scale S = 0.02 waves*"><span class="chip ok">Match</span> <span class="diff">8.7e−09 waves</span></a></div></td><td class="cause-cell" data-label="Cause"></td></tr>
+  </tbody></table></div>
+  </details>
+  <script>
+  (function () {
+    function openTarget() {
+      var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      for (var node = target; node; node = node.parentElement) {
+        if (node.tagName === "DETAILS") { node.open = true; }
+      }
+      if (target) { target.scrollIntoView({block: "center"}); }
+    }
+    window.addEventListener("hashchange", openTarget);
+    if (location.hash.indexOf("#row-") === 0) { openTarget(); }
+  })();
+  </script>
+</section>
+
+<section id="verdict-optiland">
+  <h2>Optiland against Zemax</h2>
+  <p>Optiland 0.7.1 refuses the file as authored, so nothing of it can be compared with Zemax: one Fail.</p>
+  <details class="drilldown"><summary>Optiland's 1 row, with notes and scales</summary>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Scale</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr id="row-optiland-import-of-the-file-as-authored"><td><a class="row-link" href="#verdict-optiland">Import of the file as authored</a><span class="src">Optiland&#x27;s reader crashed: AttributeError: &#x27;Plane&#x27; object has no attribute &#x27;k&#x27;</span></td><td class="num">refused</td><td class="num"><span class="scale"><span class="scale-value"></span></span></td><td><span class="chip bad" title="Fail, no number">Failure</span></td></tr>
+  </tbody></table></div>
+  </details>
+</section>
+
+<section id="verdict-raycrafter">
+  <h2>RayCrafter against Zemax</h2>
+  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/783099b8b6fb6c628a046bf8200d22e958a65c39">783099b8</a> of <code>dev</code>, not the release on PyPI.</p></div>
+
+  <p>The rows below are on a system with a flat image.</p>
+  <details class="drilldown"><summary>RayCrafter's 13 rows, with notes and scales</summary>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Scale</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr id="row-raycrafter-wavefront-psf-and-strehl"><td><a class="row-link" href="#verdict-raycrafter">Wavefront, PSF and Strehl</a><span class="src">No diffraction image: the output is collimated (see the Strehl ratio against field angle)</span></td><td class="num">none</td><td class="num"><span class="scale"><span class="scale-value"></span></span></td><td><span class="chip bad" title="Fail, no number">Failure</span></td></tr>
+    <tr id="row-raycrafter-zernike-terms-z2-to-z21-zernike-standard"><td><a class="row-link" href="#verdict-raycrafter">Zernike terms Z2 to Z21 (Zernike Standard)</a><span class="src">A different definition: the light leaves collimated, and RayCrafter measures its wavefront from a plane, Zemax, in the file as written, from a sphere centred on the image. With Zemax&#x27;s Afocal Image Space ticked, which takes a plane, all terms agree to within 2e-09 waves (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/5">evaluation #5</a>)</span><details class="more"><summary>More detail</summary>1 fields, the largest difference of any term: Z4 at 0 deg. Piston (Z1) is not scored.. 0 deg: RayCrafter Z1 -0.19858, Z2 0.00000, Z3 -0.00000, Z4 -0.07686, Z5 0.00000, Z6 0.00000, Z7 0.00000, Z8 0.00000, Z9 -0.00000, Z10 -0.00000, Z11 0.02915, Z12 -0.00000, Z13 0.00000, Z14 -0.00000, Z15 -0.00000, Z16 0.00000, Z17 0.00000, Z18 -0.00000, Z19 -0.00000, Z20 -0.00000, Z21 0.00000; Zemax Z1 -0.81803, Z2 0.00000, Z3 0.00000, Z4 -0.43334, Z5 0.00000, Z6 0.00000, Z7 0.00000, Z8 0.00000, Z9 0.00000, Z10 0.00000, Z11 0.03006, Z12 0.00000, Z13 0.00000, Z14 0.00000, Z15 0.00000, Z16 0.00000, Z17 0.00000, Z18 0.00000, Z19 0.00000, Z20 0.00000, Z21 0.00000 (own_fields/field_+0_deg/zernike_standard.txt)</details></td><td class="num">0.3565 waves</td><td class="num"><span class="scale" title="Match within 0.001 waves, partial within 0.01 waves, or 1 % of Zemax&#x27;s value if larger"><span class="scale-value">S = 0.01 waves*</span></span></td><td><span class="chip definition">Different definition</span></td></tr>
+    <tr id="row-raycrafter-seidel-sums-s1-to-s5"><td><a class="row-link" href="#lens-data">Seidel sums S1 to S5</a><span class="src">A different definition: Zemax&#x27;s largest field is the axis, so its S2 to S5 are 0; RayCrafter takes a field of 10 deg for them. S1, which needs no field, agrees within S</span><details class="more"><summary>More detail</summary>RayCrafter S1 0.0040879, S2 -0.0024114, S3 0.0127080, S4 0.0037098, S5 -0.0205440.
+
+More detail: Zemax&#x27;s numbers are from own_fields/seidel.txt (its waves table, in mm). Zemax S1 0.0040879, S2 0.0000000, S3 0.0000000, S4 0.0000000, S5 0.0000000.</details></td><td class="num">0.02054 mm</td><td class="num"><span class="scale" title="Match within 1e−06 mm, partial within 1e−05 mm"><span class="scale-value">S = 1e−05 mm</span></span></td><td><span class="chip definition">Different definition</span></td></tr>
+    <tr id="row-raycrafter-focal-length-and-f-number"><td><a class="row-link" href="#verdict-raycrafter">Focal length and f-number</a></td><td class="num">4.37e−11 %</td><td class="num"><span class="scale" title="Match within 0.01 %, partial within 1 %"><span class="scale-value">S = 1 %</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-chief-ray-at-the-image-every-field"><td><a class="row-link" href="#verdict-raycrafter">Chief ray at the image, every field</a><span class="src">Fields where both programs block the chief ray are left out</span></td><td class="num">1.41e−14 mm</td><td class="num"><span class="scale" title="Match within 0.04875 mm, partial within 4.875 mm"><span class="scale-value">S = 4.875 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-ray-fan-tangential-every-field"><td><a class="row-link" href="#fig-ray_fan">Ray fan (tangential), every field</a><span class="src">Fields where no ray gets through are left out</span></td><td class="num">8.02e−13 mm</td><td class="num"><span class="scale" title="Match within 0.04875 mm, partial within 4.875 mm"><span class="scale-value">S = 4.875 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-ray-fan-pupil-points-with-a-ray-in-one-program-only-every-field"><td><a class="row-link" href="#fig-ray_fan">Ray fan: pupil points with a ray in one program only, every field</a><span class="src">Light that one program lets through and the other stops: vignetting that differs. Zemax draws a tangential fan point only if the ray one step lower in the pupil also gets through, so its window really starts one to two steps below its first point and ends up to one step above its last; a point where the edge may be is undecided and not counted (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/258">raycrafter #258</a>); the sagittal fan is not compared (no vignetted sagittal reference to show Zemax does the same)</span></td><td class="num">0 %</td><td class="num"><span class="scale" title="Match within 0.01 %, partial within 1 %"><span class="scale-value">S = 1 %</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-rays-at-the-image-ray-by-ray-position"><td><a class="row-link" href="#verdict-raycrafter">Rays at the image, ray by ray: position</a><span class="src">The rays that both programs trace and get through: 331 rays at 0 deg</span></td><td class="num">1.08e−12 mm</td><td class="num"><span class="scale" title="Match within 0.04875 mm, partial within 4.875 mm"><span class="scale-value">S = 4.875 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-rays-at-the-image-ray-by-ray-slope"><td><a class="row-link" href="#verdict-raycrafter">Rays at the image, ray by ray: slope</a><span class="src">dx/dz and dy/dz</span></td><td class="num">9.06e−16</td><td class="num"><span class="scale" title="Match within 1e−07, partial within 1e−05"><span class="scale-value">S = 1e−05</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-zernike-terms-z2-to-z21-zemax-s-afocal-image-space-ticked"><td><a class="row-link" href="#verdict-raycrafter">Zernike terms Z2 to Z21, Zemax&#x27;s Afocal Image Space ticked</a><span class="src">1 fields, the largest difference of any term: Z11 at 0 deg. Piston (Z1) is not scored.</span><details class="more"><summary>More detail</summary>0 deg: RayCrafter Z1 -0.19858, Z2 0.00000, Z3 -0.00000, Z4 -0.07686, Z5 0.00000, Z6 0.00000, Z7 0.00000, Z8 0.00000, Z9 -0.00000, Z10 -0.00000, Z11 0.02915, Z12 -0.00000, Z13 0.00000, Z14 -0.00000, Z15 -0.00000, Z16 0.00000, Z17 0.00000, Z18 -0.00000, Z19 -0.00000, Z20 -0.00000, Z21 0.00000; Zemax Z1 -0.19858, Z2 0.00000, Z3 0.00000, Z4 -0.07686, Z5 0.00000, Z6 0.00000, Z7 0.00000, Z8 0.00000, Z9 0.00000, Z10 0.00000, Z11 0.02915, Z12 0.00000, Z13 0.00000, Z14 0.00000, Z15 0.00000, Z16 0.00000, Z17 0.00000, Z18 0.00000, Z19 0.00000, Z20 0.00000, Z21 0.00000 (own_fields_afocal/field_+0_deg/zernike_standard.txt)</details></td><td class="num">2.11e−09 waves</td><td class="num"><span class="scale" title="Match within 0.001 waves, partial within 0.01 waves, or 1 % of Zemax&#x27;s value if larger"><span class="scale-value">S = 0.01 waves*</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-refractive-index-of-each-glass"><td><a class="row-link" href="#lens-data">Refractive index of each glass</a><span class="src">N-BAF10, N-LAK22, N-SF6HT</span></td><td class="num">2.22e−16</td><td class="num"><span class="scale" title="Match within 1e−06, partial within 0.0001"><span class="scale-value">S = 0.0001</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-opd-of-every-ray"><td><a class="row-link" href="#verdict-raycrafter">OPD of every ray</a><span class="src">The worst of 331 of Zemax&#x27;s 331 rays that get through, every field, as Optiland&#x27;s row</span></td><td class="num">8.7e−09 waves</td><td class="num"><span class="scale" title="Match within 0.005 waves, partial within 0.02 waves, or 1 % of Zemax&#x27;s value if larger"><span class="scale-value">S = 0.02 waves*</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-rms-spot-of-the-same-rays"><td><a class="row-link" href="#verdict-raycrafter">RMS spot of the same rays</a><span class="src">RayCrafter&#x27;s rays at Zemax&#x27;s pupil points and Zemax&#x27;s rays that get through, every one counted alike</span></td><td class="num">0 %</td><td class="num"><span class="scale" title="Match within 0.1 %, partial within 10 %"><span class="scale-value">S = 10 %</span></span></td><td><span class="chip ok">Match</span></td></tr>
+  </tbody></table></div>
+  <p class="table-note">S is the smallest difference that matters: Match within S / 100 (or the numerical precision), Partial within S, Fail beyond: a Discrepancy up to 10 × S, a Failure beyond that or with no number. Hover a scale for its match limit, a Fail for its multiple of S. * S is 1 % of Zemax&#x27;s own value where that is larger.</p>
+  </details>
+
+  <details><summary>What RayCrafter said when it imported the file</summary><ul><li>The file has 2 configurations. Only configuration 2, the one its surfaces are saved in, was imported.</li><li>The file picks up some values from other surfaces (the curvature of surface 25, the thickness after surface 25, the curvature of surface 26, the thickness after surface 26, the curvature of surface 27, the glass of surface 27, the thickness after surface 27, the curvature of surface 28, the glass of surface 28, the thickness after surface 28, the curvature of surface 29, the thickness after surface 29, the curvature of surface 30, the glass of surface 30, the thickness after surface 30, the curvature of surface 31, the glass of surface 31, the thickness after surface 31, the curvature of surface 32, the thickness after surface 32, the curvature of surface 33, the thickness after surface 33, the curvature of surface 57, the thickness after surface 57). They were imported with their values but without the link: changing one in RayCrafter does not change the other.</li><li>4 lens(es) are not in the catalogue and were named &quot;Imported lens N&quot;.</li><li>The file&#x27;s aperture is not an entrance pupil diameter; the beam is its paraxial entrance pupil, 3 mm across.</li><li>Surface 57, the image surface, has a 3 mm round aperture. It was imported as the image&#x27;s clear aperture: rays that reach the image outside it are stopped.</li><li>Surface 1 has a 3 mm round aperture in air; it was imported as an aperture 3 mm across, and none of the file&#x27;s rays reach its edge.</li><li>Surface 2 (&quot;back focal length f75&quot;) has a 3 mm round aperture in air at the same place as the narrower one on surface 1, so it was left out.</li><li>Surface 6 (&quot;front focal length f75&quot;) has a 2.97311 mm round aperture in air; it was imported as an aperture 2.97311 mm across, and none of the file&#x27;s rays reach its edge.</li><li>Surface 7 (&quot;front focal length f150&quot;) has a 0.0196235 mm round aperture in air; it was imported as an aperture 0.0196235 mm across, and none of the file&#x27;s rays reach its edge.</li><li>Surface 11 (&quot;remainder of bfl f150&quot;) has a 5.89565 mm round aperture in air that does not fit beside AC508-150-C, so it was left out.</li><li>Surface 13 (&quot;2nd pbs back pass&quot;) has a 14 mm round aperture in air; it was imported as an aperture 14 mm across, and none of the file&#x27;s rays reach its edge.</li><li>Surface 23 (&quot;focal length plossl&quot;) has a 5.94409 mm round aperture in air; it was imported as an aperture 5.94409 mm across, and none of the file&#x27;s rays reach its edge.</li><li>Surface 25 has a 3 mm round aperture in air; it was imported as an aperture 3 mm across, and none of the file&#x27;s rays reach its edge.</li><li>Surface 26 (&quot;focal length plossl&quot;) has a 5.94409 mm round aperture in air; it was imported as an aperture 5.94409 mm across, and none of the file&#x27;s rays reach its edge.</li><li>The file has Gaussian pupil apodization (factor 1): the beams are Gaussian, with a fill factor of 1.</li></ul></details>
+</section>
+
+
+<section id="raycrafter-plots">
+  <h2>RayCrafter: its own plots</h2>
+  <p>What RayCrafter's window and report draw, with Zemax's points over them (open markers), on the file's own fields.</p>
+  <div class="pair">
+  <figure id="fig-ray_fan"><div class="plate"><img src="../raycrafter_analysis/figs/ray_fan.png" alt="Ray fan, last field."></div><figcaption>Ray fan, last field.</figcaption></figure>
+  </div>
+</section>
+
+<section id="issues">
+  <h2>Loading the file</h2>
+  <p>Both programs met trouble with the values this file picks up from other surfaces.</p>
+  <ul class="issue-list">
+    <li><b>Optiland stops while it loads the file.</b> The return pass picks up every value of the lens surfaces, conic constants included, and Optiland's flat surface has no conic constant to pick up. It also reads one configuration only, the one the file is saved in.</li>
+    <li><b>RayCrafter misread it at first.</b> Material picked up from a surface in air was read as glass, and in configuration 1 the return lenses kept the other configuration's curvatures. Both are fixed in RayCrafter (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/585">raycrafter #585</a>).</li>
+  </ul>
+</section>
+
+<section id="lens-data">
+  <h2>Lens data</h2>
+  <p>Prescription as stored in the Zemax file (configuration 2). Coordinate breaks are left out.</p>
+  <div class="scroll"><table>
+  <thead><tr><th class="num">Zemax #</th><th>Comment</th><th>Type</th><th class="num">Radius, Zemax (mm)</th><th class="num">Radius, Optiland (mm)</th><th class="num">Thickness (mm)</th><th>Glass</th><th class="num">Semi-diameter (mm)</th><th class="num">Clear aperture (mm)</th></tr></thead>
+  <tbody>
+      <tr><td class="num">0</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">∞</td><td class="mono"></td><td class="num">0</td><td class="num"></td></tr>
+      <tr><td class="num">1</td><td></td><td>STANDARD (stop)</td><td class="num">∞</td><td class="num">not read</td><td class="num">0</td><td class="mono"></td><td class="num">1.5 (fixed)</td><td class="num">1.5</td></tr>
+      <tr><td class="num">2</td><td>back focal length f75</td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">62.89</td><td class="mono"></td><td class="num">1.5 (fixed)</td><td class="num">1.5</td></tr>
+      <tr><td class="num">3</td><td></td><td>STANDARD</td><td class="num">230.7</td><td class="num">not read</td><td class="num">2.5</td><td class="mono">N-SF6HT</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">4</td><td></td><td>STANDARD</td><td class="num">39.09</td><td class="num">not read</td><td class="num">19</td><td class="mono">N-BAF10</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">5</td><td>AC508-075-C</td><td>STANDARD</td><td class="num">-49.89</td><td class="num">not read</td><td class="num">0</td><td class="mono"></td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">6</td><td>front focal length f75</td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">74.16</td><td class="mono"></td><td class="num">1.487 (fixed)</td><td class="num">1.487</td></tr>
+      <tr><td class="num">7</td><td>front focal length f150</td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">171.41</td><td class="mono"></td><td class="num">0.01 (fixed)</td><td class="num">0.01</td></tr>
+      <tr><td class="num">8</td><td>AC508-150-C</td><td>STANDARD</td><td class="num">39.479</td><td class="num">not read</td><td class="num">18</td><td class="mono">N-LAK22</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">9</td><td></td><td>STANDARD</td><td class="num">-49.89</td><td class="num">not read</td><td class="num">5</td><td class="mono">N-SF6HT</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">10</td><td></td><td>STANDARD</td><td class="num">83.6</td><td class="num">not read</td><td class="num">0</td><td class="mono"></td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">11</td><td>remainder of bfl f150</td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">97.42</td><td class="mono"></td><td class="num">2.948 (fixed)</td><td class="num">2.948</td></tr>
+      <tr><td class="num">13</td><td>2nd pbs back pass</td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">0</td><td class="mono"></td><td class="num">7 (fixed)</td><td class="num">7</td></tr>
+      <tr><td class="num">15</td><td>shift plane off pbs</td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">20</td><td class="mono"></td><td class="num">2.968</td><td class="num"></td></tr>
+      <tr><td class="num">16</td><td>focal length plossl</td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">26.983</td><td class="mono"></td><td class="num">2.972 (fixed)</td><td class="num"></td></tr>
+      <tr><td class="num">17</td><td></td><td>STANDARD</td><td class="num">230.681</td><td class="num">not read</td><td class="num">2.5</td><td class="mono">N-SF6HT</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">18</td><td></td><td>STANDARD</td><td class="num">38.462</td><td class="num">not read</td><td class="num">19</td><td class="mono">N-BAF10</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">19</td><td>AC508-075-C</td><td>STANDARD</td><td class="num">-50</td><td class="num">not read</td><td class="num">-0</td><td class="mono"></td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">20</td><td>AC508-075-C</td><td>STANDARD</td><td class="num">50</td><td class="num">not read</td><td class="num">19</td><td class="mono">N-BAF10</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">21</td><td></td><td>STANDARD</td><td class="num">-38.462</td><td class="num">not read</td><td class="num">2.5</td><td class="mono">N-SF6HT</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">22</td><td></td><td>STANDARD</td><td class="num">-230.681</td><td class="num">not read</td><td class="num">-0</td><td class="mono"></td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">23</td><td>focal length plossl</td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">25.2</td><td class="mono"></td><td class="num">2.972 (fixed)</td><td class="num">2.972</td></tr>
+      <tr><td class="num">24</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">0</td><td class="mono">MIRROR</td><td class="num">1.5 (fixed)</td><td class="num">1.5</td></tr>
+      <tr><td class="num">25</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">-25.2</td><td class="mono">as surface 23</td><td class="num">1.5 (fixed)</td><td class="num">1.5</td></tr>
+      <tr><td class="num">26</td><td>focal length plossl</td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">0</td><td class="mono">as surface 22</td><td class="num">2.972 (fixed)</td><td class="num">2.972</td></tr>
+      <tr><td class="num">27</td><td></td><td>STANDARD</td><td class="num">-230.681</td><td class="num">not read</td><td class="num">-2.5</td><td class="mono">N-SF6HT</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">28</td><td></td><td>STANDARD</td><td class="num">-38.462</td><td class="num">not read</td><td class="num">-19</td><td class="mono">N-BAF10</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">29</td><td>AC508-075-C</td><td>STANDARD</td><td class="num">50</td><td class="num">not read</td><td class="num">0</td><td class="mono">as surface 19</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">30</td><td>AC508-075-C</td><td>STANDARD</td><td class="num">-50</td><td class="num">not read</td><td class="num">-19</td><td class="mono">N-BAF10</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">31</td><td></td><td>STANDARD</td><td class="num">38.462</td><td class="num">not read</td><td class="num">-2.5</td><td class="mono">N-SF6HT</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">32</td><td>focal length plossl</td><td>STANDARD</td><td class="num">230.681</td><td class="num">not read</td><td class="num">-26.983</td><td class="mono">as surface 16</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">33</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">-20</td><td class="mono">as surface 14</td><td class="num">2.972 (fixed)</td><td class="num"></td></tr>
+      <tr><td class="num">35</td><td>2nd pbs first pass</td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">0</td><td class="mono">MIRROR</td><td class="num">7 (fixed)</td><td class="num">7</td></tr>
+      <tr><td class="num">38</td><td>1st pbs</td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">0</td><td class="mono">MIRROR</td><td class="num">7 (fixed)</td><td class="num">7</td></tr>
+      <tr><td class="num">41</td><td>fold mirror</td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">0</td><td class="mono">MIRROR</td><td class="num">7 (fixed)</td><td class="num">7</td></tr>
+      <tr><td class="num">43</td><td></td><td>STANDARD</td><td class="num">-280.55</td><td class="num">not read</td><td class="num">3</td><td class="mono">N-SF6HT</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">44</td><td></td><td>STANDARD</td><td class="num">112.21</td><td class="num">not read</td><td class="num">8.5</td><td class="mono">N-BAF10</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">45</td><td>AC508-300-C</td><td>STANDARD</td><td class="num">-93.76</td><td class="num">not read</td><td class="num">0</td><td class="mono"></td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">46</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">500</td><td class="mono"></td><td class="num">2.855</td><td class="num"></td></tr>
+      <tr><td class="num">47</td><td>AC508-200-C</td><td>STANDARD</td><td class="num">67.14</td><td class="num">not read</td><td class="num">12</td><td class="mono">N-LAK22</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">48</td><td></td><td>STANDARD</td><td class="num">-87.57</td><td class="num">not read</td><td class="num">3</td><td class="mono">N-SF6HT</td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">49</td><td></td><td>STANDARD</td><td class="num">234.27</td><td class="num">not read</td><td class="num">0</td><td class="mono"></td><td class="num">25.4 (fixed)</td><td class="num">25.4</td></tr>
+      <tr><td class="num">50</td><td>bfl f200</td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">180</td><td class="mono"></td><td class="num">1.992</td><td class="num"></td></tr>
+      <tr><td class="num">52</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">0</td><td class="mono">MIRROR</td><td class="num">7 (fixed)</td><td class="num">7</td></tr>
+      <tr><td class="num">55</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">0</td><td class="mono">MIRROR</td><td class="num">7 (fixed)</td><td class="num">7</td></tr>
+      <tr><td class="num">57</td><td></td><td>STANDARD</td><td class="num">∞</td><td class="num">not read</td><td class="num">-10000000000</td><td class="mono"></td><td class="num">1.768</td><td class="num">1.5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  2026-12-25 13:46.
+  What is asked for, and which tool each result tests, is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/double_pass_relay_1300nm/zemax_analyses.md">zemax_analyses.md</a>; every file is in
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_zemax/double_pass_relay_1300nm/Zemax_reference_output">Zemax_reference_output</a>.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>System</th><th>What it is</th><th>Tests</th></tr></thead>
+  <tbody>
+    <tr><td>The file's own fields</td><td>The file untouched, at its own fields</td><td>RayCrafter</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="reproduce" style="border-bottom:0">
+  <h2>Reproduce</h2>
+<pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
+uv run python -m evaluation_tools.from_zemax.analyze_zmx designs/from_zemax/double_pass_relay_1300nm
+uv run python -m evaluation_tools.build_summary                    # regenerates all HTML</pre>
+</section>
+
+
+<section id="progress">
+  <details class="drilldown"><summary>Progress</summary>
+  <p>This design's past results, scored with today's rules.</p>
+<div class="progress-charts"><script type="application/json">{"times":[1798206096000,1798231293000],"end":1798282703000,"controls":[],"charts":[{"title":"RayCrafter: rows not matching Zemax","short":"RayCrafter","group":"rows","whole":true,"lines":[{"name":"Failures","colour":"#b3261e"},{"name":"Discrepancies","colour":"#9a4a0c","dashed":true},{"name":"partial","colour":"#d98a00"}],"views":{"":[[null,1],[null,0],[null,0]]}},{"title":"Optiland: rows not matching Zemax","short":"Optiland","group":"rows","whole":true,"lines":[{"name":"Failures","colour":"#b3261e"},{"name":"Discrepancies","colour":"#9a4a0c","dashed":true},{"name":"partial","colour":"#d98a00"}],"views":{"":[[1,1],[0,0],[0,0]]}}]}</script><noscript><p>The charts need JavaScript.</p></noscript></div>
+  </details>
+</section>
+
+<footer>Generated 2026-12-26 with optiland 0.7.1 by <code>evaluation_tools/pages/generic_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>, and for the stored semi-diameters from the <code>.ZMX</code> file.</footer>
+</main>
+</div>
+
+
+<script src="../../../../lightbox.js"></script>
+<script src="../../../../open_in_raycrafter.js"></script>
+<script src="../../../../progress_charts.js"></script>
+</body>
+</html>
