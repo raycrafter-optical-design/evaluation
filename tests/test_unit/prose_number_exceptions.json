@@ -183,8 +183,7 @@
  "fold_periscope": {
   "17.8": "cycles/mm, the frequency the pass rule of raycrafter #581 reads",
   "0.711": "the share of the light the rim passes, from the review of evaluation #266 (zemax_analyses.md)",
-  "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it",
-  "0.098": "as 0.096, with the rim's own diffraction (raycrafter #581)"
+  "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it"
  },
  "fold_out_of_plane": {
   "0.0165": "Zemax's Huygens MTF at 2 deg against the MTF worked out from Zemax's own rays with the light conserved (independent review of evaluation #266); no analysis file holds it"
