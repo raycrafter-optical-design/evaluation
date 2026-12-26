@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev264+g783099b8b",
-  "raycrafter_commit": "783099b8b6fb6c628a046bf8200d22e958a65c39",
+  "raycrafter": "0.1.9.dev59+g8cec54990",
+  "raycrafter_commit": "8cec549904e4ae41d2c379ac3c83204b858d2889",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -264,9 +264,10 @@
    "pupil_mapping_residual": 0.002842053519396689,
    "pupil_density_spread": 1.0365843847564595,
    "mtf": {
-    "tangential": 0.005285917600671763,
-    "frequencies_compared": 38,
-    "sagittal": 0.005284879647019819,
+    "compared_at": "the frequencies Zemax printed",
+    "tangential": 0.005295507716956874,
+    "frequencies_compared": 2000,
+    "sagittal": 0.005294403251403804,
     "zemax_curve": {
      "read": "printed table"
     },
@@ -277,18 +278,19 @@
      "every_ray_the_same": 0.004437118894781461,
      "tangential": 0.00036796876968928083,
      "sagittal": 0.0003696416438074279,
-     "zemax_fft": 0.005633423572464012
+     "zemax_fft": 0.005635114898410433
     },
     "geometric": {
      "tangential": 0.005276208489018996,
-     "frequencies_compared": 8,
+     "frequencies_compared": 11,
      "sagittal": 0.005277760676801968
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.005285917600671763,
-    "frequencies_compared": 38,
-    "sagittal": 0.005284879647019819,
+    "compared_at": "the frequencies Zemax printed",
+    "tangential": 0.005295507716956874,
+    "frequencies_compared": 2000,
+    "sagittal": 0.005294403251403804,
     "zemax_curve": {
      "read": "printed table"
     },
@@ -299,11 +301,11 @@
      "every_ray_the_same": 0.004437118894781461,
      "tangential": 0.00036796876968928083,
      "sagittal": 0.0003696416438074279,
-     "zemax_fft": 0.005633423572464012
+     "zemax_fft": 0.005635114898410433
     },
     "geometric": {
      "tangential": 0.005276208489018996,
-     "frequencies_compared": 8,
+     "frequencies_compared": 11,
      "sagittal": 0.005277760676801968
     }
    },
@@ -468,10 +470,40 @@
    "pupil_mapping_residual": 0.027883398675801745,
    "pupil_density_spread": 1.2254602421237408,
    "mtf": {
-    "geometric_instead": "Too aberrated for a diffraction MTF (555 nm): geometric"
+    "compared_at": "the frequencies Zemax printed",
+    "tangential": 0.11413825789988735,
+    "frequencies_compared": 2000,
+    "sagittal": 0.08179785689346869,
+    "zemax_curve": {
+     "read": "printed table"
+    },
+    "exact": {
+     "not_computed": "the design has an ideal lens, and off its axis the phase Zemax adds there does not fit its own rays (raycrafter #510)",
+     "refused_by": "ideal lens"
+    },
+    "geometric": {
+     "tangential": 0.028448696265151785,
+     "frequencies_compared": 1071,
+     "sagittal": 0.01206436278690091
+    }
    },
    "all_wavelengths_mtf": {
-    "geometric_instead": "Too aberrated for a diffraction MTF (555 nm): geometric"
+    "compared_at": "the frequencies Zemax printed",
+    "tangential": 0.11413825789988735,
+    "frequencies_compared": 2000,
+    "sagittal": 0.08179785689346869,
+    "zemax_curve": {
+     "read": "printed table"
+    },
+    "exact": {
+     "not_computed": "the design has an ideal lens, and off its axis the phase Zemax adds there does not fit its own rays (raycrafter #510)",
+     "refused_by": "ideal lens"
+    },
+    "geometric": {
+     "tangential": 0.028448696265151785,
+     "frequencies_compared": 1071,
+     "sagittal": 0.01206436278690091
+    }
    },
    "geometric_mtf": {
     "tangential": 0.01855873873731123,

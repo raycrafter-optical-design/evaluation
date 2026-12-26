@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev264+g783099b8b",
-  "raycrafter_commit": "783099b8b6fb6c628a046bf8200d22e958a65c39",
+  "raycrafter": "0.1.9.dev59+g8cec54990",
+  "raycrafter_commit": "8cec549904e4ae41d2c379ac3c83204b858d2889",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -300,9 +300,10 @@
    "pupil_mapping_residual": 0.0013982666875264988,
    "pupil_density_spread": 1.018047126587355,
    "mtf": {
-    "tangential": 0.004252240623378034,
-    "frequencies_compared": 100,
-    "sagittal": 0.0037525153022411883,
+    "compared_at": "the frequencies Zemax printed",
+    "tangential": 0.0059745365345343915,
+    "frequencies_compared": 291,
+    "sagittal": 0.003753606339218063,
     "cutoff_per_mm": {
      "zemax": 359.22279215664736,
      "raycrafter": 361.1151858354666
@@ -318,13 +319,14 @@
      "every_ray_the_same": 0.0011909622495428485,
      "tangential": 0.004132549717227207,
      "sagittal": 0.0034281313857222884,
-     "zemax_fft": 0.003441924460033413
+     "zemax_fft": 0.003442350275717765
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.004252240623378034,
-    "frequencies_compared": 100,
-    "sagittal": 0.0037525153022411883,
+    "compared_at": "the frequencies Zemax printed",
+    "tangential": 0.0059745365345343915,
+    "frequencies_compared": 291,
+    "sagittal": 0.003753606339218063,
     "cutoff_per_mm": {
      "zemax": 359.22279215664736,
      "raycrafter": 361.1151858354666
@@ -340,7 +342,7 @@
      "every_ray_the_same": 0.0011909622495428485,
      "tangential": 0.004132549717227207,
      "sagittal": 0.0034281313857222884,
-     "zemax_fft": 0.003441924460033413
+     "zemax_fft": 0.003442350275717765
     }
    }
   },
@@ -585,9 +587,10 @@
    "pupil_mapping_residual": 0.001391842750748023,
    "pupil_density_spread": 1.0179640868695936,
    "mtf": {
-    "tangential": 0.004916398980494674,
-    "frequencies_compared": 100,
-    "sagittal": 0.004390808921917677,
+    "compared_at": "the frequencies Zemax printed",
+    "tangential": 0.0059297212629277896,
+    "frequencies_compared": 291,
+    "sagittal": 0.004397858416329559,
     "cutoff_per_mm": {
      "zemax": 359.22299557988737,
      "raycrafter": 361.1151858354666
@@ -602,9 +605,10 @@
     }
    },
    "all_wavelengths_mtf": {
-    "tangential": 0.004916398980494674,
-    "frequencies_compared": 100,
-    "sagittal": 0.004390808921917677,
+    "compared_at": "the frequencies Zemax printed",
+    "tangential": 0.0059297212629277896,
+    "frequencies_compared": 291,
+    "sagittal": 0.004397858416329559,
     "cutoff_per_mm": {
      "zemax": 359.22299557988737,
      "raycrafter": 361.1151858354666
