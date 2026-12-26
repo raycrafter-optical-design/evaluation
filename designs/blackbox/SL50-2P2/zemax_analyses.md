@@ -26,7 +26,7 @@ boxes disagreed with its own traced rays by up to 30 %, are explained: those fil
 apodization (`GFAC 1 1`), and the operands weight each ray by it (RMS spot by intensity, RMS
 wavefront by amplitude). The comparison weights Optiland's rays the same way.
 
-## Wider sampling (waiting for Zemax)
+## Wider sampling
 
 The box is sampled again, to 16.5 deg and a pupil radius of 6 mm (now 13.8 deg, 5 mm; `blackbox/sampling_domain.py`), as the corner of a galvo pair
 scanned +-10 deg is at 14.1 deg (raycrafter #575).
@@ -37,3 +37,20 @@ plainly stops; another code would mean another cause. If the rays stop before th
 **The new fit replaces the old one only if** it passes evaluation #33's limits (`fit_blackbox.py`) **and** is no worse than
 the old one within the old range, both measured on the old samples' test rays: image, path, and rays wrongly passed or
 blocked. The old samples are kept where they are, under the archive's name.
+
+### Result: fitted again on 2026-12-26
+
+Zemax's samples of 2026-12-25 were fitted to 16.5 degrees and a 6 mm beam radius (13.8 and 5 before), with
+`--transfer-order 8`. The fit passes every limit of #33 over the whole range. RMS errors on Zemax
+test rays in neither fit (image um, path waves):
+
+| | Fit before | New fit |
+|---|---|---|
+| Inside the old range | 4.1e-4, 1.5e-5 | 1.1e-4, 4.9e-6 |
+| In the new part | not traced | 1.4e-4, 6.8e-6 |
+
+At 13.8, 14.1 and 14.11 degrees (`wide_fields`) the image is within 3.2e-4 um and the wavefront within
+4.4e-5 waves of Zemax's; 234 of 85 074 rays are on the wrong side of the rim. At 16 degrees Zemax gives no
+ray to compare, as the lens stops the chief ray.
+
+RayCrafter has the new fit once the pin moves; the numbers on the page are of the fit before until then.

@@ -507,8 +507,10 @@ Fitting and checking need no Zemax and are done afterwards on the Mac (they run 
 
 ```
 cd "<project folder>\evaluation"
-uv run python -m evaluation_tools.blackbox.fit_blackbox blackbox_files/samples_range/Cousa blackbox_files/probe_output/Cousa/probe.json blackbox_files/surrogates_range/Cousa.json
+uv run python -m evaluation_tools.blackbox.fit_blackbox blackbox_files/samples_range/Cousa blackbox_files/probe_output/Cousa/probe.json blackbox_files/surrogates_range/Cousa.json --transfer-order 12
 ```
+
+(`--transfer-order` is 12 for Cousa and 8 for SL50-2P2, TL200-2P2, LSM04-BB and LSM54-850: log 2026-12-26.)
 
 It merges the two bands' samples, fits every wavelength, chooses how wavelengths in between are
 interpolated (one band if its leave-one-out check passes, otherwise each band on its own, the

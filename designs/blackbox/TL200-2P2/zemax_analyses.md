@@ -33,7 +33,7 @@ and distortion against field; RMS spot against focus; footprints at the stop and
 box; and rays at the other wavelengths (`scan_wavelengths`). A chessboard's image is asked for
 too (`image_simulation`, evaluation #176).
 
-## Wider sampling (waiting for Zemax)
+## Wider sampling
 
 The box is sampled again, to 5 deg and a pupil radius of 16 mm (now 3.79 deg, 13 mm; `blackbox/sampling_domain.py`), as every ray of its own beam still
 passed at the edge, and the wings of a Gaussian beam from a scan system pass 13 mm.
@@ -44,3 +44,19 @@ plainly stops; another code would mean another cause. If the rays stop before th
 **The new fit replaces the old one only if** it passes evaluation #33's limits (`fit_blackbox.py`) **and** is no worse than
 the old one within the old range, both measured on the old samples' test rays: image, path, and rays wrongly passed or
 blocked. The old samples are kept (`blackbox_files/superseded/`).
+
+### Result: fitted again on 2026-12-26
+
+Zemax's samples of 2026-12-25 were fitted to 5 degrees and a 16 mm beam radius (3.8 and 13 before), with
+`--transfer-order 8`. The fit passes every limit of #33 over the whole range. RMS errors on Zemax
+test rays in neither fit (image um, path waves):
+
+| | Fit before | New fit |
+|---|---|---|
+| Inside the old range | 1.8e-4, 1.3e-5 | 4.7e-5, 4.1e-6 |
+| In the new part | not traced | 5.8e-5, 5.1e-6 |
+
+At 4.75 degrees (`wide_fields`) the image is within 6e-5 um and the wavefront within 1.1e-5 waves of
+Zemax's; 6 of 28 358 rays are on the wrong side of the rim.
+
+RayCrafter has the new fit once the pin moves; the numbers on the page are of the fit before until then.

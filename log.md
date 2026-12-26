@@ -1223,3 +1223,7 @@ Changing only the reader's tilt order would break order-flag-1 breaks and Optila
 ## 2026-12-25: The off-axis Strehl guard (c) accepts Zemax's planar Huygens sum (#275)
 **Decision:** guard (c) holds if Zemax's PSF is given back by the sum over the reference sphere or over a plane, at the same limits; the reference stays the sphere's converged value.
 **Why:** Zemax's Auto setting may sum over a plane (#288); the guard checks that wave, directions and units were read right, and either sum does. Guard (a) was deliberately not widened to cut pupils: an aperture 0.5 % too small at 4 degrees puts no ray on the wrong side, yet moves the Strehl ratio by 0.0053.
+
+## 2026-12-26: Five black boxes fitted again, one polynomial order higher (raycrafter #575)
+**Decision:** the new fits of SL50-2P2, Cousa, TL200-2P2, LSM04-BB and LSM54-850 replace the old ones, over the whole of each new range. They use `--transfer-order 8` (Cousa 12), one above the automatic choice. For every fit the clipping polynomial is now of order 7 (was 4), with the edge of the domain labelled as the sampled rays around it (`edge_rays`).
+**Why:** the automatic orders passed #33's limits but were up to 2.3 times worse (RMS) than the old fits inside the old range. One order higher is 3 to 10 times better there. A higher clipping order alone passed stray rays in the corners of the domain, where few rays are sampled. The orders were chosen on the same test rays the errors are quoted from; the margins are far larger than such a choice can explain.
