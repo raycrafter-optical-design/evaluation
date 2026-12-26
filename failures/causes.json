@@ -37,6 +37,7 @@
   "raycrafter #425": {"name": "Zemax's axis behind a tilted plate", "kind": "definition"},
   "raycrafter #440": {"name": "no MTF or Strehl where the wavefront is too steep", "kind": "optics"},
   "raycrafter #510": {"name": "Zemax's phase at an ideal lens", "kind": "definition"},
+  "raycrafter #413": {"name": "MTF of a pupil with a thin vane: the pupil grid is coarse for it (up to 0.005)", "kind": "optics"},
   "raycrafter #568": {"name": "RMS spot on the plain grid when a rim cuts a sliver of the pupil", "kind": "optics"},
   "raycrafter #569": {"name": "model glass for water off at the design's wavelengths", "kind": "file"},
   "raycrafter #572": {"name": "real ray aiming onto a curved front stop", "kind": "file"},

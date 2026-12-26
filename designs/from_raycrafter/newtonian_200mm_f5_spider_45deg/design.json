@@ -13,7 +13,7 @@
  "wavelengths_um": [
   0.55
  ],
- "lede": "A Newtonian whose vanes are at the instrument's own angle, off Zemax's arm directions, exported as a spider turned by coordinate breaks about z. The MTF matches the one worked out from Zemax's own rays; Zemax's Huygens MTF is up to 0.0077 off that (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
+ "lede": "A Newtonian whose vanes are at the instrument's own angle, off Zemax's arm directions, exported as a spider turned by coordinate breaks about z. The MTF matches the one worked out from Zemax's own rays; Zemax's Huygens MTF is up to 0.0075 off that (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/265\">evaluation #265</a>).",
  "findings": [],
  "export_leaves_out": [
   "- which lenses form an assembly (they come back as separate lenses)"
