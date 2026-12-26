@@ -92,7 +92,7 @@ def test_a_table_that_reaches_raycrafters_cutoff_still_shows_it() -> None:
 
 def test_a_curve_that_ends_while_the_limit_is_high_does_not_show_the_cutoff() -> None:
     """raycrafter #440: far from focus RayCrafter's curve of oap_built_90deg ends at 22 of 826
-    cycles/mm; read as a cutoff, that was a false Fail of 97 %."""
+    cycles/mm; read as a cutoff, that is 97 % off."""
     assert ends_before_the_cutoff([0.9624, 0.9642])
     assert not ends_before_the_cutoff([0.0, 6.3e-6])
     assert not ends_before_the_cutoff([1.1e-4, 1.1e-4])  # a pupil with spider vanes
