@@ -60,7 +60,8 @@ Not part of this run: it is fitted from rays Zemax traces through the box
 `fit_blackbox.py`), over 0.405 to 1.30 um (the vendor's full range is 0.80 to 1.30 um; the
 visible is for using the objective backwards) in two bands that meet at 0.78 um, 0.405 to
 0.78 and 0.78 to 1.30 um (0.40 um was refused by the box), a 13 mm radius pupil and fields to
-7 deg (a point 2 mm off the axis is 5.7 deg; the vendor says the scan is usable to 5 deg).
+8.5 deg since 2026-12-26, 7 before (a point 2 mm off the axis is 5.7 deg; the vendor says the
+scan is usable to 5 deg).
 
 ## The run of 2026-12-24 (evaluation #272)
 
@@ -72,7 +73,7 @@ at 0.93 um, below the 1e-6 that counts as a pass and within the predicted 2.6e-7
 2.46e-06 and 2.57e-06 at 0.91 and 0.93 um). Every row matches (15 of 15). The old run is in
 `superseded/2026-12-06_settings_changed/`.
 
-## Wider sampling (waiting for Zemax)
+## Wider sampling
 
 The box is sampled again, to 8.5 deg, the pupil as it was, in both bands (now 7 deg; `blackbox/sampling_domain.py`), as the corner of the vendor's
 usable +-5 deg scan is at 7.06 deg.
@@ -84,3 +85,20 @@ plainly stops; another code would mean another cause. If the rays stop before th
 **The new fit replaces the old one only if** it passes evaluation #33's limits (`fit_blackbox.py`) **and** is no worse than
 the old one within the old range, both measured on the old samples' test rays: image, path, and rays wrongly passed or
 blocked. The old samples are kept (`blackbox_files/superseded/`).
+
+### Result: fitted again on 2026-12-26
+
+Zemax's samples of 2026-12-25 were fitted to 8.5 degrees (7 before), with
+`--transfer-order 12`. The fit passes every limit of #33 over the whole range. RMS errors on Zemax
+test rays in neither fit (image um, path waves):
+
+| | Fit before | New fit |
+|---|---|---|
+| Inside the old range | 1.0e-5, 2.2e-5 | 3.3e-6, 6.9e-6 |
+| In the new part | not traced | 8.7e-6, 1.6e-5 |
+
+At 8 degrees (`wide_fields`) the image is within 2.0e-4 um and the path within 5.5e-4 waves of Zemax's;
+13 of 41 248 rays are on the wrong side of the rim. Rays the coverslip stops, behind the box, count as
+passed by the box.
+
+RayCrafter has the new fit once the pin moves; the numbers on the page are of the fit before until then.

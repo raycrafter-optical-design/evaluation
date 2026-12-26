@@ -3,6 +3,7 @@
 Run on any computer::
 
     uv run python -m evaluation_tools.blackbox.fit_blackbox <samples> <probe.json> <output.json>
+    ... --transfer-order 8     # this polynomial order, not the lowest that will do
 
 ``<samples>`` is the folder ``sample_blackbox.py`` wrote for the lens (or the folder of its band
 folders, ``visible/`` and ``infrared/``, which are merged) and ``<probe.json>`` what
@@ -25,6 +26,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 from evaluation_tools.blackbox.pupil import entrance_pupil_radius_mm
 from evaluation_tools.blackbox.ray_transfer import Clipping, Invariants, RayTransfer
@@ -50,7 +52,18 @@ from evaluation_tools.blackbox.surrogate_file import (
 # does not reach the target the fit stops with an error.
 TRANSFER_ORDERS = (7, 9, 11, 13)
 PATH_TARGET_WAVES = 1e-3
-CLIPPING_ORDER = 4
+# The order chosen so, over a wider domain than the fit in use, is up to 2.3 times as far off
+# (RMS) as that fit inside its own range, although far within the limits. ``--transfer-order`` then asks for a
+# higher one (log 2026-12-26).
+#
+# The clipping polynomial's order. Of 4 to 8, on five lenses sampled wider in December 2026 and
+# with the edge of the domain labelled (``edge_rays``), 7 and 8 had the fewest test rays wrongly
+# passed or blocked (280 and 270; 343 at 4), and 7 passed fewer stray rays in the corners (3, not 10).
+CLIPPING_ORDER = 7
+# The edge of the domain is labelled on this grid (points in radius or field, and in the angle
+# between them), where all of this many nearest sampled rays agree
+EDGE_GRID = (21, 31)
+EDGE_NEIGHBOURS = 8
 # Spread allowed in the box's length as worked out from different rays
 LENGTH_TOLERANCE_MM = 1e-8
 PROVENANCE = "vendor-bbl-derived"
@@ -253,6 +266,16 @@ def zemax_blocked(data: Any, prefix: str) -> np.ndarray:
     return (data[prefix + "error"] != 0) | (data[prefix + "vignette"] != 0)
 
 
+def blocked_by_box(data: Any, prefix: str, output_surface: int | None) -> np.ndarray:
+    """``zemax_blocked``, without the rays vignetted at a surface behind ``output_surface`` (the
+    box's output plane), which the box let through. None: no surface is known to be behind it."""
+    blocked = zemax_blocked(data, prefix)
+    if output_surface is None:
+        return blocked
+    behind = (data[prefix + "error"] == 0) & (data[prefix + "vignette"] > output_surface)
+    return blocked & ~behind
+
+
 def launched(normalised: np.ndarray, radius_mm: float, largest_deg: float) -> np.ndarray:
     """The input rays (n, 4) of normalised coordinates (n, 4: hx, hy, px, py).
 
@@ -305,6 +328,39 @@ def errors(
     return result
 
 
+def edge_rays(
+    invariants: Invariants, inputs: np.ndarray, blocked: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """Rays (n, 4) on the edge of the domain, and whether the lens blocks each: as the sampled
+    rays ``inputs`` nearest to it are, where they all agree (the others are left out).
+
+    Few random rays fall in the corners of the domain (the widest beam at the steepest angle),
+    so there the clipping polynomial was free to turn back and pass light that every ray around
+    it says is stopped (Cousa: rays 28 mm off the axis on the output plane of a 14 mm lens).
+    They take part in the fit of the clipping only: Zemax did not trace them.
+    """
+    along, around_axis = EDGE_GRID
+    fraction = np.linspace(0.0, 1.0, along)
+    # By symmetry the point can stay on the x axis, with the direction going half way round
+    grid = np.meshgrid(fraction, fraction, np.linspace(0.0, np.pi, around_axis))
+    radius, sine, angle = (values.ravel() for values in grid)
+    on_edge = (radius == 1.0) | (sine == 1.0) | (angle == 0.0) | (angle == np.pi)
+    radius, sine, angle = radius[on_edge], sine[on_edge], angle[on_edge]
+    edge = np.column_stack(
+        [
+            radius * invariants.radius_mm,
+            np.zeros_like(radius),
+            sine * np.cos(angle) * invariants.sine,
+            sine * np.sin(angle) * invariants.sine,
+        ]
+    )
+    sampled = cKDTree(invariants.scaled(inputs)[2])
+    nearest = sampled.query(invariants.scaled(edge)[2], k=EDGE_NEIGHBOURS)[1]
+    blocked_near = blocked[nearest]
+    agreed = blocked_near.all(1) | ~blocked_near.any(1)
+    return edge[agreed], blocked_near[agreed, 0]
+
+
 def launched_for(data: Any, info: dict[str, Any], wave: int, name: str) -> np.ndarray:
     """``launched`` for one set of a lens's samples."""
     domain = info["domain"]
@@ -334,7 +390,8 @@ def fit_wavelength(
     transfer = RayTransfer(invariants, order)
     transfer.fit(inputs[~blocked], out[~blocked], path_mm[~blocked])
     clipping = Clipping(invariants, CLIPPING_ORDER)
-    clipping.fit(inputs, blocked)
+    edge, edge_blocked = edge_rays(invariants, inputs, blocked)
+    clipping.fit(np.vstack([inputs, edge]), np.concatenate([blocked, edge_blocked]))
 
     authored = info["settings_as_authored"]
     own_radius = entrance_pupil_radius_mm(authored, info["surfaces"])
@@ -591,7 +648,13 @@ def reference_check(
     """The surrogate against Zemax's reference rays: at the file's own pupil and fields,
     traced to the image, and not among the rays fitted. They lie on regular patterns, which
     find faults that random rays miss. With ``kind`` "reference_wide", at the design's
-    ``wide_fields``, beyond the file's own."""
+    ``wide_fields``, beyond the file's own.
+
+    A ray that a surface *behind* the box vignettes (Cousa's coverslip, at 8 degrees and 0.405 um)
+    did get through the box, so it is not counted as wrongly passed. A field of which Zemax gave no
+    ray at all is left out, and counted (``fields_without_rays``): these rays go to the image, for
+    which Zemax needs the chief ray, and where that is stopped every other ray is an error too,
+    though some do pass the box (the LSM04-BB at 15 degrees)."""
     pupil = data["reference_pupil"]
     authored = info["settings_as_authored"]
     radius = entrance_pupil_radius_mm(authored, info["surfaces"])
@@ -599,8 +662,13 @@ def reference_check(
     to_image_mm = surrogate.image_z_mm - surrogate.output_plane_z_mm
     result = {"rays": 0, "rays_compared": 0, "image_max_mm": 0.0}
     result["rays_wrongly_passed_or_blocked"] = 0
+    without_rays = 0
     for row in info[kind]:
         prefix = f"{kind}_w{row['wavelength']}_f{row['field']}_"
+        passed_box = ~blocked_by_box(data, prefix, info.get("output_surface"))
+        if not passed_box.any():
+            without_rays += 1
+            continue
         field = np.tile([row.get("hx", 0.0), row["hy"]], (len(pupil), 1))
         rays = launched(np.column_stack([field, pupil]), radius, largest_field_deg)
         out, _, good = surrogate.trace(rays, row["um"])
@@ -612,8 +680,8 @@ def reference_check(
         result["rays"] += len(pupil)
         result["rays_compared"] += int(both.sum())
         result["image_max_mm"] = max(result["image_max_mm"], largest(miss[both]))
-        result["rays_wrongly_passed_or_blocked"] += int((good != traced).sum())
-    return result
+        result["rays_wrongly_passed_or_blocked"] += int((good != passed_box).sum())
+    return result | ({"fields_without_rays": without_rays} if without_rays else {})
 
 
 def choose_order(
@@ -654,8 +722,15 @@ def choose_order(
     )
 
 
-def fit(samples: Path, probe_file: Path) -> tuple[Surrogate, dict[str, Any]]:
-    """The surrogate of one sampled lens, and the sampling's ``info.json``."""
+def fit(
+    samples: Path,
+    probe_file: Path,
+    orders: tuple[int, ...] = TRANSFER_ORDERS,
+) -> tuple[Surrogate, dict[str, Any]]:
+    """The surrogate of one sampled lens, and the sampling's ``info.json``.
+
+    ``orders`` are the transfer's polynomial orders to try, lowest first (``choose_order``).
+    """
     info, data = load_samples(samples)
     probe = json.loads(probe_file.read_text(encoding="utf-8"))
     if probe["archive"] != info["archive"]:
@@ -664,7 +739,7 @@ def fit(samples: Path, probe_file: Path) -> tuple[Surrogate, dict[str, Any]]:
     invariants = Invariants(
         domain["pupil_radius_mm"], math.sin(math.radians(domain["largest_field_deg"]))
     )
-    wavelengths, order_choice = choose_order(data, invariants, info)
+    wavelengths, order_choice = choose_order(data, invariants, info, orders)
     surrogate = Surrogate(
         name=info.get("name") or Path(info["archive"]).stem,
         provenance=PROVENANCE,
@@ -717,9 +792,14 @@ def main() -> None:
     parser.add_argument("samples", type=Path)
     parser.add_argument("probe", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--transfer-order", type=int, help="fit with this order (usual: the lowest that will do)"
+    )
     arguments = parser.parse_args()
 
-    surrogate, info = fit(arguments.samples, arguments.probe)
+    asked = arguments.transfer_order
+    orders = TRANSFER_ORDERS if asked is None else (asked,)
+    surrogate, info = fit(arguments.samples, arguments.probe, orders)
     arguments.output.parent.mkdir(parents=True, exist_ok=True)
     surrogate.write(arguments.output)
     print(f"{surrogate.name}: lens front {surrogate.lens_front_z_mm:.4f}, output plane "
