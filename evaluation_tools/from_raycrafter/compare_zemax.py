@@ -103,7 +103,9 @@ from evaluation_tools.from_raycrafter.strehl_evidence import (
     strehl_on_zemax_grid,
 )
 from evaluation_tools.from_raycrafter.sweep_side import object_points_swept_to
+from evaluation_tools.from_raycrafter.tolerancing_builds import compare_builds
 from evaluation_tools.from_raycrafter.tolerancing_designs import compare_tolerancing
+from evaluation_tools.from_raycrafter.tolerancing_sensitivity import compare_sensitivity
 from evaluation_tools.from_raycrafter.wavefront_map_nodes import stopped_field_wavefront
 from evaluation_tools.from_raycrafter.zernike_comparison import compare_zernike
 from evaluation_tools.from_raycrafter.zmx_round_trip import compare_zmx_round_trip
@@ -898,6 +900,12 @@ class Comparison:
         tolerancing = compare_tolerancing(self.design_dir)
         if tolerancing:  # tolerance builds, one error at a time (raycrafter #257)
             result["tolerancing"] = tolerancing
+        builds = compare_builds(self.design_dir)
+        if builds:  # whole tolerance builds, and builds met on a return pass (raycrafter #257)
+            result["tolerancing_builds"] = builds
+        sensitivity = compare_sensitivity(self.design_dir)
+        if sensitivity:  # Zemax's own sensitivity table (raycrafter #257)
+            result["tolerancing_sensitivity"] = sensitivity
         zernike = compare_zernike(self)
         if zernike:  # every field Zemax wrote Zernike terms for (raycrafter #504)
             result["zernike"] = zernike

@@ -100,3 +100,23 @@ the focal length 1 % short). The points at the largest angle have their chief ra
 **Pass** (`pages/tolerancing_section.py`, the site's own tolerances): each field's RMS wavefront, Zemax's read off its curve at RayCrafter's refocused plane, a Match on `RMS_WAVEFRONT` (within 1e-3 waves); the refocus, where the largest of Zemax's curves is least, a Match on `BEST_FOCUS` (within the larger of 1e-4 mm and a hundredth of the depth of focus: 0.87 um on the achromat). RayCrafter stops refocusing within 1e-3 mm, so the refocus compared is its own run on to 1e-5 mm (`refocus_fine_mm` in the predictions). A dry run with RayCrafter's own RMS wavefront through focus in place of Zemax's (each build's image moved and traced again, about where Quick Focus would put it) matches on every row: within 4e-7 waves, and the refocus within 1.2e-4 mm (7e-4 mm with RayCrafter's refocus as it stops). On the design's own file, every point at the largest angle to the axis must have its chief ray as high on the image as the file's largest field (to 1e-6 of it), or the rows are one Fail: the points are not RayCrafter's.
 
 **Other outcomes:** the design's own file off, but its builds' changes from it right: the standard set's wavefront, not the builds. One kind of error off on every lens: that error is written differently in the two (its convention in `perturbed_designs.with_errors`, or RayCrafter's `perturbation`). The RMS right but the refocus off: the refocus criterion (RayCrafter's minimax of the 13 fields), not the builds. A file Zemax calls not Okay is a failed step: a fault in the request.
+
+## Tolerancing, stage B: Zemax's own sensitivity table
+
+([raycrafter #257](https://github.com/raycrafter-optical-design/raycrafter/issues/257), stage B; `--only zemax_tolerancer`.) Zemax's Tolerancing tool in Sensitivity mode on this lens and the beam on its axis alone, where no average over fields enters: the criterion is the RMS wavefront, the image distance is the one compensator, and there is no Monte Carlo. `on_axis.zmx` is the export with the stop on a plane of its own, or Zemax would move the beam with the lens. **The tool has not been driven by script here before**, so this lens, whose answer is known, is its first use.
+
+**Predictions** (RayCrafter, RMS wavefront refocused, waves): the design 0.014685. Zemax's number is its nominal criterion plus its estimated change.
+
+| Operand | Size | At − | At + | Turned about the middle instead, at + |
+|---|---|---|---|---|
+| TEDX | 4 | 0.016649 | 0.016649 |  |
+| TEDY | 4 | 0.016649 | 0.016649 |  |
+| TETX | 1 | 0.142130 | 0.142130 | 0.140168 |
+| TETY | 1 | 0.142130 | 0.142130 | 0.140168 |
+| TSTX | 0.2 | 0.083996 | 0.083996 |  |
+| TSTY | 0.2 | 0.083996 | 0.083996 |  |
+| TTHI | 1 | 0.011605 | 0.017773 |  |
+
+`TETX` and `TETY` turn the lens about its front vertex, by Zemax's documentation; RayCrafter turns it about the middle of its thickness. The predictions allow for it (the middle's move goes in as a decentre), and the last column is what a turn about the middle would give. The lens files Zemax saves of its own tilted systems (`saved/`) show which it does.
+
+**Pass:** each within `RMS_WAVEFRONT` (1e-3 waves). **If the step fails** (a name of the API, a setting that does not take), `tolerance_editor.csv`, `settings.json` and `report.txt` say how far it came.

@@ -30,6 +30,10 @@ takes any Hx, Hy. Each file, in this order:
    Quick Focus left it, the status is read after each step and the RMS wavefront from the
    centroid (RWCE) of every point is read. The thickness is put back where Quick Focus left it.
 
+The same step under the key ``tolerancing_builds`` does the files of stage B, builds with every
+error at once and errors of a design that sends the light back (``tolerancing_builds.py``), into a
+folder of that name.
+
 Written: ``tolerancing/quick_focus.csv`` (one row a file), ``tolerancing/chief_rays.csv`` (one
 row a file and point) and ``tolerancing/wavefront_through_focus.csv`` (one row a file, step and
 point). The next file is loaded afresh, as is the design by every later step.
@@ -65,8 +69,8 @@ FIELD_TYPE = "Angle"
 NORMALIZATION = "Radial"
 
 
-def tolerancing_plan(settings: dict[str, Any]) -> dict[str, Any]:
-    """The design's ``tolerancing`` settings, checked (no Zemax needed).
+def tolerancing_plan(settings: dict[str, Any], folder: str = FOLDER) -> dict[str, Any]:
+    """The design's ``tolerancing`` settings, or those of ``folder``, checked (no Zemax needed).
 
     Raises
     ------
@@ -74,32 +78,31 @@ def tolerancing_plan(settings: dict[str, Any]) -> dict[str, Any]:
         If a key is missing, a field point is not an angle below 90 degrees, or the scan is not
         a whole number of steps of at most ``MOST_STEPS_EACH_WAY`` each way.
     """
-    plan = settings[FOLDER]
+    plan = settings[folder]
     missing = [key for key in PLAN_KEYS if key not in plan]
     if missing:
-        raise SystemExit(f"tolerancing: no {', '.join(missing)}")
+        raise SystemExit(f"{folder}: no {', '.join(missing)}")
     if not plan["files"] or not plan["fields_deg"]:
-        raise SystemExit("tolerancing: no files or no fields")
+        raise SystemExit(f"{folder}: no files or no fields")
     for x_deg, y_deg in plan["fields_deg"]:
         if not (abs(x_deg) < 90.0 and abs(y_deg) < 90.0):
-            raise SystemExit(f"tolerancing: the field ({x_deg}, {y_deg}) deg is not an angle")
+            raise SystemExit(f"{folder}: the field ({x_deg}, {y_deg}) deg is not an angle")
     steps = plan["scan_reach_mm"] / plan["scan_step_mm"] if plan["scan_step_mm"] > 0 else 0.0
     if not 1 <= round(steps) <= MOST_STEPS_EACH_WAY or abs(steps - round(steps)) > 1e-9:
-        raise SystemExit("tolerancing: scan_reach_mm must be 1 to 50 steps of scan_step_mm")
+        raise SystemExit(f"{folder}: scan_reach_mm must be 1 to 50 steps of scan_step_mm")
     return plan
 
 
-def plan_text(settings: dict[str, Any]) -> str:
+def plan_text(settings: dict[str, Any], folder: str = FOLDER) -> str:
     """What the step does, for ``--list``."""
-    plan = tolerancing_plan(settings)
+    plan = tolerancing_plan(settings, folder)
     steps = round(plan["scan_reach_mm"] / plan["scan_step_mm"])
     return (
         f"    on each of {len(plan['files'])} files ({plan['files'][0]}, ...): status Okay, Quick "
         "Focus on the wavefront, Okay, a field added at the farthest point, Okay, the chief ray "
         f"and then RWCE at {len(plan['fields_deg'])} field points with the image moved "
         f"{plan['scan_step_mm']:g} mm at a time, {steps} steps each way, Okay at each: "
-        "tolerancing/ (or alone, on a design already run: --only tolerancing). Not yet run in "
-        "Zemax"
+        f"{folder}/ (or alone, on a design already run: --only {folder})"
     )
 
 
@@ -121,24 +124,29 @@ def normalised_points(
 
 
 def do_tolerancing(
-    run: Any, settings: dict[str, Any], design_dir: Path, open_file: Callable[[Path], Any]
+    run: Any,
+    settings: dict[str, Any],
+    design_dir: Path,
+    open_file: Callable[[Path], Any],
+    folder: str = FOLDER,
 ) -> None:
     """Write the three tables of the module docstring; ``run`` is ``make_zemax_reference.Run``.
+    ``folder`` is the settings' key and the output's folder (``tolerancing_builds``: stage B).
     A file that fails (its status not Okay, or a call that raises) is logged and the others
     are still done."""
-    plan = tolerancing_plan(settings)
-    LOG.info("==== %s", FOLDER)
+    plan = tolerancing_plan(settings, folder)
+    LOG.info("==== %s", folder)
     foci: list[dict[str, Any]] = []
     chiefs: list[dict[str, Any]] = []
     scan: list[dict[str, Any]] = []
     for name in plan["files"]:
         run.attempt(
-            f"tolerancing {name}",
+            f"{folder} {name}",
             lambda name=name: one_file(run, name, plan, design_dir, open_file, foci, chiefs, scan),
         )
-    run.write_csv(f"{FOLDER}/quick_focus.csv", foci)
-    run.write_csv(f"{FOLDER}/chief_rays.csv", chiefs)
-    run.write_csv(f"{FOLDER}/wavefront_through_focus.csv", scan)
+    run.write_csv(f"{folder}/quick_focus.csv", foci)
+    run.write_csv(f"{folder}/chief_rays.csv", chiefs)
+    run.write_csv(f"{folder}/wavefront_through_focus.csv", scan)
 
 
 def _field_angles(fields: Any) -> list[tuple[float, float]]:
@@ -189,7 +197,10 @@ def one_file(
 ) -> None:
     """The rows of one file, added to ``foci``, ``chiefs`` and ``scan`` only once all of them
     are read."""
-    open_file(design_dir / name)
+    try:
+        open_file(design_dir / name)
+    except SystemExit as error:  # a glass Zemax does not have, say: the rest is still done
+        raise RuntimeError(f"{name} could not be opened: {error}") from error
     require_okay(run, f"tolerancing {name}, as loaded")
     fields = run.oss.SystemData.Fields
     field_type, normalization = str(fields.GetFieldType()), str(fields.Normalization)

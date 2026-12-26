@@ -1,0 +1,51 @@
+{
+ "nominal": 0.01468536770941306,
+ "operands": [
+  {
+   "type": "TEDX",
+   "size": 4.0,
+   "rms_at_min": 0.016648581025009365,
+   "rms_at_max": 0.01664858102478248
+  },
+  {
+   "type": "TEDY",
+   "size": 4.0,
+   "rms_at_min": 0.01664858100956502,
+   "rms_at_max": 0.01664858100620704
+  },
+  {
+   "type": "TETX",
+   "size": 1.0,
+   "rms_at_min_about_middle": 0.14016768846498928,
+   "rms_at_min": 0.14213043793759858,
+   "rms_at_max_about_middle": 0.14016768846906394,
+   "rms_at_max": 0.14213043793172317
+  },
+  {
+   "type": "TETY",
+   "size": 1.0,
+   "rms_at_min_about_middle": 0.14016768980453506,
+   "rms_at_min": 0.14213043918811202,
+   "rms_at_max_about_middle": 0.14016768980433292,
+   "rms_at_max": 0.1421304391883699
+  },
+  {
+   "type": "TSTX",
+   "size": 0.2,
+   "rms_at_min": 0.0839955713514808,
+   "rms_at_max": 0.08399557135334479
+  },
+  {
+   "type": "TSTY",
+   "size": 0.2,
+   "rms_at_min": 0.08399557139637522,
+   "rms_at_max": 0.08399557139356999
+  },
+  {
+   "type": "TTHI",
+   "size": 1.0,
+   "rms_at_min": 0.011604878661646533,
+   "rms_at_max": 0.01777340150923065
+  }
+ ]
+}

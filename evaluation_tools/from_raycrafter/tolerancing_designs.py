@@ -4,7 +4,8 @@ RayCrafter's tolerance analysis judges each build of a design by ``evaluate_erro
 with the build's errors (``perturbation.perturbed``), its image plane refocused to the plane where
 the worst of 13 field points (``tolerancing.field_grid``) is least bad, and each field's RMS
 wavefront there. Stage A checks those builds and that refocus against Zemax, error by error,
-whatever Zemax's own tolerancer would do (that is stage B, not built here).
+whatever Zemax's own tolerancer would do. Stage B is ``tolerancing_builds`` (whole builds, and a
+return pass) and ``tolerancing_sensitivity`` (Zemax's own table).
 
 For each design of ``DESIGNS`` and each lens, one file per sensitivity term of RayCrafter's
 tolerance set, at + and - its tolerance (``tolerance_set_summary``): a decentre in y, a tilt about
@@ -326,8 +327,8 @@ def write_files(design: ToleranceDesign) -> list[str]:
     (design.folder / FOLDER).mkdir(exist_ok=True)
     for relative, written in texts.items():
         (design.folder / relative).write_text(written, encoding="utf-8", newline="\n")
-    _write_json(design.folder / ERRORS_FILE, entries)
-    _write_json(design.folder / PREDICTIONS_FILE, [raycrafter_build(state, e) for e in entries])
+    write_json(design.folder / ERRORS_FILE, entries)
+    write_json(design.folder / PREDICTIONS_FILE, [raycrafter_build(state, e) for e in entries])
     settings_path = design.folder / SETTINGS_FILE
     settings = json.loads(settings_path.read_text(encoding="utf-8"))
     settings[FOLDER] = {
@@ -341,11 +342,12 @@ def write_files(design: ToleranceDesign) -> list[str]:
             "points; see evaluation_tools/from_raycrafter/tolerancing_designs.py"
         ),
     }
-    _write_json(settings_path, settings)
+    write_json(settings_path, settings)
     return settings[FOLDER]["files"]
 
 
-def _write_json(path: Path, content: Any) -> None:
+def write_json(path: Path, content: Any) -> None:
+    """Write a design's JSON file as every one of the tolerancing steps does."""
     path.write_text(json.dumps(content, indent=1) + "\n", encoding="utf-8")
 
 
@@ -451,7 +453,9 @@ def kind_of(entry: dict[str, Any]) -> str:
     return next(iter(entry["errors"]), "design")
 
 
-def field_check(folder: Path, design_file: str, fields_deg: list[list[float]]) -> dict[str, Any]:
+def field_check(
+    folder: Path, design_file: str, fields_deg: list[list[float]], output: str = OUTPUT
+) -> dict[str, Any]:
     """Whether Zemax's field points are RayCrafter's, from the chief rays of the design's own
     file (``chief_rays.csv``, ``quick_focus.csv``). The design is round, so every point at the
     largest angle to the axis (the edges of x and y and the diagonals) has its chief ray at the
@@ -464,9 +468,9 @@ def field_check(folder: Path, design_file: str, fields_deg: list[list[float]]) -
     dict
         ``largest_relative_difference`` and ``points`` (how many were checked), or ``missing``.
     """
-    rows = _csv_rows(folder / OUTPUT / "chief_rays.csv")
+    rows = csv_rows(folder / output / "chief_rays.csv")
     foci = [
-        row for row in _csv_rows(folder / OUTPUT / "quick_focus.csv") if row["file"] == design_file
+        row for row in csv_rows(folder / output / "quick_focus.csv") if row["file"] == design_file
     ]
     chiefs = {int(row["field"]): row for row in rows if row["file"] == design_file}
     if not foci or len(chiefs) != len(fields_deg):
@@ -493,7 +497,8 @@ def field_check(folder: Path, design_file: str, fields_deg: list[list[float]]) -
     }
 
 
-def _csv_rows(path: Path) -> list[dict[str, str]]:
+def csv_rows(path: Path) -> list[dict[str, str]]:
+    """The rows of a table Zemax's step wrote; none where there is no such file."""
     if not path.exists():
         return []
     with path.open(encoding="utf-8", newline="") as handle:

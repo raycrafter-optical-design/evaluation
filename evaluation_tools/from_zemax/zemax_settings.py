@@ -71,6 +71,10 @@ STOP_ON_GALVO = "stop_on_galvo"
 # Copies of a design with one build error each, traced through focus at RayCrafter's field points
 # (``zemax_tolerancing.py``, raycrafter #257): opt-in and added like POP.
 TOLERANCING = "tolerancing"
+# The same step for whole builds, and builds of a design that sends the light back, and Zemax's own
+# sensitivity table (``zemax_tolerancer.py``), raycrafter #257 stage B: opt-in and added like POP.
+TOLERANCING_BUILDS = "tolerancing_builds"
+ZEMAX_TOLERANCER = "zemax_tolerancer"
 # A curved image replaced by its tangent plane at a field's chief ray (``zemax_tangent_plane.py``,
 # evaluation #264): opt-in and added like POP.
 TANGENT_PLANE_IMAGE = "tangent_plane_image"
@@ -98,6 +102,8 @@ ADDED_STEPS = (
     FINITE_OBJECT,
     STOP_ON_GALVO,
     TOLERANCING,
+    TOLERANCING_BUILDS,
+    ZEMAX_TOLERANCER,
     TANGENT_PLANE_IMAGE,
     RELATIVE_ILLUMINATION,
     HUYGENS_DEFOCUS,
@@ -1078,10 +1084,15 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 "already run: --only perturbed). Not yet run in Zemax"
             )
             continue
-        if name == TOLERANCING:
+        if name in (TOLERANCING, TOLERANCING_BUILDS):
             from evaluation_tools.from_zemax.zemax_tolerancing import plan_text
 
-            print(plan_text(settings))
+            print(plan_text(settings, name))
+            continue
+        if name == ZEMAX_TOLERANCER:
+            from evaluation_tools.from_zemax.zemax_tolerancer import plan_text as tolerancer_text
+
+            print(tolerancer_text(settings))
             continue
         if name == MTF_REFERENCE:
             fields = ", ".join(str(field) for field in settings[MTF_REFERENCE]["fields"])
