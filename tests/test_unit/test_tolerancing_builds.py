@@ -215,6 +215,24 @@ def test_a_run_that_wrote_nothing_is_a_fail(tmp_path, monkeypatch) -> None:
     assert row["result"] == "fail"
 
 
+def _is_number(word: str) -> bool:
+    try:
+        float(word)
+    except ValueError:
+        return False
+    return True
+
+
+def _assert_same_file(committed: str, written: str, name: str) -> None:
+    """The same words, and the same numbers but for the last digits, which differ from one
+    machine's sines and cosines to another's."""
+    pairs = list(zip(committed.split(), written.split(), strict=True))
+    for ours, theirs in pairs:
+        if ours != theirs:
+            assert _is_number(ours) and _is_number(theirs), (name, ours, theirs)
+            assert float(ours) == pytest.approx(float(theirs), rel=1e-12, abs=1e-10), name
+
+
 @pytest.mark.parametrize("design", B.DESIGNS, ids=lambda design: design.name)
 def test_the_committed_files_and_settings_are_those_written_now(design) -> None:
     state, entries = stage_a.design_state(design), _entries(design)
@@ -222,7 +240,7 @@ def test_the_committed_files_and_settings_are_those_written_now(design) -> None:
     if design is SEND_BACK:
         assert entries == B.build_entries(design, state)
     for relative, text in B.file_texts(design, state, entries).items():
-        assert (design.folder / relative).read_text(encoding="utf-8") == text, relative
+        _assert_same_file((design.folder / relative).read_text(encoding="utf-8"), text, relative)
 
     plan = _plan(design)
     assert plan["files"] == [entry["file"] for entry in entries]
