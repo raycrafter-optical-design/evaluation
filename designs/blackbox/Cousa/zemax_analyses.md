@@ -101,4 +101,4 @@ At 8 degrees (`wide_fields`) the image is within 2.0e-4 um and the path within 5
 13 of 41 248 rays are on the wrong side of the rim. Rays the coverslip stops, behind the box, count as
 passed by the box.
 
-RayCrafter has the new fit once the pin moves; the numbers on the page are of the fit before until then.
+RayCrafter has the new fit since 783099b8, and the numbers on the page are of it.

@@ -138,15 +138,11 @@
  },
  "scan_system_SL50_TL200_Cousa": {
   "0.357": "Zemax's Huygens Strehl ratio at the corner scan positions (as_exported_configurations/configuration_{1,3,9,11}/field_+0_deg/huygens_psf.txt)",
-  "4.4": "RMS spot (um) of Zemax's own rays at the corner scan positions (area-weighted, as_exported_configurations/rays_at_image.csv)",
   "0.28": "RayCrafter's Strehl ratio at scan position (0, +10) (Bench.psf): no row scores the scan positions' Strehl ratio",
-  "14.11": "degrees, the corner beam's angle at the SL50-2P2, from raycrafter #575",
-  "13.80": "degrees, the field the SL50-2P2 surrogate was fitted to, from raycrafter #575",
   "7.35": "mm, Zemax's entrance pupil (aperture_value of zemax_analyses.json)",
   "4.9": "mm, the beam's width, the project's own setting",
   "1.0212": "0.6808 x 1.5: arithmetic on Zemax's f-number, which the table holds",
-  "0.358": "as 0.357: the Strehl ratio at the other two corner scan positions",
-  "4.6": "as 4.4: the largest of the four corner scan positions"
+  "0.358": "as 0.357: the Strehl ratio at the other two corner scan positions"
  },
  "curved_mirror_sphere_f5": {
   "0.948": "the transfer of Zemax's own rays at 0.5 degrees, tangential, 1 cycle/mm, worked out for evaluation #253 (Zemax's own rays_at_image.csv fitted in the pupil and integrated over it); no analysis file holds it",

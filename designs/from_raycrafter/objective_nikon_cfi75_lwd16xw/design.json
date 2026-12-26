@@ -12,7 +12,7 @@
  "wavelengths_um": [
   0.52
  ],
- "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>Two rows fail</strong>, both footprint limits at the front face. Strehl is partial. Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>). The prescription, glass and focal length match.",
+ "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>Two rows fail</strong>, both footprint limits at the front face. Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>). The prescription, glass and focal length match.",
  "not_working": [
   {
    "what": "Footprint limits at the front face (Fail).",

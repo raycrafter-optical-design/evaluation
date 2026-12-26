@@ -54,4 +54,4 @@ At 13.8, 14.1 and 14.11 degrees (`wide_fields`) the image is within 3.2e-4 um an
 4.4e-5 waves of Zemax's; 234 of 85 074 rays are on the wrong side of the rim. At 16 degrees Zemax gives no
 ray to compare, as the lens stops the chief ray.
 
-RayCrafter has the new fit once the pin moves; the numbers on the page are of the fit before until then.
+RayCrafter has the new fit since 783099b8, and the numbers on the page are of it.

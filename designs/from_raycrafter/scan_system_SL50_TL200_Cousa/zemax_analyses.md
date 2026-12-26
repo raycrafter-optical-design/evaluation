@@ -44,7 +44,10 @@ tube lens turned round, and with the beam scanned by two galvos?
 
 The image plane is where the bench has it, 20.4 mm behind the Cousa, not at Zemax's best focus.
 
-## Expected (RayCrafter at the pin)
+## Expected (RayCrafter before raycrafter #575 was fixed)
+
+**Since 783099b8 the four corners have light:** the SL50-2P2 is fitted to 16.5 deg (was 13.8), and RayCrafter stops
+the same 247 to 249 of 331 rays there as Zemax, but for one. What follows was written before the run.
 
 | Scan position (fast, slow) | Light through | RMS wavefront | Strehl |
 |---|---|---|---|
@@ -59,7 +62,7 @@ corner beam is at 0.2420): RayCrafter stops every ray there. Zemax's box has no 
 in it, so those four positions may differ strongly (rays stopped; no numbers in RayCrafter to
 compare). This is a finding about the surrogate, not a fault of the run: the fitted field is 1.2 times
 the largest field of Thorlabs' file (11.5 degrees), a sampling margin, not a limit of the lens
-(raycrafter #575). The page shows these four as one Fail row, "Scan positions: RayCrafter traces
+(raycrafter #575). The page showed these four as one Fail row, "Scan positions: RayCrafter traces
 light at every one", and compares the other rows at the seven positions with light.
 
 Two smaller differences are known before the run. The beam's Gaussian wings reach beyond the
@@ -141,7 +144,7 @@ At the seven positions with light RayCrafter's chief ray at the image is within 
 Zemax's, the rays that get through in both are within 8e-8 mm and 3e-7 in slope, so the Forward
 TL200-2P2 box is the turned-round Reverse surrogate. The four corners are not dark in Zemax
 (about 27 % of its pupil gets through, 42 % on the axis): the surrogate's fitted field is what
-stops them (raycrafter #575). Zemax's Huygens Strehl ratio differs from RayCrafter's by 0.025 to
+stopped them until the wider fit (raycrafter #575). Zemax's Huygens Strehl ratio differs from RayCrafter's by 0.025 to
 0.054 (the largest at (0, +10)), and the MTF by up to 0.064 from Zemax's FFT MTF (evaluation #303). No Huygens MTF
 was asked for.
 

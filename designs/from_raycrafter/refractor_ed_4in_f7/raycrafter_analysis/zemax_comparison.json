@@ -1,8 +1,8 @@
 {
  "versions": {
   "optiland": "0.7.1",
-  "raycrafter": "0.1.8.dev255+gbf6feb804",
-  "raycrafter_commit": "bf6feb804fb2e25ea4f55ea00a7dde46087952e6",
+  "raycrafter": "0.1.8.dev264+g783099b8b",
+  "raycrafter_commit": "783099b8b6fb6c628a046bf8200d22e958a65c39",
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
  },
@@ -577,6 +577,7 @@
     "zemax_converged_even_weight": 0.7251937810970933,
     "zemax_converged_rim_spread": 0.0,
     "zemax_converged_fit_waves": 2.214e-05,
+    "zemax_converged_grid_sum": "spherical",
     "zemax_converged_grid_rms": 2.0311214666237113e-05,
     "zemax_converged_grid_peak_off": 0.00010012756703936532,
     "zemax_converged_density_spread": 1.0036445357272779,

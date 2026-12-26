@@ -52,4 +52,4 @@ test rays in neither fit (image um, path waves):
 
 At 15 degrees (`wide_fields`) Zemax gives no ray to compare, as the lens stops the chief ray.
 
-RayCrafter has the new fit once the pin moves; the numbers on the page are of the fit before until then.
+RayCrafter has the new fit since 783099b8, and the numbers on the page are of it.

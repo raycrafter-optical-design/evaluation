@@ -3,7 +3,7 @@
  "group": "black_box_benches",
  "title": "Galvo pair, SL50-2P2, TL200-2P2 and Cousa",
  "summary": "Two ScannerMAX Saturn 5B-5mm galvos (fast, then slow) scan a 4.9 mm Gaussian beam at 920 nm by -10 to +10 degrees (optical) through three vendors' black boxes: Thorlabs' SL50-2P2 scan lens, its TL200-2P2 tube lens turned round, and Pacific Optica's Cousa objective. RayCrafter uses its three surrogates; Zemax the vendors' own files.",
- "tests": "Three vendor black boxes one behind another, behind a scanner: do RayCrafter's surrogates (the tube lens turned round) give what Zemax's real boxes give at 11 scan positions, with the beam filling the Cousa's 20 mm back aperture? The four corner positions are outside the SL50-2P2 surrogate's fitted field.",
+ "tests": "Three vendor black boxes one behind another, behind a scanner: do RayCrafter's surrogates (the tube lens turned round) give what Zemax's real boxes give at 11 scan positions, with the beam filling the Cousa's 20 mm back aperture? The four corner positions are beyond the field in the SL50-2P2's own file.",
  "raycrafter_project": "scan_system_SL50_TL200_Cousa.raycrafter",
  "zmx": "scan_system_SL50_TL200_Cousa.zmx",
  "wavelengths_um": [
@@ -16,18 +16,8 @@
  "raycrafter_issues": [
   575
  ],
- "lede": "Two galvos and three black boxes (the TL200-2P2 turned round), 11 scan positions. At the seven where RayCrafter has light, the rays that get through in both match Zemax's to 1e-7 mm and the RMS spot to a tenth of a percent: the Forward TL200 box is the turned-round surrogate. <strong>The four corners fail</strong>: Zemax traces light there, RayCrafter's SL50-2P2 surrogate none (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/575\">raycrafter #575</a>).<!--more-->Zemax's box has no field limit written in it: at the corners 82 to 84 of 331 pupil points get through (about 27 % of its pupil, 42 % on the axis), with a Strehl ratio of 0.357 to 0.358 and an RMS spot of 4.4 to 4.6 um of its own rays. RayCrafter's lit positions have a Strehl ratio of 0.23 to 0.28 against Zemax's Huygens 0.20 to 0.23 (Zemax's own Strehl numbers differ by 0.098 on the axis: Zemax unsure). The MTF is Zemax unsure: RayCrafter is 0.006 from Zemax's Huygens MTF, which is 0.063 from Zemax's own FFT MTF (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/303\">evaluation #303</a>). The f-number and the Zernike terms fail on a definition: Zemax's pupil is the export's stop, 1.5 times the beam, RayCrafter's the beam. Zemax's RMS-against-field steps abort on this file and are skipped (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>).",
+ "lede": "Two galvos and three black boxes (the TL200-2P2 turned round), 11 scan positions. At every one, the rays that get through in both match Zemax's to 1e-7 mm and the RMS spot to a tenth of a percent: the Forward TL200 box is the turned-round surrogate. <strong>The four corners have light since the SL50-2P2 was fitted to a wider field</strong> (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/575\">raycrafter #575</a>); before, RayCrafter stopped every ray there.<!--more-->At the corners Zemax stops 247 to 249 of 331 pupil points (204 on the axis) and RayCrafter the same ones but for one; Zemax's Huygens Strehl ratio is 0.357 to 0.358 there. RayCrafter's other seven positions have a Strehl ratio of 0.23 to 0.28 against Zemax's Huygens 0.20 to 0.23 (Zemax's own Strehl numbers differ by 0.098 on the axis: Zemax unsure). The MTF is Zemax unsure: RayCrafter is 0.006 from Zemax's Huygens MTF, which is 0.063 from Zemax's own FFT MTF (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/303\">evaluation #303</a>). The f-number and the Zernike terms fail on a definition: Zemax's pupil is the export's stop, 1.5 times the beam, RayCrafter's the beam. Zemax's RMS-against-field steps abort on this file and are skipped (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>).",
  "not_working": [
-  {
-   "what": "The four corner scan positions (-10, -10), (-10, 10), (10, -10), (10, 10) (Fail).",
-   "cause": "The corner beam meets the SL50-2P2 at 14.11 deg and its surrogate is fitted to 13.80 deg, so every ray is outside the fit and is not traced on. Zemax's box has no such limit and traces light at all four (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/575\">raycrafter #575</a>).",
-   "ref": "raycrafter #575",
-   "rows": {
-    "raycrafter": [
-     "Scan positions: RayCrafter traces light at every one"
-    ]
-   }
-  },
   {
    "what": "Focal length and f-number, and the Zernike terms (Fail).",
    "cause": "Zemax's pupil is the export's 7.35 mm stop (1.5 times the 4.9 mm beam), RayCrafter's the beam. Zemax's F/# is the focal length over that stop: 0.6808 x 1.5 = 1.0212, RayCrafter's number (the focal lengths agree to 1e-6). Its Zernike terms are fitted over that stop: taken over to RayCrafter's circle they give RayCrafter's to 1e-4 waves (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/303\">evaluation #303</a>).",
@@ -41,7 +31,7 @@
    }
   },
   {
-   "what": "Ray slope at the image (Partial, 3.1e-7).",
+   "what": "Ray slope at the image (Partial, 1.3e-7).",
    "cause": "The three surrogates are fits to the vendors' boxes: the Cousa's alone leaves 2.3e-7 in ray slope on its own page, where the surrogate limit (1e-6) applies. The bench is held to the tighter limit of a design made in RayCrafter.",
    "name": "black box surrogate's fit",
    "kind": "file",

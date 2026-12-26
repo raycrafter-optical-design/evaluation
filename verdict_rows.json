@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.7.1",
-"raycrafter_pin": "bf6feb804fb2e25ea4f55ea00a7dde46087952e6",
+"raycrafter_pin": "be4078ba379251159a2a4b445bb3a128bb1fe65a",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Chief ray at the image, every field": {
 "delta": 3.4083846855992306e-14,
@@ -1263,37 +1263,37 @@
 "route_b": 0.001
 },
 "raycrafter|blackbox/Cousa|Chief ray at the image, every field": {
-"delta": 2.0082922880249043e-08,
+"delta": 1.3466650239379874e-08,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/Cousa|Distortion, f-tan and f-theta": {
-"delta": 0.0006420639052547861,
+"delta": 0.0006419410126663194,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|blackbox/Cousa|Field curvature": {
-"delta": 0.00042512639659042484,
+"delta": 0.0004233643346771563,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/Cousa|Field curvature, change from the axis": {
-"delta": 0.0008020588475902779,
+"delta": 0.0008007589551725725,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/Cousa|Focal length and f-number": {
-"delta": 8.286553887515424e-07,
+"delta": 3.386340208244576e-07,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/Cousa|Grid distortion, largest": {
-"delta": 0.0006412374895425343,
+"delta": 0.0006411147092877933,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|blackbox/Cousa|MTF plot (one wavelength)": {
-"delta": 0.0025000123842718047,
+"delta": 0.002499846198498773,
 "result": "match",
 "route_b": 0.005
 },
@@ -1303,17 +1303,17 @@
 "route_b": 0.1
 },
 "raycrafter|blackbox/Cousa|RMS spot against focus, every field": {
-"delta": 0.004711068738845945,
+"delta": 0.004701798303931181,
 "result": "match",
 "route_b": 0.1
 },
 "raycrafter|blackbox/Cousa|RMS wavefront against field": {
-"delta": 0.0002911612287811241,
+"delta": 0.00029141172403780724,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/Cousa|Ray fan (tangential), every field": {
-"delta": 1.0726030641450279e-07,
+"delta": 9.30793659925655e-08,
 "result": "match",
 "route_b": 0.0001
 },
@@ -1323,17 +1323,17 @@
 "route_b": 0.0
 },
 "raycrafter|blackbox/Cousa|Rays at the image, ray by ray: position": {
-"delta": 8.656065308976224e-08,
+"delta": 8.561934383699565e-08,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/Cousa|Rays at the image, ray by ray: slope": {
-"delta": 2.3358939454931615e-07,
+"delta": 2.334994834707338e-07,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|blackbox/Cousa|Strehl ratio, every field": {
-"delta": 0.003229387409141915,
+"delta": 0.0032258498317822015,
 "result": "match",
 "route_b": 0.02
 },
@@ -1408,37 +1408,37 @@
 "route_b": 0.02
 },
 "raycrafter|blackbox/LSM04-BB|Chief ray at the image, every field": {
-"delta": 2.0831371294605106e-08,
+"delta": 3.827445027582144e-09,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/LSM04-BB|Distortion, f-tan and f-theta": {
-"delta": 2.580220760717289e-06,
+"delta": 4.525538392918804e-07,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|blackbox/LSM04-BB|Field curvature": {
-"delta": 0.00019109105036935192,
+"delta": 0.00018860487697189288,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/LSM04-BB|Field curvature, change from the axis": {
-"delta": 0.0001901688243310662,
+"delta": 0.0001887032822215362,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/LSM04-BB|Focal length and f-number": {
-"delta": 1.3799617670784414e-06,
+"delta": 3.076510823873946e-07,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/LSM04-BB|Grid distortion, largest": {
-"delta": 1.6078837908661825e-05,
+"delta": 1.8553656324193923e-05,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|blackbox/LSM04-BB|MTF plot (one wavelength)": {
-"delta": 2.7946020607849675e-05,
+"delta": 2.697165264597956e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -1448,17 +1448,17 @@
 "route_b": 0.1
 },
 "raycrafter|blackbox/LSM04-BB|RMS spot against focus, every field": {
-"delta": 6.303570175983687e-05,
+"delta": 7.621925096043424e-06,
 "result": "match",
 "route_b": 0.1
 },
 "raycrafter|blackbox/LSM04-BB|RMS wavefront against field": {
-"delta": 5.975205069858741e-06,
+"delta": 8.371151966977269e-07,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/LSM04-BB|Ray fan (tangential), every field": {
-"delta": 6.070757052611953e-08,
+"delta": 8.704661880187814e-09,
 "result": "match",
 "route_b": 0.0001
 },
@@ -1468,52 +1468,52 @@
 "route_b": 0.0
 },
 "raycrafter|blackbox/LSM04-BB|Rays at the image, ray by ray: position": {
-"delta": 3.976099781685012e-08,
+"delta": 6.032528254706904e-09,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/LSM04-BB|Rays at the image, ray by ray: slope": {
-"delta": 9.451899332657554e-10,
+"delta": 1.3882332783321516e-10,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|blackbox/LSM04-BB|Strehl ratio, every field": {
-"delta": 0.0013370176759560648,
+"delta": 0.0013385935806226046,
 "result": "match",
 "route_b": 0.02
 },
 "raycrafter|blackbox/LSM54-850-in-system|Chief ray at the image, every field": {
-"delta": 3.751399191287419e-11,
+"delta": 7.553069281129865e-12,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/LSM54-850-in-system|Distortion, f-tan and f-theta": {
-"delta": 2.1808134766793108e-08,
+"delta": 2.699066803391048e-08,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|blackbox/LSM54-850-in-system|Field curvature": {
-"delta": 0.00012935071182434976,
+"delta": 0.00012935086314153077,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/LSM54-850-in-system|Field curvature, change from the axis": {
-"delta": 0.0001293537148712165,
+"delta": 0.00012935001288671977,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/LSM54-850-in-system|Focal length and f-number": {
-"delta": 2.2107649044755817e-08,
+"delta": 3.917777213757745e-09,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/LSM54-850-in-system|Grid distortion, largest": {
-"delta": 3.6689101534648216e-07,
+"delta": 3.440178892866186e-07,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|blackbox/LSM54-850-in-system|MTF plot (one wavelength)": {
-"delta": 0.001401801746710063,
+"delta": 0.001401781375184763,
 "result": "match",
 "route_b": 0.005
 },
@@ -1523,17 +1523,17 @@
 "route_b": 0.1
 },
 "raycrafter|blackbox/LSM54-850-in-system|RMS spot against focus, fields with no ray stopped": {
-"delta": 6.842256878554513e-07,
+"delta": 1.2693572623133807e-07,
 "result": "match",
 "route_b": 0.1
 },
 "raycrafter|blackbox/LSM54-850-in-system|RMS wavefront against field": {
-"delta": 0.0021785012085383526,
+"delta": 0.0021785012082197186,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/LSM54-850-in-system|Ray fan (tangential), every field": {
-"delta": 1.3859846603736514e-10,
+"delta": 2.5629276478866814e-11,
 "result": "match",
 "route_b": 0.0001
 },
@@ -1543,52 +1543,52 @@
 "route_b": 0.0
 },
 "raycrafter|blackbox/LSM54-850-in-system|Rays at the image, ray by ray: position": {
-"delta": 1.424904638724911e-10,
+"delta": 2.637949434818766e-11,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/LSM54-850-in-system|Rays at the image, ray by ray: slope": {
-"delta": 6.4635935493095655e-12,
+"delta": 1.0653501739686273e-12,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|blackbox/LSM54-850-in-system|Strehl ratio, every field": {
-"delta": 0.0027849016520277714,
+"delta": 0.002784746119615933,
 "result": "match",
 "route_b": 0.02
 },
 "raycrafter|blackbox/LSM54-850|Chief ray at the image, every field": {
-"delta": 6.205524982760835e-11,
+"delta": 1.2329692822277138e-11,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/LSM54-850|Distortion, f-tan and f-theta": {
-"delta": 2.2425445534400568e-08,
+"delta": 2.7928758139506016e-08,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|blackbox/LSM54-850|Field curvature": {
-"delta": 0.00023164733676222897,
+"delta": 0.00023164528025259971,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/LSM54-850|Field curvature, change from the axis": {
-"delta": 0.00023163916908474497,
+"delta": 0.00023164759465787305,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/LSM54-850|Focal length and f-number": {
-"delta": 2.080757788291976e-08,
+"delta": 3.549283089654409e-09,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/LSM54-850|Grid distortion, largest": {
-"delta": 7.20084997807291e-06,
+"delta": 7.224046629339398e-06,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|blackbox/LSM54-850|MTF plot (one wavelength)": {
-"delta": 2.2000079385464666e-05,
+"delta": 2.2002452688851815e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -1598,17 +1598,17 @@
 "route_b": 0.1
 },
 "raycrafter|blackbox/LSM54-850|RMS spot against focus, every field": {
-"delta": 4.830443832850195e-07,
+"delta": 1.0339874537235563e-07,
 "result": "match",
 "route_b": 0.1
 },
 "raycrafter|blackbox/LSM54-850|RMS wavefront against field": {
-"delta": 3.427713526904519e-08,
+"delta": 4.635191938606731e-09,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/LSM54-850|Ray fan (tangential), every field": {
-"delta": 2.2562263168879326e-10,
+"delta": 4.204592229939408e-11,
 "result": "match",
 "route_b": 0.0001
 },
@@ -1618,52 +1618,52 @@
 "route_b": 0.0
 },
 "raycrafter|blackbox/LSM54-850|Rays at the image, ray by ray: position": {
-"delta": 2.33143166996428e-10,
+"delta": 4.3547569278666266e-11,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/LSM54-850|Rays at the image, ray by ray: slope": {
-"delta": 3.5413659535249635e-12,
+"delta": 5.745009434944521e-13,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|blackbox/LSM54-850|Strehl ratio, every field": {
-"delta": 0.0024202225525313814,
+"delta": 0.0024202320204630423,
 "result": "match",
 "route_b": 0.02
 },
 "raycrafter|blackbox/SL50-2P2|Chief ray at the image, every field": {
-"delta": 4.221614275934371e-07,
+"delta": 1.890150951311398e-07,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/SL50-2P2|Distortion, f-tan and f-theta": {
-"delta": 0.0001424409549261943,
+"delta": 5.802725944624963e-05,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|blackbox/SL50-2P2|Field curvature": {
-"delta": 9.922220987523822e-05,
+"delta": 8.396779941469146e-05,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/SL50-2P2|Field curvature, change from the axis": {
-"delta": 0.0001400645022016367,
+"delta": 6.57511947042555e-05,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/SL50-2P2|Focal length and f-number": {
-"delta": 0.00011891495919069683,
+"delta": 5.605660357010933e-05,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/SL50-2P2|Grid distortion, largest": {
-"delta": 0.00012400120126843106,
+"delta": 5.518087681277706e-05,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|blackbox/SL50-2P2|MTF plot (one wavelength)": {
-"delta": 1.54226424777526e-05,
+"delta": 1.6836138108600185e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -1673,17 +1673,17 @@
 "route_b": 0.1
 },
 "raycrafter|blackbox/SL50-2P2|RMS spot against focus, every field": {
-"delta": 0.0026880901607810427,
+"delta": 0.0010762545331700246,
 "result": "match",
 "route_b": 0.1
 },
 "raycrafter|blackbox/SL50-2P2|RMS wavefront against field": {
-"delta": 9.002535263646916e-06,
+"delta": 1.4209426383582358e-06,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/SL50-2P2|Ray fan (tangential), every field": {
-"delta": 1.080550601884056e-06,
+"delta": 3.7239149541790084e-07,
 "result": "match",
 "route_b": 0.0001
 },
@@ -1693,17 +1693,17 @@
 "route_b": 0.0
 },
 "raycrafter|blackbox/SL50-2P2|Rays at the image, ray by ray: position": {
-"delta": 9.135518854003112e-07,
+"delta": 3.6053250499488397e-07,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/SL50-2P2|Rays at the image, ray by ray: slope": {
-"delta": 2.7043738840549188e-08,
+"delta": 1.12896121689952e-08,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|blackbox/SL50-2P2|Strehl ratio, every field": {
-"delta": 0.0016363794786534713,
+"delta": 0.0015988980070633652,
 "result": "match",
 "route_b": 0.02
 },
@@ -1713,37 +1713,37 @@
 "route_b": 1e-06
 },
 "raycrafter|blackbox/TL200-2P2|Chief ray at the image, every field": {
-"delta": 5.522437440674821e-08,
+"delta": 3.204635312670234e-08,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/TL200-2P2|Distortion, f-tan and f-theta": {
-"delta": 2.3932745912724762e-05,
+"delta": 7.507406131188055e-06,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|blackbox/TL200-2P2|Field curvature": {
-"delta": 0.00033196600961704625,
+"delta": 0.0003483176755085804,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/TL200-2P2|Field curvature, change from the axis": {
-"delta": 0.0003857377677939089,
+"delta": 0.00033047722231391297,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/TL200-2P2|Focal length and f-number": {
-"delta": 2.0660947019912612e-05,
+"delta": 6.976786448564809e-06,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/TL200-2P2|Grid distortion, largest": {
-"delta": 2.1319798353736097e-05,
+"delta": 6.353737867892395e-06,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|blackbox/TL200-2P2|MTF plot (one wavelength)": {
-"delta": 6.635182287434427e-05,
+"delta": 6.539614459444287e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -1753,17 +1753,17 @@
 "route_b": 0.1
 },
 "raycrafter|blackbox/TL200-2P2|RMS spot against focus, every field": {
-"delta": 0.0003432343944501436,
+"delta": 0.00035213790981481727,
 "result": "match",
 "route_b": 0.1
 },
 "raycrafter|blackbox/TL200-2P2|RMS wavefront against field": {
-"delta": 7.116262134854168e-05,
+"delta": 7.091828167221648e-05,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|blackbox/TL200-2P2|Ray fan (tangential), every field": {
-"delta": 4.263215611644e-07,
+"delta": 1.2579543007262828e-07,
 "result": "match",
 "route_b": 0.0001
 },
@@ -1773,17 +1773,17 @@
 "route_b": 0.0
 },
 "raycrafter|blackbox/TL200-2P2|Rays at the image, ray by ray: position": {
-"delta": 4.130336127740646e-07,
+"delta": 1.2466649668141372e-07,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|blackbox/TL200-2P2|Rays at the image, ray by ray: slope": {
-"delta": 1.586208891663749e-09,
+"delta": 4.874238755669946e-10,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|blackbox/TL200-2P2|Strehl ratio, every field": {
-"delta": 0.0009713040514160998,
+"delta": 0.0009695695781333225,
 "result": "match",
 "route_b": 0.02
 },
@@ -4113,52 +4113,52 @@
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Chief ray at the image, every field": {
-"delta": 7.1406800472573195e-09,
+"delta": 4.6345705051464847e-10,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Distortion, f-tan": {
-"delta": 2.1803464383962634e-06,
+"delta": 8.344713520180846e-08,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Distortion, f-theta": {
-"delta": 2.198594332272763e-06,
+"delta": 8.939173051780713e-08,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Field curvature": {
-"delta": 1.5216076864566982e-06,
+"delta": 1.9969945606720853e-06,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Field curvature, change from the axis": {
-"delta": 1.6745602192252962e-06,
+"delta": 1.3953377287628799e-06,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Focal length and f-number": {
-"delta": 8.286499486587218e-07,
+"delta": 3.3863514214971246e-07,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Grid distortion, largest": {
-"delta": 2.1058418696595638e-06,
+"delta": 7.567277404696426e-08,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|MTF (all wavelengths), every field": {
-"delta": 0.0007672731037643155,
+"delta": 0.0007695550283288166,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|MTF (one wavelength), every field": {
-"delta": 0.0007672731037643155,
+"delta": 0.0007695550283288166,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|RMS spot against focus, fields with no ray stopped": {
-"delta": 9.995737234602928e-06,
+"delta": 3.858555706072673e-06,
 "result": "match",
 "route_b": 0.1
 },
@@ -4168,27 +4168,27 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
-"delta": 6.043276856715352e-06,
+"delta": 3.9580103416980705e-06,
 "result": "match",
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|RMS wavefront, fields with rays stopped, against Zemax's Wavefront Map": {
-"delta": 0.003186635237283242,
+"delta": 0.0031866628751223702,
 "result": "partial",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Ray fans, tangential and sagittal": {
-"delta": 3.118642188937315e-08,
+"delta": 1.6192467366948904e-08,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Rays at the image, ray by ray: position": {
-"delta": 3.061446518515254e-08,
+"delta": 1.4138619608417002e-08,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Rays at the image, ray by ray: slope": {
-"delta": 2.0656542448760362e-10,
+"delta": 7.347858112100296e-11,
 "result": "match",
 "route_b": 1e-08
 },
@@ -4208,7 +4208,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Strehl ratio, every field": {
-"delta": 0.002036958891531798,
+"delta": 0.002034421932231717,
 "result": "match",
 "route_b": 0.005
 },
@@ -4228,62 +4228,62 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/cousa_with_achromat_scan_engine|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 1.1800029053601273e-06,
+"delta": 1.1800008969486864e-06,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Chief ray at the image, every field": {
-"delta": 2.0342501017012182e-08,
+"delta": 1.1929089271944804e-08,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Distortion, f-tan": {
-"delta": 1.4922628366331736e-06,
+"delta": 1.2858893440881314e-06,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Distortion, f-theta": {
-"delta": 1.5065656965018714e-06,
+"delta": 1.2952163978702247e-06,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Field curvature": {
-"delta": 2.663393601969998e-06,
+"delta": 2.7756484971270916e-06,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Field curvature, change from the axis": {
-"delta": 3.823848360602275e-06,
+"delta": 2.1739603974623573e-06,
 "result": "match",
 "route_b": 0.01
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Focal length and f-number": {
-"delta": 8.286553443426214e-07,
+"delta": 3.3863403192668784e-07,
 "result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Grid distortion, largest": {
-"delta": 3.828450891951718e-05,
+"delta": 3.882365560131662e-05,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 0.40339988358812917,
+"delta": 0.403399796759607,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|MTF (all wavelengths), every field": {
-"delta": 0.0014469058566726756,
+"delta": 0.0014474447134936175,
 "result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 0.40339988358812917,
+"delta": 0.403399796759607,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|MTF (one wavelength), every field": {
-"delta": 0.0014469058566726756,
+"delta": 0.0014474447134936175,
 "result": "match",
 "route_b": 0.005
 },
@@ -4293,7 +4293,7 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|RMS spot against focus, every field": {
-"delta": 4.979377165461709e-06,
+"delta": 3.032514356822048e-06,
 "result": "match",
 "route_b": 0.1
 },
@@ -4303,22 +4303,22 @@
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|RMS wavefront against field": {
-"delta": 2.5284385129047127e-06,
+"delta": 1.5662323557576185e-06,
 "result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Ray fans, tangential and sagittal": {
-"delta": 4.097863803842472e-08,
+"delta": 2.2846909031315477e-08,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Rays at the image, ray by ray: position": {
-"delta": 3.046231444869818e-08,
+"delta": 1.4016342067041754e-08,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Rays at the image, ray by ray: slope": {
-"delta": 2.0516275989956397e-10,
+"delta": 7.466544049705703e-11,
 "result": "match",
 "route_b": 1e-08
 },
@@ -4328,7 +4328,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Strehl ratio, every field": {
-"delta": 5.846368400008739e-05,
+"delta": 5.268191216700746e-05,
 "result": "match",
 "route_b": 0.005
 },
@@ -4348,7 +4348,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/cousa_with_paraxial_scan_engine|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 4.208940286743552e-06,
+"delta": 2.5023389012557296e-06,
 "result": "match",
 "route_b": 0.001
 },
@@ -9298,7 +9298,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/oap_stop_filled_collimating|Strehl ratio, every field": {
-"delta": 4.440892098500626e-16,
+"delta": 2.220446049250313e-16,
 "result": "match",
 "route_b": 0.005
 },
@@ -9658,7 +9658,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_nikon_cfi75_lwd16xw|Strehl ratio, every field": {
-"delta": 0.0029764439364554085,
+"delta": 0.003996044871302562,
 "result": "match",
 "route_b": 0.005
 },
@@ -9773,7 +9773,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Strehl ratio, every field": {
-"delta": 0.00488021105265779,
+"delta": 0.0021766011904227334,
 "result": "match",
 "route_b": 0.005
 },
@@ -9903,8 +9903,8 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Strehl ratio, every field": {
-"delta": 0.010574189873125306,
-"result": "partial",
+"delta": 0.004274277795157877,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/objective_olympus_uplsapo10x|Surfaces: curvatures and conics": {
@@ -10018,8 +10018,8 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Strehl ratio, every field": {
-"delta": 0.005310159310090323,
-"result": "partial",
+"delta": 0.0026433507687711466,
+"result": "match",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/objective_olympus_xlumplfln20xw|Surfaces: curvatures and conics": {
@@ -11908,7 +11908,7 @@
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Focal length and f-number": {
-"delta": 50.000142122315225,
+"delta": 49.99992805257087,
 "result": "fail",
 "route_b": 0.0001
 },
@@ -11918,47 +11918,47 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|MTF (all wavelengths), cutoff frequency, every field": {
-"delta": 1.0189661560489949,
+"delta": 1.0190228405092538,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|MTF (all wavelengths), every field": {
-"delta": 0.005792834911123666,
+"delta": 0.005781497934314636,
 "result": "unsure",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|MTF (one wavelength), cutoff frequency, every field": {
-"delta": 1.0189661560489949,
+"delta": 1.0190228405092538,
 "result": "match",
 "route_b": 2.0
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|MTF (one wavelength), every field": {
-"delta": 0.005792834911123666,
+"delta": 0.005781497934314636,
 "result": "unsure",
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
-"delta": 6.419328281159764e-05,
+"delta": 0.00015673272169003383,
 "result": "match",
 "route_b": 1.0
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|RMS wavefront, every field": {
-"delta": 0.0012589166070665625,
+"delta": 0.001263976702278069,
 "result": "partial",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Ray fans, tangential and sagittal": {
-"delta": 9.44246276723959e-08,
+"delta": 4.071704040597979e-08,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Rays at the image, ray by ray: position": {
-"delta": 9.024574065819024e-08,
+"delta": 4.071707965698572e-08,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Rays at the image, ray by ray: slope": {
-"delta": 3.078653637090393e-07,
+"delta": 1.2603569239918606e-07,
 "result": "partial",
 "route_b": 1e-08
 },
@@ -11968,12 +11968,12 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Scan positions: chief ray at the image, x and y": {
-"delta": 6.348506920161867e-08,
+"delta": 9.735729555870876e-09,
 "result": "match",
 "route_b": 1e-06
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Scan positions: rays at the image, ray by ray": {
-"delta": 9.024574065819024e-08,
+"delta": 4.071707965698572e-08,
 "result": "match",
 "route_b": 1e-06
 },
@@ -11983,7 +11983,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Strehl ratio, every field": {
-"delta": 0.026335854826830346,
+"delta": 0.026333733502775014,
 "result": "unsure",
 "route_b": 0.005
 },
@@ -12003,7 +12003,7 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 2.6775370174423,
+"delta": 2.6775351062944743,
 "result": "fail",
 "route_b": 0.001
 },

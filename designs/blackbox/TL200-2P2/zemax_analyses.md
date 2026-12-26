@@ -60,4 +60,4 @@ test rays in neither fit (image um, path waves):
 At 4.75 degrees (`wide_fields`) the image is within 6e-5 um and the wavefront within 1.1e-5 waves of
 Zemax's; 6 of 28 358 rays are on the wrong side of the rim.
 
-RayCrafter has the new fit once the pin moves; the numbers on the page are of the fit before until then.
+RayCrafter has the new fit since 783099b8, and the numbers on the page are of it.
