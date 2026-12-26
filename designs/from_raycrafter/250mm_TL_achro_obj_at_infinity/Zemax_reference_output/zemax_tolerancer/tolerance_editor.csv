@@ -1,0 +1,9 @@
+row,type,param1,param2,param3,min,max,param1_is,param2_is,param3_is
+1,COMP,4,0,0,-5.0,5.0,Surf,Code,
+2,TEDX,2,4,0,-4.0,4.0,Surf1,Surf2,
+3,TEDY,2,4,0,-4.0,4.0,Surf1,Surf2,
+4,TETX,2,4,0,-1.0,1.0,Surf1,Surf2,
+5,TETY,2,4,0,-1.0,1.0,Surf1,Surf2,
+6,TSTX,4,0,0,-0.2,0.2,Surf,,
+7,TSTY,4,0,0,-0.2,0.2,Surf,,
+8,TTHI,2,4,0,-1.0,1.0,Surf,Adjust,

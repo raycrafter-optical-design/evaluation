@@ -184,3 +184,23 @@ def test_the_stored_history_scores_the_designs_of_today():
     """The newest stored point has every design that has a verdict in the repository now."""
     history = progress.read(progress.REPO_ROOT)
     assert history["points"][-1]["designs"] and not history["points"][-1]["not_scored"]
+
+
+def test_a_design_waiting_for_zemax_keeps_its_last_result_until_it_is_back():
+    """The charts dipped from 116 designs to 44 for two hours, with no result changed."""
+    before, after = {"raycrafter": [3, 0, 1, 0, 1]}, {"raycrafter": [4, 0, 0, 0, 0]}
+    lens = {LENS: {"raycrafter": [1, 0, 0, 0, 0]}}
+    points = [point(lens | {OTHER: before}), point(lens), point(lens | {OTHER: after})]
+
+    held = progress.with_gaps_held(points)
+
+    assert [each["designs"][OTHER] for each in held] == [before, before, after]
+
+
+def test_a_design_that_was_removed_is_not_held():
+    lens = {LENS: {"raycrafter": [1, 0, 0, 0, 0]}}
+    removed = {OTHER: {"raycrafter": [3, 0, 0, 0, 0]}}
+
+    held = progress.with_gaps_held([point(lens), point(lens | removed), point(lens)])
+
+    assert [set(each["designs"]) for each in held] == [{LENS}, {LENS, OTHER}, {LENS}]
