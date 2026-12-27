@@ -77,5 +77,5 @@ and stops the same number of rays. That is not a Zemax result: a rule of Zemax's
 5.7e-14 mm and 4.4e-16 in its axes, so the order flag 1 undoes the tilt as meant. The chief rays land at
 (-4.414320, -2.548609) and (-4.443998, -1.279973) mm, as predicted.
 
-Every row of the comparison is Match but the f-number (shown on the page as a different definition, not counted; by RayCrafter's own definition it is counted in its own row): RayCrafter's (40.85) is of the light that gets through, Zemax's
+Every row of the comparison is Match but the f-number (shown on the page as a different definition, not counted; by RayCrafter's own definition it matches, since raycrafter 20accdff finds the edge of a cut beam finely): RayCrafter's (40.79) is of the light that gets through, Zemax's
 (37.49) of the 4 mm beam as set. The focal lengths agree.

@@ -8,9 +8,10 @@
   holds it (Zemax takes a polygon only from a ``.uda`` file, which is not written); for this beam
   RayCrafter's trace cuts exactly the same rays with those rectangles as with the polygons, so
   Zemax's clipping checks RayCrafter's (``main`` checks it again).
-- ``parabolic_scan_engine_catalogue``: RayCrafter's example "Parabolic scan engine (catalogue
-  parts)", the parabolic scan engine built by hand from two Thorlabs MPD249-P01 off-axis
-  parabolas between a QS7X-AG and a QS7Y-AG galvo (``raycrafter.core.examples``).
+
+``parabolic_scan_engine_catalogue`` was saved from RayCrafter's example "Parabolic scan engine from
+catalogue parts" on 2026-12-21 and is not written here: the example has since got a scan lens in
+place of its aperture, and Zemax ran the design as it was.
 
 Run from the repository root to write the ``.raycrafter`` files (then ``export_zmx`` writes the
 ``.zmx``)::
@@ -25,7 +26,6 @@ import tempfile
 from pathlib import Path
 
 from raycrafter import Bench
-from raycrafter.core import examples
 from raycrafter.core.project_file import save_project
 from raycrafter.core.state import MirrorShape, OpticalState, PlacedMirror
 
@@ -33,7 +33,6 @@ from evaluation_tools.designs import REPO_ROOT
 
 FROM_RAYCRAFTER = REPO_ROOT / "designs" / "from_raycrafter"
 GVS002_NAME = "gvs002_clipping"
-PSE_NAME = "parabolic_scan_engine_catalogue"
 BEAM_MM = 5.0  # the GVS002's rated beam
 SCAN_DEG = 20.0  # optical, each way (the part allows 25; beyond 20 the corners differ)
 SCAN_ANGLES = 3
@@ -96,11 +95,6 @@ def main() -> None:
     print(f"  rectangles: {rectangle_rays}")
     if polygon_rays != rectangle_rays:
         raise SystemExit("The rectangles cut different rays: Zemax would not check the polygons.")
-
-    folder = FROM_RAYCRAFTER / PSE_NAME
-    folder.mkdir(exist_ok=True)
-    save_project(examples.parabolic_scan_engine_catalogue(), folder / f"{PSE_NAME}.raycrafter")
-    print(f"{PSE_NAME}: written")
 
 
 if __name__ == "__main__":

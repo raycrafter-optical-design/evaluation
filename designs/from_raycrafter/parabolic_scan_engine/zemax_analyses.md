@@ -6,7 +6,8 @@ What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A pe
 
 ## The design
 
-RayCrafter's example "Parabolic scan engine (OAP relay)" (Help > Examples), saved as it opens: the
+Saved from a RayCrafter example that has since gone from the menu (RayCrafter now has an instrument,
+"Parabolic scan engine", with catalogue OAPs of RFL 101.6 mm; this design keeps the paper's 100 mm): the
 parabolic scan engine (PSE) of Holdsworth, Sharafutdinova, Sanderson and van Helden, "Off-axis
 parabolic optical relays: almost perfect imaging", Proc. SPIE 8011, 80112D (2011),
 doi:10.1117/12.903430, as RayCrafter's OAP scanner relay instrument (`layout` "at_foci",

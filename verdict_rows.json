@@ -1,6 +1,6 @@
 {
 "optiland_version": "0.7.1",
-"raycrafter_pin": "8cdfa9154f38bee95583990b5daee785512e365d",
+"raycrafter_pin": "b489e0ef22b5c298c1ecfb38e5295f3d4a27baca",
 "rows": {
 "optiland|from_zemax/SMOD4.5|Chief ray at the image, every field": {
 "delta": 3.4083846855992306e-14,
@@ -3988,7 +3988,7 @@
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/clipped_negative_lens|Diameter of the entrance beam that gets through": {
-"delta": 1.7763568394002505e-15,
+"delta": 0.0,
 "result": "match",
 "route_b": 1e-06
 },
@@ -4553,13 +4553,13 @@
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|f-number": {
-"delta": 0.4631985315241893,
+"delta": 0.39034193479872137,
 "result": "definition",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|f-number, RayCrafter's definition on Zemax's own data": {
-"delta": 0.0732063838869923,
-"result": "partial",
+"delta": 0.0006326121266830853,
+"result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|Chief ray at the image, every field": {
@@ -11692,9 +11692,9 @@
 "result": "match",
 "route_b": 0.01
 },
-"raycrafter|from_raycrafter/rectangular_aperture_and_block|Focal length and f-number": {
-"delta": 107.3284221395264,
-"result": "fail",
+"raycrafter|from_raycrafter/rectangular_aperture_and_block|Focal length": {
+"delta": 0.0,
+"result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/rectangular_aperture_and_block|Grid distortion, largest": {
@@ -11772,9 +11772,14 @@
 "result": "match",
 "route_b": 0.0
 },
+"raycrafter|from_raycrafter/rectangular_aperture_and_block|f-number": {
+"delta": 105.12961972214256,
+"result": "definition",
+"route_b": 0.0001
+},
 "raycrafter|from_raycrafter/rectangular_aperture_and_block|f-number, RayCrafter's definition on Zemax's own data": {
-"delta": 1.075676950492066,
-"result": "another view",
+"delta": 0.0037282011407402393,
+"result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/refractor_achromat_12in_f4|Chief ray at the image, every field": {
@@ -14083,13 +14088,13 @@
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/send_light_back_tilted|f-number": {
-"delta": 8.977127919413297,
+"delta": 8.82248686754985,
 "result": "definition",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/send_light_back_tilted|f-number, RayCrafter's definition on Zemax's own data": {
-"delta": 0.140962050148441,
-"result": "partial",
+"delta": 0.0011402790439984933,
+"result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/simple_paraxial_microscope|Chief ray at the image, every field": {

@@ -13,27 +13,16 @@
  "wavelengths_um": [
   0.6328
  ],
- "lede": "The same beam splitter cube is met twice, straight on and turned (raycrafter #592). In Zemax its two passes are one cube in space to 1e-13 mm, the light leaves on the side RayCrafter says, and the same rays are lost at its edges. The f-number of a beam that the cube cuts is defined differently: against Zemax's it is shown, not counted; by RayCrafter's own definition it has a row of its own.",
+ "lede": "The same beam splitter cube is met twice, straight on and turned (raycrafter #592). In Zemax its two passes are one cube in space to 1e-13 mm, the light leaves on the side RayCrafter says, and the same rays are lost at its edges. The f-number of a beam that the cube cuts is defined differently, so against Zemax's it is shown, not counted; by RayCrafter's own definition the two match.",
  "not_working": [
   {
    "what": "The f-number differs by definition (shown, not counted).",
-   "cause": "The cube cuts 0.9 % of the axial beam on the way back. Zemax divides the focal length by the beam as it was set, 6 mm: f/34.03. RayCrafter divides it by the light that gets through, as a circle of the same area: f/34.19. The focal lengths agree.",
+   "cause": "The cube cuts 0.9 % of the axial beam on the way back. Zemax divides the focal length by the beam as it was set, 6 mm: f/34.03. RayCrafter divides it by the light that gets through, as a circle of the same area: f/34.16. The focal lengths agree.",
    "name": "f-number of the clipped beam against Zemax's pupil",
    "kind": "definition",
    "rows": {
     "raycrafter": [
      "f-number"
-    ]
-   }
-  },
-  {
-   "what": "The f-number by RayCrafter's own definition (Partial, 0.07 %).",
-   "cause": "Zemax's own rays that get through give f/34.16, RayCrafter f/34.19. RayCrafter looks for the edge of the light in steps of 1/100 of the beam's radius, so its width is a little small.",
-   "name": "edge of a cut beam found in steps",
-   "kind": "optics",
-   "rows": {
-    "raycrafter": [
-     "f-number, RayCrafter's definition on Zemax's own data"
     ]
    }
   }

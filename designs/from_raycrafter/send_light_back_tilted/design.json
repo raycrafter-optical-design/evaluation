@@ -12,27 +12,16 @@
  "wavelengths_um": [
   0.5876
  ],
- "lede": "The return mirror is tilted and the axis must stay (raycrafter #588). Zemax undoes the tilt behind the mirror to rounding, lands the light where RayCrafter does, in x and in y, and loses the same rays at the fold mirror. The f-number of a beam that a mirror cuts is defined differently: against Zemax's it is shown, not counted; by RayCrafter's own definition it has a row of its own.",
+ "lede": "The return mirror is tilted and the axis must stay (raycrafter #588). Zemax undoes the tilt behind the mirror to rounding, lands the light where RayCrafter does, in x and in y, and loses the same rays at the fold mirror. The f-number of a beam that a mirror cuts is defined differently, so against Zemax's it is shown, not counted; by RayCrafter's own definition the two match.",
  "not_working": [
   {
    "what": "The f-number differs by definition (shown, not counted).",
-   "cause": "The fold mirror cuts 16 % of the axial beam on the way back. Zemax divides the focal length by the beam as it was set, 4 mm: f/37.49. RayCrafter divides it by the light that gets through, as a circle of the same area: f/40.85. The focal lengths agree.",
+   "cause": "The fold mirror cuts 16 % of the axial beam on the way back. Zemax divides the focal length by the beam as it was set, 4 mm: f/37.49. RayCrafter divides it by the light that gets through, as a circle of the same area: f/40.79. The focal lengths agree.",
    "name": "f-number of the clipped beam against Zemax's pupil",
    "kind": "definition",
    "rows": {
     "raycrafter": [
      "f-number"
-    ]
-   }
-  },
-  {
-   "what": "The f-number by RayCrafter's own definition (Partial, 0.14 %).",
-   "cause": "Zemax's own rays that get through give f/40.79, RayCrafter f/40.85. RayCrafter looks for the edge of the light in steps of 1/100 of the beam's radius, so its width is a little small.",
-   "name": "edge of a cut beam found in steps",
-   "kind": "optics",
-   "rows": {
-    "raycrafter": [
-     "f-number, RayCrafter's definition on Zemax's own data"
     ]
    }
   }

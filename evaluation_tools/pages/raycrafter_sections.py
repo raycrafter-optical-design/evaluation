@@ -6,6 +6,7 @@ from __future__ import annotations
 import html
 from pathlib import Path
 
+from evaluation_tools.designs import load_json
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE
 from evaluation_tools.from_raycrafter.folds import (
     LAYOUTS_FOLDER,
@@ -18,6 +19,7 @@ from evaluation_tools.pages.concise import more_html, split_more
 from evaluation_tools.pages.not_working_box import box_html
 from evaluation_tools.pages.rows import infinite_in_both
 from evaluation_tools.pages.zemax_run_page import figure_html, not_matching_rows
+from evaluation_tools.ray_diagram import scan_caption
 
 ISSUES = "https://github.com/raycrafter-optical-design/raycrafter/issues"
 SIDE_VIEW = "view_x0_y0"  # shown at the top of every page made in RayCrafter
@@ -184,12 +186,17 @@ def zemax_view_html(design_dir: Path, name: str) -> str:
     return figure_html("HTML_summary", cropped.name, VIEW_CAPTIONS[name])
 
 
+def saved_project(design_dir: Path) -> dict:
+    """The design's ``.raycrafter`` file; empty if there is none."""
+    path = design_dir / f"{design_dir.name}.raycrafter"
+    return load_json(path) if path.is_file() else {}
+
+
 def design_layout_html(design_dir: Path, design: dict, results: dict) -> str:
     """The top of a page made in RayCrafter: Zemax's side view of the exported design, above
     RayCrafter's own ray diagram of it, so the reader sees what is tested before the verdict."""
-    ours = figure_html(
-        "raycrafter_analysis", results["figs"]["layout"], "RayCrafter's own ray diagram."
-    )
+    project = saved_project(design_dir)
+    ours = figure_html("raycrafter_analysis", results["figs"]["layout"], scan_caption(project))
     return f"""<section id="layout">
   <h2>The design</h2>
   <p>{html.escape(design["summary"])}</p>
@@ -278,10 +285,13 @@ def zemax_layouts_html(design_dir: Path, results: dict) -> str:
         if missing
         else ""
     )
+    project = saved_project(design_dir)
+    is_scanned = any(element.get("scan") for element in project.get("elements", []))
     ours = figure_html(
         "raycrafter_analysis",
         results["figs"]["layout_3d"],
-        "RayCrafter's 3D scene from the side, the end and above.",
+        "RayCrafter's 3D scene from the side, the end and above"
+        + (", its scanners at rest." if is_scanned else "."),
     )
     pairs = "\n".join(
         '  <div class="pair">\n' + "\n".join(views[i : i + 2]) + "\n  </div>"

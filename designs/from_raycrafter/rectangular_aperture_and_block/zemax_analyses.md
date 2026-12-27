@@ -51,4 +51,4 @@ on the axis, and RayCrafter's within the MTF row's tolerance of Zemax's.
 **A row that will fail, by definition:** the f-number. Zemax's Image Space F/# is the focal length over
 the entrance pupil as set, 100 / 30 = 3.33, whatever the rectangles cut. RayCrafter's is over the
 circle with the area of the light that gets through: 100 / 14.47 = 6.91 (exactly, 100 / 14.63 =
-6.84). The focal length itself, 100 mm, must match.
+6.84, which RayCrafter gives since raycrafter 20accdff). The focal length itself, 100 mm, must match.
