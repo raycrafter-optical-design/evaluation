@@ -1200,8 +1200,15 @@ class Comparison:
                 if (self.folder / "rms_spot_vs_focus_curves.csv").exists():
                     result["through_focus"] = self.through_focus(index)
         if tissue_cones.applies(self.bench, index, self.system):
-            result[tissue_cones.SAME_RAYS] = self.rays_even_in_the_tangent(
-                index, traced, theirs, result
+            focus = result.get("through_focus", {})
+            result[tissue_cones.SAME_RAYS] = tissue_cones.same_rays(
+                self.bench,
+                index,
+                traced,
+                theirs,
+                self.details(index) / "ray_fan_curves.csv",
+                focus if "zemax_mm" in focus and through(traced).all() else None,
+                drawn_rays(spot) if "rays_compared" in result else None,
             )
         if at_points is None:
             self.note_grazing_points(result, index, traced)
@@ -1379,18 +1386,6 @@ class Comparison:
                 worst_absolute(errors[both], values[at][both] / 1000, skip_missing=True)
             )
         return (largest(differences) if differences else None), blocked
-
-    def rays_even_in_the_tangent(
-        self, index: int, traced: dict[str, np.ndarray], theirs: np.ndarray, result: dict
-    ) -> dict[str, Any]:
-        """RayCrafter's rays spread as Zemax spreads a telecentric cone's, against Zemax's
-        (``tissue_cones.same_rays``); through focus only where Zemax stops no ray."""
-        focus = result.get("through_focus", {})
-        curve = None
-        if "zemax_mm" in focus and through(traced).all():
-            curve = np.array(focus["offset_mm"]), 1000 * np.array(focus["zemax_mm"])
-        fan_path = self.details(index) / "ray_fan_curves.csv"
-        return tissue_cones.same_rays(self.bench, index, traced, theirs, fan_path, curve)
 
     def through_focus(self, index: int) -> dict[str, Any]:
         """RMS spot against focus where the two ranges overlap."""

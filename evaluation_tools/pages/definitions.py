@@ -146,6 +146,9 @@ CONE_NOT_ALL = (
     "Only part of the difference is how the cone is filled: with RayCrafter's rays launched at "
     "Zemax's angles it is still {}. "
 )
+# The same where that row is a match but does not account for this one ({} says why:
+# ``tissue_cone_rows.why_not_explained``, the like-for-like row's ``not_explained``).
+CONE_NOT_EXPLAINED = "Not only how the cone is filled: {}. "
 
 # The Zernike terms of light that leaves collimated (evaluation #5): RayCrafter measures the
 # wavefront from a plane; Zemax, on a file without "Afocal Image Space", from a sphere centred on
@@ -453,7 +456,9 @@ def telecentric_cones(rows: list[dict]) -> list[dict]:
     a match.
 
     The like-for-like row's difference is what the spread of the rays leaves unexplained, so it
-    must be within a match for the spread to be the whole difference. If it is not, the row stays
+    must be within a match for the spread to be the whole difference. Nor may one program stop a
+    ray the other lets through there, and the rays it launches must give RayCrafter's own numbers
+    if spread as RayCrafter spreads them (``not_explained``). If any of this fails, the row stays
     scored and its note says so. A row that matches, or has no like-for-like row, is left as it is.
     """
     by_label = {entry["label"]: entry for entry in rows}
@@ -470,6 +475,9 @@ def telecentric_cones(rows: list[dict]) -> list[dict]:
             return entry
         if partner["result"] != "match":
             return entry | {"note": CONE_NOT_ALL.format(partner["difference"]) + entry["note"]}
+        if partner.get("not_explained"):
+            why = CONE_NOT_EXPLAINED.format(partner["not_explained"])
+            return entry | {"note": why + entry["note"]}
         note = CONE_DEFINITION.format(partner["difference"])
         detail = entry["note"].replace(DETAIL_MARK, ". ")
         return set_aside(entry) | {"note": with_detail(note, detail) if detail else note}

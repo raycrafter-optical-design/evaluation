@@ -357,6 +357,8 @@
     "position_worst_mm": 1.3653374789317279e-08,
     "slope_worst": 7.607944344420182e-11,
     "ray_fan_worst_mm": 1.3653364661081469e-08,
+    "reported_position_worst_mm": 9.336440972175736e-15,
+    "reported_slope_worst": 6.938893903907228e-17,
     "through_focus": {
      "offset_mm": [
       -0.8,
@@ -486,7 +488,8 @@
       0.025816440299132708,
       0.02722127884532729,
       0.028627496192947546
-     ]
+     ],
+     "reported_worst_mm": 2.1649348980190553e-15
     }
    },
    "rms_wavefront_waves": {

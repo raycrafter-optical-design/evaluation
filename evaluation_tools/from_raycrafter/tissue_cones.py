@@ -9,6 +9,9 @@ The cones are about the axis, a telecentric object space. RayCrafter spreads the
 the sine of their angle (as an objective fills its back aperture), Zemax in the tangent. So
 Zemax's ray at 0.1 of the pupil is not RayCrafter's ray at 0.1. ``same_rays`` compares RayCrafter
 with Zemax ray for ray, RayCrafter's launched at the angles of an even spread in the tangent.
+Those rays are launched here, not by the analyses whose numbers the page scores, so it also checks
+that launched evenly in the sine they give RayCrafter's own numbers. Without that, a fault of an
+analysis (its image plane, say) would pass for the difference in spread.
 """
 
 from __future__ import annotations
@@ -144,7 +147,8 @@ def same_rays(
     traced: dict[str, np.ndarray],
     theirs: np.ndarray,
     fan_path: Path,
-    focus_curve: tuple[np.ndarray, np.ndarray] | None,
+    focus: dict[str, Any] | None,
+    drawn: np.ndarray | None,
 ) -> dict[str, Any]:
     """RayCrafter's rays launched evenly in the tangent, against Zemax's rays of the same points.
 
@@ -160,27 +164,36 @@ def same_rays(
         ``(n, 4)``: x, y (mm), dx/dz, dy/dz of each of them.
     fan_path : pathlib.Path
         Zemax's ``ray_fan_curves.csv`` of the field.
-    focus_curve : tuple of numpy.ndarray, optional
-        Zemax's RMS spot radius (um) against focus (mm): the two columns.
+    focus : dict, optional
+        The RMS spot against focus as compared (``image_rays.through_focus_against_curve``).
+    drawn : numpy.ndarray, optional
+        ``(n, 4)``: the rays of RayCrafter's spot diagram (``image_rays.drawn_rays``), where they
+        were compared with Zemax's one by one.
 
     Returns
     -------
     dict
         ``rays_compared``; ``rays_differ``, how many get through in one program only;
         ``position_worst_mm``; ``slope_worst``; ``ray_fan_worst_mm``; and ``through_focus`` as
-        ``image_rays.through_focus_against_curve`` has it.
+        ``image_rays.through_focus_against_curve`` has it. How far RayCrafter's own numbers are
+        from the same rays launched evenly in the sine: ``reported_position_worst_mm``,
+        ``reported_slope_worst`` (NaN if not the same number of rays) and
+        ``through_focus["reported_worst_mm"]``.
     """
     state = bench.state()
     point = _point_in_tissue(state, index)
     sine = point.numerical_aperture / point.in_tissue.index
     optic = build_optic(state)
 
-    def launched(pupil_x: np.ndarray, pupil_y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        """The rays at these points of an even spread in the tangent, and which get through."""
+    def launched(
+        pupil_x: np.ndarray, pupil_y: np.ndarray, in_the_sine: bool = False
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """The rays at these points of an even spread in the tangent (or in the sine, as
+        RayCrafter's analyses launch them), and which get through."""
         radius = np.hypot(pupil_x, pupil_y)
-        inward = np.divide(
-            even_in_the_tangent(radius, sine), radius, out=np.ones_like(radius), where=radius > 0
-        )
+        inward = np.ones_like(radius)
+        if not in_the_sine:
+            np.divide(even_in_the_tangent(radius, sine), radius, out=inward, where=radius > 0)
         rays = trace_rays(
             optic, launch_rays(state, point, optic, pupil_x * inward, pupil_y * inward)
         )
@@ -200,7 +213,7 @@ def same_rays(
         pupil, values = next(curve for key, curve in fans.items() if key.startswith(name))
         mapped = np.sign(pupil) * even_in_the_tangent(np.abs(pupil), sine)
         errors = ray_fan_at_pupil_points(bench, index, mapped, sagittal=name == "Sagittal")
-        fan_differences.append(worst_absolute(errors, values / 1000, skip_missing=True))
+        fan_differences.append(worst_absolute(errors, values / 1000))
     found: dict[str, Any] = {
         "rays_compared": int(both.sum()),
         "rays_differ": int((lit != theirs_lit).sum()),
@@ -208,13 +221,22 @@ def same_rays(
         "slope_worst": float(np.hypot(apart[:, 2], apart[:, 3]).max()),
         "ray_fan_worst_mm": float(max(fan_differences)),
     }
-    if focus_curve is not None:
+    if drawn is not None:
+        own, own_lit = launched(traced["px"], traced["py"], in_the_sine=True)
+        apart = own[own_lit] - drawn if len(drawn) == own_lit.sum() else np.full((1, 4), np.nan)
+        found["reported_position_worst_mm"] = float(np.hypot(apart[:, 0], apart[:, 1]).max())
+        found["reported_slope_worst"] = float(np.hypot(apart[:, 2], apart[:, 3]).max())
+    if focus is not None:
         pupil_x, pupil_y, weight = pupil_quadrature()
         rays, _ = launched(pupil_x, pupil_y)
-        offsets_mm, spots_um = focus_curve
+        own, _ = launched(pupil_x, pupil_y, in_the_sine=True)
+        offsets_mm = np.array(focus["offset_mm"])
         found["through_focus"] = {
-            "offset_mm": offsets_mm.tolist(),
-            "zemax_mm": (spots_um / 1000).tolist(),
+            "offset_mm": focus["offset_mm"],
+            "zemax_mm": focus["zemax_mm"],
             "raycrafter_mm": rms_spot_mm(rays, weight, offsets_mm).tolist(),
+            "reported_worst_mm": worst_absolute(
+                rms_spot_mm(own, weight, offsets_mm), focus["raycrafter_mm"]
+            ),
         }
     return found

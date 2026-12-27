@@ -7,15 +7,18 @@ import math
 
 import numpy as np
 import pytest
+from raycrafter import Bench
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.from_raycrafter import tissue_cones
 from evaluation_tools.from_raycrafter.compare_zemax import compare_prescription
+from evaluation_tools.from_raycrafter.image_rays import drawn_rays
 from evaluation_tools.from_raycrafter.tissue_emitter_designs import (
     BARE,
     FROM_RAYCRAFTER,
     UNDER_COVERSLIP,
 )
+from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.pages import definitions, raycrafter_sections
 from evaluation_tools.pages.rows import row, summary_of
 from evaluation_tools.pages.tissue_cone_rows import tissue_cone_rows
@@ -121,13 +124,17 @@ def field(slope: float, same_slope: float) -> dict:
         "position_worst_mm": 1e-9,
         "slope_worst": same_slope,
         "ray_fan_worst_mm": 1e-9,
+        "reported_position_worst_mm": 1e-14,
+        "reported_slope_worst": 1e-16,
     }
     return {"field": 0.0, tissue_cones.SAME_RAYS: same, "slope": slope}
 
 
-def judged(slope: float, same_slope: float) -> dict[str, dict]:
-    """The slope rows after ``definitions.telecentric_cones``, by label."""
+def judged(slope: float, same_slope: float, **changed: float) -> dict[str, dict]:
+    """The slope rows after ``definitions.telecentric_cones``, by label; ``changed`` replaces
+    numbers of the rays at Zemax's angles."""
     fields = [field(slope, same_slope)]
+    fields[0][tissue_cones.SAME_RAYS] |= changed
     rows = [row(SLOPE, slope, RAY_SLOPE, "dx/dz and dy/dz"), *tissue_cone_rows(fields)]
     return {entry["label"]: entry for entry in definitions.telecentric_cones(rows)}
 
@@ -141,6 +148,49 @@ def test_a_failing_row_is_a_definition_only_where_the_same_rays_match():
         found = judged(5e-5, left)
         assert (found[SLOPE]["result"], found[SAME_SLOPE]["result"]) == ("fail", partner)
         assert found[SLOPE]["note"].startswith("Only part of the difference")
+
+
+@pytest.mark.parametrize(
+    "changed, why",
+    [
+        # RayCrafter's spot diagram is not the rays launched here: its own fault, not the spread
+        ({"reported_slope_worst": 5e-5}, "RayCrafter's own numbers"),
+        ({"reported_slope_worst": float("nan")}, "RayCrafter's own numbers"),
+        ({"rays_differ": 2}, "2 of the rays get through in one program only"),
+    ],
+)
+def test_a_match_that_does_not_account_for_the_row_leaves_it_a_fail(changed, why):
+    found = judged(5e-5, 1e-10, **changed)
+
+    assert found[SAME_SLOPE]["result"] == "match"
+    assert found[SLOPE]["result"] == "fail" and why in found[SLOPE]["note"]
+
+
+def test_the_rays_at_zemaxs_angles_match_and_those_of_a_lens_moved_by_a_micrometre_do_not():
+    folder = FROM_RAYCRAFTER / BARE
+    output = folder / "Zemax_reference_output" / "as_exported"
+    traced = zemax.rays_by(output / "rays_at_image.csv", "field")[1]
+    theirs = np.column_stack(
+        [traced["X"], traced["Y"], traced["L"] / traced["N"], traced["M"] / traced["N"]]
+    )
+    bench = Bench(empty=True)
+    bench.load_project(folder / f"{BARE}.raycrafter")
+    fan_path = output / "field_+0_mm" / "ray_fan_curves.csv"
+
+    def found() -> dict:
+        drawn = drawn_rays(bench.spots(rings=10)[0])
+        return tissue_cones.same_rays(bench, 0, traced, theirs, fan_path, None, drawn)
+
+    in_place = found()
+    assert in_place["rays_compared"] == 331 and in_place["rays_differ"] == 0
+    assert in_place["position_worst_mm"] < 1e-7 and in_place["ray_fan_worst_mm"] < 1e-7
+    assert in_place["reported_position_worst_mm"] < 1e-12
+
+    lens = bench.elements[-1]
+    bench.move_element(len(bench.elements) - 1, lens.front_z_mm + 0.001)
+    moved = found()
+    assert moved["position_worst_mm"] > 2e-5 and moved["ray_fan_worst_mm"] > 2e-5
+    assert moved["reported_position_worst_mm"] < 1e-12  # the same lens in both
 
 
 def test_a_design_without_such_cones_keeps_its_rows():
