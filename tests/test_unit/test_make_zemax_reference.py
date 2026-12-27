@@ -45,6 +45,34 @@ def test_a_glass_without_data_stops_the_run():
         reference.check_glasses([{"surface": 7, "material": "BK7", "index": 1.0}])
 
 
+def test_a_telecentric_object_space_that_zemax_does_not_take_is_a_warning():
+    """Only where the design says that it has one (a tissue phantom's cones)."""
+    system = {
+        "field_type": "ObjectHeight",
+        "fields": [{"x": 0.0, "y": 0.5}],
+        "afocal_image_space": False,
+        "telecentric_object_space": False,
+        "wavelengths_um": [{"wavelength": 0.52}],
+        "aperture_type": "ObjectSpaceNA",
+        "aperture_value": 0.1,
+    }
+    expected = {
+        "field_type": "ObjectHeight",
+        "fields_y": [0.5],
+        "afocal_image_space": False,
+        "wavelengths_um": [0.52],
+        "aperture_type": "ObjectSpaceNA",
+        "aperture_value": 0.1,
+    }
+    warnings: list[str] = []
+    run = SimpleNamespace(settings={"as_exported": expected}, warn=warnings.append)
+    reference.check_as_expected(run, system)
+    assert warnings == []
+    expected["telecentric_object_space"] = True
+    reference.check_as_expected(run, system)
+    assert len(warnings) == 1 and "telecentric_object_space is False" in warnings[0]
+
+
 def test_extent_uses_only_rays_that_were_traced():
     rays = [
         {"X": 3.0, "Y": 4.0, "ErrorCode": 0, "vignetteCode": 5},

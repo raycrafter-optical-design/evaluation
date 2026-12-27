@@ -1,0 +1,21 @@
+{
+ "name": "diesel2p",
+ "group": "scanners",
+ "title": "Diesel2p mesoscope: one scan path, from the X galvo to the sample",
+ "summary": "One of the two scan paths of the Diesel2p two-photon mesoscope (Yu et al. 2021, Nature Communications 12, 6639, doi 10.1038/s41467-021-26736-4, Supplementary Figures 2 to 4, CC BY 4.0): X galvo, 1:1 relay, Y galvo, scan lens, polarising cube, tube lens, objective and coverslip, focused 0.5 mm deep in sea water. An 8 mm beam at 910 nm; 3 x 3 scan points, 2.5 mm each way at the sample.",
+ "tests": "RayCrafter's Diesel2p instrument at its defaults: 30 lenses, most cemented in pairs, of nine glasses behind two galvos, at NA 0.52 into sea water. Every scan position is a Zemax configuration: where the light lands, which rays the 15 to 30 mm faces of the lenses stop at the corners of the scan, and how sharp the focus is.",
+ "raycrafter_project": "diesel2p.raycrafter",
+ "zmx": "diesel2p.zmx",
+ "wavelengths_um": [
+  0.91
+ ],
+ "export_leaves_out": [
+  "- which lenses form an assembly (they come back as separate lenses)",
+  "- the instrument's recipe (its inputs: it comes back as plain elements)",
+  "- the shape of scanner mirrors' plates (each is written as the rectangle that holds it)",
+  "- the diagonal of beam splitter cubes the light goes straight through (each is written as its block of glass, and comes back as a square plate)",
+  "- how beam splitter cubes share the light, and their polarisation",
+  "- the polarisation of the light",
+  "- the coatings given to lenses"
+ ]
+}

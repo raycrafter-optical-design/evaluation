@@ -461,6 +461,7 @@ def read_system(run: Run) -> dict[str, Any]:
             for i in range(1, data.Wavelengths.NumberOfWavelengths + 1)
         ],
         "afocal_image_space": read_cell(lambda: plain(data.Aperture.AFocalImageSpace)),
+        "telecentric_object_space": read_cell(lambda: plain(data.Aperture.TelecentricObjectSpace)),
         "ray_aiming": read_cell(lambda: str(data.RayAiming.RayAiming)),
         "opd_reference": read_cell(lambda: str(data.Advanced.ReferenceOPD)),
         "huygens_integral": read_cell(lambda: str(data.Advanced.HuygensIntegralMethod)),
@@ -775,6 +776,8 @@ def check_as_expected(run: Run, system: dict[str, Any]) -> None:
                 f"as_exported: apodization is {system['apodization']}, factor {factor}; "
                 f"the design says {wanted}"
             )
+    if "telecentric_object_space" in expected:  # a tissue phantom's cones, about the axis
+        found["telecentric_object_space"] = system["telecentric_object_space"]
     for key, value in found.items():
         if key == "fields_y" or key == "wavelengths_um":
             same = len(value) == len(expected[key]) and all(

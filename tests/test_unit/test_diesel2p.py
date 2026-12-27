@@ -1,0 +1,110 @@
+"""The Diesel2p design's checks that need no Zemax: the glasses and lenses typed again from the
+paper, and the exported file traced by plain vector refraction."""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pytest
+
+from evaluation_tools.from_raycrafter import diesel2p_snell_check, zmx_plain_trace
+
+# The makers' catalogue values: n_d and V_d
+CATALOGUE = {
+    "S-PHM52": (1.61800, 63.3),
+    "S-LAH53": (1.80610, 40.9),
+    "S-TIH6": (1.80518, 25.4),
+    "S-TIH53": (1.84666, 23.8),
+    "S-FPL51": (1.49700, 81.5),
+    "N-SF57": (1.84666, 23.8),
+    "N-BK7": (1.51680, 64.2),
+    "N-SK2": (1.60738, 56.7),
+    "LF5": (1.58144, 40.9),
+}
+
+# One mirror that turns the light down, then a singlet's back face: a break before and after the
+# mirror, and a second configuration with the mirror turned further about the same axis.
+FOLDED = """VERS 240000 3 0
+ENPD 2.0
+SURF 0
+  TYPE STANDARD
+  CURV 0.0
+  DISZ INFINITY
+SURF 1
+  TYPE STANDARD
+  STOP
+  CURV 0.0
+  DISZ 10.0
+SURF 2
+  TYPE COORDBRK
+  CURV 0.0
+  PARM 3 -45.0
+  DISZ 0
+SURF 3
+  TYPE STANDARD
+  CURV 0.0
+  GLAS MIRROR 0 0 1.5 40
+  SQAP 5.0 5.0 0
+  DISZ 0
+SURF 4
+  TYPE COORDBRK
+  CURV 0.0
+  PARM 3 -45.0
+  DISZ -20.0
+SURF 5
+  TYPE STANDARD
+  CURV 0.0
+  CLAP 0 4.0
+  DISZ 0
+MNUM 2 1
+PRAM   2   1 -4.500000000000E+01 0 3 0 1 1 1.0 0.0 0 "" 0
+PRAM   2   2 -4.400000000000E+01 0 3 0 1 1 1.0 0.0 0 "" 0
+"""
+
+
+def test_the_glass_formulas_give_the_makers_catalogue_values(monkeypatch):
+    lines = {}
+    for name, wavelength_um in (("d", 0.5875618), ("F", 0.4861327), ("C", 0.6562725)):
+        monkeypatch.setattr(diesel2p_snell_check, "WAVELENGTH_UM", wavelength_um)
+        lines[name] = {glass: diesel2p_snell_check.refractive_index(glass) for glass in CATALOGUE}
+    for glass, (index_d, abbe) in CATALOGUE.items():
+        assert lines["d"][glass] == pytest.approx(index_d, abs=1e-5)
+        dispersion = lines["F"][glass] - lines["C"][glass]
+        assert (lines["d"][glass] - 1.0) / dispersion == pytest.approx(abbe, abs=0.1)
+
+
+def test_the_printed_tables_traced_again_are_raycrafters_diesel2p():
+    assert diesel2p_snell_check.main() == 0
+
+
+def test_the_exported_file_has_raycrafters_rays_in_every_configuration():
+    entries = zmx_plain_trace.compare_with_raycrafter("diesel2p")
+    assert len(entries) == 9
+    assert max(entry["worst_mm"] for entry in entries) < zmx_plain_trace.AGREE_MM
+    assert [entry["differ"] for entry in entries] == [0] * 9
+    # The corners of the scan, and only they, lose light
+    for entry in entries:
+        assert (entry["through"] < 331) == all(entry["angles_deg"])
+
+
+def test_the_plain_trace_follows_a_mirror_its_breaks_and_its_configurations():
+    file = zmx_plain_trace.read_file(FOLDED)
+    x_mm, y_mm = np.array([0.0, 1.0, 4.5]), np.array([0.0, 0.5, 0.0])
+
+    points, through, stopped_at = zmx_plain_trace.trace(
+        zmx_plain_trace.in_configuration(file, 1), x_mm, y_mm
+    )
+    np.testing.assert_allclose(points[:, 0], x_mm, atol=1e-12)
+    np.testing.assert_allclose(np.abs(points[:, 1]), y_mm, atol=1e-12)
+    assert through.tolist() == [True, True, False]
+    assert stopped_at[5].tolist() == [False, False, True]  # outside the round opening
+
+    points, _, _ = zmx_plain_trace.trace(zmx_plain_trace.in_configuration(file, 2), x_mm, y_mm)
+    # The mirror and all behind it turn by 1 degree, the light by 2: it leaves 1 degree off
+    assert abs(points[0, 1]) == pytest.approx(20.0 * math.tan(math.radians(1.0)), rel=1e-9)
+
+
+def test_the_plain_trace_refuses_what_it_does_not_follow():
+    with pytest.raises(ValueError, match="not followed"):
+        zmx_plain_trace.read_file(FOLDED.replace("TYPE STANDARD\n  STOP", "TYPE EVENASPH\n  STOP"))

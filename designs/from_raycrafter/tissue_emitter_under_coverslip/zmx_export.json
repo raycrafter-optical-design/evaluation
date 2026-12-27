@@ -1,0 +1,11 @@
+{
+ "raycrafter": "tissue_emitter_under_coverslip.raycrafter",
+ "raycrafter_sha256": "d5d517f3b0974e9e57d59a9bb1c4216c100327bf6632e0de8ca0e06c67e63acd",
+ "zmx": "tissue_emitter_under_coverslip.zmx",
+ "zmx_sha256": "259e08843c196b53c3541c90c7f61879d7113ed0f9baf3b03f487608c243861e",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.9.dev413+g43b3ba858",
+  "raycrafter_commit": "43b3ba858b0dfd491b49107f62ccd2075c9bb56d"
+ }
+}

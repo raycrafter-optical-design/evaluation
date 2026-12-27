@@ -1281,3 +1281,8 @@ too, as the results of a run are of the vendor's file as it is.
 **Decision:** a like-for-like f-number must match within 0.01 % for a cut beam too, or nothing is set aside: the step of 1/100 of the beam's radius is no longer allowed for. `parabolic_scan_engine_catalogue` is no longer written by `scanner_catalogue_designs.py`.
 **Why:** RayCrafter finds the edge between two rays since raycrafter 20accdff, so the step's error is gone. RayCrafter's example of the scan engine has got a scan lens and turns the light the other way; written again it would no longer be the file Zemax ran.
 **Supersedes:** 2026-12-27, "f-number and Zernike rows that differ by definition are shown, not counted": its tolerance and "Not set aside".
+
+## 2026-12-27: The Diesel2p and a tissue phantom's emitter as designs; Huygens sums over a plane for the Diesel2p
+**Decision:** `diesel2p` (RayCrafter's instrument at its defaults) and two `tissue_emitter_*` benches are designs made in RayCrafter, with RayCrafter's numbers written down before any Zemax run. The Diesel2p's first run asks for a planar Huygens integral (`huygens_integral: ForcePlanar`) instead of Zemax's Auto.
+**Why:** the Diesel2p's exit pupil is 0.79 mm from the image, as its stop is the source plane, 100 mm in front of the first galvo. Where the exit pupil was 1.4 mm away Auto summed over that small sphere and was wrong out of focus (raycrafter #558). Moving the stop onto the galvo was rejected: the file would no longer be what RayCrafter writes.
+**Also:** Zemax is asked to say whether it took the telecentric object space from the file, which no run had asked before.

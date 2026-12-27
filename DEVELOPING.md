@@ -266,6 +266,13 @@ evaluation_tools/
     zmx_round_trip.py        RayCrafter's import of the exported .zmx against Zemax, at Zemax's pupil points: chief rays,
                              rays stopped, ray positions (design.json `"compare_zmx_round_trip"`; rows in
                              pages/zmx_round_trip_rows.py)
+    diesel2p_designs.py      RayCrafter's Diesel2p mesoscope at its defaults: its .raycrafter (run to rebuild it)
+    tissue_emitter_designs.py   the unscattered light of a tissue phantom's emitter, in air and under a coverslip: their
+                             .raycrafter (run to rebuild them)
+    diesel2p_snell_check.py  the same at rest, traced by plain Snell's law from the published tables typed again: a check
+                             without Zemax
+    zmx_plain_trace.py       an exported .zmx traced in every configuration by plain vector refraction (breaks, mirrors,
+                             openings), against the bench: a check of the export without Zemax
     seidel_ideal_designs.py, seidel_ideal_comparison.py   Seidel coefficients of designs with an ideal lens (raycrafter
                              #232, part 3): the three .raycrafter, and Bench.seidel's S1 to S5, CL and CT against
                              Zemax's seidel.txt (design.json `"compare_seidel_ideal"`; rows in pages/seidel_ideal_section.py)
