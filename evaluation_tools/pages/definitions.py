@@ -165,7 +165,7 @@ F_NUMBER_DEFINITIONS = {
     zemax_beam.CUT: (
         "Same focal length, but apertures cut the beam. Zemax still divides the focal length by "
         "the beam as it was set ({focal} / {pupil} mm = {theirs}). RayCrafter divides it by the "
-        "light that gets through, as a circle of the same area ({focal} / {beam} mm = {expected}{near})"
+        "light that gets through, as a circle of the same area ({focal} / {beam} mm = {expected})"
     ),
     zemax_beam.FILLED_STOP: (
         "Same focal length and same stop, but the width of the beam that fills it is worked out "
@@ -197,16 +197,6 @@ WIDTH_FROM = {
 F_NUMBER_LIKE_FOR_LIKE_NOTE = (
     "RayCrafter's f-number ({ours}) against its own definition worked out from Zemax's output "
     "alone ({expected}): the difference is what the different definition leaves unexplained"
-)
-# RayCrafter finds the edge of a cut beam that is not round by the last of its rays to get through
-# along each line, 1/100 of the beam's radius apart (raycrafter ``OUTLINE_PROBE_RAYS``), so its
-# width is a little small. With that step, Zemax's rays give RayCrafter's numbers for
-# send_light_back_tilted and cube_return_pass_tilted_mirror to 1e-13 (log.md, 2026-12-27). A
-# RayCrafter that finds the edge finely leaves nothing here: then drop this allowance and its note.
-F_NUMBER_STEP = 0.01  # of the radius of the beam as it was set
-F_NUMBER_STEP_NOTE = (
-    "RayCrafter looks for the edge of the light in steps of 1/100 of the beam's radius, so its "
-    "width is a little small"
 )
 # Starts the note of the row that stays counted because the definition is not the whole difference.
 F_NUMBER_NOT_ALL = (
@@ -477,11 +467,8 @@ def f_number_definition(rows: list[dict], first_order: dict, folder: Path) -> li
     It is set aside only if Zemax's printed number is what Zemax's definition gives on Zemax's own
     numbers, and RayCrafter's is what RayCrafter's definition gives on Zemax's own output
     (``zemax_beam.raycrafter_definition_beam``): to within a match (``tolerances.FIRST_ORDER``,
-    0.01 %), as nothing but rounding should be left. Only for a beam cut by apertures may more be
-    left, up to a Partial (1 %) and only what RayCrafter's step of 1/100 of the beam's radius can
-    do: a width too small, by less than one step. What is left is counted in the like-for-like row.
-    If more is left, or the width is too large, the shared row stays counted, its note says so, and
-    the like-for-like row is another view of it.
+    0.01 %), as nothing but rounding should be left. If more is left, the shared row stays counted,
+    its note says so, and the like-for-like row is another view of it.
 
     A row that matches, or whose f-number Zemax's output cannot show, is left as it is.
 
@@ -530,25 +517,13 @@ def f_number_definition(rows: list[dict], first_order: dict, folder: Path) -> li
         tolerances.FIRST_ORDER,
         F_NUMBER_LIKE_FOR_LIKE_NOTE.format(**values),
     )
-    missing_width = 1 - beam.f_number / ours  # of Zemax's: positive where RayCrafter's is narrower
-    is_step = (
-        beam.kind == zemax_beam.CUT
-        and 0 < missing_width < F_NUMBER_STEP * beam.pupil_diameter_mm / beam.diameter_mm
-    )
-    if is_step and like_for_like["result"] != "match":
-        like_for_like["note"] += ". " + F_NUMBER_STEP_NOTE
-    limit = tolerances.partial_limit(tolerances.FIRST_ORDER) if is_step else match
-    if leftover > limit:
+    if leftover > match:
         detail = shared["note"].replace(DETAIL_MARK, ". ")
         note = with_detail(F_NUMBER_NOT_ALL.format(**values).strip(), detail)
         kept = replaced(rows, FOCAL_LENGTH_AND_F_NUMBER, [shared | {"note": note}, like_for_like])
         return another_view(kept, {F_NUMBER_LIKE_FOR_LIKE: FOCAL_LENGTH_AND_F_NUMBER})
 
     text = F_NUMBER_WORKING_DEFINITION if basis == "working" else F_NUMBER_DEFINITIONS[beam.kind]
-    # What is left, for a cut beam, is counted in the like-for-like row.
-    values["near"] = (
-        "" if leftover <= match else f"; RayCrafter gives {values['ours']}, counted in its own row"
-    )
     how = F_NUMBER_NOTE_DETAIL.format(how=WIDTH_FROM[beam.kind])
     focal = first_order["effective_focal_length_mm"]
     return replaced(

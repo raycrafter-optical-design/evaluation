@@ -75,8 +75,14 @@ def test_the_gaussian_beams_note_says_where_the_factor_comes_from():
 
 @pytest.mark.parametrize(
     "design, factor",
-    # the last: a cut beam's width too large, which steps along it cannot do
-    [(GAUSSIAN, 1.005), (FILLED, 1.0005), (CUT, 1.02), (GAUSSIAN, 0.98), (CUT_NOT_ROUND, 0.998)],
+    [
+        (GAUSSIAN, 1.005),
+        (GAUSSIAN, 0.98),
+        (FILLED, 1.0005),
+        (CUT, 1.02),
+        (CUT_NOT_ROUND, 0.998),
+        (CUT_NOT_ROUND, 1.0014),  # what an edge found in steps of 1/100 of the radius left
+    ],
 )
 def test_an_f_number_the_definition_does_not_explain_stays_counted(design, factor):
     rows = judged(design, f_number_factor=factor)
@@ -84,12 +90,6 @@ def test_an_f_number_the_definition_does_not_explain_stays_counted(design, facto
     assert rows[SHARED]["result"] in ("partial", "fail")
     assert rows[SHARED]["note"].startswith("Only part of the difference")
     assert len(summary_of(rows[SHARED]["note"])) <= MAX_VISIBLE_CHARACTERS
-
-
-def test_what_a_cut_beam_leaves_is_counted_in_its_own_row():
-    rows = judged(CUT_NOT_ROUND, f_number_factor=1.0014)
-    assert rows["f-number"]["result"] == "definition"
-    assert rows[LIKE_FOR_LIKE]["result"] == "partial"
 
 
 def test_a_focal_length_one_percent_off_fails():
