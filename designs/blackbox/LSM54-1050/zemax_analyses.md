@@ -27,10 +27,10 @@ to 105 cycles/mm, about its cutoff, and the pixels of the Huygens PSF are 1.2 um
 To 24 degrees, a beam radius of 6 mm, and 17 wavelengths from 0.75 to 1.20 um.
 
 - **Field.** The aim is to have the lens's own fall-off inside the range. The file stops at 14.5
-  degrees, the corner of a +-10.25 degree scan. The LSM54-850 has the same pupil, scan range, barrel and
-  (in the vendor's drawing and file) front opening. In Zemax's rays through it, all of a 6 mm beam gets through to
-  17 degrees, 90 % at 18.5, 73 % at 19.5 and 57 % at 20.5. Straight lines through its limiting rim reach none at
-  about 25. So 24 degrees should hold nearly all of the fall-off. The LSM54-850's own 21 degrees holds half of it.
+  degrees, the corner of a +-10.25 degree scan. The LSM54-850 has the same pupil and scan range, the same lengths
+  in its file, and a housing that differs by less than 1 mm. In Zemax's rays through it, all of a 6 mm beam gets through to
+  17 degrees, 90 % at 18.5, 73 % at 19.5 and 57 % at 20.5. Its rim cuts nearly as a hole of 14.4 mm radius 37 mm behind
+  the stop would, and such a hole passes none at 25. So 24 degrees should hold nearly all of the fall-off. The LSM54-850's own 21 degrees holds half of it.
 - **Beam.** The file's 3 mm radius and 3 mm more, as for the other boxes: the wings of a Gaussian beam, and a beam that
   walks between two scan mirrors.
 - **Wavelength.** From 0.75 um, as the other LSM lenses, to just past the file's 1.15. It includes the
