@@ -1,0 +1,18 @@
+RMS Spot Radius vs. Field
+
+File : tissue_emitter_bare.zmx
+Title: 
+Date : 27/12/2026
+
+
+RMS units are in µm.
+Reference: Centroid.
+Field units are in Millimeters.
+Field is oriented along the +y direction.
+
+       Field	   0.5200
+    0.000000	   3.7120 
+    0.125000	   3.7363 
+    0.250000	   3.8270 
+    0.375000	   4.0337 
+    0.500000	   4.4223 

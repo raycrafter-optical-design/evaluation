@@ -22,7 +22,7 @@ import dataclasses
 import math
 import re
 from collections.abc import Callable
-from typing import Any
+from typing import Any, NamedTuple
 
 import numpy as np
 
@@ -108,6 +108,34 @@ def _read_surface(block: str) -> Surface:
     return surface
 
 
+class TracedRays(NamedTuple):
+    """Rays at the image, in the image's axes (``trace``).
+
+    Attributes
+    ----------
+    points : numpy.ndarray
+        ``(n, 3)``: where each ray meets the image (mm).
+    through : numpy.ndarray of bool
+        Which rays reach the image through every opening (a stopped ray is traced on, as if it
+        were not, until it misses a surface).
+    stopped_at : dict
+        By surface number, which rays its opening stops.
+    directions : numpy.ndarray
+        ``(n, 3)``: each ray's direction cosines.
+    path_mm : numpy.ndarray
+        Each ray's optical path (index times length) from where it was started.
+    index : float
+        The refractive index in front of the image.
+    """
+
+    points: np.ndarray
+    through: np.ndarray
+    stopped_at: dict[int, np.ndarray]
+    directions: np.ndarray
+    path_mm: np.ndarray
+    index: float
+
+
 def in_configuration(file: ExportedFile, configuration: int) -> list[Surface]:
     """The surfaces with a configuration's tilts in them."""
     surfaces = [dataclasses.replace(s, parameters=list(s.parameters)) for s in file.surfaces]
@@ -123,7 +151,7 @@ def trace(
     directions: np.ndarray | None = None,
     index: float = 1.0,
     index_of: Callable[[str], float] | None = None,
-) -> tuple[np.ndarray, np.ndarray, dict[int, np.ndarray]]:
+) -> TracedRays:
     """Rays from these points of the plane of surface 1, to the image.
 
     Parameters
@@ -139,21 +167,12 @@ def trace(
     index_of : callable, optional
         The index of a glass by its name in the file; ``diesel2p_snell_check``'s, at 910 nm, if
         not given.
-
-    Returns
-    -------
-    points : numpy.ndarray
-        ``(n, 3)``: where each ray meets the image, in the image's axes (mm).
-    through : numpy.ndarray of bool
-        Which rays reach the image through every opening (a stopped ray is traced on, as if it
-        were not, until it misses a surface).
-    stopped_at : dict
-        By surface number, which rays its opening stops.
     """
     points = np.column_stack([x_mm, y_mm, np.zeros_like(x_mm)])
     if directions is None:
         directions = np.tile([0.0, 0.0, 1.0], (len(x_mm), 1))
     stopped_at: dict[int, np.ndarray] = {}
+    path_mm = np.zeros(len(x_mm))
     for number, surface in enumerate(surfaces[1:], start=1):
         if surface.kind == "COORDBRK":
             decentre_x, decentre_y, tilt_x, tilt_y, tilt_z, _order = surface.parameters
@@ -162,7 +181,9 @@ def trace(
             directions = directions @ axes
             points = points - [0.0, 0.0, surface.thickness]
             continue
+        started = points
         points = _met(points, directions, surface.curvature)
+        path_mm = path_mm + index * np.sum((points - started) * directions, axis=1)
         across = np.hypot(points[:, 0], points[:, 1])
         stops = across > surface.round_opening
         if surface.rectangle is not None:
@@ -187,7 +208,7 @@ def trace(
     through = np.isfinite(points).all(axis=1)  # a ray that misses a surface ends there
     for stops in stopped_at.values():
         through &= ~stops
-    return points, through, stopped_at
+    return TracedRays(points, through, stopped_at, directions, path_mm, index)
 
 
 def _met(points: np.ndarray, directions: np.ndarray, curvature: float) -> np.ndarray:
@@ -236,7 +257,7 @@ def compare_with_raycrafter(name: str) -> list[dict[str, Any]]:
     radius_mm = file.beam_mm / 2
     entries = []
     for number, angles in enumerate(scanners.scan_points(state), start=1):
-        points, through, stopped_at = trace(
+        points, through, stopped_at, *_ = trace(
             in_configuration(file, number), radius_mm * pupil_x, radius_mm * pupil_y
         )
         field = next(f for f in state.fields if np.allclose(f.scan_angles_deg, angles))

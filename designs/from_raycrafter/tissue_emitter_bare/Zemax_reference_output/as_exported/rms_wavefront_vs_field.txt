@@ -1,0 +1,18 @@
+RMS Wave Error vs. Field
+
+File : tissue_emitter_bare.zmx
+Title: 
+Date : 27/12/2026
+
+
+RMS units are in waves.
+Reference: Centroid.
+Field units are in Millimeters.
+Field is oriented along the +y direction.
+
+       Field	   0.5200
+    0.000000	   0.0658 
+    0.125000	   0.0645 
+    0.250000	   0.0610 
+    0.375000	   0.0566 
+    0.500000	   0.0540 

@@ -13,5 +13,23 @@
   "- the back aperture mark",
   "- the tissue phantom and its emitter (a sequential file has no scattering volume; the fields written are the unscattered rays, from the emitter's depth in the tissue)",
   "- how the unscattered rays are spread in their cone (evenly over the objective's back aperture; the cones themselves are written, with a telecentric object space)"
+ ],
+ "lede": "Run in Zemax on 2026-12-27. Zemax takes the object inside the tissue and the telecentric object space from the file, and refracts the light at the tissue's top as RayCrafter does. It spreads the rays in each cone differently, so four rows are a different definition; with the same rays all four match.",
+ "not_working": [
+  {
+   "what": "Single rays, ray fans and RMS spot against focus differ by definition (shown, not counted).",
+   "cause": "In a telecentric cone RayCrafter spreads the rays evenly in the sine of their angle, as an objective does; Zemax in the tangent. RayCrafter's rays launched at Zemax's angles land within 1.4e-8 mm of Zemax's, every ray at both points, and the same 23 are stopped.",
+   "name": "how a telecentric cone is filled: sine or tangent",
+   "kind": "definition",
+   "rows": {
+    "raycrafter": [
+     "Rays at the image, ray by ray: position",
+     "Rays at the image, ray by ray: slope",
+     "Ray fans, tangential and sagittal",
+     "RMS spot against focus, fields with no ray stopped"
+    ]
+   },
+   "detail": "<!--more-->The file traced by a plain tracer, with Zemax's own indices: an even spread in the tangent is within 4e-11 mm and 3.4e-11 in slope of all of Zemax's rays, an even spread in the sine up to 3.1e-5 mm and 5.2e-5 off. The export says that the file cannot hold how the cone is filled."
+  }
  ]
 }

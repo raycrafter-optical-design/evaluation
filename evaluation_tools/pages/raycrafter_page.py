@@ -66,6 +66,7 @@ from evaluation_tools.pages.rows import (
 from evaluation_tools.pages.seidel_ideal_section import seidel_ideal_rows
 from evaluation_tools.pages.seidel_section import seidel_rows
 from evaluation_tools.pages.spider_section import spider_rows
+from evaluation_tools.pages.tissue_cone_rows import tissue_cone_rows
 from evaluation_tools.pages.tolerancing_builds_section import (
     builds_rows,
     sensitivity_rows,
@@ -189,6 +190,7 @@ def verdict_rows(results: dict) -> list[dict]:
     rows += stopped_rows(fields)
     rows += first_order_rows(results["first_order"])
     rows += spot_rows(results)
+    rows += tissue_cone_rows(fields)
     rows += wavefront_rows(results)
     rows += mtf_rows(fields, results["afocal"], unit)
     rows += extra_field_rows(
@@ -570,6 +572,7 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
             design_dir / "Zemax_reference_output" / "as_exported",
         )
         rows = definitions.divergence_definitions(rows)
+        rows = definitions.telecentric_cones(rows)
         rows = definitions.gaussian_zernike(
             rows, results.get("zernike"), design_dir / "Zemax_reference_output"
         )

@@ -267,6 +267,9 @@ evaluation_tools/
                              rays stopped, ray positions (design.json `"compare_zmx_round_trip"`; rows in
                              pages/zmx_round_trip_rows.py)
     diesel2p_designs.py      RayCrafter's Diesel2p mesoscope at its defaults: its .raycrafter (run to rebuild it)
+    diesel2p_wave_check.py   its MTF, Strehl ratio and RMS wavefront from that trace, beside Zemax's and RayCrafter's
+    diffracted_stop.py       the MTF of a hard-edged beam whose edge goes to the lenses by diffraction, not by rays
+    tissue_cones.py          a tissue phantom's emitter: the tissue's top surface, and RayCrafter's rays at Zemax's angles
     tissue_emitter_designs.py   the unscattered light of a tissue phantom's emitter, in air and under a coverslip: their
                              .raycrafter (run to rebuild them)
     diesel2p_snell_check.py  the same at rest, traced by plain Snell's law from the published tables typed again: a check
@@ -352,6 +355,7 @@ evaluation_tools/
                            raycrafter_page.py (the page and its verdict assembly), raycrafter_rows.py and
                            raycrafter_image_rows.py (its rows: ray, light and glass; spot, wavefront, MTF), raycrafter_sections.py, cut_beam_rows.py, light_guide_rows.py (a light guide's rows, loss table and method text),
                            row_links.py (each verdict row's label links to the plot or table it comes from),
+                           tissue_cone_rows.py (a tissue phantom's emitter: RayCrafter's rays at Zemax's angles, like for like),
                            side_by_side.py (a design's two tools in one table, one row per quantity, matched by an
                            explicit list of row titles; each result links to its row in the tool's own table, #225 WP7),
                            working_conditions.py (Zemax's NA and wavelength for the scales S that depend on them),

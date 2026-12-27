@@ -190,5 +190,16 @@
  "double_pass_relay_1300nm": {
   "3.76": "mm, twice the largest ray height at the image in Zemax's run (own_fields_configurations/rays_at_image.csv: 1.8798 and 1.8036 mm)",
   "3.61": "mm, twice the largest ray height at the image in Zemax's run (own_fields_configurations/rays_at_image.csv: 1.8798 and 1.8036 mm)"
+ },
+ "diesel2p": {
+  "2021": "the source's reference, Yu et al. 2021, Nature Communications 12, 6639",
+  "6639": "the source's reference, Yu et al. 2021, Nature Communications 12, 6639",
+  "10.1038": "its doi"
+ },
+ "tissue_emitter_under_coverslip": {
+  "4e-11": "a plain trace of the file started evenly in the tangent, with Zemax's own indices, against rays_at_image.csv (zemax_analyses.md)",
+  "3.4e-11": "a plain trace of the file started evenly in the tangent, with Zemax's own indices, against rays_at_image.csv (zemax_analyses.md)",
+  "0.30000009": "mm, the object's thickness in the exported .zmx",
+  "0.295": "mm, the tissue between the object and RayCrafter's source plane, which is 5 um in front of the coverslip"
  }
 }

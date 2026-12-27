@@ -1,0 +1,506 @@
+plot,description,curve,x_label,x,y
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.0,0.3133576459803139
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.005,0.3133496226492925
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.01,0.3133283632995511
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.015,0.31329386792758673
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.02,0.31324613653137645
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.025,0.3131851691060706
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.03,0.313110965645364
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.035,0.3130235261426031
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.04,0.3129228505899717
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.045,0.3128089389785868
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.05,0.3126817912951179
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.055,0.31254140753358145
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.06,0.3123877876763501
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.065,0.31222093171344323
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.07,0.31204083962542045
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.075,0.31184751139803596
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.08,0.31164094701197864
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.085,0.3114211464539594
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.09,0.31118810970339883
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.095,0.31094183673198317
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.1,0.31068232752725605
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.105,0.31040958206464364
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.11,0.31012360030281877
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.115,0.3098243822402291
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.12,0.3095119278398766
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.125,0.3091862370668987
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.13,0.3088473099078798
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.135,0.3084951463140082
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.14,0.3081297462717493
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.145,0.30775110972827363
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.15,0.3073592366743224
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.155,0.30695412705908603
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.16,0.30653578084776395
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.165,0.30610419800379723
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.17,0.30565937848560354
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.17500000000000002,0.30520132226194324
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.18,0.30473002928781057
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.185,0.304245499528471
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.19,0.3037477329244244
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.195,0.30323672944196317
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.2,0.302712489033452
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.20500000000000002,0.30217501165960076
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.21,0.30162429725930495
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.215,0.30106034579203295
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.22,0.3004831571977002
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.225,0.29989273144878276
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.23,0.2992890684618399
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.23500000000000001,0.2986721682148041
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.24,0.29804203062178214
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.245,0.2973986556527788
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.25,0.2967420432273815
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.255,0.29607219330872264
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.26,0.29538910583948474
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.265,0.2946927807141363
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.27,0.29398321793480314
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.275,0.29326041739359526
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.28,0.2925243790339505
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.28500000000000003,0.2917751028107778
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.29,0.29101258864411883
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.295,0.29023683643897796
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.3,0.2894478461716069
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.305,0.28864561777901176
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.31,0.2878301511232353
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.315,0.2870014462019696
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.32,0.2861595029026268
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.325,0.2853043211662353
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.33,0.28443590090324844
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.335,0.28355424205117585
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.34,0.2826593445237083
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.34500000000000003,0.28175120824383865
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.35000000000000003,0.2808298331303938
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.355,0.2798952191074573
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.36,0.27894736608816895
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.365,0.2779862739643371
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.37,0.2770119426919759
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.375,0.27602437216600867
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.38,0.2750235622949611
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.385,0.27400951299423904
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.39,0.2729822241867068
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.395,0.2719416957445238
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.4,0.2708879276157457
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.405,0.2698209196801246
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.41000000000000003,0.26874067186213385
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.41500000000000004,0.2676471840580765
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.42,0.26654045615795935
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.425,0.2654204880876858
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.43,0.26428727972933225
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.435,0.2631408310030422
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.44,0.2619811417785768
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.445,0.26080821200127946
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.45,0.25962204147113815
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.455,0.25842263020509965
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.46,0.25720997799727907
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.465,0.2559840848082079
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.47000000000000003,0.2547449504925695
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.47500000000000003,0.2534925749608327
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.48,0.25222695808639617
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.485,0.2509480997584423
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.49,0.2496559998578465
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.495,0.24835065828142036
+0,Data for wavelength : 0.520000 µm.,Tan Shift,  Y Height,0.5,0.24703207490200763
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.0,0.3133576459803139
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.005,0.31335478215712176
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.01,0.31334619068782926
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.015,0.31333187157089987
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.02,0.31331182480384173
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.025,0.31328605038239465
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.03,0.31325454830347155
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.035,0.31321731856069407
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.04,0.31317436114766306
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.045,0.3131256760573709
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.05,0.3130712632815079
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.055,0.3130111228103422
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.06,0.31294525463382755
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.065,0.31287365874013073
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.07,0.3127963351174681
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.075,0.31271328375242596
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.08,0.31262450463065206
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.085,0.3125299977363891
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.09,0.3124297630539978
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.095,0.3123238005660191
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.1,0.3122121102541756
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.105,0.31209469209935725
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.11,0.31197154608111766
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.115,0.3118426721786257
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.12,0.3117080703692486
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.125,0.31156774062970827
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.13,0.3114216829369321
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.135,0.31126989726412274
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.14,0.3111123835865563
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.145,0.3109491418761827
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.15,0.3107801721055029
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.155,0.3106054742451973
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.16,0.3104250482650588
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.165,0.3102388941344121
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.17,0.31004701182074196
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.17500000000000002,0.3098494012911501
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.18,0.309646062511663
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.185,0.3094369954473488
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.19,0.30922220006203055
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.195,0.3090016763189527
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.2,0.30877542417992265
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.20500000000000002,0.3085434436062586
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.21,0.3083057345575452
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.215,0.30806229699367615
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.22,0.30781313087168444
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.225,0.3075582361494142
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.23,0.30729761278262985
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.23500000000000001,0.30703126072643416
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.24,0.3067591799353726
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.245,0.30648137036215406
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.25,0.3061978319595858
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.255,0.30590856467801675
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.26,0.3056135684680851
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.265,0.3053128432789026
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.27,0.30500638905878247
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.275,0.3046942057546498
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.28,0.30437629331333993
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.28500000000000003,0.3040526516797112
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.29,0.3037232807982566
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.295,0.3033881806116293
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.3,0.30304735106286185
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.305,0.3027007920929403
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.31,0.3023485036423631
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.315,0.3019904856502053
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.32,0.30162673805540213
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.325,0.3012572607948413
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.33,0.3008820538046126
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.335,0.3005011170209918
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.34,0.300114450377189
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.34500000000000003,0.2997220538075345
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.35000000000000003,0.2993239272444188
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.355,0.29892007061920617
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.36,0.2985104838623252
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.365,0.2980951669029181
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.37,0.29767411966989993
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.375,0.29724734209069414
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.38,0.29681483409190695
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.385,0.29637659559861884
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.39,0.2959326265358725
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.395,0.2954829268269231
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.4,0.29502749639434983
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.405,0.29456633516001707
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.41000000000000003,0.29409944304426433
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.41500000000000004,0.2936268199671325
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.42,0.2931484658464791
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.425,0.2926643806001579
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.43,0.2921745641454838
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.435,0.2916790163975862
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.44,0.2911777372711427
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.445,0.2906707266796149
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.45,0.29015798453628905
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.455,0.28963951075237027
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.46,0.2891153052391132
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.465,0.2885853679058125
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.47000000000000003,0.2880496986612066
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.47500000000000003,0.2875082974131998
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.48,0.2869611640690344
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.485,0.28640829853373534
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.49,0.2858497007127392
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.495,0.28528537050896935
+0,Data for wavelength : 0.520000 µm.,Sag Shift,  Y Height,0.5,0.28471530782638493
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.0,0.0
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.005,0.009963119632082584
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.01,0.019926239922313217
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.015,0.029889361528839607
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.02,0.039852485109809085
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.025,0.049815611323368196
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.03,0.059778740827662394
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.035,0.06974187428083606
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.04,0.07970501234103178
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.045,0.08966815566639078
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.05,0.09963130491505193
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.055,0.10959446074515215
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.06,0.11955762381482571
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.065,0.12952079478220413
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.07,0.1394839743054159
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.075,0.14944716304258632
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.08,0.15941036165183708
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.085,0.1693735707912865
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.09,0.17933679111904835
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.095,0.18930002329323253
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.1,0.19926326797194432
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.105,0.20922652581328452
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.11,0.21918979747534817
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.115,0.2291530836162259
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.12,0.23911638489400255
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.125,0.24907970196675694
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.13,0.25904303549256225
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.135,0.26900638612948535
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.14,0.27896975453558676
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.145,0.28893314136891923
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.15,0.2988965472875301
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.155,0.3088599729494584
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.16,0.3188234190127358
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.165,0.3287868861353867
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.17,0.3387503749754268
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.17500000000000002,0.3487138861908641
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.18,0.3586774204396979
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.185,0.3686409783799186
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.19,0.37860456066950765
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.195,0.38856816796643734
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.2,0.3985318009286708
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.20500000000000002,0.40849546021416067
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.21,0.4184591464808499
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.215,0.42842286038667166
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.22,0.43838660258954776
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.225,0.44835037374738984
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.23,0.45831417451809814
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.23500000000000001,0.4682780055595622
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.24,0.47824186752965914
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.245,0.4882057610862557
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.25,0.4981696868872049
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.255,0.5081336455903489
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.26,0.5180976378535169
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.265,0.5280616643345241
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.27,0.5380257256911751
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.275,0.5479898225812594
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.28,0.5579539556625532
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.28500000000000003,0.5679181255928198
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.29,0.5778823330298074
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.295,0.5878465786312499
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.3,0.5978108630548685
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.305,0.6077751869583679
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.31,0.6177395509994366
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.315,0.6277039558357509
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.32,0.6376684021249692
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.325,0.6476328905247357
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.33,0.6575974216926765
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.335,0.6675619962864032
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.34,0.6775266149635099
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.34500000000000003,0.6874912783815754
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.35000000000000003,0.6974559871981589
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.355,0.7074207420708036
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.36,0.7173855436570362
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.365,0.7273503926143634
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.37,0.7373152896002759
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.375,0.747280235272245
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.38,0.7572452302877228
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.385,0.7672102753041433
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.39,0.7771753709789226
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.395,0.7871405179694552
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.4,0.7971057169331164
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.405,0.8070709685272635
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.41000000000000003,0.817036273409232
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.41500000000000004,0.8270016322363374
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.42,0.8369670456658751
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.425,0.8469325143551185
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.43,0.8568980389613206
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.435,0.8668636201417141
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.44,0.8768292585535069
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.445,0.8867949548538892
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.45,0.8967607097000243
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.455,0.9067265237490586
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.46,0.9166923976581107
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.465,0.9266583320842788
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.47000000000000003,0.936624327684638
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.47500000000000003,0.9465903851162396
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.48,0.9565565050361116
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.485,0.9665226881012556
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.49,0.9764889349686523
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.495,0.9864552462952574
+0,Data for wavelength : 0.520000 µm.,Real Height,  Y Height,0.5,0.9964216227379992
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.0,0.0
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.005,0.009963119522391348
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.01,0.019926239044782697
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.015,0.029889358567174045
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.02,0.039852478089565394
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.025,0.049815597611956745
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.03,0.05977871713434809
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.035,0.06974183665673944
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.04,0.07970495617913079
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.045,0.08966807570152213
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.05,0.09963119522391349
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.055,0.10959431474630484
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.06,0.11955743426869618
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.065,0.12952055379108754
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.07,0.13948367331347888
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.075,0.14944679283587023
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.08,0.15940991235826157
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.085,0.16937303188065292
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.09,0.17933615140304426
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.095,0.1892992709254356
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.1,0.19926239044782698
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.105,0.2092255099702183
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.11,0.21918862949260967
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.115,0.22915174901500102
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.12,0.23911486853739236
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.125,0.24907798805978368
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.13,0.2590411075821751
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.135,0.2690042271045664
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.14,0.27896734662695777
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.145,0.2889304661493491
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.15,0.29889358567174046
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.155,0.3088567051941318
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.16,0.31881982471652315
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.165,0.3287829442389145
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.17,0.33874606376130584
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.17500000000000002,0.3487091832836972
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.18,0.3586723028060885
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.185,0.3686354223284799
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.19,0.3785985418508712
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.195,0.3885616613732626
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.2,0.39852478089565396
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.20500000000000002,0.40848790041804534
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.21,0.4184510199404366
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.215,0.42841413946282797
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.22,0.43837725898521934
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.225,0.44834037850761066
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.23,0.45830349803000203
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.23500000000000001,0.46826661755239335
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.24,0.4782297370747847
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.245,0.488192856597176
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.25,0.49815597611956736
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.255,0.5081190956419588
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.26,0.5180822151643502
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.265,0.5280453346867415
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.27,0.5380084542091328
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.275,0.5479715737315242
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.28,0.5579346932539155
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.28500000000000003,0.5678978127763069
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.29,0.5778609322986982
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.295,0.5878240518210895
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.3,0.5977871713434809
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.305,0.6077502908658722
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.31,0.6177134103882636
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.315,0.6276765299106549
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.32,0.6376396494330463
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.325,0.6476027689554377
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.33,0.657565888477829
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.335,0.6675290080002204
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.34,0.6774921275226117
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.34500000000000003,0.687455247045003
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.35000000000000003,0.6974183665673944
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.355,0.7073814860897857
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.36,0.717344605612177
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.365,0.7273077251345684
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.37,0.7372708446569598
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.375,0.7472339641793511
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.38,0.7571970837017424
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.385,0.7671602032241338
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.39,0.7771233227465252
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.395,0.7870864422689166
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.4,0.7970495617913079
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.405,0.8070126813136993
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.41000000000000003,0.8169758008360907
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.41500000000000004,0.8269389203584819
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.42,0.8369020398808732
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.425,0.8468651594032646
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.43,0.8568282789256559
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.435,0.8667913984480473
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.44,0.8767545179704387
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.445,0.8867176374928301
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.45,0.8966807570152213
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.455,0.9066438765376127
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.46,0.9166069960600041
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.465,0.9265701155823954
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.47000000000000003,0.9365332351047867
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.47500000000000003,0.9464963546271781
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.48,0.9564594741495694
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.485,0.9664225936719606
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.49,0.976385713194352
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.495,0.9863488327167433
+0,Data for wavelength : 0.520000 µm.,Ref. Height,  Y Height,0.5,0.9963119522391347
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.0,0.0
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.005,1.1009727928595878e-06
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.01,4.40389437514497e-06
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.015,9.908762529798304e-06
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.02,1.7615576316601345e-05
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.025,2.7524333959586293e-05
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.03,3.9635033067580814e-05
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.035,5.394767103881696e-05
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.04,7.046224436115673e-05
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.045,8.917874953572798e-05
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.05,0.00011009718210221494
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.055,0.00013321753747475853
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.06,0.00015853981033263096
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.065,0.00018606399489216286
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.07,0.00021579008486314214
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.075,0.00024771807347836994
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.08,0.00028184795340766456
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.085,0.00031817971704634876
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.09,0.0003567133559414713
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.095,0.00039744886139625614
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.1,0.0004403862240992541
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.105,0.0004855254344298851
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.11,0.00053286648180691
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.115,0.0005824093556482345
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.12,0.0006341540446514126
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.125,0.0006881005369488614
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.13,0.0007442488202593996
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.135,0.0008025988818822966
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.14,0.0008631507085334071
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.145,0.0009259042861767823
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.15,0.000990859600753567
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.155,0.0010580166373769062
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.16,0.0011273753807050774
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.165,0.0011989358150272967
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.17,0.0012726979239574712
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.17500000000000002,0.0013486616906898626
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.18,0.0014268270979799877
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.185,0.0015071941279027363
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.19,0.001589762762161862
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.195,0.0016745329819089821
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.2,0.0017615047679240294
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.20500000000000002,0.001850678100280074
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.21,0.0019420529586662602
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.215,0.00203562932227696
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.22,0.0021314071697160434
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.225,0.002229386479186305
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.23,0.0023295672282665865
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.23500000000000001,0.002431949394215249
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.24,0.0025365329535160333
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.245,0.0026433178825370136
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.25,0.002752304156695267
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.255,0.002863491751227454
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.26,0.0029768806408214305
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.265,0.003092470799352646
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.27,0.0032102622007538473
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.275,0.0033302548179563133
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.28,0.0034524486235762396
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.28500000000000003,0.003576843589805531
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.29,0.003703439688179397
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.295,0.003832236889688665
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.3,0.003963235165178023
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.305,0.004096434484663821
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.31,0.004231834817472758
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.315,0.004369436132951078
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.32,0.004509238399540229
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.325,0.004651241585429342
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.33,0.0047954456580003016
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.335,0.004941850584386941
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.34,0.005090456331099988
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.34500000000000003,0.005241262864346757
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.35000000000000003,0.005394270149447911
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.355,0.005549478151449206
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.36,0.005706886834985823
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.365,0.005866496163928866
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.37,0.006028306101918864
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.375,0.006192316611935406
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.38,0.006358527656369948
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.385,0.00652693919719426
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.39,0.006697551196058747
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.395,0.006870363613776786
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.4,0.007045376410753135
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.405,0.007222589547077928
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.41000000000000003,0.007402002982151777
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.41500000000000004,0.0075836166748884165
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.42,0.007767430583770208
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.425,0.007953444666611327
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.43,0.008141658880829848
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.435,0.008332073183483299
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.44,0.008524687530694014
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.445,0.008719501878603141
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.45,0.008916516182317173
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.455,0.009115730396981169
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.46,0.009317144476722888
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.465,0.009520758375414424
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.47000000000000003,0.009726572046436854
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.47500000000000003,0.009934585442600518
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.48,0.010144798516256
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.485,0.010357211219030618
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.49,0.01057182350227468
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.495,0.01078863531687287
+0,Data for wavelength : 0.520000 µm.,Distortion,  Y Height,0.5,0.01100764661288865

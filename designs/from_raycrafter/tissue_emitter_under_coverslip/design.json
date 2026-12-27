@@ -13,5 +13,34 @@
   "- the back aperture mark",
   "- the tissue phantom and its emitter (a sequential file has no scattering volume; the fields written are the unscattered rays, from the emitter's depth in the tissue)",
   "- how the unscattered rays are spread in their cone (evenly over the objective's back aperture; the cones themselves are written, with a telecentric object space)"
+ ],
+ "lede": "Run in Zemax on 2026-12-27. Zemax takes the object inside the tissue and the telecentric object space from the file. It spreads the rays in each cone differently, so four rows are a different definition; with the same rays all four match. One row is Partial: the object is 0.09 nm too deep in the file.",
+ "not_working": [
+  {
+   "what": "Single rays, ray fans and RMS spot against focus differ by definition (shown, not counted).",
+   "cause": "In a telecentric cone RayCrafter spreads the rays evenly in the sine of their angle, as an objective does; Zemax in the tangent. RayCrafter's rays launched at Zemax's angles land within 1.1e-10 mm of Zemax's, every ray at both points, and the same 23 are stopped.",
+   "name": "how a telecentric cone is filled: sine or tangent",
+   "kind": "definition",
+   "rows": {
+    "raycrafter": [
+     "Rays at the image, ray by ray: position",
+     "Rays at the image, ray by ray: slope",
+     "Ray fans, tangential and sagittal",
+     "RMS spot against focus, fields with no ray stopped"
+    ]
+   },
+   "detail": "<!--more-->The file traced by a plain tracer, with Zemax's own indices: an even spread in the tangent is within 4e-11 mm and 3.4e-11 in slope of all of Zemax's rays, an even spread in the sine up to 3.1e-5 mm and 5.2e-5 off. The export says that the file cannot hold how the cone is filled."
+  },
+  {
+   "what": "RayCrafter: depth of the object in the file (Partial).",
+   "cause": "The file has the object 0.30000009 mm in front of the coverslip, the design 0.3 mm. RayCrafter places it with the tissue's index, 1.36, and then traces it in a model glass of index 1.3600004. That difference in index, over the 0.295 mm of tissue it converts, is the whole 9e-8 mm.",
+   "name": "a tissue phantom's index and its model glass's are 4e-7 apart",
+   "kind": "optics",
+   "rows": {
+    "raycrafter": [
+     "Surfaces: thicknesses, gaps and semi-diameters"
+    ]
+   }
+  }
  ]
 }

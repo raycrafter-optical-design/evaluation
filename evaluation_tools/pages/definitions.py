@@ -8,7 +8,8 @@ A row is only set aside here if it passes checks, so that this cannot hide a fai
 * the same quantity is still scored like for like, and does not fail there (if it does, the
   definition is not the whole difference): for Optiland's own analyses by another row of
   the table, for the focal length and the divergence of collimated light by Zemax's own rays, for
-  the f-number and the Zernike terms by RayCrafter's definition applied to Zemax's own output.
+  the f-number and the Zernike terms by RayCrafter's definition applied to Zemax's own output,
+  for the rays of a telecentric cone by RayCrafter's own rays launched at Zemax's angles.
 
 An analysis that means the same thing as Zemax's stays scored, however it is called:
 ``FieldCurvature``, and the afocal wavefront, whose sign contradicts Optiland's own default.
@@ -122,6 +123,32 @@ GALVO_WAVEFRONT_NOT_ALL = (
     "Only part of the difference is the reference sphere: with Zemax's stop moved to the galvo, "
     "Zemax is still {} waves from RayCrafter. "
 )
+
+# The rays of a telecentric cone, from a tissue phantom's emitter: RayCrafter spreads them evenly in
+# the sine of their angle, Zemax in the tangent, so the same pupil point is not the same ray. Each
+# row here is scored again with RayCrafter's rays launched at Zemax's angles
+# (``from_raycrafter/tissue_cones.same_rays``): the label with ``SAME_CONE_SUFFIX``.
+SAME_CONE_SUFFIX = ", RayCrafter's rays at Zemax's angles"
+CONE_LABELS = (
+    "Rays at the image, ray by ray: position",
+    "Rays at the image, ray by ray: slope",
+    "Ray fans, tangential and sagittal",
+    "RMS spot against focus, every field",
+    "RMS spot against focus, fields with no ray stopped",
+)
+CONE_DEFINITION = (
+    "A different definition: in a telecentric cone RayCrafter spreads the rays evenly in the sine "
+    "of their angle, Zemax in the tangent. With RayCrafter's rays launched at Zemax's angles the "
+    "difference is {}"
+)
+# Starts the note of such a row where the like-for-like row is not a match ({} is its difference).
+CONE_NOT_ALL = (
+    "Only part of the difference is how the cone is filled: with RayCrafter's rays launched at "
+    "Zemax's angles it is still {}. "
+)
+# The same where that row is a match but does not account for this one ({} says why:
+# ``tissue_cone_rows.why_not_explained``, the like-for-like row's ``not_explained``).
+CONE_NOT_EXPLAINED = "Not only how the cone is filled: {}. "
 
 # The Zernike terms of light that leaves collimated (evaluation #5): RayCrafter measures the
 # wavefront from a plane; Zemax, on a file without "Afocal Image Space", from a sphere centred on
@@ -419,6 +446,41 @@ def galvo_wavefront(rows: list[dict]) -> list[dict]:
         note = GALVO_WAVEFRONT_DEFINITION.format(leftover)
         detail = entry["note"].replace(DETAIL_MARK, ". ")
         return set_aside(entry) | {"note": with_detail(note, detail)}
+
+    return [judged(entry) for entry in rows]
+
+
+def telecentric_cones(rows: list[dict]) -> list[dict]:
+    """RayCrafter's rows, with those of a telecentric cone's rays (``CONE_LABELS``) set aside as a
+    different definition where the like-for-like row, RayCrafter's rays at Zemax's own angles, is
+    a match.
+
+    The like-for-like row's difference is what the spread of the rays leaves unexplained, so it
+    must be within a match for the spread to be the whole difference. Nor may one program stop a
+    ray the other lets through there, and the rays it launches must give RayCrafter's own numbers
+    if spread as RayCrafter spreads them (``not_explained``). If any of this fails, the row stays
+    scored and its note says so. A row that matches, or has no like-for-like row, is left as it is.
+    """
+    by_label = {entry["label"]: entry for entry in rows}
+
+    def judged(entry: dict) -> dict:
+        partner = by_label.get(entry["label"] + SAME_CONE_SUFFIX)
+        if (
+            entry["label"] not in CONE_LABELS
+            or entry["result"] not in ("partial", "fail")
+            or partner is None
+            or not math.isfinite(entry.get("delta", math.nan))
+            or not math.isfinite(partner.get("delta", math.nan))
+        ):
+            return entry
+        if partner["result"] != "match":
+            return entry | {"note": CONE_NOT_ALL.format(partner["difference"]) + entry["note"]}
+        if partner.get("not_explained"):
+            why = CONE_NOT_EXPLAINED.format(partner["not_explained"])
+            return entry | {"note": why + entry["note"]}
+        note = CONE_DEFINITION.format(partner["difference"])
+        detail = entry["note"].replace(DETAIL_MARK, ". ")
+        return set_aside(entry) | {"note": with_detail(note, detail) if detail else note}
 
     return [judged(entry) for entry in rows]
 

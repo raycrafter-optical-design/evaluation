@@ -370,12 +370,13 @@ It is run in Zemax. `python -m evaluation_tools.from_raycrafter.tolerancing_desi
 `diesel2p` (added 2026-12-27, group "Scanning mirrors part way along the path") is RayCrafter's instrument of one scan path
 of the Diesel2p two-photon mesoscope, from the lenses published by Yu et al. 2021, Nature Communications 12, 6639,
 doi 10.1038/s41467-021-26736-4 (CC BY 4.0): two galvos with a relay between them, scan lens, polarising cube, tube lens,
-objective and coverslip, 0.5 mm of sea water, 3 x 3 scan points (a Zemax configuration each). Not run in Zemax yet; its
-`zemax_analyses.md` has RayCrafter's numbers for every scan point, written beforehand, and two checks made without Zemax.
+objective and coverslip, 0.5 mm of sea water, 3 x 3 scan points (a Zemax configuration each). Run in Zemax on
+2026-12-27: every ray of all nine agrees; the MTF at rest is Partial (raycrafter #601). Its `zemax_analyses.md`
+sets Zemax's numbers beside RayCrafter's predictions.
 `python -m evaluation_tools.from_raycrafter.diesel2p_designs` rebuilds its project.
 
 `tissue_emitter_bare` and `tissue_emitter_under_coverslip` (added 2026-12-27, group "Immersion: media and coverslips") are the unscattered light of
 the emitter in RayCrafter's tissue phantom, 0.3 mm deep in tissue of index 1.36, imaged at 2x and NA 0.1. The file has the
 object inside the tissue, in a model glass, with a telecentric object space; the first also has a surface at the tissue's
-top, in air. Zemax has never been shown such a file: `zemax_analyses.md` says what each outcome would mean. Not run in Zemax
-yet. `python -m evaluation_tools.from_raycrafter.tissue_emitter_designs` rebuilds their projects.
+top, in air. Run in Zemax on 2026-12-27: Zemax reads both, but fills a telecentric cone evenly in the tangent of the angle,
+RayCrafter in the sine, so four rows of each are a different definition. `python -m evaluation_tools.from_raycrafter.tissue_emitter_designs` rebuilds their projects.

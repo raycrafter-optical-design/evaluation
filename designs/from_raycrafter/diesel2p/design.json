@@ -17,5 +17,25 @@
   "- how beam splitter cubes share the light, and their polarisation",
   "- the polarisation of the light",
   "- the coatings given to lenses"
+ ],
+ "lede": "Run in Zemax on 2026-12-27. At all nine scan positions the two programs land every ray within 1e-12 mm of each other and stop the same rays, corners included. At rest everything matches but the MTF (Partial, <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/601\">raycrafter #601</a>). At four side positions Zemax's Strehl ratio is 0.020 to 0.039 lower than RayCrafter's, more than the 0.01 set beforehand.<!--more-->The lenses are from Yu et al. 2021, Nature Communications 12, 6639, <a href=\"https://doi.org/10.1038/s41467-021-26736-4\">doi 10.1038/s41467-021-26736-4</a>, Supplementary Figures 2 to 4 (CC BY 4.0).",
+ "not_working": [
+  {
+   "what": "RayCrafter: MTF at rest (Partial).",
+   "cause": "RayCrafter sums the light from the exit pupil, only 0.79 mm from the image; summed from far away it is within 0.0041 of Zemax. Neither is exact: with the beam's sharp edge carried to the lenses by diffraction the MTF is up to 0.023 above RayCrafter's and 0.030 above Zemax's (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/601\">raycrafter #601</a>).",
+   "detail": "<!--more-->Zemax's Huygens MTF is the 0.030, its FFT MTF 0.033. The calculation is neither program's: a plain trace of the exported file, and Fresnel's integral from the file's stop, the source plane, 100 mm in front of the first galvo. The rays alone, each a plane wave, give an MTF 0.010 below RayCrafter's and within 0.0041 of Zemax's (<code>evaluation_tools/from_raycrafter/diesel2p_wave_check.py</code>).",
+   "ref": "raycrafter #601",
+   "rows": {
+    "raycrafter": [
+     "MTF (one wavelength), every field",
+     "MTF (all wavelengths), every field"
+    ]
+   }
+  },
+  {
+   "what": "Strehl ratio at the four side positions of the scan: Zemax reads 0.020 to 0.039 lower; we had set 0.01 beforehand (not scored).",
+   "cause": "Zemax gives the highest pixel of its PSF, and there the peak lies between two. A plain trace read at Zemax's own pixels is within 0.009 of it, and within 0.003 with the reference sphere turned round too, as Zemax has it elsewhere (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/84\">evaluation #84</a>).",
+   "detail": "<!--more-->Zemax 0.858, 0.876, 0.858 and 0.850 (configurations 2, 4, 6 and 8); RayCrafter 0.884, 0.896, 0.897 and 0.884; the plain trace 0.883, 0.892, 0.894 and 0.883 at the peak, 0.857, 0.868, 0.849 and 0.849 at Zemax's 0.25 µm pixels, 0.856, 0.879, 0.861 and 0.848 with the sphere turned round. At the 13 x 13 pixels round the peak the plain trace is then within 0.005 of Zemax's PSF."
+  }
  ]
 }

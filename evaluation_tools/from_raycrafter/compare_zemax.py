@@ -38,7 +38,13 @@ from raycrafter.lenscatalog import whitebox
 
 from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest, largest_size, worst_absolute
-from evaluation_tools.from_raycrafter import folds, opd_probe, saved_shapes, scanned_pupil
+from evaluation_tools.from_raycrafter import (
+    folds,
+    opd_probe,
+    saved_shapes,
+    scanned_pupil,
+    tissue_cones,
+)
 from evaluation_tools.from_raycrafter.blocked_rays import (
     coarse_pattern,
     place_survivors,
@@ -430,9 +436,14 @@ def compare_prescription(project: dict, system: dict) -> dict:
     Flat mirrors change no surface along the path and are compared in ``folds.compare_mirrors``;
     a curved mirror is a surface here (radius, conic, gap, semi-diameter and glass ``MIRROR``).
     A stop the fields fill only in part is two sizes in the export: the filled part
-    (``filled_stop_differences``) and the rim.
+    (``filled_stop_differences``) and the rim. Light that starts in a tissue phantom has the
+    tissue's top as a surface of the file, and the object's depth is compared too
+    (``tissue_cones``).
     """
     ours = project_surfaces(folds.without_flat_mirrors(project))
+    tissue_top = tissue_cones.tissue_top_surface(project)
+    if tissue_top is not None:  # in the file only: the project says what it must be
+        ours = [tissue_top, *ours]
     theirs, _, image_radius = folds.straight_path(system, project)
     if len(ours) != len(theirs):
         raise ValueError(f"{len(ours)} surfaces in the project and {len(theirs)} in Zemax")
@@ -467,6 +478,10 @@ def compare_prescription(project: dict, system: dict) -> dict:
         ]
         return max(differences, default=0.0)
 
+    depth_mm = tissue_cones.object_depth_mm(project)
+    depth_difference_mm = (
+        0.0 if depth_mm is None else abs(depth_mm - system["surfaces"][0]["thickness_mm"])
+    )
     image_difference = abs(
         curvature(project.get("image_tangential_radius_mm")) - curvature(image_radius)
     )
@@ -516,7 +531,7 @@ def compare_prescription(project: dict, system: dict) -> dict:
                 *x_curvatures,
             ]
         ),
-        "thickness_worst_difference_mm": largest("thickness_mm"),
+        "thickness_worst_difference_mm": max(largest("thickness_mm"), depth_difference_mm),
         "conic_worst_difference": largest("conic"),
         "semi_diameter_worst_difference_mm": max(
             [
@@ -588,6 +603,10 @@ def glass_indices(bench: Bench, project: dict, system: dict) -> list[dict[str, A
     indices = [float(np.ravel(each.material_post.n(wavelength_um))[0]) for each in surfaces]
     object_surface = build_optic(bench.state()).surfaces.surfaces[0]
     object_index = float(np.ravel(object_surface.material_post.n(wavelength_um))[0])
+    # RayCrafter's own system starts at the top of the tissue, the file inside it.
+    tissue = tissue_cones.tissue_indices(project, system)
+    if tissue is not None:
+        return tissue + pair_glass_indices(indices, project, system)
     return object_medium_row(system, object_index) + pair_glass_indices(indices, project, system)
 
 
@@ -1180,6 +1199,17 @@ class Comparison:
                 # A design may skip Zemax's spot through focus (``zemax_analyses.json``).
                 if (self.folder / "rms_spot_vs_focus_curves.csv").exists():
                     result["through_focus"] = self.through_focus(index)
+        if tissue_cones.applies(self.bench, index, self.system):
+            focus = result.get("through_focus", {})
+            result[tissue_cones.SAME_RAYS] = tissue_cones.same_rays(
+                self.bench,
+                index,
+                traced,
+                theirs,
+                self.details(index) / "ray_fan_curves.csv",
+                focus if "zemax_mm" in focus and through(traced).all() else None,
+                drawn_rays(spot) if "rays_compared" in result else None,
+            )
         if at_points is None:
             self.note_grazing_points(result, index, traced)
         if not self.swept and np.isfinite(psf.rms_wavefront_waves):
@@ -1936,6 +1966,8 @@ def write_readme(design_dir: Path, figures: dict[str, str]) -> None:
     }
     plot = "RayCrafter's own plot, with Zemax's points over it"
     lines += [f"| `{figures[name]}` | {other.get(name, plot)} |" for name in rest]
+    if (design_dir / OUTPUT / "wave_check.json").exists():
+        lines.append("| `wave_check.json` | Written by `from_raycrafter/diesel2p_wave_check.py` |")
     path = design_dir / OUTPUT / "README.md"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

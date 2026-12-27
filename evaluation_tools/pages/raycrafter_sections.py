@@ -39,12 +39,12 @@ def tested_html(design: dict) -> str:
         f'<a href="{ISSUES}/{number}">raycrafter #{number}</a>'
         for number in design.get("raycrafter_issues", [])
     )
+    issues = f"\n  <p>Issue: {links}.</p>" if links else ""
     # Plain text, escaped; what follows the marker is collapsed under "More detail"
     visible, more = split_more(design["tests"])
     return f"""<section id="tested">
   <h2>What is tested</h2>
-  <p>{html.escape(visible)}</p>{more_html(html.escape(more))}
-  <p>Issue: {links}.</p>
+  <p>{html.escape(visible)}</p>{more_html(html.escape(more))}{issues}
 </section>
 
 """
