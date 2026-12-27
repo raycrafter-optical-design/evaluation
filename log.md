@@ -1262,3 +1262,9 @@ too, as the results of a run are of the vendor's file as it is.
 ## 2026-12-26: Review of the pin move to 8cec5499: the MTF far from focus (raycrafter #440)
 **Decision:** (1) where RayCrafter's own curve ends long before the cutoff it is asked for its MTF at all of Zemax's frequencies, not only up to that end, and no number there is a Fail. (2) The page says where no cutoff is compared, and why. (3) How far Zemax's own MTF is off is taken at Zemax's frequencies. (4) A mirror with no aperture in Zemax's file is a Fail.
 **Why:** (1) up to its end, a field was compared at 8 of 299 frequencies. (3) Read between Zemax's points where RayCrafter's now lie closest, a straight line was counted as Zemax's error (0.016 for 0.002 on the f/5 sphere).
+
+## 2026-12-27: f-number and Zernike rows that differ by definition are shown, not counted
+**Decision:** where the f-number row does not match, `zemax_beam.py` works RayCrafter's definition (focal length over the light that gets through) out from Zemax's own output. If that gives RayCrafter's number within 0.01 %, the f-number is "different definition", and the focal length and the like-for-like f-number are counted in rows of their own. The Zernike terms of a Gaussian beam likewise, Zemax's terms taken over to RayCrafter's circle (evaluation #303).
+**Tolerance:** a beam cut by apertures may leave up to 1 % (a Partial), counted in the like-for-like row: RayCrafter finds an edge that is not round in steps of 1/100 of the beam's radius. With its 36 lines of 201 places, Zemax's rays give RayCrafter's f-number to 1e-13 on `send_light_back_tilted` (0.14 % left) and `cube_return_pass_tilted_mirror` (0.07 %).
+**Not set aside:** `rectangular_aperture_and_block`: that step leaves 1.08 %, a Fail like for like, so its row stays counted until RayCrafter finds the edge more finely.
+**Supersedes:** in part, 2026-12-03: f-number against Zemax's Working F/# ("Kept as a Fail").

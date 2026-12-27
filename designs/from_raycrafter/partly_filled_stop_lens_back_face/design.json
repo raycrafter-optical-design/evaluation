@@ -17,13 +17,13 @@
  "compare_zmx_round_trip": true,
  "not_working": [
   {
-   "what": "Focal length and f-number: the f-number (Partial).",
-   "cause": "Zemax's f-number is paraxial: the focal length over the beam that fills the stop by paraxial optics, f/6.3735. RayCrafter's is over the beam its real rays need to fill it, f/6.4060. The focal lengths agree.",
+   "what": "The f-number differs by definition (shown, not counted).",
+   "cause": "The same beam fills the same stop, but its width in front of the lens is worked out differently. Zemax uses the simplified (paraxial) lens formula, f/6.373, RayCrafter the width its real rays need, f/6.406. Zemax's own real rays need RayCrafter's width too, and the focal lengths agree.",
    "name": "f-number of a filled stop: Zemax's is paraxial",
    "kind": "definition",
    "rows": {
     "raycrafter": [
-     "Focal length and f-number"
+     "f-number"
     ]
    }
   }

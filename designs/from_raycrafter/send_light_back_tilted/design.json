@@ -12,16 +12,27 @@
  "wavelengths_um": [
   0.5876
  ],
- "lede": "The return mirror is tilted and the axis must stay (raycrafter #588). Zemax undoes the tilt behind the mirror to rounding, lands the light where RayCrafter does, in x and in y, and loses the same rays at the fold mirror. Every row matches but the f-number, which the two programs define differently for a clipped beam.",
+ "lede": "The return mirror is tilted and the axis must stay (raycrafter #588). Zemax undoes the tilt behind the mirror to rounding, lands the light where RayCrafter does, in x and in y, and loses the same rays at the fold mirror. All counted rows match but the f-number by RayCrafter's own definition (Partial, 0.14 %); against Zemax's definition it is not counted.",
  "not_working": [
   {
-   "what": "Focal length and f-number: the f-number (Fail, expected).",
-   "cause": "RayCrafter divides the focal length by the circle with the area of the light that gets through: the fold mirror cuts 16 % of the axial beam on the way back, so f/40.85. Zemax divides it by the beam as set, 4 mm: f/37.49. The focal lengths agree.",
+   "what": "The f-number differs by definition (shown, not counted).",
+   "cause": "The fold mirror cuts 16 % of the axial beam on the way back. Zemax divides the focal length by the beam as it was set, 4 mm: f/37.49. RayCrafter divides it by the light that gets through, as a circle of the same area: f/40.85. The focal lengths agree.",
    "name": "f-number of the clipped beam against Zemax's pupil",
    "kind": "definition",
    "rows": {
     "raycrafter": [
-     "Focal length and f-number"
+     "f-number"
+    ]
+   }
+  },
+  {
+   "what": "The f-number by RayCrafter's own definition (Partial, 0.14 %).",
+   "cause": "Zemax's own rays that get through give f/40.79, RayCrafter f/40.85. RayCrafter looks for the edge of the light in steps of 1/100 of the beam's radius, so its width is a little small.",
+   "name": "edge of a cut beam found in steps",
+   "kind": "optics",
+   "rows": {
+    "raycrafter": [
+     "f-number, RayCrafter's definition on Zemax's own data"
     ]
    }
   }
