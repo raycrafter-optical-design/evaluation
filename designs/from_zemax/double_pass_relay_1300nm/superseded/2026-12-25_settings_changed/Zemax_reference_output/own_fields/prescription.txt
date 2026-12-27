@@ -1,0 +1,1563 @@
+System/Prescription Data
+
+File : back prop start.zmx
+Title: 
+Date : 25/12/2026
+Configuration 2 of 2
+
+GENERAL LENS DATA:
+
+Surfaces                : 	              57
+Stop                    : 	               1
+System Aperture         : 	Float By Stop Size = 	1.5
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT 
+Ray Aiming              :	Off
+Apodization             : 	Gaussian, factor = 	   1.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Auto
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	        1722.532	(in air at system temperature and pressure)
+Effective Focal Length  :	        1722.532	(in image space)
+Back Focal Length       :	       -2965.183
+Total Track             :	         1307.68
+Image Space F/#         :	        574.1772
+Paraxial Working F/#    :	        574.1772
+Working F/#             :	        3073.552
+Image Space NA          :	     0.000870811
+Object Space NA         :	         1.5e-10
+Stop Radius             :	             1.5
+Paraxial Image Height   :	               0
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	               3
+Entrance Pupil Position :	               0
+Exit Pupil Diameter     :	        3.944803
+Exit Pupil Position     :	       -1200.167
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	               0
+Primary Wavelength [µm] :	             1.3
+Angular Magnification   :	      -0.7604943
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 1
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 1
+Units: µm
+ #       	Value       	Weight
+ 1 	      1.300000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	      -912.7
+B = 	           0
+C = 	           0
+D = 	      -912.7
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+ STO	 STANDARD	       Infinity	              0	                     	             3	             0	             3	              0	 
+   2	 STANDARD	       Infinity	          62.89	                     	             3	             0	             3	              0	 back focal length f75
+   3	 STANDARD	          230.7	            2.5	              N-SF6HT	          50.8	             0	          50.8	              0	 
+   4	 STANDARD	          39.09	             19	              N-BAF10	          50.8	             0	          50.8	              0	 
+   5	 STANDARD	         -49.89	              0	                     	          50.8	             0	          50.8	              0	 AC508-075-C
+   6	 STANDARD	       Infinity	          74.16	                     	      2.973112	             0	      2.973112	              0	 front focal length f75
+   7	 STANDARD	       Infinity	         171.41	                     	    0.01962352	             0	    0.01962352	              0	 front focal length f150
+   8	 STANDARD	         39.479	             18	              N-LAK22	          50.8	             0	          50.8	              0	 AC508-150-C
+   9	 STANDARD	         -49.89	              5	              N-SF6HT	          50.8	             0	          50.8	              0	 
+  10	 STANDARD	           83.6	              0	                     	          50.8	             0	          50.8	              0	 
+  11	 STANDARD	       Infinity	          97.42	                     	      5.895646	             0	      5.895646	              0	 remainder of bfl f150
+  12	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+  13	 STANDARD	       Infinity	              0	                     	            14	             0	            14	              0	 2nd pbs back pass
+  14	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+  15	 STANDARD	       Infinity	             20	                     	      5.935841	             0	      5.935841	              0	 shift plane off pbs
+  16	 STANDARD	       Infinity	         26.983	                     	      5.944093	             0	      5.944093	              0	 focal length plossl
+  17	 STANDARD	       230.6805	            2.5	              N-SF6HT	          50.8	             0	          50.8	              0	 
+  18	 STANDARD	       38.46154	             19	              N-BAF10	          50.8	             0	          50.8	              0	 
+  19	 STANDARD	            -50	              0	                     	          50.8	             0	          50.8	              0	 AC508-075-C
+  20	 STANDARD	             50	             19	              N-BAF10	          50.8	             0	          50.8	              0	 AC508-075-C
+  21	 STANDARD	      -38.46154	            2.5	              N-SF6HT	          50.8	             0	          50.8	              0	 
+  22	 STANDARD	      -230.6805	              0	                     	          50.8	             0	          50.8	              0	 
+  23	 STANDARD	       Infinity	           25.2	                     	      5.944093	             0	      5.944093	              0	 focal length plossl
+  24	 STANDARD	       Infinity	              0	               MIRROR	             3	             0	             3	              0	 
+  25	 STANDARD	       Infinity	          -25.2	                     	             3	             0	             3	              0	 
+  26	 STANDARD	       Infinity	              0	                     	      5.944093	             0	      5.944093	              0	 focal length plossl
+  27	 STANDARD	      -230.6805	           -2.5	              N-SF6HT	          50.8	             0	          50.8	              0	 
+  28	 STANDARD	      -38.46154	            -19	              N-BAF10	          50.8	             0	          50.8	              0	 
+  29	 STANDARD	             50	              0	                     	          50.8	             0	          50.8	              0	 AC508-075-C
+  30	 STANDARD	            -50	            -19	              N-BAF10	          50.8	             0	          50.8	              0	 AC508-075-C
+  31	 STANDARD	       38.46154	           -2.5	              N-SF6HT	          50.8	             0	          50.8	              0	 
+  32	 STANDARD	       230.6805	        -26.983	                     	          50.8	             0	          50.8	              0	 focal length plossl
+  33	 STANDARD	       Infinity	            -20	                     	      5.944093	             0	      5.944093	              0	 
+  34	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+  35	 STANDARD	       Infinity	              0	               MIRROR	            14	             0	            14	              0	 2nd pbs first pass
+  36	 COORDBRK	              -	             60	                     	             -	             -	             -	              -	 travel together
+  37	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+  38	 STANDARD	       Infinity	              0	               MIRROR	            14	             0	            14	              0	 1st pbs
+  39	 COORDBRK	              -	            -60	                     	             -	             -	             -	              -	 path separator
+  40	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+  41	 STANDARD	       Infinity	              0	               MIRROR	            14	             0	            14	              0	 fold mirror
+  42	 COORDBRK	              -	          150.8	                     	             -	             -	             -	              -	 remaining bfl of f300
+  43	 STANDARD	        -280.55	              3	              N-SF6HT	          50.8	             0	          50.8	              0	 
+  44	 STANDARD	         112.21	            8.5	              N-BAF10	          50.8	             0	          50.8	              0	 
+  45	 STANDARD	         -93.76	              0	                     	          50.8	             0	          50.8	              0	 AC508-300-C
+  46	 STANDARD	       Infinity	            500	                     	      5.710845	             0	      5.710845	              0	 
+  47	 STANDARD	          67.14	             12	              N-LAK22	          50.8	             0	          50.8	              0	 AC508-200-C
+  48	 STANDARD	         -87.57	              3	              N-SF6HT	          50.8	             0	          50.8	              0	 
+  49	 STANDARD	         234.27	              0	                     	          50.8	             0	          50.8	              0	 
+  50	 STANDARD	       Infinity	            180	                     	      3.984421	             0	      3.984421	              0	 bfl f200
+  51	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+  52	 STANDARD	       Infinity	              0	               MIRROR	            14	             0	            14	              0	 
+  53	 COORDBRK	              -	           -700	                     	             -	             -	             -	              -	 
+  54	 COORDBRK	              -	              0	                     	             -	             -	             -	              -	 
+  55	 STANDARD	       Infinity	              0	               MIRROR	            14	             0	            14	              0	 
+  56	 COORDBRK	              -	            500	                     	             -	             -	             -	              -	 
+ IMA	 STANDARD	       Infinity	               	                     	      3.535429	             0	             3	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface STO STANDARD 
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :              1.5
+
+Surface   2 STANDARD back focal length f75
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :              1.5
+
+Surface   3 STANDARD 
+Coating                  : THORCSLAH64
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface   4 STANDARD 
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface   5 STANDARD AC508-075-C
+Coating                  : THORC
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface   6 STANDARD front focal length f75
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :        1.4865561
+
+Surface   7 STANDARD front focal length f150
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :     0.0098117613
+
+Surface   8 STANDARD AC508-150-C
+Coating                  : THORC
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface   9 STANDARD 
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  10 STANDARD 
+Coating                  : THORCSLAH64
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  11 STANDARD remainder of bfl f150
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :        2.9478231
+
+Surface  12 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  13 STANDARD 2nd pbs back pass
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :                7
+
+Surface  14 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                0
+Tilt About Y             :               -0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  15 STANDARD shift plane off pbs
+
+Surface  16 STANDARD focal length plossl
+
+Surface  17 STANDARD 
+Coating                  : THORCSLAH64
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  18 STANDARD 
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  19 STANDARD AC508-075-C
+Coating                  : THORC
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  20 STANDARD AC508-075-C
+Coating                  : THORC
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  21 STANDARD 
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  22 STANDARD 
+Coating                  : THORCSLAH64
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  23 STANDARD focal length plossl
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :        2.9720464
+
+Surface  24 STANDARD 
+Mirror Substrate         : None
+Aperture                 : Circular Aperture, Pickup From Surface 1
+Minimum Radius           :                0
+Maximum Radius           :              1.5
+
+Surface  25 STANDARD 
+Aperture                 : Circular Aperture, Pickup From Surface 24
+Minimum Radius           :                0
+Maximum Radius           :              1.5
+
+Surface  26 STANDARD focal length plossl
+Aperture                 : Circular Aperture, Pickup From Surface 23
+Minimum Radius           :                0
+Maximum Radius           :        2.9720464
+
+Surface  27 STANDARD 
+Coating                  : THORCSLAH64
+Aperture                 : Floating Aperture, Pickup From Surface 22
+Maximum Radius           :             25.4
+
+Surface  28 STANDARD 
+Aperture                 : Floating Aperture, Pickup From Surface 21
+Maximum Radius           :             25.4
+
+Surface  29 STANDARD AC508-075-C
+Coating                  : THORC
+Aperture                 : Floating Aperture, Pickup From Surface 20
+Maximum Radius           :             25.4
+
+Surface  30 STANDARD AC508-075-C
+Coating                  : THORC
+Aperture                 : Floating Aperture, Pickup From Surface 19
+Maximum Radius           :             25.4
+
+Surface  31 STANDARD 
+Aperture                 : Floating Aperture, Pickup From Surface 18
+Maximum Radius           :             25.4
+
+Surface  32 STANDARD focal length plossl
+Coating                  : THORCSLAH64
+Aperture                 : Floating Aperture, Pickup From Surface 17
+Maximum Radius           :             25.4
+
+Surface  33 STANDARD 
+
+Surface  34 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :               45
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  35 STANDARD 2nd pbs first pass
+Aperture                 : Floating Aperture
+Maximum Radius           :                7
+
+Surface  36 COORDBRK travel together
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :               45
+Tilt About Y             :               -0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  37 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :              -45
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  38 STANDARD 1st pbs
+Aperture                 : Floating Aperture
+Maximum Radius           :                7
+
+Surface  39 COORDBRK path separator
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :              -45
+Tilt About Y             :               -0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  40 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :               45
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  41 STANDARD fold mirror
+Aperture                 : Floating Aperture
+Maximum Radius           :                7
+
+Surface  42 COORDBRK remaining bfl of f300
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :               45
+Tilt About Y             :               -0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  43 STANDARD 
+Coating                  : THORCSLAH64
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  44 STANDARD 
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  45 STANDARD AC508-300-C
+Coating                  : THORC
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  46 STANDARD 
+
+Surface  47 STANDARD AC508-200-C
+Coating                  : THORC
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  48 STANDARD 
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  49 STANDARD 
+Coating                  : THORCSLAH64
+Aperture                 : Floating Aperture
+Maximum Radius           :             25.4
+
+Surface  50 STANDARD bfl f200
+
+Surface  51 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :               -7
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  52 STANDARD 
+Mirror Substrate         : Curved, Thickness = 2.80000E-01
+Aperture                 : Floating Aperture
+Maximum Radius           :                7
+
+Surface  53 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :               -7
+Tilt About Y             :               -0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  54 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                7
+Tilt About Y             :                0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface  55 STANDARD 
+Mirror Substrate         : Curved, Thickness = 2.80000E-01
+Aperture                 : Floating Aperture
+Maximum Radius           :                7
+
+Surface  56 COORDBRK 
+Decenter X               :                0
+Decenter Y               :                0
+Tilt About X             :                7
+Tilt About Y             :               -0
+Tilt About Z             :                0
+Order                    : Decenter then tilt
+
+Surface IMA STANDARD 
+Aperture                 : Circular Aperture, Pickup From Surface 1
+Minimum Radius           :                0
+Maximum Radius           :              1.5
+Coating THORC(ENCRYPTED)
+
+Coating THORCSLAH64(ENCRYPTED)
+
+ 
+EDGE THICKNESS DATA:
+
+Surf        	 X-Edge        	 Y-Edge
+ STO 	      0.000000 	      0.000000
+   2 	     64.292529 	     64.292529
+   3 	     10.474374 	     10.474374
+   4 	      2.673195 	      2.673195
+   5 	      6.949901 	      6.949901
+   6 	     74.160000 	     74.160000
+   7 	    180.665972 	    180.665972
+   8 	      1.794127 	      1.794127
+   9 	     15.901926 	     15.901926
+  10 	     -3.952025 	     -3.952025
+  11 	     97.420000 	     97.420000
+  12 	      0.000000 	      0.000000
+  13 	      0.000000 	      0.000000
+  14 	      0.000000 	      0.000000
+  15 	     20.000000 	     20.000000
+  16 	     28.385649 	     28.385649
+  17 	     10.677582 	     10.677582
+  18 	      2.487623 	      2.487623
+  19 	     13.864293 	     13.864293
+  20 	      2.487623 	      2.487623
+  21 	     10.677582 	     10.677582
+  22 	      1.402649 	      1.402649
+  23 	     25.200000 	     25.200000
+  24 	      0.000000 	      0.000000
+  25 	    -25.200000 	    -25.200000
+  26 	     -1.402649 	     -1.402649
+  27 	    -10.677582 	    -10.677582
+  28 	     -2.487623 	     -2.487623
+  29 	    -13.864293 	    -13.864293
+  30 	     -2.487623 	     -2.487623
+  31 	    -10.677582 	    -10.677582
+  32 	    -28.385649 	    -28.385649
+  33 	    -20.000000 	    -20.000000
+  34 	      0.000000 	      0.000000
+  35 	      0.000000 	      0.000000
+  36 	     60.000000 	     60.000000
+  37 	      0.000000 	      0.000000
+  38 	      0.000000 	      0.000000
+  39 	    -60.000000 	    -60.000000
+  40 	      0.000000 	      0.000000
+  41 	      0.000000 	      0.000000
+  42 	    149.647821 	    149.647821
+  43 	      7.064768 	      7.064768
+  44 	      2.081373 	      2.081373
+  45 	      3.506038 	      3.506038
+  46 	    504.990023 	    504.990023
+  47 	      3.245376 	      3.245376
+  48 	      8.145630 	      8.145630
+  49 	     -1.381029 	     -1.381029
+  50 	    180.000000 	    180.000000
+  51 	      0.000000 	      0.000000
+  52 	      0.000000 	      0.000000
+  53 	   -700.000000 	   -700.000000
+  54 	      0.000000 	      0.000000
+  55 	      0.000000 	      0.000000
+  56 	    500.000000 	    500.000000
+ IMA 	-10000000000.000000 	-10000000000.000000
+ 
+MULTI-CONFIGURATION DATA:
+
+Configuration   1:
+
+  1 Glass      13 :                 MIRROR 
+  2 Param 3    12 :            45 
+  3 Param 3    14 :            45 
+  4 Thickness  15 :           -20 
+  5 Thickness  16 :         -26.4 
+  6 Thickness  17 :          -2.5 
+  7 Thickness  18 :           -19 
+  8 Thickness  20 :           -19 
+  9 Thickness  21 :          -2.5 
+ 10 Curvature  17 :  -0.004334634 
+ 11 Curvature  18 :   -0.02558199 
+ 12 Curvature  19 :     0.0200441 
+ 13 Curvature  20 :    -0.0200441 
+ 14 Curvature  21 :    0.02558199 
+ 15 Curvature  22 :   0.004334634 
+ 16 Thickness  23 :           -25 
+ 17 Thickness   0 :         1e+10 
+ 18 Glass      35 :                        
+ 19 Param 3    34 :             0 
+ 20 Param 3    36 :             0 
+ 21 Glass      38 :                        
+ 22 Param 3    37 :             0 
+ 23 Param 3    39 :             0 
+ 24 Thickness  39 :            60 
+ 25 Glass      41 :                        
+ 26 Param 3    40 :             0 
+ 27 Param 3    42 :             0 
+ 28 Param 3    51 :             7 
+ 29 Param 3    54 :            -7 
+
+Configuration   2:
+
+  1 Glass      13 :                        
+  2 Param 3    12 :             0 
+  3 Param 3    14 :             0 
+  4 Thickness  15 :            20 
+  5 Thickness  16 :        26.983 
+  6 Thickness  17 :           2.5 
+  7 Thickness  18 :            19 
+  8 Thickness  20 :            19 
+  9 Thickness  21 :           2.5 
+ 10 Curvature  17 :      0.004335 
+ 11 Curvature  18 :         0.026 
+ 12 Curvature  19 :         -0.02 
+ 13 Curvature  20 :          0.02 
+ 14 Curvature  21 :        -0.026 
+ 15 Curvature  22 :     -0.004335 
+ 16 Thickness  23 :          25.2 
+ 17 Thickness   0 :         1e+10 
+ 18 Glass      35 :                 MIRROR 
+ 19 Param 3    34 :            45 
+ 20 Param 3    36 :            45 
+ 21 Glass      38 :                 MIRROR 
+ 22 Param 3    37 :           -45 
+ 23 Param 3    39 :           -45 
+ 24 Thickness  39 :           -60 
+ 25 Glass      41 :                 MIRROR 
+ 26 Param 3    40 :            45 
+ 27 Param 3    42 :            45 
+ 28 Param 3    51 :            -7 
+ 29 Param 3    54 :             7 
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   1      : Fixed
+ Semi Diameter   2      : Fixed
+ Semi Diameter   3      : Fixed
+ Semi Diameter   4      : Fixed
+ Semi Diameter   5      : Fixed
+ Semi Diameter   6      : Fixed
+ Semi Diameter   7      : Fixed
+ Semi Diameter   8      : Fixed
+ Semi Diameter   9      : Fixed
+ Semi Diameter  10      : Fixed
+ Semi Diameter  11      : Fixed
+ Semi Diameter  13      : Fixed
+ Semi Diameter  16      : Fixed
+ Semi Diameter  17      : Fixed
+ Semi Diameter  18      : Fixed
+ Semi Diameter  19      : Fixed
+ Semi Diameter  20      : Fixed
+ Semi Diameter  21      : Fixed
+ Semi Diameter  22      : Fixed
+ Semi Diameter  23      : Fixed
+ Semi Diameter  24      : Fixed
+ Curvature of  25       : Solve, Pickup from surface 24 scaled by 1
+ Thickness of  25       : Solve, Pickup from surface 23 scaled by -1, offset by 0
+ Glass of  25           : Pickup from 23
+ Semi Diameter  25      : Fixed
+ Conic of  25           : Solve, Pickup from surface 24 scaled by 1
+ Curvature of  26       : Solve, Pickup from surface 23 scaled by 1
+ Thickness of  26       : Solve, Pickup from surface 22 scaled by -1, offset by 0
+ Glass of  26           : Pickup from 22
+ Semi Diameter  26      : Solve, pickup from surface 23 scaled by 1
+ Conic of  26           : Solve, Pickup from surface 23 scaled by 1
+ Curvature of  27       : Solve, Pickup from surface 22 scaled by 1
+ Thickness of  27       : Solve, Pickup from surface 21 scaled by -1, offset by 0
+ Glass of  27           : Pickup from 21
+ Semi Diameter  27      : Solve, pickup from surface 22 scaled by 1
+ Conic of  27           : Solve, Pickup from surface 22 scaled by 1
+ Curvature of  28       : Solve, Pickup from surface 21 scaled by 1
+ Thickness of  28       : Solve, Pickup from surface 20 scaled by -1, offset by 0
+ Glass of  28           : Pickup from 20
+ Semi Diameter  28      : Solve, pickup from surface 21 scaled by 1
+ Conic of  28           : Solve, Pickup from surface 21 scaled by 1
+ Curvature of  29       : Solve, Pickup from surface 20 scaled by 1
+ Thickness of  29       : Solve, Pickup from surface 19 scaled by -1, offset by 0
+ Glass of  29           : Pickup from 19
+ Semi Diameter  29      : Solve, pickup from surface 20 scaled by 1
+ Conic of  29           : Solve, Pickup from surface 20 scaled by 1
+ Curvature of  30       : Solve, Pickup from surface 19 scaled by 1
+ Thickness of  30       : Solve, Pickup from surface 18 scaled by -1, offset by 0
+ Glass of  30           : Pickup from 18
+ Semi Diameter  30      : Solve, pickup from surface 19 scaled by 1
+ Conic of  30           : Solve, Pickup from surface 19 scaled by 1
+ Curvature of  31       : Solve, Pickup from surface 18 scaled by 1
+ Thickness of  31       : Solve, Pickup from surface 17 scaled by -1, offset by 0
+ Glass of  31           : Pickup from 17
+ Semi Diameter  31      : Solve, pickup from surface 18 scaled by 1
+ Conic of  31           : Solve, Pickup from surface 18 scaled by 1
+ Curvature of  32       : Solve, Pickup from surface 17 scaled by 1
+ Thickness of  32       : Solve, Pickup from surface 16 scaled by -1, offset by 0
+ Glass of  32           : Pickup from 16
+ Semi Diameter  32      : Solve, pickup from surface 17 scaled by 1
+ Conic of  32           : Solve, Pickup from surface 17 scaled by 1
+ Curvature of  33       : Solve, Pickup from surface 16 scaled by 1
+ Thickness of  33       : Solve, Pickup from surface 15 scaled by -1, offset by 0
+ Glass of  33           : Pickup from 14
+ Semi Diameter  33      : Solve, pickup from surface 16 scaled by 1
+ Conic of  33           : Solve, Pickup from surface 16 scaled by 1
+ Semi Diameter  35      : Fixed
+ Semi Diameter  38      : Fixed
+ Semi Diameter  41      : Fixed
+ Semi Diameter  43      : Fixed
+ Semi Diameter  44      : Fixed
+ Semi Diameter  45      : Fixed
+ Semi Diameter  47      : Fixed
+ Semi Diameter  48      : Fixed
+ Semi Diameter  49      : Fixed
+ Semi Diameter  52      : Fixed
+ Parameter  3 Surf  53  : Solve, Pickup from surface 51 scaled by 1, offset by 0
+ Semi Diameter  55      : Fixed
+ Parameter  3 Surf  56  : Solve, Pickup from surface 54 scaled by 1, offset by 0
+ Curvature of  57       : Solve, Pickup from surface 1 scaled by 1
+ Thickness of  57       : Solve, Pickup from surface 0 scaled by -1, offset by -0
+ Conic of  57           : Variable
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000269 at wavelength 1.300000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   1.30000000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	
+   1 	                       	  20.00 	    1.00  	  1.0000000000	
+   2 	                       	  20.00 	    1.00  	  1.0000000000	
+   3 	               N-SF6HT 	  20.00 	    1.00  	  1.7674875563	          
+   4 	               N-BAF10 	  20.00 	    1.00  	  1.6503029448	          
+   5 	                       	  20.00 	    1.00  	  1.0000000000	
+   6 	                       	  20.00 	    1.00  	  1.0000000000	
+   7 	                       	  20.00 	    1.00  	  1.0000000000	
+   8 	               N-LAK22 	  20.00 	    1.00  	  1.6340221181	          
+   9 	               N-SF6HT 	  20.00 	    1.00  	  1.7674875563	          
+  10 	                       	  20.00 	    1.00  	  1.0000000000	
+  11 	                       	  20.00 	    1.00  	  1.0000000000	
+  12 	               <CRD BRK>        	        	  1.0000000000	
+  13 	                       	  20.00 	    1.00  	  1.0000000000	
+  14 	               <CRD BRK>        	        	  1.0000000000	
+  15 	                       	  20.00 	    1.00  	  1.0000000000	
+  16 	                       	  20.00 	    1.00  	  1.0000000000	
+  17 	               N-SF6HT 	  20.00 	    1.00  	  1.7674875563	          
+  18 	               N-BAF10 	  20.00 	    1.00  	  1.6503029448	          
+  19 	                       	  20.00 	    1.00  	  1.0000000000	
+  20 	               N-BAF10 	  20.00 	    1.00  	  1.6503029448	          
+  21 	               N-SF6HT 	  20.00 	    1.00  	  1.7674875563	          
+  22 	                       	  20.00 	    1.00  	  1.0000000000	
+  23 	                       	  20.00 	    1.00  	  1.0000000000	
+  24 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+  25 	                       	  20.00 	    1.00  	  1.0000000000	
+  26 	                       	  20.00 	    1.00  	  1.0000000000	
+  27 	               N-SF6HT 	  20.00 	    1.00  	  1.7674875563	          
+  28 	               N-BAF10 	  20.00 	    1.00  	  1.6503029448	          
+  29 	                       	  20.00 	    1.00  	  1.0000000000	
+  30 	               N-BAF10 	  20.00 	    1.00  	  1.6503029448	          
+  31 	               N-SF6HT 	  20.00 	    1.00  	  1.7674875563	          
+  32 	                       	  20.00 	    1.00  	  1.0000000000	
+  33 	                       	  20.00 	    1.00  	  1.0000000000	
+  34 	               <CRD BRK>        	        	  1.0000000000	
+  35 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+  36 	               <CRD BRK>        	        	  1.0000000000	
+  37 	               <CRD BRK>        	        	  1.0000000000	
+  38 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+  39 	               <CRD BRK>        	        	  1.0000000000	
+  40 	               <CRD BRK>        	        	  1.0000000000	
+  41 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+  42 	               <CRD BRK>        	        	  1.0000000000	
+  43 	               N-SF6HT 	  20.00 	    1.00  	  1.7674875563	          
+  44 	               N-BAF10 	  20.00 	    1.00  	  1.6503029448	          
+  45 	                       	  20.00 	    1.00  	  1.0000000000	
+  46 	                       	  20.00 	    1.00  	  1.0000000000	
+  47 	               N-LAK22 	  20.00 	    1.00  	  1.6340221181	          
+  48 	               N-SF6HT 	  20.00 	    1.00  	  1.7674875563	          
+  49 	                       	  20.00 	    1.00  	  1.0000000000	
+  50 	                       	  20.00 	    1.00  	  1.0000000000	
+  51 	               <CRD BRK>        	        	  1.0000000000	
+  52 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+  53 	               <CRD BRK>        	        	  1.0000000000	
+  54 	               <CRD BRK>        	        	  1.0000000000	
+  55 	                MIRROR 	  20.00 	    1.00  	  1.0000000000	
+  56 	               <CRD BRK>        	        	  1.0000000000	
+  57 	                       	  20.00 	    1.00  	  1.0000000000	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                         	  0.0000000000
+  2  	                         	  0.0000000000
+  3  	               N-SF6HT   	  9.0300000000	          
+  4  	               N-BAF10   	  6.1800000000	          
+  5  	                         	  0.0000000000
+  6  	                         	  0.0000000000
+  7  	                         	  0.0000000000
+  8  	               N-LAK22   	  6.6000000000	          
+  9  	               N-SF6HT   	  9.0300000000	          
+ 10  	                         	  0.0000000000
+ 11  	                         	  0.0000000000
+ 12 	               <CRD BRK>  	  0.0000000000
+ 13  	                         	  0.0000000000
+ 14 	               <CRD BRK>  	  0.0000000000
+ 15  	                         	  0.0000000000
+ 16  	                         	  0.0000000000
+ 17  	               N-SF6HT   	  9.0300000000	          
+ 18  	               N-BAF10   	  6.1800000000	          
+ 19  	                         	  0.0000000000
+ 20  	               N-BAF10   	  6.1800000000	          
+ 21  	               N-SF6HT   	  9.0300000000	          
+ 22  	                         	  0.0000000000
+ 23  	                         	  0.0000000000
+ 24  	                MIRROR   	  0.0000000000
+ 25  	                         	  0.0000000000
+ 26  	                         	  0.0000000000
+ 27  	               N-SF6HT   	  9.0300000000	          
+ 28  	               N-BAF10   	  6.1800000000	          
+ 29  	                         	  0.0000000000
+ 30  	               N-BAF10   	  6.1800000000	          
+ 31  	               N-SF6HT   	  9.0300000000	          
+ 32  	                         	  0.0000000000
+ 33  	                         	  0.0000000000
+ 34 	               <CRD BRK>  	  0.0000000000
+ 35  	                MIRROR   	  0.0000000000
+ 36 	               <CRD BRK>  	  0.0000000000
+ 37 	               <CRD BRK>  	  0.0000000000
+ 38  	                MIRROR   	  0.0000000000
+ 39 	               <CRD BRK>  	  0.0000000000
+ 40 	               <CRD BRK>  	  0.0000000000
+ 41  	                MIRROR   	  0.0000000000
+ 42 	               <CRD BRK>  	  0.0000000000
+ 43  	               N-SF6HT   	  9.0300000000	          
+ 44  	               N-BAF10   	  6.1800000000	          
+ 45  	                         	  0.0000000000
+ 46  	                         	  0.0000000000
+ 47  	               N-LAK22   	  6.6000000000	          
+ 48  	               N-SF6HT   	  9.0300000000	          
+ 49  	                         	  0.0000000000
+ 50  	                         	  0.0000000000
+ 51 	               <CRD BRK>  	  0.0000000000
+ 52  	                MIRROR   	  0.0000000000
+ 53 	               <CRD BRK>  	  0.0000000000
+ 54 	               <CRD BRK>  	  0.0000000000
+ 55  	                MIRROR   	  0.0000000000
+ 56 	               <CRD BRK>  	  0.0000000000
+ 57  	                         	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 1
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	back focal length f75
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  6.289000000E+01 	  0.000000000E+00
+
+  4 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  6.539000000E+01 	  0.000000000E+00
+
+  5 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	AC508-075-C
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.439000000E+01 	  0.000000000E+00
+
+  6 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	front focal length f75
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  8.439000000E+01 	  0.000000000E+00
+
+  7 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	front focal length f150
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.585500000E+02 	  0.000000000E+00
+
+  8 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	AC508-150-C
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.299600000E+02 	  0.000000000E+00
+
+  9 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.479600000E+02 	  0.000000000E+00
+
+ 10 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.529600000E+02 	  0.000000000E+00
+
+ 11 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	remainder of bfl f150
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  3.529600000E+02 	  0.000000000E+00
+
+ 12 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.503800000E+02 	  0.000000000E+00
+
+ 13 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	2nd pbs back pass
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.503800000E+02 	  0.000000000E+00
+
+ 14 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.503800000E+02 	  0.000000000E+00
+
+ 15 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	shift plane off pbs
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.503800000E+02 	  0.000000000E+00
+
+ 16 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	focal length plossl
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.703800000E+02 	  0.000000000E+00
+
+ 17 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.973630000E+02 	  0.000000000E+00
+
+ 18 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.998630000E+02 	  0.000000000E+00
+
+ 19 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	AC508-075-C
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.188630000E+02 	  0.000000000E+00
+
+ 20 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	AC508-075-C
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.188630000E+02 	  0.000000000E+00
+
+ 21 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.378630000E+02 	  0.000000000E+00
+
+ 22 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.403630000E+02 	  0.000000000E+00
+
+ 23 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	focal length plossl
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.403630000E+02 	  0.000000000E+00
+
+ 24 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.655630000E+02 	  0.000000000E+00
+
+ 25 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.655630000E+02 	  0.000000000E+00
+
+ 26 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	focal length plossl
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.403630000E+02 	  0.000000000E+00
+
+ 27 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.403630000E+02 	  0.000000000E+00
+
+ 28 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.378630000E+02 	  0.000000000E+00
+
+ 29 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	AC508-075-C
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.188630000E+02 	  0.000000000E+00
+
+ 30 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	AC508-075-C
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  5.188630000E+02 	  0.000000000E+00
+
+ 31 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.998630000E+02 	  0.000000000E+00
+
+ 32 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	focal length plossl
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.973630000E+02 	  0.000000000E+00
+
+ 33 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.703800000E+02 	  0.000000000E+00
+
+ 34 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  4.500000000E+01 	
+    	  0.0000000000 	  0.7071067812 	 -0.7071067812 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.7071067812 	  0.7071067812 	  4.503800000E+02 	  0.000000000E+00
+
+ 35 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  4.500000000E+01 	2nd pbs first pass
+    	  0.0000000000 	  0.7071067812 	 -0.7071067812 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.7071067812 	  0.7071067812 	  4.503800000E+02 	  0.000000000E+00
+
+ 36 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	travel together
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  4.503800000E+02 	  0.000000000E+00
+
+ 37 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  4.500000000E+01 	
+    	  0.0000000000 	  0.7071067812 	 -0.7071067812 	 -6.000000000E+01 	  0.000000000E+00
+    	  0.0000000000 	  0.7071067812 	  0.7071067812 	  4.503800000E+02 	  0.000000000E+00
+
+ 38 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  4.500000000E+01 	1st pbs
+    	  0.0000000000 	  0.7071067812 	 -0.7071067812 	 -6.000000000E+01 	  0.000000000E+00
+    	  0.0000000000 	  0.7071067812 	  0.7071067812 	  4.503800000E+02 	  0.000000000E+00
+
+ 39 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	path separator
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	 -6.000000000E+01 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  4.503800000E+02 	  0.000000000E+00
+
+ 40 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  4.500000000E+01 	
+    	  0.0000000000 	  0.7071067812 	 -0.7071067812 	 -6.000000000E+01 	  0.000000000E+00
+    	  0.0000000000 	  0.7071067812 	  0.7071067812 	  3.903800000E+02 	  0.000000000E+00
+
+ 41 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  4.500000000E+01 	fold mirror
+    	  0.0000000000 	  0.7071067812 	 -0.7071067812 	 -6.000000000E+01 	  0.000000000E+00
+    	  0.0000000000 	  0.7071067812 	  0.7071067812 	  3.903800000E+02 	  0.000000000E+00
+
+ 42 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	remaining bfl of f300
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -6.000000000E+01 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  3.903800000E+02 	  0.000000000E+00
+
+ 43 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -2.108000000E+02 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  3.903800000E+02 	  0.000000000E+00
+
+ 44 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -2.138000000E+02 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  3.903800000E+02 	  0.000000000E+00
+
+ 45 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	AC508-300-C
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -2.223000000E+02 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  3.903800000E+02 	  0.000000000E+00
+
+ 46 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -2.223000000E+02 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  3.903800000E+02 	  0.000000000E+00
+
+ 47 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	AC508-200-C
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -7.223000000E+02 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  3.903800000E+02 	  0.000000000E+00
+
+ 48 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -7.343000000E+02 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  3.903800000E+02 	  0.000000000E+00
+
+ 49 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -7.373000000E+02 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  3.903800000E+02 	  0.000000000E+00
+
+ 50 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	bfl f200
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -7.373000000E+02 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  3.903800000E+02 	  0.000000000E+00
+
+ 51 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  8.300000000E+01 	
+    	  0.0000000000 	  0.1218693434 	 -0.9925461516 	 -9.173000000E+02 	  0.000000000E+00
+    	  0.0000000000 	  0.9925461516 	  0.1218693434 	  3.903800000E+02 	  0.000000000E+00
+
+ 52 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  8.300000000E+01 	
+    	  0.0000000000 	  0.1218693434 	 -0.9925461516 	 -9.173000000E+02 	  0.000000000E+00
+    	  0.0000000000 	  0.9925461516 	  0.1218693434 	  3.903800000E+02 	  0.000000000E+00
+
+ 53 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  7.600000000E+01 	
+    	  0.0000000000 	  0.2419218956 	 -0.9702957263 	 -9.173000000E+02 	  0.000000000E+00
+    	  0.0000000000 	  0.9702957263 	  0.2419218956 	  3.903800000E+02 	  0.000000000E+00
+
+ 54 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  8.300000000E+01 	
+    	  0.0000000000 	  0.1218693434 	 -0.9925461516 	 -2.380929916E+02 	  0.000000000E+00
+    	  0.0000000000 	  0.9925461516 	  0.1218693434 	  2.210346731E+02 	  0.000000000E+00
+
+ 55 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  8.300000000E+01 	
+    	  0.0000000000 	  0.1218693434 	 -0.9925461516 	 -2.380929916E+02 	  0.000000000E+00
+    	  0.0000000000 	  0.9925461516 	  0.1218693434 	  2.210346731E+02 	  0.000000000E+00
+
+ 56 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -2.380929916E+02 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  2.210346731E+02 	  0.000000000E+00
+
+ 57 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  9.000000000E+01 	
+    	  0.0000000000 	  0.0000000000 	 -1.0000000000 	 -7.380929916E+02 	  0.000000000E+00
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  2.210346731E+02 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 1
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	
+  2              	-              	-              	- 	back focal length f75
+  3 	  0.0000000000 	  0.0000000000 	293.5900000000 	
+  4 	  0.0000000000 	  0.0000000000 	104.4800000000 	
+  5 	  0.0000000000 	  0.0000000000 	 34.5000000000 	AC508-075-C
+  6              	-              	-              	- 	front focal length f75
+  7              	-              	-              	- 	front focal length f150
+  8 	  0.0000000000 	  0.0000000000 	369.4390000000 	AC508-150-C
+  9 	  0.0000000000 	  0.0000000000 	298.0700000000 	
+ 10 	  0.0000000000 	  0.0000000000 	436.5600000000 	
+ 11              	-              	-              	- 	remainder of bfl f150
+ 12              	-              	-              	- 	
+ 13              	-              	-              	- 	2nd pbs back pass
+ 14              	-              	-              	- 	
+ 15              	-              	-              	- 	shift plane off pbs
+ 16              	-              	-              	- 	focal length plossl
+ 17 	  0.0000000000 	  0.0000000000 	728.0435074971 	
+ 18 	  0.0000000000 	  0.0000000000 	538.3245384615 	
+ 19 	  0.0000000000 	  0.0000000000 	468.8630000000 	AC508-075-C
+ 20 	  0.0000000000 	  0.0000000000 	568.8630000000 	AC508-075-C
+ 21 	  0.0000000000 	  0.0000000000 	499.4014615385 	
+ 22 	  0.0000000000 	  0.0000000000 	309.6824925029 	
+ 23              	-              	-              	- 	focal length plossl
+ 24              	-              	-              	- 	
+ 25              	-              	-              	- 	
+ 26              	-              	-              	- 	focal length plossl
+ 27 	  0.0000000000 	  0.0000000000 	309.6824925029 	
+ 28 	  0.0000000000 	  0.0000000000 	499.4014615385 	
+ 29 	  0.0000000000 	  0.0000000000 	568.8630000000 	AC508-075-C
+ 30 	  0.0000000000 	  0.0000000000 	468.8630000000 	AC508-075-C
+ 31 	  0.0000000000 	  0.0000000000 	538.3245384615 	
+ 32 	  0.0000000000 	  0.0000000000 	728.0435074971 	focal length plossl
+ 33              	-              	-              	- 	
+ 34              	-              	-              	- 	
+ 35              	-              	-              	- 	2nd pbs first pass
+ 36              	-              	-              	- 	travel together
+ 37              	-              	-              	- 	
+ 38              	-              	-              	- 	1st pbs
+ 39              	-              	-              	- 	path separator
+ 40              	-              	-              	- 	
+ 41              	-              	-              	- 	fold mirror
+ 42              	-              	-              	- 	remaining bfl of f300
+ 43 	  0.0000000000 	 69.7500000000 	390.3800000000 	
+ 44 	  0.0000000000 	-326.0100000000 	390.3800000000 	
+ 45 	  0.0000000000 	-128.5400000000 	390.3800000000 	AC508-300-C
+ 46              	-              	-              	- 	
+ 47 	  0.0000000000 	-789.4400000000 	390.3800000000 	AC508-200-C
+ 48 	  0.0000000000 	-646.7300000000 	390.3800000000 	
+ 49 	  0.0000000000 	-971.5700000000 	390.3800000000 	
+ 50              	-              	-              	- 	bfl f200
+ 51              	-              	-              	- 	
+ 52              	-              	-              	- 	
+ 53              	-              	-              	- 	
+ 54              	-              	-              	- 	
+ 55              	-              	-              	- 	
+ 56              	-              	-              	- 	
+ 57              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Element surf   3 to 4   	     12.718174 	      3.369000 	     42.847530
+Element surf   4 to 5   	     22.571401 	      3.745000 	     84.529898
+Element surf   8 to 9   	     20.650638 	      3.768000 	     77.811602
+Element surf   9 to 10  	     20.974239 	      3.369000 	     70.662212
+Element surf  17 to 18  	     12.895413 	      3.369000 	     43.444646
+Element surf  18 to 19  	     22.410691 	      3.745000 	     83.928039
+Element surf  20 to 21  	     22.410691 	      3.745000 	     83.928039
+Element surf  21 to 22  	     12.895413 	      3.369000 	     43.444646
+Element surf  27 to 28  	     12.895413 	      3.369000 	     43.444646
+Element surf  28 to 29  	     22.410691 	      3.745000 	     83.928039
+Element surf  30 to 31  	     22.410691 	      3.745000 	     83.928039
+Element surf  31 to 32  	     12.895413 	      3.369000 	     43.444646
+Element surf  43 to 44  	     10.186048 	      3.369000 	     34.316796
+Element surf  44 to 45  	     10.758824 	      3.745000 	     40.291797
+Element surf  47 to 48  	     15.542886 	      3.768000 	     58.565595
+Element surf  48 to 49  	     11.265833 	      3.369000 	     37.954593
+Total Mass:                                           	    956.470761
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    1.300000    	
+#	            Field       	Tan       	Sag
+1	        0.0000 (deg):	3073.5522 	3073.5521
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	1.300000	(Primary)
+Focal Length          : 	       -1722.531597 	        1722.531597
+Focal Planes          : 	        1309.975483 	       -3465.182953
+Principal Planes      : 	        3032.507080 	       -5187.714550
+Anti-Principal Planes : 	        -412.556115 	       -1742.651356
+Nodal Planes          : 	        3032.507080 	       -5187.714550
+Anti-Nodal Planes     : 	        -412.556115 	       -1742.651356
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 STANDARDback focal length f75
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   3 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   4 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   5 STANDARD         AC508-075-C
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   6 STANDARDfront focal length f75
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   7 STANDARDfront focal length f15
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   8 STANDARD         AC508-150-C
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   9 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  10 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  11 STANDARDremainder of bfl f150
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  12 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  13 STANDARD   2nd pbs back pass
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  14 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  15 STANDARD shift plane off pbs
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  16 STANDARD focal length plossl
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  17 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  18 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  19 STANDARD         AC508-075-C
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  20 STANDARD         AC508-075-C
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  21 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  22 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  23 STANDARD focal length plossl
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  24 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  25 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  26 STANDARD focal length plossl
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  27 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  28 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  29 STANDARD         AC508-075-C
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  30 STANDARD         AC508-075-C
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  31 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  32 STANDARD focal length plossl
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  33 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  34 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  35 STANDARD  2nd pbs first pass
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  36 COORDBRK     travel together
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  37 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  38 STANDARD             1st pbs
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  39 COORDBRK      path separator
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  40 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  41 STANDARD         fold mirror
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  42 COORDBRKremaining bfl of f300
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  43 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  44 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  45 STANDARD         AC508-300-C
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  46 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  47 STANDARD         AC508-200-C
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  48 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  49 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  50 STANDARD            bfl f200
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  51 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  52 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  53 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  54 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  55 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+  56 COORDBRK                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  back prop start.zmx
+Glass Catalogs
+  SCHOTT.AGF
+Coating Data
+  COATING.DAT
+  THORCSLAH64.ZEC
+  THORC.ZEC
+ABg Data
+  ABG_DATA.DAT
