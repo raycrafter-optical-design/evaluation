@@ -193,5 +193,8 @@
  "double_pass_relay_1300nm": {
   "3.76": "mm, twice the largest ray height at the image in Zemax's run (own_fields_configurations/rays_at_image.csv: 1.8798 and 1.8036 mm)",
   "3.61": "mm, twice the largest ray height at the image in Zemax's run (own_fields_configurations/rays_at_image.csv: 1.8798 and 1.8036 mm)"
+ },
+ "oap_stop_filled_collimating": {
+  "11.6362": "waves, the RMS at 0.5 mm over the 345 rays that both programs' own ray files hold, worked out from each program's OPD ray by ray (2026-12-27); no analysis file holds it"
  }
 }
