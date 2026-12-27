@@ -1,0 +1,58 @@
+{
+ "design": "diesel2p",
+ "zmx": "diesel2p.zmx",
+ "zmx_sha256": "1fad9cf0421d3af2fa0e3a96f694af45636b070e66c5ccc88a918764d53c92d7",
+ "date": "2026-12-27",
+ "time": "20:48",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zmx": "diesel2p.zmx",
+  "as_exported": {
+   "field_type": "Angle",
+   "fields_y": [
+    0.0
+   ],
+   "afocal_image_space": false,
+   "wavelengths_um": [
+    0.91
+   ],
+   "aperture_type": "EntrancePupilDiameter",
+   "aperture_value": 8.0,
+   "also_each_configuration": true,
+   "configurations": 9
+  },
+  "sampling": {
+   "ray_rings": 10,
+   "fft_pupil": "S_256x256",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_256x256",
+   "huygens_image": "S_256x256",
+   "huygens_image_delta_um": 0.25,
+   "huygens_integral": "ForcePlanar",
+   "mtf_max_per_mm": 1200,
+   "focus_range_mm": 0.03,
+   "huygens_mtf": true,
+   "huygens_mtf_pupil": "S_256x256",
+   "huygens_mtf_image": "S_512x512",
+   "huygens_mtf_image_delta_um": 0.25,
+   "fft_psf": true
+  }
+ },
+ "failed_steps": [],
+ "warnings": [],
+ "duplicate_fields_skipped": [],
+ "zmx_export": {
+  "raycrafter": "diesel2p.raycrafter",
+  "raycrafter_sha256": "618ccebd3ad55d5ed2fce001324e5542a8d2eaea0a827fbb85817d39b12cc9c2",
+  "zmx": "diesel2p.zmx",
+  "zmx_sha256": "1fad9cf0421d3af2fa0e3a96f694af45636b070e66c5ccc88a918764d53c92d7",
+  "versions": {
+   "optiland": "0.7.1",
+   "raycrafter": "0.1.9.dev413+g43b3ba858",
+   "raycrafter_commit": "43b3ba858b0dfd491b49107f62ccd2075c9bb56d"
+  }
+ }
+}
