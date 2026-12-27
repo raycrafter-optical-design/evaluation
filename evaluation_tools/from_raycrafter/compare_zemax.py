@@ -1645,7 +1645,8 @@ class Comparison:
             plt.close(figure)
             saved[name] = f"figs/{name}.png"
 
-        save(ray_diagram(self.bench), "layout")
+        # The bench as saved, where its scanners were stopped to compare it: the scan is drawn
+        save(ray_diagram(self.bench if self.scanning is None else self.scanning), "layout")
         save(self.spots_figure(), "spots")
         if any(field.get("rays_compared") for field in self.field_results()):
             save(self.ray_differences_figure(), "ray_differences")
