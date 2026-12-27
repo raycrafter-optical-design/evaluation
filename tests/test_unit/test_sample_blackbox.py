@@ -195,6 +195,17 @@ SETTINGS = {
 }
 
 
+@pytest.mark.parametrize(
+    ("name", "file_um", "longest_um"),
+    [("LSM54-850", [0.75, 0.85, 0.95], 1.07), ("LSM54-1050", [0.95, 1.05, 1.15], 1.20)],
+)
+def test_the_two_lsm54_lenses_each_have_their_own_range(name, file_um, longest_um):
+    wavelengths = sampling.range_wavelengths(f"{name}-Zemax-ZAR---Forward-Black-Box", file_um)
+    assert set(file_um + sampling.REQUIRED_UM) <= set(wavelengths)
+    assert (wavelengths[0], wavelengths[-1]) == (0.75, longest_um)
+    assert max(b - a for a, b in zip(wavelengths, wavelengths[1:])) < 0.08  # um
+
+
 def test_a_float_by_stop_size_file_is_widened_at_the_stop_and_the_vendors_usable_scan():
     probe, surfaces, fields = stand_in_probe("FloatByStopSize", 10.0)
     domain = sampling.widen(
@@ -223,6 +234,7 @@ def test_an_entrance_pupil_file_is_widened_as_before_and_a_field_by_the_usual_fa
         ("TL200-2P2", 10.0, 3.156, 16.0, 5.0),
         ("LSM04-BB", 2.0, 10.6, 5.0, 16.0),
         ("LSM54-850", 3.0, 14.5, 6.0, 21.0),
+        ("LSM54-1050", 3.0, 14.5, 6.0, 24.0),
         ("FTH100-1064", 6.0, 20.0, 9.0, 24.0),  # not widened: as it was sampled
     ],
 )

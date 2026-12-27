@@ -97,10 +97,13 @@ REQUIRED_UM = [0.78, 0.80, 0.92, 0.94, 0.95, 1.04, 1.05]
 BETWEEN_UM = [0.84, 0.86, 0.88]
 # For --range: (shortest um, longest um, number of spread wavelengths), by a part of the archive's
 # name. The SL50's range is its file's title's; the LSM ones reach from 0.75 um past the longest
-# required wavelength, the LSM04's to the end of its reverse file's waveband.
+# required wavelength, the LSM04's to the end of its reverse file's waveband. A lens's name must
+# match one entry only.
 RANGES = {
     "SL50": (0.68, 1.60, 10),
-    "LSM54": (0.75, 1.07, 6),
+    "LSM54-850": (0.75, 1.07, 6),
+    # From the shortest wavelength of the other LSM lenses to a little past its file's longest, 1.15
+    "LSM54-1050": (0.75, 1.20, 7),
     "LSM04": (0.75, 1.38, 9),
     # Cousa's full range (Pacific Optica: 800 to 1300 nm; its primary band is 910 to 930 nm)
     "Cousa": (0.80, 1.30, 8),
@@ -114,7 +117,12 @@ REQUIRED_BY_LENS = {
     "Cousa": [0.80, 0.91, 0.92, 0.93, 1.09, 1.10, 1.12, 1.30],
     "FTH100": [1.064],
 }
-BETWEEN_BY_LENS = {"Cousa": [0.86, 1.00, 1.20], "FTH100": []}
+BETWEEN_BY_LENS = {
+    "Cousa": [0.86, 1.00, 1.20],
+    "FTH100": [],
+    # The usual ones, and one in each of the two wide steps from 0.95 um to its file's 1.15 um
+    "LSM54-1050": [*BETWEEN_UM, 1.00, 1.10],
+}
 # A lens used outside the range of its vendor's file is sampled in more than one run, one per
 # band, as Zemax holds 24 wavelengths at most. ``RANGES`` is the first band (``INFRARED``); the
 # others are explicit lists, um (``--range`` runs them all, ``--band`` one). Their samples go in
