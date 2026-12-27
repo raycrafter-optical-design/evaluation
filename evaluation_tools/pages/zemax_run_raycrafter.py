@@ -33,6 +33,7 @@ from evaluation_tools.pages.geometric_mtf_rows import (
     instead_note,
 )
 from evaluation_tools.pages.mtf_reference import exact_numbers
+from evaluation_tools.pages.parallel_light_rows import parallel_light_rows
 from evaluation_tools.pages.rows import (
     DETAIL_MARK,
     WAVEFRONT_MAP_PLANE_NOTE,
@@ -132,6 +133,7 @@ def raycrafter_rows(results: dict, optiland: dict, system: str = "") -> list[dic
     rows += raycrafter_spot_and_wavefront_rows(sweep, optiland_fields)
     rows += focus_rows(sweep)
     rows += zemax_run_cases.wavefront_map_rows(sweep)
+    rows += parallel_light_rows(sweep)
     rows += raycrafter_diffraction_rows(sweep["fields"], sweep["field_unit"])
     if "distortion_worst_difference_percent" in sweep:
         rows += raycrafter_distortion_rows(sweep)

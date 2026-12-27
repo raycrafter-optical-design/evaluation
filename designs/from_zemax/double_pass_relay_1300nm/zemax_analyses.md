@@ -111,6 +111,29 @@ RayCrafter draws (1.79 mm with 6 rings).
 - whether each Zemax window leaves out the rays outside the image's clear aperture. We expect its
   ray fan to (raycrafter #228), and its RMS spot operand not to.
 
+## Huygens PSF of the parallel light: predictions of 2026-12-27, before any run of it
+
+RayCrafter gives the PSF and the Strehl ratio of light that leaves parallel since raycrafter #596, as an
+angle, as Zemax's Huygens PSF does with Afocal Image Space ticked. `huygens_psf` is therefore no longer
+in `skip`. The run of 2026-12-25 has none; the next one makes it. RayCrafter (dev 8cdfa915) gives:
+
+| Quantity | Configuration 1 | Configuration 2 |
+|---|---|---|
+| Strehl ratio | 0.647 | 0.734 |
+| RMS wavefront from a plane | 0.103 waves | 0.087 waves |
+| Strehl ratio with the divergence taken out | 0.968 | 0.969 |
+| Airy radius | 444 urad | 444 urad |
+
+- **What the run checks:** the Strehl ratio of configuration 2, in `own_fields_afocal`: match within the
+  tolerance every design uses. The script makes analysis windows only of the configuration the file is
+  saved in, so nothing of Zemax's is yet compared with configuration 1's PSF.
+- **Not a prediction:** configuration 2's RMS wavefront. Zemax gave it on 2026-12-25 (0.0871657 waves,
+  `own_fields_afocal/fields.csv`), and RayCrafter agrees to 1e-8 waves.
+- **A check without RayCrafter:** the Strehl ratio worked out from Zemax's own OPD fan of that run, with
+  the file's Gaussian amplitude, is 0.7342; with the best divergence taken out, 0.968.
+- `own_fields` gets a Huygens PSF too. It is on the image plane 500 mm on, where the beam is 3.6 mm
+  wide, with the wavefront measured from a sphere: it is not compared.
+
 ## Pass
 
 - **Both configurations:** `uv run python -m evaluation_tools.from_zemax.configuration_import`
@@ -130,8 +153,11 @@ On the Zemax PC, in `evaluation\evaluation_tools\from_zemax`:
 
 ```
 uv run make_zemax_reference.py double_pass_relay_1300nm --list
-uv run make_zemax_reference.py double_pass_relay_1300nm
+uv run make_zemax_reference.py double_pass_relay_1300nm --overwrite
 ```
+
+The design has a run from before the Huygens PSF was asked for: `--overwrite` moves it whole to
+`superseded/` first.
 
 ## Result (run of 2026-12-25, no failed step)
 

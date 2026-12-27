@@ -110,9 +110,8 @@ EXPECTED = {
 def test_raycrafters_throughput_of_each_design(design):
     result = designs.build(design).light_delivered()
 
-    assert result.collected_of_all * result.geometric == pytest.approx(
-        EXPECTED[design.name], abs=0.005
-    )
+    assert result.is_of_all_light
+    assert result.geometric == pytest.approx(EXPECTED[design.name], abs=0.005)
 
 
 # ------------------------------------------------------------------ the Zemax step ---
@@ -448,6 +447,28 @@ def test_a_zemax_that_agrees_with_raycrafter_ray_by_ray_matches(tmp_path):
     beside = next(row for row in guide["losses"] if row["place"] == throughput.BESIDE_DETECTOR)
     assert beside["zemax"] == pytest.approx(0.3613, abs=0.001)
     assert beside["raycrafter"] == pytest.approx(0.3615, abs=0.001)
+
+
+def test_light_the_first_lens_stops_is_counted_once():
+    folder = FROM_RAYCRAFTER / "light_guide_5mm_NA059_curved_side_first"
+    bench = Bench(empty=True)
+    bench.load_project(folder / f"{folder.name}.raycrafter")
+    state = bench.state()
+    lenses = throughput.lens_places(state)
+    rays = load_rays(folder / "light_guide_rays.npz")
+    places = throughput.raycrafter_places(bench, rays, lenses)["place"]
+
+    ours = throughput.raycrafter_numbers(bench)
+    no_cause = np.full(places.size, "", dtype=object)
+    losses = throughput.loss_rows(places, no_cause, ours, state, lenses)
+
+    # The first lens passes less than half of the light, so counting its loss twice would show.
+    assert ours["collected_of_all"] < 0.5
+    assert ours["throughput"] == pytest.approx((places == throughput.DELIVERED).mean(), abs=0.005)
+    assert ours["collected_of_all"] * ours["geometric"] == pytest.approx(ours["throughput"])
+    assert ours["throughput"] + sum(row["raycrafter"] for row in losses) == pytest.approx(1.0)
+    for row in losses:  # "zemax" is here the count of RayCrafter's own optic on the ray set
+        assert row["raycrafter"] == pytest.approx(row["zemax"], abs=0.005), row["place"]
 
 
 def test_light_zemax_stops_at_a_lens_is_a_fail_and_is_in_the_loss_table(tmp_path):

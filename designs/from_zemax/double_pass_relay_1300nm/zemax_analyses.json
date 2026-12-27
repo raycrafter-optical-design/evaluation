@@ -33,8 +33,7 @@
    "strehl_vs_field",
    "rms_spot_vs_focus",
    "rms_wavefront_vs_focus",
-   "fft_mtf",
-   "huygens_psf"
+   "fft_mtf"
   ]
  }
 }

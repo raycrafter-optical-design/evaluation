@@ -91,6 +91,11 @@ from evaluation_tools.from_zemax.mtf_at_zemax_frequencies import (
 )
 from evaluation_tools.from_zemax.optiland_fields import fields_set_for_zemax
 from evaluation_tools.from_zemax.optiland_fields import settings_of as zemax_settings_of
+from evaluation_tools.from_zemax.parallel_light import (
+    PARALLEL,
+    compare_parallel_light,
+    leaves_parallel,
+)
 from evaluation_tools.from_zemax.psf_sections import FieldToDraw, psf_section_results
 from evaluation_tools.from_zemax.pupil_share import pupil_share
 from evaluation_tools.from_zemax.raycrafter_rays_focus import (
@@ -98,6 +103,7 @@ from evaluation_tools.from_zemax.raycrafter_rays_focus import (
     through_focus_of_field,
     zemax_rays_at_image,
 )
+from evaluation_tools.from_zemax.wavefront_sweep import wavefront_at_angles
 from evaluation_tools.from_zemax.zemax_settings import planned_systems
 from evaluation_tools.grid_distortion_plot import grid_distortion_comparison_figure
 from evaluation_tools.image_simulation_figure import FOLDER as IMAGE_SIMULATION_FOLDER
@@ -557,8 +563,18 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
     first_details = zemax.field_folder(design_dir, system, float(fields[0]), unit)
     zemax_has_wavefront = wavefront_asked or (first_details / "wavefront_map.txt").exists()
     refusal = bench.psf(indices[0]).unavailable_reason if zemax_has_wavefront else ""
-    rms_given = bool(refusal) and rms_wavefront_is_given(bench, indices[0], design_dir, system)
-    if refusal and not rms_given:
+    parallel = zemax_has_wavefront and leaves_parallel(bench, indices[0])
+    if parallel:  # compared with Zemax's afocal run of the file, not with this one
+        refusal = PARALLEL
+        result["parallel_light"] = compare_parallel_light(
+            bench, indices, [float(field) for field in fields], unit, design_dir
+        )
+    rms_given = (
+        bool(refusal)
+        and not parallel
+        and rms_wavefront_is_given(bench, indices[0], design_dir, system)
+    )
+    if refusal and not rms_given and not parallel:
         result["wavefront_unavailable"] = refusal
     elif rms_given:
         # RayCrafter gives the RMS wavefront but no PSF or Strehl ratio (an output far from
@@ -588,7 +604,10 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         }
     wavefront = None
     if wavefront_asked and scanned and not refusal:  # its curve is read from the field scan
-        wavefront = bench.wavefront_vs_field(indices[0], max_angle_deg=largest, points=points)
+        if unit == "deg":
+            wavefront = bench.wavefront_vs_field(indices[0], max_angle_deg=largest, points=points)
+        else:  # Zemax's own angles, asked for one by one (see wavefront_sweep)
+            wavefront = wavefront_at_angles(bench, indices[0], [*scan_angles, *angles])
         wavefront_row = nearest_row(wavefront.wavelengths_nm, primary_nm)
         result["rms_wavefront_waves"] = {
             "zemax": zemax.column(scan, "rms_wavefront_centroid_waves").tolist(),
@@ -1553,7 +1572,7 @@ def overlay_figures(
         axes.plot(angle, spot, **ZEMAX, label="Zemax")
         finish(figure, "rms_vs_field", axes)
 
-    has_wavefront = not bench.psf(first).unavailable_reason
+    has_wavefront = not bench.psf(first).unavailable_reason and not leaves_parallel(bench, first)
     if (folder / "rms_wavefront_vs_field.txt").exists() and has_wavefront and scanned:
         figure = bench.plot("wavefront_vs_field", first)
         for axes in figure.axes:
@@ -1680,6 +1699,8 @@ def psf_section_figures(
             range(len(bench.fields)),
             key=lambda k: (abs(bench.fields[k].angle_deg - angles[number]), k),
         )
+        if leaves_parallel(bench, index):  # its PSF is an angle: not one on the image plane
+            continue
         label = f"{fields[number]:g}{'°' if unit == 'deg' else ' mm'}"
         to_draw.append(FieldToDraw(label, index, details))
     figures, psf_numbers = psf_section_results(

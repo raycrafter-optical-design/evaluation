@@ -10,9 +10,10 @@ detector. Instead Zemax traces a ray set made from the definition of the source
   vignetting and that land within the detector's radius at the image surface (``x**2 + y**2 <=
   (D / 2)**2``). Its standard error is binomial, ``sqrt(p (1 - p) / n)``: the rays are quasi-random
   (Sobol), so the true sampling error is smaller, and this one is the cautious choice.
-- **RayCrafter's throughput** is what its Light delivered gives: ``collected_of_all * geometric``,
-  the share of the light the guide emits that the first lens passes, times the share of that which
-  lands on the detector (no coating losses). Its standard error is RayCrafter's own.
+- **RayCrafter's throughput** is what its Light delivered gives: ``geometric``, the share of all the
+  light the guide emits that lands on the detector (no glass or coating losses). What the first
+  lens stops is already in it (raycrafter #540), so it is not multiplied by ``collected_of_all``.
+  Its standard error is RayCrafter's own.
 - **The same rays**: the ray set is also traced through RayCrafter's own optic, by the functions
   RayCrafter's Light delivered is made of (``raycrafter.core.collection``: some are private, so a
   change of RayCrafter's makes this fail loudly), and the share of rays whose fate (on the detector
@@ -251,17 +252,28 @@ def raycrafter_places(
 
 
 def raycrafter_numbers(bench: Bench) -> dict[str, Any]:
-    """RayCrafter's Light delivered: ``collected_of_all * geometric`` and its parts."""
+    """RayCrafter's Light delivered, as shares of all the light the guide emits, and its parts.
+
+    ``geometric`` in the results is the share of the light that the first lens passes, as in the
+    results of RayCrafter versions whose own ``geometric`` was that (before raycrafter #540).
+
+    Raises
+    ------
+    ValueError
+        If RayCrafter gives no light delivered, or gives it as a share of other light.
+    """
     result = bench.light_delivered()
     if result.unavailable_reason or not result.wavelengths:
         raise ValueError(f"RayCrafter gives no light delivered: {result.unavailable_reason}")
+    if not result.is_of_all_light:
+        raise ValueError("RayCrafter's light delivered is not a share of all the guide's light")
     each = result.wavelengths[0]
     return {
-        "throughput": each.collected_of_all * each.geometric,
-        "standard_error": each.collected_of_all * each.standard_error,
+        "throughput": each.geometric,
+        "standard_error": each.standard_error,
         "collected_of_all": each.collected_of_all,
-        "geometric": each.geometric,
-        "losses_of_collected": dict(each.losses),
+        "geometric": each.geometric / each.collected_of_all,
+        "losses": dict(each.losses),
     }
 
 
@@ -275,21 +287,28 @@ def loss_rows(
 ) -> list[dict[str, Any]]:
     """The light lost at each place, as a share of all the light the guide emits, in each program.
 
-    RayCrafter's ``losses`` are shares of the light the objective collected; here they are
-    multiplied by ``collected_of_all``, and what the objective did not collect (``1 - collected``)
-    is the objective's loss. Zemax's are counted by place, with the cause of each stop.
+    RayCrafter's ``losses`` are such shares too, by the name of the lens. What the first lens
+    (RayCrafter's objective) does not collect is its loss; as a lens behind it may have the same
+    name, and RayCrafter then gives one loss for both, what is left under that name is the other
+    lens's. Zemax's are counted by place, with the cause of each stop.
     """
     count = zemax_place.size
     labels = raycrafter_place_names(state, lenses)
     ours: dict[str, float] = {lens.label: 0.0 for lens in lenses}
-    ours[objective_label(state, lenses)] = 1.0 - raycrafter["collected_of_all"]
+    lost_in_first_lens = 1.0 - raycrafter["collected_of_all"]
+    first_lens_name = state.elements[collection.objective_element_index(state)].name
+    ours[objective_label(state, lenses)] = lost_in_first_lens
     other = {
         collection.BESIDE_DETECTOR: BESIDE_DETECTOR,
         collection.MISSED_IMAGE: IMAGE_SURFACE,
     }
-    for key, share in raycrafter["losses_of_collected"].items():
+    for key, share in raycrafter["losses"].items():
+        if key == first_lens_name:
+            share = max(share - lost_in_first_lens, 0.0)
+            if key not in labels:
+                continue
         name = {**labels, **other}.get(key, key)
-        ours[name] = ours.get(name, 0.0) + share * raycrafter["collected_of_all"]
+        ours[name] = ours.get(name, 0.0) + share
     places = [lens.label for lens in lenses] + [IMAGE_SURFACE, BESIDE_DETECTOR]
     places += [name for name in ours if name not in places]
     rows = []

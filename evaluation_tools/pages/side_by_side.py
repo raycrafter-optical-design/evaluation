@@ -200,7 +200,12 @@ QUANTITIES: list[Quantity] = [
             ),
             "RMS wavefront of every field, from Optiland's OPD": "",
         },
-        raycrafter={"RMS wavefront against field": ""},
+        raycrafter={
+            "RMS wavefront against field": "",
+            "RMS wavefront of the parallel light, Zemax's Afocal Image Space ticked": (
+                "parallel light"
+            ),
+        },
     ),
     Quantity(
         "Strehl ratio",
