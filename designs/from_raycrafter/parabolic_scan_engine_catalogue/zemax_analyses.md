@@ -6,8 +6,9 @@ What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A pe
 
 ## The design
 
-RayCrafter's example "Parabolic scan engine (catalogue parts)" (Help > Examples), saved as it opens
-(`python -m evaluation_tools.from_raycrafter.scanner_catalogue_designs`): the parabolic scan
+RayCrafter's example "Parabolic scan engine from catalogue parts" (Help > Examples), saved on
+2026-12-21. The example has since got a scan lens in place of the aperture, and its second galvo sends
+the light the other way; this design stays as Zemax ran it. It is the parabolic scan
 engine of `parabolic_scan_engine` (Holdsworth et al., Proc. SPIE 8011, 80112D, 2011) built by hand,
 as a user would, from two Thorlabs MPD249-P01 off-axis parabolas (90 degrees, RFL 101.6 mm, 50.8 mm
 across) between a Thorlabs QS7X-AG and a QS7Y-AG galvo, 1, 2, 2 and 1 RFL apart, in a U. The
