@@ -6082,6 +6082,116 @@
 "result": "match",
 "route_b": 0.0
 },
+"raycrafter|from_raycrafter/diesel2p|Chief ray at the image, every field": {
+"delta": 4.414375496989145e-18,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/diesel2p|Focal length and f-number": {
+"delta": 6.661338147750939e-14,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/diesel2p|Fold mirrors (2): distance along the light": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/diesel2p|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 1.2303278227119296,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/diesel2p|MTF (all wavelengths), every field": {
+"delta": 0.007641522827981806,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/diesel2p|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 1.2303278227119296,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/diesel2p|MTF (one wavelength), every field": {
+"delta": 0.007641522827981806,
+"result": "partial",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/diesel2p|RMS spot against focus, every field": {
+"delta": 0.00688197199865243,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/diesel2p|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/diesel2p|RMS wavefront, every field": {
+"delta": 4.701957274643592e-05,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/diesel2p|Ray fans, tangential and sagittal": {
+"delta": 4.080624727009763e-13,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/diesel2p|Rays at the image, ray by ray: position": {
+"delta": 6.530781189352127e-13,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/diesel2p|Rays at the image, ray by ray: slope": {
+"delta": 1.0081045149458743e-14,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/diesel2p|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/diesel2p|Scan positions: chief ray at the image, x and y": {
+"delta": 4.796163466380676e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/diesel2p|Scan positions: rays at the image, ray by ray": {
+"delta": 6.658520142476966e-13,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/diesel2p|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/diesel2p|Strehl ratio, every field": {
+"delta": 0.001088243640922082,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/diesel2p|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/diesel2p|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/diesel2p|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/diesel2p|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 0.0001402303877548162,
+"result": "match",
+"route_b": 0.001
+},
 "raycrafter|from_raycrafter/evaluation_plane_stop_behind|Chief ray at the image, every field": {
 "delta": 1.27631238910908e-12,
 "result": "match",
@@ -14516,6 +14626,276 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Chief ray at the image, every field": {
+"delta": 8.422040842503975e-12,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Distortion against object height": {
+"delta": 1.1748978179237923e-10,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Focal length": {
+"delta": 2.220446049250313e-14,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Grid distortion, largest": {
+"delta": 3.532695658520907e-07,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.5864359859304447,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|MTF (all wavelengths), every field": {
+"delta": 0.0005888978324591898,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.5864359859304447,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|MTF (one wavelength), every field": {
+"delta": 0.0005888978324591898,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|RMS spot against focus, fields with no ray stopped": {
+"delta": 0.12156369064967495,
+"result": "definition",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|RMS spot against focus, fields with no ray stopped, RayCrafter's rays at Zemax's angles": {
+"delta": 3.353409426957913e-05,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|RMS spot radius, fields with no ray stopped": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
+"delta": 0.08327831019157017,
+"result": "match",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|RMS wavefront, every field": {
+"delta": 9.117600338928722e-05,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Ray fans, tangential and sagittal": {
+"delta": 3.1395417295798644e-05,
+"result": "definition",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Ray fans, tangential and sagittal, RayCrafter's rays at Zemax's angles": {
+"delta": 1.3791324859901977e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Rays at the image, ray by ray: position": {
+"delta": 2.1665998356262468e-05,
+"result": "definition",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Rays at the image, ray by ray: position, RayCrafter's rays at Zemax's angles": {
+"delta": 1.3782902819059473e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Rays at the image, ray by ray: slope": {
+"delta": 5.2116669459582924e-05,
+"result": "definition",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Rays at the image, ray by ray: slope, RayCrafter's rays at Zemax's angles": {
+"delta": 1.0982147136129328e-10,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Rays stopped by apertures and mirrors": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Refractive index of each glass": {
+"delta": 4.168052682995693e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Strehl ratio, every field": {
+"delta": 0.0037745780028963782,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/tissue_emitter_bare|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 0.00017173313276870605,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Chief ray at the image, every field": {
+"delta": 8.394507311493271e-12,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Distortion against object height": {
+"delta": 1.1728887652773246e-10,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Focal length": {
+"delta": 1.1102230246251565e-14,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Grid distortion, largest": {
+"delta": 3.5333012361055127e-07,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.5865171788896228,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|MTF (all wavelengths), every field": {
+"delta": 0.0005893097085007959,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.5865171788896228,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|MTF (one wavelength), every field": {
+"delta": 0.0005893097085007959,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|RMS spot against focus, fields with no ray stopped": {
+"delta": 0.12151294611789175,
+"result": "definition",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|RMS spot against focus, fields with no ray stopped, RayCrafter's rays at Zemax's angles": {
+"delta": 1.9880827627192948e-07,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|RMS spot radius, fields with no ray stopped": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|RMS spot radius, fields with rays stopped, against Zemax's own rays": {
+"delta": 0.08350839458647341,
+"result": "match",
+"route_b": 1.0
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|RMS wavefront, every field": {
+"delta": 9.107004626363047e-05,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Ray fans, tangential and sagittal": {
+"delta": 3.134453399467052e-05,
+"result": "definition",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Ray fans, tangential and sagittal, RayCrafter's rays at Zemax's angles": {
+"delta": 1.2110079952720731e-10,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Rays at the image, ray by ray: position": {
+"delta": 2.161436490526391e-05,
+"result": "definition",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Rays at the image, ray by ray: position, RayCrafter's rays at Zemax's angles": {
+"delta": 1.1270628874626709e-10,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Rays at the image, ray by ray: slope": {
+"delta": 5.211657527628762e-05,
+"result": "definition",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Rays at the image, ray by ray: slope, RayCrafter's rays at Zemax's angles": {
+"delta": 6.594605417298283e-11,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Rays stopped by apertures and mirrors": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Refractive index of each glass": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Strehl ratio, every field": {
+"delta": 0.004246233679099154,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 9.040996629128273e-08,
+"result": "partial",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/tissue_emitter_under_coverslip|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 0.00017143933658691352,
+"result": "match",
+"route_b": 0.001
 },
 "raycrafter|from_raycrafter/tolerancing_scan_lens_D|Chief ray at the image, every field": {
 "delta": 4.085620730620576e-14,

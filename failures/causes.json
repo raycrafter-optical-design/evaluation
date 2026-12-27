@@ -52,6 +52,7 @@
   "raycrafter #539": {"name": "Seidel terms of a converging or diverging beam launched in front of the first lens (fixed; kept so that older commits score)", "kind": "optics"},
   "evaluation #319": {"name": "RMS wavefront against height read on the other side of an off-axis parabola (fixed; kept so that older commits score)", "kind": "definition"},
   "evaluation #320": {"name": "Seidel rows not paired where the export has a flat stop surface (fixed; kept so that older commits score)", "kind": "definition"},
-  "raycrafter #580": {"name": "PSF weight from the rays' directions, not the reference sphere's (fixed; kept so that older commits score)", "kind": "optics"}
+  "raycrafter #580": {"name": "PSF weight from the rays' directions, not the reference sphere's (fixed; kept so that older commits score)", "kind": "optics"},
+  "raycrafter #601": {"name": "MTF summed from an exit pupil within a millimetre of the focus", "kind": "optics"}
  }
 }

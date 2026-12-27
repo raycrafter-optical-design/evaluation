@@ -8,7 +8,11 @@ import math
 import numpy as np
 import pytest
 
-from evaluation_tools.from_raycrafter import diesel2p_snell_check, zmx_plain_trace
+from evaluation_tools.from_raycrafter import (
+    diesel2p_snell_check,
+    diesel2p_wave_check,
+    zmx_plain_trace,
+)
 
 # The makers' catalogue values: n_d and V_d
 CATALOGUE = {
@@ -92,7 +96,7 @@ def test_the_plain_trace_follows_a_mirror_its_breaks_and_its_configurations():
     file = zmx_plain_trace.read_file(FOLDED)
     x_mm, y_mm = np.array([0.0, 1.0, 4.5]), np.array([0.0, 0.5, 0.0])
 
-    points, through, stopped_at = zmx_plain_trace.trace(
+    points, through, stopped_at, *_ = zmx_plain_trace.trace(
         zmx_plain_trace.in_configuration(file, 1), x_mm, y_mm
     )
     np.testing.assert_allclose(points[:, 0], x_mm, atol=1e-12)
@@ -100,7 +104,7 @@ def test_the_plain_trace_follows_a_mirror_its_breaks_and_its_configurations():
     assert through.tolist() == [True, True, False]
     assert stopped_at[5].tolist() == [False, False, True]  # outside the round opening
 
-    points, _, _ = zmx_plain_trace.trace(zmx_plain_trace.in_configuration(file, 2), x_mm, y_mm)
+    points, *_ = zmx_plain_trace.trace(zmx_plain_trace.in_configuration(file, 2), x_mm, y_mm)
     # The mirror and all behind it turn by 1 degree, the light by 2: it leaves 1 degree off
     assert abs(points[0, 1]) == pytest.approx(20.0 * math.tan(math.radians(1.0)), rel=1e-9)
 
@@ -108,3 +112,21 @@ def test_the_plain_trace_follows_a_mirror_its_breaks_and_its_configurations():
 def test_the_plain_trace_refuses_what_it_does_not_follow():
     with pytest.raises(ValueError, match="not followed"):
         zmx_plain_trace.read_file(FOLDED.replace("TYPE STANDARD\n  STOP", "TYPE EVENASPH\n  STOP"))
+
+
+def test_the_exact_mtf_is_that_of_the_beams_na_and_a_little_below_a_perfect_lens():
+    """``diesel2p_wave_check``: 1 at 0, nothing past 2 NA / wavelength, under the limit between."""
+    end_per_mm = 2 * 0.5229478 / 0.91e-3
+    limit = 2 / np.pi * (np.arccos(0.5) - 0.5 * np.sqrt(0.75))
+    start, middle, past = diesel2p_wave_check.exact_mtf(end_per_mm * np.array([0.0, 0.5, 1.001]))
+
+    assert start == pytest.approx(1.0, abs=1e-6) and past == 0.0
+    assert 0.85 * limit < middle < limit  # a Strehl ratio of 0.92
+
+
+def test_zemaxs_pixels_miss_the_peak_at_a_side_position_but_not_at_rest():
+    peak, on_pixels = diesel2p_wave_check.strehl_ratios(diesel2p_wave_check.traced_pupil(5))
+    assert peak == pytest.approx(on_pixels, abs=1e-4)
+
+    peak, on_pixels = diesel2p_wave_check.strehl_ratios(diesel2p_wave_check.traced_pupil(6))
+    assert peak - on_pixels > 0.03

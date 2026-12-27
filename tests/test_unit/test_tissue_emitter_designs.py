@@ -52,7 +52,7 @@ def test_the_files_object_in_the_tissue_gives_raycrafters_rays(name):
     along = np.sqrt(1.0 - (across**2).sum(axis=1))
     depth_mm = surfaces[0].thickness
     for field in state.fields:
-        points, through, _ = trace(
+        points, through, *_ = trace(
             surfaces,
             depth_mm * across[:, 0] / along,
             field.height_y_mm + depth_mm * across[:, 1] / along,

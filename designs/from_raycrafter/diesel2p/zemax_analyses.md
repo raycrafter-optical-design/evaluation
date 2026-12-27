@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. **Not run in Zemax yet.**
+`Zemax_reference_output/`. It was run on 2026-12-27 ("Measured", below).
 
 ## The design
 
@@ -69,12 +69,50 @@ What we expect to be hard, and how each would show:
   (evaluation #72), or are 0 if such a ray cannot be traced further (#294). The page then gives no verdict on "Scan
   positions: RMS spot radius"; the rays one by one are still compared.
 - **The wavefront, Strehl ratio and MTF of each scan position** are in the run (`configuration_<n>/field_+0_deg/`), but the
-  page scores them at rest only. They are to be read against the table above when the run is in.
+  page scores them at rest only. They are set against the table above in "Measured".
 
 **Pass:** no `as_exported:` warning and none that the file has other than nine configurations; in every configuration
 the chief ray and the rays one by one within 1e-4 mm of RayCrafter's, and the same rays stopped; at rest the focal
 length within 0.01 %, the RMS spot radius within 1 % and the Strehl ratio within 0.01; in the four side positions the
 Strehl ratio of `huygens_psf.txt` within 0.01 of the table.
+
+## Measured (Zemax OpticStudio 24.1.3, 2026-12-27)
+
+No warning and no failed step. Zemax found every glass. In all nine configurations the chief ray is the predicted one to every
+digit above, the same rays get through, and the rays agree one by one within 7e-13 mm.
+
+| Config | Rays through, of 331 | RMS spot, Zemax (um) | predicted | RMS wavefront, Zemax (waves) | predicted | Strehl, Zemax | predicted |
+|---|---|---|---|---|---|---|---|
+| 1 | 238 | 8.27 | 8.12 | 0.491 | 0.557 | 0.067 | 0.070 |
+| 2 | 331 | 1.349 | 1.349 | 0.0562 | 0.0558 | 0.858 | 0.884 |
+| 3 | 242 | 8.77 | 8.15 | 0.488 | 0.551 | 0.067 | 0.071 |
+| 4 | 331 | 1.864 | 1.864 | 0.0607 | 0.0518 | 0.876 | 0.896 |
+| 5 | 331 | 0.851 | 0.851 | 0.0459 | 0.0465 | 0.918 | 0.919 |
+| 6 | 331 | 1.826 | 1.826 | 0.0601 | 0.0514 | 0.858 | 0.897 |
+| 7 | 243 | 8.83 | 8.09 | 0.490 | 0.554 | 0.066 | 0.069 |
+| 8 | 331 | 1.284 | 1.284 | 0.0560 | 0.0558 | 0.850 | 0.885 |
+| 9 | 241 | 8.72 | 8.15 | 0.484 | 0.559 | 0.068 | 0.069 |
+
+In the corners Zemax's operands are 0, so the spot there is that of Zemax's own 331 rays and the wavefront is its Wavefront
+Map's with the tilt taken away. Neither is the same sum as the prediction's.
+
+**The pass rule was not met.** Everything in it was, but for the Strehl ratio of the four side positions, which was to be within
+0.01 and is 0.020 to 0.039 lower in Zemax. Where the predictions were wrong
+(`python -m evaluation_tools.from_raycrafter.diesel2p_wave_check` gives these numbers from a plain trace of the file):
+
+- **Strehl ratio, side positions.** The rule forgot Zemax's pixels. Zemax gives the highest of them, 0.25 um apart, and the
+  peak lies between two. The plain trace has 0.883, 0.892, 0.894 and 0.883 at the peak (RayCrafter is within 0.005) and 0.857,
+  0.868, 0.850 and 0.849 at Zemax's pixels (Zemax is within 0.009). That last 0.009 is not explained.
+- **RMS wavefront, configurations 4 and 6.** The prediction itself was poor: it was taken on 33 rays across the pupil.
+  RayCrafter reports 0.0547 and 0.0543, as the plain trace does for a distant reference sphere (0.0547, 0.0544). Zemax's
+  0.0607 and 0.0601 fit a sphere of 0.594 mm, the exit pupil it lists (0.0605, 0.0599). So the difference is the reference sphere.
+  In the corners the same trace gives 0.56 for a distant sphere (RayCrafter 0.554 to 0.557), 0.50 for one of 0.79 mm and 0.48
+  for 0.594 mm, about Zemax's 0.484 to 0.491.
+- **MTF at rest** was expected to match, and is 0.0076 from Zemax's Huygens MTF. That is RayCrafter's error (raycrafter #601):
+  with the galvos stopped it sums the light from the exit pupil, 0.79 mm from the image, and is 0.0104 from the MTF of the plain
+  trace. Summed from 2, 5, 20 and 1000 mm it is 0.0044, 0.0018, 0.0006 and 0.0002 from it. Zemax's Huygens MTF is
+  0.0041 from it, its FFT MTF 0.0024. It is not the planar Huygens sum or its sampling.
+- **Zemax's FFT MTF** was expected to have a wrong frequency scale. It does not.
 
 ## Checked without Zemax (2026-12-27)
 

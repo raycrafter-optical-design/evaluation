@@ -1,0 +1,83 @@
+{
+ "_what": "evaluation_tools/from_raycrafter/diesel2p_wave_check.py: the MTFs' largest differences from that of a plain ray trace, and Strehl ratios and RMS wavefronts (waves)",
+ "exit_pupil_behind_image_mm": 0.7922,
+ "mtf_at_rest": {
+  "exact_mtf_ends_at_per_mm": 1149.33579789386,
+  "zemax_fft_mtf": 0.0023973350018643147,
+  "zemax_huygens_mtf": 0.004090981321006715,
+  "raycrafter_summed_from_mm": {
+   "0.7922": 0.010442139001034079,
+   "2": 0.004369609618330772,
+   "5": 0.0018497838732468574,
+   "20": 0.0005698505834516032,
+   "1000": 0.00020609063837123687
+  }
+ },
+ "positions": [
+  {
+   "configuration": 5,
+   "strehl_exact_at_the_peak": 0.9186170594506705,
+   "strehl_exact_on_zemaxs_pixels": 0.9186170594506688,
+   "strehl_zemax": 0.918,
+   "strehl_raycrafter": 0.9185275888298415,
+   "rms_wavefront_exact_by_sphere_mm": {
+    "100000": 0.046330054100866394,
+    "0.7922": 0.04605917293350123,
+    "0.5943": 0.04597321944968993
+   },
+   "rms_wavefront_zemax": 0.045870538672147125
+  },
+  {
+   "configuration": 2,
+   "strehl_exact_at_the_peak": 0.8829975108472822,
+   "strehl_exact_on_zemaxs_pixels": 0.8568064728603862,
+   "strehl_zemax": 0.858,
+   "strehl_raycrafter": 0.884210666081646,
+   "rms_wavefront_exact_by_sphere_mm": {
+    "100000": 0.05618875260136051,
+    "0.7922": 0.05636500271794093,
+    "0.5943": 0.056465191941736784
+   },
+   "rms_wavefront_zemax": 0.05619201096585682
+  },
+  {
+   "configuration": 4,
+   "strehl_exact_at_the_peak": 0.8918496348714011,
+   "strehl_exact_on_zemaxs_pixels": 0.8681831304789275,
+   "strehl_zemax": 0.876,
+   "strehl_raycrafter": 0.8957404050493113,
+   "rms_wavefront_exact_by_sphere_mm": {
+    "100000": 0.05470280737972977,
+    "0.7922": 0.05901413742986873,
+    "0.5943": 0.060537074010155914
+   },
+   "rms_wavefront_zemax": 0.060713738403221654
+  },
+  {
+   "configuration": 6,
+   "strehl_exact_at_the_peak": 0.8935646104083526,
+   "strehl_exact_on_zemaxs_pixels": 0.8494757797321446,
+   "strehl_zemax": 0.858,
+   "strehl_raycrafter": 0.8974492488064638,
+   "rms_wavefront_exact_by_sphere_mm": {
+    "100000": 0.054375998137622124,
+    "0.7922": 0.05847772190373588,
+    "0.5943": 0.05991899453864097
+   },
+   "rms_wavefront_zemax": 0.06006460748672746
+  },
+  {
+   "configuration": 8,
+   "strehl_exact_at_the_peak": 0.8831193660467386,
+   "strehl_exact_on_zemaxs_pixels": 0.8485096036641412,
+   "strehl_zemax": 0.85,
+   "strehl_raycrafter": 0.8844710211249113,
+   "rms_wavefront_exact_by_sphere_mm": {
+    "100000": 0.05614308126073727,
+    "0.7922": 0.05619534551334767,
+    "0.5943": 0.0562392993394108
+   },
+   "rms_wavefront_zemax": 0.05597743594165592
+  }
+ ]
+}

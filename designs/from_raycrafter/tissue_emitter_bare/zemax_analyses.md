@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. **Not run in Zemax yet.**
+`Zemax_reference_output/`. It was run on 2026-12-27 ("Measured", below).
 
 ## The design
 
@@ -13,7 +13,7 @@ holds only the light that crosses the tissue without being scattered.
 
 ## What is tested
 
-Zemax has not been shown such a file before. The object is inside the tissue, in a model glass (`GLAS ___BLANK`, n_d
+Zemax had not been shown such a file before this run. The object is inside the tissue, in a model glass (`GLAS ___BLANK`, n_d
 1.357325, V_d 55.8, index 1.36 at 520 nm), and the file has a flat surface at the tissue's top (surface 1, air behind it), so Zemax refracts the light itself.
 The cones are about the axis: a telecentric object space (`FTYP 1 1 ...`) with an object-space NA of 0.09993, so that
 the iris at the back focus is just filled. The file's stop is the first lens, which a telecentric object space ignores.
@@ -44,6 +44,34 @@ What we expect to be hard:
 
 **Pass:** no `as_exported:` warning; each chief ray within 1e-4 mm; the same rays stopped; the RMS spot radius of the axial
 point within 1 % and its Strehl ratio within 0.01; the rays one by one within 1e-6 mm, or the two differences above.
+
+## Measured (Zemax OpticStudio 24.1.3, 2026-12-27)
+
+No warning and no failed step: Zemax took the object in the tissue's glass and the telecentric object space from the file.
+
+| Object height (mm) | Chief ray x, y (mm) | Rays through, of 331 | RMS spot (um) | RMS wavefront (waves) | Strehl |
+|---|---|---|---|---|---|
+| 0 | 0, 0 | 331 | 3.712 | 0.0658 | 0.841 |
+| 0.5 | 0, -0.996422 | 308 | 4.481 | 0.0537 | 0.876 |
+
+At 0.5 mm the spot is that of Zemax's own 308 rays, weighted by area (its operand gives 4.422, RayCrafter 4.417), and the
+wavefront its Wavefront Map's with the tilt taken away.
+
+**Zemax fills the cone evenly in the tangent**, the second of the two possibilities above. Every one of Zemax's rays, against a
+plain trace of the file started each way:
+
+| Rays | Even in the tangent: position, slope | Even in the sine: position, slope | Stopped in one trace only |
+|---|---|---|---|
+| 0 mm, 331 | under 2e-14 mm, under 2e-16 | 2.17e-5 mm, 5.2e-5 | 0 |
+| 0.5 mm, 308 (23 stopped) | 4.0e-11 mm, 3.4e-11 | 3.1e-5 mm, 5.2e-5 | 0 |
+
+(With Zemax's index of the tissue, 1.3600004; with 1.36 the tangent is within 1.4e-8 mm.) RayCrafter's own rays launched at
+these angles are within 1.4e-8 mm of Zemax's, and so are its ray fans; the RMS spot against focus then differs by under
+4e-5 % (0.12 % before). So the spread is the whole difference in those four rows.
+
+Where the predictions were wrong: only the position row was named, as a Partial. The slope row is out as well, by more (5.2e-5,
+over the limit of a Fail), and so are the fans and the spot against focus, for the same reason. The Strehl ratio at 0.5 mm was given
+at the PSF's peak, 0.89; Zemax gives its highest pixel, and RayCrafter at Zemax's pixels gives 0.872.
 
 ## Checked without Zemax (2026-12-27)
 
