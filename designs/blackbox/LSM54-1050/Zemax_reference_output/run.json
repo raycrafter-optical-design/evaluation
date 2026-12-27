@@ -1,0 +1,96 @@
+{
+ "design": "LSM54-1050",
+ "zmx": "STN012327-S02.zmx",
+ "zmx_sha256": "7467245e40cd6a99c92d0935ec09d4dbe0744efebb8fbb75b3f5adff55911a8f",
+ "date": "2026-12-27",
+ "time": "22:57",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zar": "vendor/LSM54-1050-Zemax-ZAR---Forward-Black-Box.zar",
+  "zar_source": "https://www.thorlabs.com/item/LSM54-1050",
+  "zmx": "STN012327-S02.zmx",
+  "own_fields": {
+   "field_type": "Angle",
+   "fields_y": [
+    0,
+    10.2530483272,
+    14.5
+   ]
+  },
+  "sampling": {
+   "wavelength": 2,
+   "ray_rings": 10,
+   "fft_pupil": "S_256x256",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_128x128",
+   "huygens_image": "S_128x128",
+   "huygens_image_delta_um": 1.2,
+   "mtf_max_per_mm": 105.0,
+   "focus_range_mm": 1.0,
+   "scan_wavelengths": [
+    1,
+    3
+   ]
+  },
+  "footprint": [
+   {
+    "surface": 1,
+    "label": "stop (scan mirror's place, input plane)"
+   },
+   {
+    "surface": 4,
+    "label": "just after the black box"
+   }
+  ],
+  "image_simulation": {
+   "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
+  },
+  "wide_fields": {
+   "fields": [
+    [
+     0,
+     17
+    ],
+    [
+     0,
+     20
+    ]
+   ],
+   "reason": "Rays beyond the file's 14.5 deg: before the fall-off is expected, and well into it."
+  }
+ },
+ "failed_steps": [],
+ "warnings": [],
+ "duplicate_fields_skipped": [],
+ "archive": {
+  "zar": "vendor/LSM54-1050-Zemax-ZAR---Forward-Black-Box.zar",
+  "zar_sha256": "63a7f25e03f2fff21600a0d42f99352a80035b52ac8fef7e09bbed368ff325d3",
+  "status": "Okay",
+  "files_in_archive": [
+   "STN012327-S02.zmx",
+   "STN012327-S02.ZDA",
+   "SCHOTT.AGF",
+   "COATING.DAT",
+   "ABG_DATA.DAT",
+   "LSM54-1050.ZBB"
+  ],
+  "error": null,
+  "restored": [
+   "STN012327-S02.ZDA",
+   "STN012327-S02.zmx"
+  ],
+  "black_boxes": {
+   "placed": [],
+   "in_zemax": [
+    {
+     "name": "LSM54-1050.ZBB",
+     "bytes": 66396,
+     "sha256": "d567409b5efaf1d930f78634a4df6d58f5a208a2dff3b1b6ce1b16ff990207ad"
+    }
+   ]
+  }
+ }
+}
