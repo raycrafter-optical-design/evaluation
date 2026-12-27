@@ -7,16 +7,12 @@
   1.3
  ],
  "raycrafter": "compared with our Zemax run in both configurations",
- "lede": "The light meets the same lenses twice, in two configurations. RayCrafter's rays land within 1e-6 mm of Zemax's in both. The light leaves parallel; in configuration 2 its wavefront, measured from a plane in both, matches. The <strong>PSF and Strehl ratio, and configuration 1's wavefront, wait for Zemax</strong>: no verdict. Optiland cannot load the file (issue 57).<!--more-->The return lenses are pickups of the outward ones. RayCrafter follows them, and the curvatures each configuration changes, since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/585\">raycrafter #585</a>. The 3 mm beam arrives 3.76 mm across in configuration 1 and 3.61 mm in configuration 2, wider than the image's clear aperture of 3 mm.",
+ "lede": "The light meets the same lenses twice, in two configurations. RayCrafter's rays land within 1e-6 mm of Zemax's in both. The light leaves parallel, and its <strong>wavefront and Strehl ratio match in both configurations</strong>: 0.647 against Zemax's 0.649, and 0.734 against 0.735. Optiland cannot load the file (issue 57).<!--more-->The return lenses are pickups of the outward ones. RayCrafter follows them, and the curvatures each configuration changes, since <a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/585\">raycrafter #585</a>. The 3 mm beam arrives 3.76 mm across in configuration 1 and 3.61 mm in configuration 2, wider than the image's clear aperture of 3 mm.",
  "zemax_version": "unknown",
  "optiland_version": "0.7.1",
  "analysis": "generic",
  "viewer": false,
  "not_working": [
-  {
-   "what": "RayCrafter: the PSF and Strehl ratio are not checked against Zemax yet (no verdict).",
-   "cause": "This was a Fail until RayCrafter gave the PSF of light that leaves parallel, as an angle (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/596\">raycrafter #596</a>). Our Zemax run was not asked for one; the next run makes it, in both configurations. RayCrafter gives a Strehl ratio of 0.647 in configuration 1 and 0.734 in configuration 2."
-  },
   {
    "what": "Optiland cannot load the file.",
    "cause": "Its reader crashes at a flat surface that picks up the conic constant of another flat surface: Optiland's flat surface has none (issue 57).",
