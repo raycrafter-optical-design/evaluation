@@ -1295,3 +1295,8 @@ too, as the results of a run are of the vendor's file as it is.
 ## 2026-12-27: The LSM54-1050 is sampled to 24 degrees, past its sister lens's fall-off
 **Decision:** the new black box is sampled to 24 degrees, a 6 mm beam radius and 0.75 to 1.20 um; one session (`run_zemax_session.py LSM54-1050`) does the samples and the reference run. The predictions and the pass are in its `zemax_analyses.md`, written before the run.
 **Why:** the LSM54-850, alike in every length of the vendor's file but the working distance, passes all of its 6 mm beam to 17 degrees and 57 % at 20.5; 21 degrees holds only half of the fall-off. Too wide costs a minute and can be cut down without Zemax; too narrow costs a second session.
+
+## 2026-12-27: The LSM54-1050's fit keeps its full range; its file's optics are the LSM54-850's
+**Decision:** the fit is used to 24 degrees, with no ray left out and no tolerance changed. Both lenses keep a page.
+**Why:** it passes every limit of evaluation #33, the drop-off included. On the rays both runs have, Zemax's directions through the two boxes are equal to the last digit; the files differ in the image plane (0.124 mm) and the wavelengths. The page and RayCrafter's catalogue note say so.
+**Also:** the shares the LSM54-850 passes, in the entry above, are a little high (54 %, not 57, at 20.5 degrees): the samples' angles are spread evenly in the angle, not in its tangent.

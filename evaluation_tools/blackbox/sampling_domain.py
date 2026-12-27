@@ -33,7 +33,7 @@ SAMPLED_FIELD_DEG = {
     "LSM04": 16.0,
     "LSM54-850": 21.0,
     # Its sister lens, the LSM54-850, with the same pupil, scan range and barrel, starts to cut its
-    # own 6 mm beam at 17.5 deg and passes 57 % of it at 20.5 deg. A little further, so that most of
+    # own 6 mm beam at 17 deg and passes 54 % of it at 20.5 deg. A little further, so that most of
     # the fall-off is inside even if this lens's rims are slightly wider.
     "LSM54-1050": 24.0,
 }

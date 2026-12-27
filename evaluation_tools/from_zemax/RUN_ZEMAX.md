@@ -573,7 +573,7 @@ and the overlap check passes. Nothing here needs running again.
 
 ## The LSM54-1050
 
-A new black box (Thorlabs' scan lens for 1050 nm), never run. The PC needs
+A black box (Thorlabs' scan lens for 1050 nm), run on 2026-12-27. The PC needs
 `designs\blackbox\LSM54-1050\vendor\LSM54-1050-Zemax-ZAR---Forward-Black-Box.zar`. One command:
 
 ```
