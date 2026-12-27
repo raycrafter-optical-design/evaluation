@@ -102,16 +102,24 @@ Map's with the tilt taken away. Neither is the same sum as the prediction's.
 
 - **Strehl ratio, side positions.** The rule forgot Zemax's pixels. Zemax gives the highest of them, 0.25 um apart, and the
   peak lies between two. The plain trace has 0.883, 0.892, 0.894 and 0.883 at the peak (RayCrafter is within 0.005) and 0.857,
-  0.868, 0.850 and 0.849 at Zemax's pixels (Zemax is within 0.009). That last 0.009 is not explained.
+  0.868, 0.849 and 0.849 at Zemax's pixels (Zemax is within 0.009). Zemax's own 13 x 13 pixels round the peak are the plain
+  trace's to 0.009, so they are where we take them to be. Of the last 0.009 most goes if the reference sphere is turned to the
+  other side of the image, which Zemax's Huygens PSF was found to do wherever its exit pupil position is positive (evaluation
+  #84), as here: 0.856, 0.879, 0.861 and 0.848, within 0.003 of Zemax, and the pixels within 0.005.
 - **RMS wavefront, configurations 4 and 6.** The prediction itself was poor: it was taken on 33 rays across the pupil.
   RayCrafter reports 0.0547 and 0.0543, as the plain trace does for a distant reference sphere (0.0547, 0.0544). Zemax's
   0.0607 and 0.0601 fit a sphere of 0.594 mm, the exit pupil it lists (0.0605, 0.0599). So the difference is the reference sphere.
   In the corners the same trace gives 0.56 for a distant sphere (RayCrafter 0.554 to 0.557), 0.50 for one of 0.79 mm and 0.48
   for 0.594 mm, about Zemax's 0.484 to 0.491.
-- **MTF at rest** was expected to match, and is 0.0076 from Zemax's Huygens MTF. That is RayCrafter's error (raycrafter #601):
-  with the galvos stopped it sums the light from the exit pupil, 0.79 mm from the image, and is 0.0104 from the MTF of the plain
-  trace. Summed from 2, 5, 20 and 1000 mm it is 0.0044, 0.0018, 0.0006 and 0.0002 from it. Zemax's Huygens MTF is
-  0.0041 from it, its FFT MTF 0.0024. It is not the planar Huygens sum or its sampling.
+- **MTF at rest** was expected to match, and is 0.0076 from Zemax's Huygens MTF (raycrafter #601). With the galvos stopped
+  RayCrafter sums the light from the exit pupil, 0.79 mm from the image. Against the MTF of the plain trace's rays, each a plane
+  wave, it is up to 0.0104 high; summed from 2, 5, 20 and 1000 mm 0.0044, 0.0018, 0.0006 and 0.0002. Zemax's Huygens MTF is
+  0.0041 from that MTF, its FFT MTF 0.0024.
+  **That does not make RayCrafter the wrong one.** Plane waves put the beam's sharp edge at the lenses, and in the file it is at
+  the source plane, 99.5 mm in front of their front focal plane. Carried from there by Fresnel's integral, with the same traced
+  phases, the MTF is up to 0.033 above the plane waves', 0.023 above RayCrafter's, 0.030 above Zemax's Huygens and 0.033
+  above its FFT. The wavefront bends too fast at the beam's edge (4 waves/mm^2, over fringes 0.3 mm wide) for rays to say what
+  the light is there. A beam with a soft edge, as a laser's, has no such fringes.
 - **Zemax's FFT MTF** was expected to have a wrong frequency scale. It does not.
 
 ## Checked without Zemax (2026-12-27)

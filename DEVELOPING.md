@@ -268,6 +268,7 @@ evaluation_tools/
                              pages/zmx_round_trip_rows.py)
     diesel2p_designs.py      RayCrafter's Diesel2p mesoscope at its defaults: its .raycrafter (run to rebuild it)
     diesel2p_wave_check.py   its MTF, Strehl ratio and RMS wavefront from that trace, beside Zemax's and RayCrafter's
+    diffracted_stop.py       the MTF of a hard-edged beam whose edge goes to the lenses by diffraction, not by rays
     tissue_cones.py          a tissue phantom's emitter: the tissue's top surface, and RayCrafter's rays at Zemax's angles
     tissue_emitter_designs.py   the unscattered light of a tissue phantom's emitter, in air and under a coverslip: their
                              .raycrafter (run to rebuild them)

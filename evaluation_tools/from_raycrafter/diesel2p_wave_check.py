@@ -1,16 +1,18 @@
 """The Diesel2p's MTF, Strehl ratio and RMS wavefront worked out from a plain ray trace, beside
-Zemax's and RayCrafter's: which of the two is off where they differ, and why.
+Zemax's and RayCrafter's: what makes the two differ where they do.
 
 The rays are ``zmx_plain_trace``'s, of the exported file, so nothing here is RayCrafter's or
-Zemax's. Each ray stands for a plane wave (NA 0.52, about 180 Fresnel zones at the exit pupil: the
-light at the focus is the sum of the rays' plane waves), and its phase is the ray's path to the
-foot of the perpendicular from the chief ray's point. The MTF is that pupil laid over itself.
+Zemax's. In the "plane wave" numbers each ray stands for a plane wave, whose phase is the ray's path
+to the foot of the perpendicular from the chief ray's point; the MTF is that pupil laid over itself.
 
-- **MTF at rest.** Zemax's FFT and Huygens MTFs are both nearer to it than RayCrafter's, which
-  lies up to 0.010 too high. RayCrafter sums the light from the exit pupil's sphere, 0.79 mm from
-  the image. ``summed_from`` moves that sphere away, and RayCrafter's MTF goes to the exact one.
+- **MTF at rest.** RayCrafter sums the light from the exit pupil's sphere, 0.79 mm from the image,
+  and lies up to 0.010 above the plane waves' MTF; with that sphere moved away (``summed_from``) it
+  goes to it. Zemax's FFT and Huygens MTFs are nearer to it. But plane waves are not the exact answer
+  either: they put the beam's sharp edge at the lenses, and it is at the source plane, 100 mm in
+  front of the first galvo. With the edge carried from there by diffraction (``diffracted_mtf``) the
+  MTF is 0.03 higher still, so RayCrafter's is the nearest of the three (raycrafter #601).
 - **Strehl ratio of the side positions.** Zemax reports the highest pixel of its Huygens PSF, and
-  the PSF's peak lies between two pixels.
+  the PSF's peak lies between two pixels (``zemax_pixels_differ``).
 - **RMS wavefront of the side positions.** It depends on the reference sphere's radius here.
 
 Run from the repository root (about a minute)::
@@ -32,6 +34,7 @@ from raycrafter.core.mtf import compute_mtf
 from scipy.optimize import minimize
 
 from evaluation_tools.designs import REPO_ROOT
+from evaluation_tools.from_raycrafter import diffracted_stop
 from evaluation_tools.from_raycrafter.scan_configurations import put_scanners_at_rest
 from evaluation_tools.from_raycrafter.spot_convergence import pupil_quadrature
 from evaluation_tools.from_raycrafter.zmx_plain_trace import in_configuration, read_file, trace
@@ -47,6 +50,8 @@ EXIT_PUPIL_MM = 0.7922  # behind the image; Zemax lists it divided by the index,
 ZEMAX_EXIT_PUPIL_MM = 0.5943
 FAR_MM = 1e5
 OVERLAP_POINTS = 200
+LENSES_PASS_MM = 4.9  # the largest height of a ray along the axis that gets through every opening
+PIXELS_EACH_WAY = 6  # of Zemax's PSF compared, from the chief ray's point
 WAVE_CHECK = "wave_check.json"
 
 
@@ -59,18 +64,24 @@ class Pupil(NamedTuple):
     weight: np.ndarray
 
 
-def traced_pupil(configuration: int) -> Pupil:
-    """The pupil of a scan position where no ray is stopped, the first ray the chief ray."""
+def traced_pupil(configuration: int, sphere_mm: float | None = None) -> Pupil:
+    """The pupil of a scan position where no ray is stopped, the first ray the chief ray. With
+    ``sphere_mm`` the phases are those on a sphere that far behind the image (in front if
+    negative) and not the plane waves'."""
     file = read_file((FOLDER / "diesel2p.zmx").read_text(encoding="utf-8"))
     x, y, weight = (np.concatenate([[0.0], each]) for each in pupil_quadrature())
     rays = trace(in_configuration(file, configuration), BEAM_RADIUS_MM * x, BEAM_RADIUS_MM * y)
     from_chief = rays.points - rays.points[0]
-    phase_mm = rays.path_mm - rays.index * np.sum(from_chief * rays.directions, axis=1)
+    along = np.sum(from_chief * rays.directions, axis=1)
+    phase_mm = rays.path_mm - rays.index * along
+    if sphere_mm is not None:
+        to_side = np.sqrt(along**2 - np.sum(from_chief**2, axis=1) + sphere_mm**2)
+        phase_mm = phase_mm + rays.index * math.copysign(1.0, sphere_mm) * to_side
     return Pupil(rays.index * rays.directions[:, :2], phase_mm - phase_mm[0], weight)
 
 
-def exact_mtf(frequencies_per_mm: np.ndarray) -> np.ndarray:
-    """The MTF at rest: the pupil, even in the cosines and round, laid over itself."""
+def plane_wave_mtf(frequencies_per_mm: np.ndarray) -> np.ndarray:
+    """The MTF at rest of the rays' plane waves: the pupil, even in the cosines and round, laid over itself."""
     pupil = traced_pupil(AT_REST)
     radius = np.hypot(*pupil.cosines.T)
     edge = _edge_cosine()
@@ -92,6 +103,68 @@ def exact_mtf(frequencies_per_mm: np.ndarray) -> np.ndarray:
         return float(abs(np.sum(share * np.exp(2j * np.pi * turned))) / math.pi)
 
     return np.array([overlap(each) for each in np.atleast_1d(frequencies_per_mm)])
+
+
+def _on_axis_rays(height_mm: np.ndarray, angle_rad: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
+    """At rest: the optical cosine at the image, and the phase there (waves) as a plane wave, of rays
+    that leave the source plane at these heights along x, at an angle to the axis."""
+    file = read_file((FOLDER / "diesel2p.zmx").read_text(encoding="utf-8"))
+    directions = np.tile([math.sin(angle_rad), 0.0, math.cos(angle_rad)], (len(height_mm), 1))
+    rays = trace(
+        in_configuration(file, AT_REST), height_mm, np.zeros_like(height_mm), directions=directions
+    )
+    path_mm = rays.path_mm + height_mm * math.sin(angle_rad)  # from one wavefront
+    path_mm = path_mm - rays.index * np.sum(rays.points * rays.directions, axis=1)
+    return rays.index * rays.directions[:, 0], path_mm / WAVELENGTH_MM
+
+
+class LensAsAPlane(NamedTuple):
+    """The lenses as what they do to the light at their front focal plane (``diffracted_stop``)."""
+
+    front_focus_mm: float  # behind the source plane
+    cosine_at: np.polynomial.Polynomial  # over the height, of the height squared
+    waves_at: np.polynomial.Polynomial  # of the height squared
+    cosines_differ: float  # of rays at an angle, from ``cosine_at``, as a share of the NA
+    waves_differ: float  # and from ``waves_at``
+
+
+def lens_as_a_plane(angle_rad: float = 4e-3) -> LensAsAPlane:
+    """The front focal plane, the direction and phase of the light at each height there, and how
+    far rays at ``angle_rad`` (the steepest of the edge's fringes) are from both."""
+    height_mm = np.linspace(0.0, LENSES_PASS_MM, 500)
+    cosines, waves = _on_axis_rays(height_mm)
+    polynomial = np.polynomial.Polynomial
+    cosine_at = polynomial.fit(height_mm[1:] ** 2, cosines[1:] / height_mm[1:], 10)
+    waves_at = polynomial.fit(height_mm**2, waves - waves[0], 14)
+
+    middle, _ = _on_axis_rays(np.zeros(1), angle_rad)
+    front_focus_mm = float(np.interp(abs(middle[0]), np.abs(cosines), height_mm)) / angle_rad
+    start_mm = np.linspace(-BEAM_RADIUS_MM, BEAM_RADIUS_MM, 41)
+    tilted, tilted_waves = _on_axis_rays(start_mm, angle_rad)
+    at_plane_mm = start_mm + front_focus_mm * angle_rad
+    left = tilted_waves - waves_at(at_plane_mm**2)
+    left = left - np.polyval(np.polyfit(tilted, left, 1), tilted)  # the image has moved sideways
+    return LensAsAPlane(
+        front_focus_mm,
+        cosine_at,
+        waves_at,
+        float(np.abs(tilted - at_plane_mm * cosine_at(at_plane_mm**2)).max() / _edge_cosine()),
+        float(np.abs(left).max()),
+    )
+
+
+def diffracted_mtf(frequencies_per_mm: np.ndarray, lens: LensAsAPlane) -> np.ndarray:
+    """The MTF at rest with the beam's edge sharp at the source plane, where the file has the stop,
+    and carried from there by diffraction (``diffracted_stop``)."""
+    return diffracted_stop.mtf(
+        frequencies_per_mm,
+        BEAM_RADIUS_MM,
+        lens.front_focus_mm,
+        WAVELENGTH_MM,
+        LENSES_PASS_MM,
+        lambda height_mm: np.abs(height_mm * lens.cosine_at(height_mm**2)),
+        lambda height_mm: lens.waves_at(height_mm**2),
+    )
 
 
 def _edge_cosine() -> float:
@@ -123,6 +196,25 @@ def strehl_ratios(pupil: Pupil) -> tuple[float, float]:
     return float(-found.fun), float(values.max())
 
 
+def zemax_pixels_differ(configuration: int, reversed_sphere: bool = False) -> dict[str, float]:
+    """The PSF at the pixels of Zemax's round the chief ray's point: its highest, and its largest
+    difference from Zemax's. With ``reversed_sphere`` the rays' phases are those on the exit pupil's
+    sphere turned to the other side of the image, as Zemax's Huygens PSF has it wherever it reports
+    a positive exit pupil position (evaluation #84), as here."""
+    folder = CONFIGURATIONS / f"configuration_{configuration}" / "field_+0_deg"
+    theirs = zemax.grid(folder / "huygens_psf_grid.csv")
+    middle = len(theirs) // 2
+    around = slice(middle - PIXELS_EACH_WAY, middle + PIXELS_EACH_WAY + 1)
+    steps = PIXEL_MM * np.arange(-PIXELS_EACH_WAY, PIXELS_EACH_WAY + 1)
+    places = np.array([(x, y) for y in steps for x in steps])
+    pupil = traced_pupil(configuration, -EXIT_PUPIL_MM if reversed_sphere else None)
+    ours = intensity(pupil, places)
+    return {
+        "strehl": float(ours.max()),
+        "worst_difference": float(np.abs(ours - theirs[around, around].ravel()).max()),
+    }
+
+
 def rms_wavefront(configuration: int, radius_mm: float) -> float:
     """RMS wavefront (waves), tilt taken away, on a sphere about the chief ray's point that
     crosses the axis ``radius_mm`` behind the image."""
@@ -152,18 +244,32 @@ def raycrafter_mtf(frequencies_per_mm: np.ndarray, summed_from_mm: float | None)
 
 
 def mtf_results() -> dict:
-    """At rest: each MTF's largest difference from the exact one, over 20 to 1120 cycles/mm."""
+    """At rest: each MTF's difference where it is largest over 20 to 1120 cycles/mm, from that of
+    the rays' plane waves and from that with the beam's edge carried by diffraction."""
     folder = CONFIGURATIONS / f"configuration_{AT_REST}" / "field_+0_deg"
     frequencies = np.arange(20.0, 1140.0, 20.0)
-    exact = exact_mtf(frequencies)
-    found = {"exact_mtf_ends_at_per_mm": 2 * _edge_cosine() / WAVELENGTH_MM}
+    lens = lens_as_a_plane()
+    plane_waves, diffracted = plane_wave_mtf(frequencies), diffracted_mtf(frequencies, lens)
+
+    def differences(curve: np.ndarray) -> dict[str, float]:
+        """Where they are largest, with their sign."""
+        return {
+            name: float((curve - right)[np.abs(curve - right).argmax()])
+            for name, right in (("plane_waves", plane_waves), ("diffracted_stop", diffracted))
+        }
+
+    found = {
+        "mtf_ends_at_per_mm": 2 * _edge_cosine() / WAVELENGTH_MM,
+        "front_focus_behind_source_mm": lens.front_focus_mm,
+        "lens_as_a_plane_waves_differ": lens.waves_differ,
+        "lens_as_a_plane_cosines_differ": lens.cosines_differ,
+        "plane_waves": differences(plane_waves),
+    }
     for name in ("fft_mtf", "huygens_mtf"):
         curve = zemax.curves(folder / f"{name}_curves.csv")["Tangential"]
-        found[f"zemax_{name}"] = float(np.abs(np.interp(frequencies, *curve) - exact).max())
+        found[f"zemax_{name}"] = differences(np.interp(frequencies, *curve))
     found["raycrafter_summed_from_mm"] = {
-        f"{radius_mm or EXIT_PUPIL_MM:g}": float(
-            np.abs(raycrafter_mtf(frequencies, radius_mm) - exact).max()
-        )
+        f"{radius_mm or EXIT_PUPIL_MM:g}": differences(raycrafter_mtf(frequencies, radius_mm))
         for radius_mm in (None, 2.0, 5.0, 20.0, 1000.0)
     }
     return found
@@ -180,16 +286,17 @@ def position_results() -> list[dict]:
     }
     found = []
     for number in (AT_REST, *SIDES):
-        peak, on_pixels = strehl_ratios(traced_pupil(number))
+        peak, _ = strehl_ratios(traced_pupil(number))
         psf = CONFIGURATIONS / f"configuration_{number}" / "field_+0_deg" / "huygens_psf.txt"
         found.append(
             {
                 "configuration": number,
-                "strehl_exact_at_the_peak": peak,
-                "strehl_exact_on_zemaxs_pixels": on_pixels,
+                "strehl_plane_waves_at_the_peak": peak,
+                "zemaxs_pixels_differ": zemax_pixels_differ(number),
+                "zemaxs_pixels_differ_sphere_reversed": zemax_pixels_differ(number, True),
                 "strehl_zemax": zemax.huygens_strehl(psf),
                 "strehl_raycrafter": float(scanning.psf(number - 1).strehl),
-                "rms_wavefront_exact_by_sphere_mm": {
+                "rms_wavefront_traced_by_sphere_mm": {
                     f"{radius_mm:g}": rms_wavefront(number, radius_mm)
                     for radius_mm in (FAR_MM, EXIT_PUPIL_MM, ZEMAX_EXIT_PUPIL_MM)
                 },
@@ -203,7 +310,8 @@ def main() -> None:
     """Write the comparisons to the design's ``raycrafter_analysis/wave_check.json``."""
     results = {
         "_what": "evaluation_tools/from_raycrafter/diesel2p_wave_check.py: the MTFs' largest "
-        "differences from that of a plain ray trace, and Strehl ratios and RMS wavefronts (waves)",
+        "differences from two worked out from a plain ray trace, and Strehl ratios and RMS "
+        "wavefronts (waves)",
         "exit_pupil_behind_image_mm": EXIT_PUPIL_MM,
         "mtf_at_rest": mtf_results(),
         "positions": position_results(),

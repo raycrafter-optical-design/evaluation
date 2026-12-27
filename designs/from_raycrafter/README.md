@@ -371,7 +371,7 @@ It is run in Zemax. `python -m evaluation_tools.from_raycrafter.tolerancing_desi
 of the Diesel2p two-photon mesoscope, from the lenses published by Yu et al. 2021, Nature Communications 12, 6639,
 doi 10.1038/s41467-021-26736-4 (CC BY 4.0): two galvos with a relay between them, scan lens, polarising cube, tube lens,
 objective and coverslip, 0.5 mm of sea water, 3 x 3 scan points (a Zemax configuration each). Run in Zemax on
-2026-12-27: every ray of all nine agrees; the MTF at rest is Partial, by RayCrafter's error (raycrafter #601). Its `zemax_analyses.md`
+2026-12-27: every ray of all nine agrees; the MTF at rest is Partial (raycrafter #601). Its `zemax_analyses.md`
 sets Zemax's numbers beside RayCrafter's predictions.
 `python -m evaluation_tools.from_raycrafter.diesel2p_designs` rebuilds its project.
 

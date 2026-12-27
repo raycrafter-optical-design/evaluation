@@ -11,6 +11,7 @@ import pytest
 from evaluation_tools.from_raycrafter import (
     diesel2p_snell_check,
     diesel2p_wave_check,
+    diffracted_stop,
     zmx_plain_trace,
 )
 
@@ -114,11 +115,13 @@ def test_the_plain_trace_refuses_what_it_does_not_follow():
         zmx_plain_trace.read_file(FOLDED.replace("TYPE STANDARD\n  STOP", "TYPE EVENASPH\n  STOP"))
 
 
-def test_the_exact_mtf_is_that_of_the_beams_na_and_a_little_below_a_perfect_lens():
+def test_the_plane_waves_mtf_is_that_of_the_beams_na_and_a_little_below_a_perfect_lens():
     """``diesel2p_wave_check``: 1 at 0, nothing past 2 NA / wavelength, under the limit between."""
     end_per_mm = 2 * 0.5229478 / 0.91e-3
     limit = 2 / np.pi * (np.arccos(0.5) - 0.5 * np.sqrt(0.75))
-    start, middle, past = diesel2p_wave_check.exact_mtf(end_per_mm * np.array([0.0, 0.5, 1.001]))
+    start, middle, past = diesel2p_wave_check.plane_wave_mtf(
+        end_per_mm * np.array([0.0, 0.5, 1.001])
+    )
 
     assert start == pytest.approx(1.0, abs=1e-6) and past == 0.0
     assert 0.85 * limit < middle < limit  # a Strehl ratio of 0.92
@@ -130,3 +133,65 @@ def test_zemaxs_pixels_miss_the_peak_at_a_side_position_but_not_at_rest():
 
     peak, on_pixels = diesel2p_wave_check.strehl_ratios(diesel2p_wave_check.traced_pupil(6))
     assert peak - on_pixels > 0.03
+
+
+@pytest.mark.parametrize("configuration", diesel2p_wave_check.SIDES)
+def test_zemaxs_strehl_ratio_at_the_side_positions_is_its_highest_pixel(configuration):
+    """The PSF of a plain trace at Zemax's pixels is Zemax's, and more so with the reference sphere
+    turned round (evaluation #84); at the peak it is not."""
+    found = diesel2p_wave_check.zemax_pixels_differ(configuration)
+    turned = diesel2p_wave_check.zemax_pixels_differ(configuration, reversed_sphere=True)
+
+    assert found["worst_difference"] < 0.01
+    assert turned["worst_difference"] < min(0.005, found["worst_difference"])
+
+
+def test_the_lenses_act_on_the_light_at_their_front_focal_plane():
+    """What ``diffracted_stop`` needs: rays at an angle get the direction and the phase of those
+    along the axis that cross that plane at the same height."""
+    lens = diesel2p_wave_check.lens_as_a_plane()
+
+    assert lens.front_focus_mm == pytest.approx(99.5, abs=0.05)
+    assert lens.cosines_differ < 1e-4 and lens.waves_differ < 2e-3
+
+
+def test_a_defocused_disc_carried_by_diffraction_has_goodmans_mtf():
+    """An f = 7.649 mm ideal lens, 0.012 mm from its focus. The disc's image is a sharp disc, whose
+    MTF at any plane is exact; carried the wrong way the MTF is 0.007 off."""
+    focal_mm, distance_mm, radius_mm, wavelength_mm, off_focus_mm = 7.649, 99.5, 4.0, 0.91e-3, 0.012
+    pupil_mm = focal_mm**2 / distance_mm  # beyond the focus
+    disc_mm, away_mm = radius_mm / focal_mm * pupil_mm, pupil_mm - off_focus_mm
+    rim_waves = disc_mm**2 / (2 * wavelength_mm) * (1 / away_mm - 1 / pupil_mm)
+    frequencies = np.arange(100.0, 1100.0, 200.0)
+
+    line = np.linspace(-1, 1, 1001)
+    x, y = np.meshgrid(line, line)
+    exact = []
+    for frequency in frequencies:
+        half = 0.5 * wavelength_mm * away_mm * frequency / disc_mm
+        both = np.hypot(np.abs(x) + half, y) <= 1
+        total = np.sum(both * np.exp(8j * np.pi * rim_waves * half * x))
+        exact.append(abs(total) / np.sum(np.hypot(x, y) <= 1))
+
+    def carried(sent_mm: float) -> np.ndarray:
+        return diffracted_stop.mtf(
+            frequencies,
+            radius_mm,
+            sent_mm,
+            wavelength_mm,
+            1.3 * radius_mm,
+            lambda height_mm: height_mm / focal_mm,
+            lambda height_mm: -off_focus_mm * (height_mm / focal_mm) ** 2 / (2 * wavelength_mm),
+        )
+
+    assert carried(distance_mm) == pytest.approx(exact, abs=0.002)
+    assert np.abs(carried(-distance_mm) - exact).max() > 0.004
+
+
+def test_the_edge_carried_by_diffraction_is_above_the_programs_mtfs_at_rest():
+    frequencies = np.array([160.0])
+    lens = diesel2p_wave_check.lens_as_a_plane()
+    diffracted = diesel2p_wave_check.diffracted_mtf(frequencies, lens)
+
+    assert diffracted - diesel2p_wave_check.plane_wave_mtf(frequencies) > 0.025
+    assert diffracted - diesel2p_wave_check.raycrafter_mtf(frequencies, None) > 0.015
