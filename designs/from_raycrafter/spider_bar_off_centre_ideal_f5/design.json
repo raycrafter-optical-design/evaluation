@@ -18,7 +18,7 @@
  "not_working": [
   {
    "what": "RayCrafter: MTF (Partial).",
-   "cause": "The bar is 1 mm wide in a 20 mm pupil, narrow for either program's pupil grid. The true MTF, an overlap integral, bends at 18.2 cycles/mm, where the pupil is shifted by the bar's width. At 18.6 cycles/mm on the axis it is 0.8639: RayCrafter gives 0.8678 and Zemax's FFT MTF 0.8618, so more of the difference is RayCrafter's. At all other frequencies the two agree within 0.005. It was a match while the curves were read at 100 frequencies, none of them there (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/413\">raycrafter #413</a>).",
+   "cause": "The bar is 1 mm wide in a 20 mm pupil, narrow for either program's pupil grid. The true MTF, an overlap integral, bends at 18.2 cycles/mm, where the pupil is shifted by the bar's width. At 18.6 cycles/mm on the axis it is 0.8639: RayCrafter gives 0.8678 and Zemax's FFT MTF 0.8618, so more of the difference is RayCrafter's. At all other frequencies the two agree within 0.005.<!--more-->It was a match while the curves were read at 100 frequencies, none of them there (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/413\">raycrafter #413</a>).",
    "ref": "raycrafter #413",
    "rows": {
     "raycrafter": [

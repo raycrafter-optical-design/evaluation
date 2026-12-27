@@ -31,7 +31,7 @@ and committed, so that Zemax and RayCrafter trace the same rays.
 
 `from_raycrafter/light_guide_throughput.py`. Zemax's throughput is the share of the rays with no
 error, no vignetting and x^2 + y^2 <= (D/2)^2 at the image surface (D = 4 mm); its error is
-binomial. RayCrafter's is its Light delivered, `collected_of_all * geometric`. Two verdict rows: the
+binomial. RayCrafter's is its Light delivered: the share of all the light the guide emits. Two verdict rows: the
 throughput (match within 0.5 points, partial within 2) and the same rays traced through RayCrafter's own
 optic, the share whose fate differs (match within 0.1 %, partial within 1 %). The losses by place are
 a table, with no verdict.

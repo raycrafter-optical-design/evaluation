@@ -564,7 +564,15 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
             results.get("first_order", {}),
             design_dir / "Zemax_reference_output" / "as_exported",
         )
+        rows = definitions.f_number_definition(
+            rows,
+            results.get("first_order", {}),
+            design_dir / "Zemax_reference_output" / "as_exported",
+        )
         rows = definitions.divergence_definitions(rows)
+        rows = definitions.gaussian_zernike(
+            rows, results.get("zernike"), design_dir / "Zemax_reference_output"
+        )
     rows = linear_mapping.annotate_rows(rows, design_dir.name, results)
     scored = [row for row in rows if row["result"]]
     entry |= {"raycrafter_counts": tally_counts(scored), "raycrafter_rows": verdicts(scored)}

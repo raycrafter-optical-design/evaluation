@@ -75,7 +75,13 @@ QUANTITIES: list[Quantity] = [
     Quantity(
         "Focal length and f-number",
         optiland={"Focal length, f-number, exit pupil": "and exit pupil"},
-        raycrafter={"Focal length and f-number": ""},
+        raycrafter={
+            "Focal length and f-number": "",
+            # the same row in its parts, where the f-number is a different definition
+            "Focal length": "focal length",
+            "f-number": "f-number",
+            "f-number, RayCrafter's definition on Zemax's own data": "f-number, same definition",
+        },
     ),
     Quantity(
         "Seidel coefficients",
@@ -200,7 +206,12 @@ QUANTITIES: list[Quantity] = [
             ),
             "RMS wavefront of every field, from Optiland's OPD": "",
         },
-        raycrafter={"RMS wavefront against field": ""},
+        raycrafter={
+            "RMS wavefront against field": "",
+            "RMS wavefront of the parallel light, Zemax's Afocal Image Space ticked": (
+                "parallel light"
+            ),
+        },
     ),
     Quantity(
         "Strehl ratio",

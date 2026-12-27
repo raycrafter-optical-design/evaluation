@@ -186,7 +186,7 @@ def write_designs() -> None:
         result = bench.light_delivered()
         print(
             f"{design.name}: collected {result.collected_of_all:.4f}, delivered of collected "
-            f"{result.geometric:.4f}, throughput {result.collected_of_all * result.geometric:.4f}"
+            f"{result.geometric / result.collected_of_all:.4f}, throughput {result.geometric:.4f}"
         )
 
 

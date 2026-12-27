@@ -451,6 +451,9 @@ def raycrafter_html(
         noted = definitions.raycrafter_definitions(
             noted, raycrafter["own_fields"], pop_folder.parent / "own_fields"
         )
+        noted = definitions.f_number_definition(
+            noted, raycrafter["own_fields"], pop_folder.parent / "own_fields"
+        )
     noted = definitions.galvo_wavefront(noted)  # evaluation #269
     noted = definitions.collimated_zernike(noted)  # evaluation #5
     authored_rows, rows = noted[:galvo_count], noted[galvo_count:]

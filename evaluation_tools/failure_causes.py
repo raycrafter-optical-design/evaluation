@@ -51,7 +51,7 @@ QUANTITY_RULES: list[tuple[str, str]] = [
     (r"RMS spot", "RMS spot"),
     (r"[Cc]hief ray", "Chief ray"),
     (r"Ray fan", "Ray fan"),
-    (r"Focal length", "Focal length, f-number"),
+    (r"Focal length|^f-number", "Focal length, f-number"),
     (r"[Dd]istortion", "Distortion"),
     (r"[Ff]ield curvature", "Field curvature"),
     (r"Angular magnification|[Dd]ivergence", "Afocal angles"),

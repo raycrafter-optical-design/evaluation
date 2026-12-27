@@ -5,7 +5,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from evaluation_tools.from_zemax import zemax_configurations, zemax_settings
+from evaluation_tools.from_zemax import (
+    make_zemax_reference,
+    zemax_configurations,
+    zemax_settings,
+)
 from evaluation_tools.from_zemax.zemax_settings import beam_analyses, planned_systems
 
 SAMPLING = {
@@ -149,6 +153,48 @@ def test_a_file_made_in_zemax_is_run_in_each_configuration_only_when_the_setting
     # A design made in RayCrafter keeps its own step, as before.
     exported = {"as_exported": {"also_each_configuration": True}, "sampling": SAMPLING}
     assert planned_systems(exported) == ["as_exported", zemax_settings.EACH_CONFIGURATION]
+
+
+def test_parallel_light_is_run_in_each_configuration_with_afocal_image_space(monkeypatch):
+    own = {"field_type": "Angle", "also_afocal": True}
+    settings = {"own_fields": own, "sampling": SAMPLING}
+    afocal = zemax_settings.EACH_AFOCAL_CONFIGURATION
+    assert afocal not in planned_systems(settings)  # an afocal run alone stays as it was
+    own["also_each_configuration"] = True
+    assert planned_systems(settings)[-2:] == ["own_fields_afocal", afocal]
+
+    run = FakeRun(count=2)
+    aperture = SimpleNamespace(AFocalImageSpace=False)
+    run.oss.SystemData = SimpleNamespace(Aperture=aperture)
+    run.oss.update_status = lambda: None
+    run.write_json = lambda relative, content: None
+    seen = []
+    monkeypatch.setattr(make_zemax_reference, "open_design", lambda run, source: None)
+    monkeypatch.setattr(
+        make_zemax_reference,
+        "read_system",
+        lambda run: {"field_type": "Angle", "configurations": []},
+    )
+    monkeypatch.setattr(
+        make_zemax_reference, "numbered_fields", lambda system: [(1, (0.0, 0.0, 0.0, 0.0))]
+    )
+    monkeypatch.setattr(zemax_configurations, "beam_numbers", lambda run, hx, hy: {})
+    monkeypatch.setattr(zemax_configurations, "trace_pupil", lambda *arguments: [{"Y": 0.0}])
+    monkeypatch.setattr(
+        zemax_configurations, "check_same_ray", lambda run, step, row, traced, afocal: None
+    )
+    monkeypatch.setattr(
+        zemax_configurations,
+        "write_analyses",
+        lambda run, folder, analyses: seen.append((folder, aperture.AFocalImageSpace)),
+    )
+
+    make_zemax_reference.do_each_afocal_configuration(run, None, afocal)
+
+    assert seen == [
+        (f"{afocal}/configuration_1/field_+0_deg", True),
+        (f"{afocal}/configuration_2/field_+0_deg", True),
+    ]
 
 
 def fake_system(run):

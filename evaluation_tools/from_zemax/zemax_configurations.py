@@ -36,6 +36,11 @@ configuration, as the fields, the aperture and the wavelengths change too, and w
     As above, at that configuration's own fields, with its primary wavelength
     (``wavelength_um``).
 
+Where such a file's light leaves parallel (``"also_afocal": true`` too), the system
+``own_fields_afocal_configurations`` (``zemax_settings.EACH_AFOCAL_CONFIGURATION``) goes through its
+configurations with "Afocal Image Space" ticked and writes what ``as_exported_configurations`` does,
+the analysis windows included (raycrafter #596).
+
 Beside them, ``saved_by_zemax.zmx`` is the file as Zemax writes it again, unchanged, so that
 Zemax's own rows of the multi-configuration editor can be read with RayCrafter's parser
 (``configuration_import.py``).

@@ -94,5 +94,5 @@ light comes back to, 108 and 103 at the side face, the same rays in both program
 others in both. Three more of each field pass beyond the diagonal's edge: Zemax stops them at the diagonal (surface 15),
 RayCrafter at the side face, which they miss too.
 
-Every row of the comparison is Match but the f-number (Partial, 0.46 %), as expected: RayCrafter's, 34.19, is of the light that
+Every row of the comparison is Match but the f-number (0.46 %), as expected (shown on the page as a different definition, not counted; by RayCrafter's own definition it is counted in its own row): RayCrafter's, 34.19, is of the light that
 gets through, Zemax's, 34.03, of the 6 mm beam as set. The focal lengths agree.

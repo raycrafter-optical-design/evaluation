@@ -103,6 +103,9 @@ evaluation_tools/
                              the reference of an MTF row (evaluation #265); uses neither RayCrafter nor Optiland
     pupil_overlap.py         its integral: a pupil's overlap with itself, between its edges
     zemax_light.py           its edges: Zemax's rays taken back through the apertures of saved_by_zemax.zmx
+    zemax_beam.py            the width of the on-axis beam by RayCrafter's definition, from Zemax's output alone (Gaussian
+                             beam, filled stop, or cut by apertures), and Zemax's Zernike terms on a circle of that
+                             width: what lets `pages/definitions.py` set an f-number or Zernike row aside
     exact_mtf_comparison.py  RayCrafter's and Zemax's MTFs against it, for both comparisons
     mtf_at_zemax_frequencies.py   RayCrafter's MTF at the frequencies Zemax printed, where Zemax's own FFT or Huygens MTF is
                              the reference (raycrafter #440)
@@ -177,6 +180,9 @@ evaluation_tools/
                              `through_focus`, and each other wavelength's `rays_by_ray` (evaluation #180)
     black_box_splice.py      the vendor's box put into an exported .zmx in place of its placeholder, before
                              Zemax loads it (stdlib only; the Zemax PC has no RayCrafter)
+    parallel_light.py        RayCrafter's RMS wavefront and Strehl ratio of light that leaves parallel, beside Zemax's run
+                             with Afocal Image Space ticked (`own_fields_afocal`), in every configuration of the file; says what waits for Zemax
+    wavefront_sweep.py       RayCrafter's wavefront against field at Zemax's own angles, one by one (fields given as heights)
     psf_sections.py          RayCrafter's PSF on Zemax's Huygens pixel grid, field by field, for psf_plot.py
     compare_optiland_wavefront.py, compare_optiland_afocal.py   Optiland's wavefront, PSF and
                              MTF, and its plane reference against Zemax's afocal image space
@@ -311,6 +317,7 @@ evaluation_tools/
   pages/                   downloads.py (the download buttons on a design's page, #154), comparison.py (verdicts from tolerances), zemax_run.py (verdict rows
                            against our own Zemax run: Optiland's), zemax_run_raycrafter.py (RayCrafter's),
                            zemax_run_ray_rows.py (RayCrafter's rays ray by ray and RMS spot against focus, designs made in Zemax and black boxes),
+                           parallel_light_rows.py (its rows for light that leaves parallel),
                            zemax_run_cases.py (rows only some
                            designs have), definitions.py (rows shown but not scored, as the tool defines the
                            quantity differently, #225, or as another view of a scored row, "another view", WP5), zemax_run_page.py (those rows as tables, with the

@@ -48,10 +48,10 @@ The two configurations are two paths, one for each polarisation:
 | `own_fields` | The file untouched, in configuration 2 | Is it read correctly? Rays, spot, ray fan, Seidel |
 | `own_fields_configurations` | Both configurations in turn: the system as Zemax holds it, first-order numbers, rays at the image | Are the pickups and the editor's rows followed? |
 | `own_fields_afocal` | Configuration 2 with "Afocal Image Space" ticked | The output is nearly collimated, so the wavefront needs a plane reference |
+| `own_fields_afocal_configurations` | Both configurations in turn with "Afocal Image Space" ticked: first-order numbers, rays, fans, wavefront, Huygens PSF (asked for since 2026-12-27) | Configuration 1's wavefront and PSF |
 
-**Left out:** field analyses (one field, on axis), MTF, PSF and focus scans (the image is not at a
-focus). The windows (fans, wavefront) are of configuration 2 only; configuration 1 has rays and
-first-order numbers.
+**Left out:** field analyses (one field, on axis), MTF and focus scans (the image is not at a
+focus).
 
 ## The known answers
 
@@ -111,6 +111,30 @@ RayCrafter draws (1.79 mm with 6 rings).
 - whether each Zemax window leaves out the rays outside the image's clear aperture. We expect its
   ray fan to (raycrafter #228), and its RMS spot operand not to.
 
+## Huygens PSF of the parallel light: predictions of 2026-12-27, before any run of it
+
+RayCrafter gives the PSF and the Strehl ratio of light that leaves parallel since raycrafter #596, as an
+angle, as Zemax's Huygens PSF does with Afocal Image Space ticked. `huygens_psf` is therefore no longer
+in `skip`. The run of 2026-12-25 has none; the next one makes it. RayCrafter (dev 8cdfa915) gives:
+
+| Quantity | Configuration 1 | Configuration 2 |
+|---|---|---|
+| Strehl ratio | 0.647 | 0.734 |
+| RMS wavefront from a plane | 0.103 waves | 0.087 waves |
+| Strehl ratio with the divergence taken out | 0.968 | 0.969 |
+| Airy radius | 444 urad | 444 urad |
+
+- **What the run checks:** the Strehl ratio of configuration 2, in `own_fields_afocal`, and the Strehl
+  ratio and RMS wavefront of configuration 1, in `own_fields_afocal_configurations`: match within the
+  tolerances every design uses. `own_fields_afocal_configurations` makes configuration 2 again: it must
+  give what `own_fields_afocal` does.
+- **Not a prediction:** configuration 2's RMS wavefront. Zemax gave it on 2026-12-25 (0.0871657 waves,
+  `own_fields_afocal/fields.csv`), and RayCrafter agrees to 1e-8 waves.
+- **A check without RayCrafter:** the Strehl ratio worked out from Zemax's own OPD fan of that run, with
+  the file's Gaussian amplitude, is 0.7342; with the best divergence taken out, 0.968.
+- `own_fields` gets a Huygens PSF too. It is on the image plane 500 mm on, where the beam is 3.6 mm
+  wide, with the wavefront measured from a sphere: it is not compared.
+
 ## Pass
 
 - **Both configurations:** `uv run python -m evaluation_tools.from_zemax.configuration_import`
@@ -130,8 +154,11 @@ On the Zemax PC, in `evaluation\evaluation_tools\from_zemax`:
 
 ```
 uv run make_zemax_reference.py double_pass_relay_1300nm --list
-uv run make_zemax_reference.py double_pass_relay_1300nm
+uv run make_zemax_reference.py double_pass_relay_1300nm --overwrite
 ```
+
+The design has a run from before the Huygens PSF was asked for: `--overwrite` moves it whole to
+`superseded/` first.
 
 ## Result (run of 2026-12-25, no failed step)
 
@@ -145,5 +172,6 @@ uv run make_zemax_reference.py double_pass_relay_1300nm
   different definition, and so are the Zernike terms, 0.356 waves apart (Z4): the light leaves nearly
   collimated, and RayCrafter measures the wavefront from a plane, Zemax from a sphere centred on the
   image. In `own_fields_afocal`, where Zemax takes a plane too, all terms agree to 2e-9 waves (scored,
-  a match). The Fail is the PSF, which RayCrafter declines for collimated light.
+  a match). The Fail is the PSF, which RayCrafter declined for collimated light until raycrafter #596 (see
+  the predictions of 2026-12-27).
 - Optiland cannot load the file.

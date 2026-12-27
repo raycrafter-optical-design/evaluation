@@ -6,12 +6,14 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from raycrafter import Bench
 
 from evaluation_tools.from_raycrafter import wavefront_map_nodes as nodes
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.pages import rows, zemax_run_cases
 
 DESIGNS = Path(__file__).parents[2] / "designs" / "from_zemax"
+FROM_RAYCRAFTER = DESIGNS.parent / "from_raycrafter"
 
 
 def test_the_median_step_separates_the_aliased_maps_from_the_others():
@@ -119,8 +121,11 @@ def _stopped_field(monkeypatch, difference_waves: float) -> dict:
     ours[32, 1] = np.nan  # and the reverse
     monkeypatch.setattr(nodes.zemax, "grid", lambda path: theirs)
     monkeypatch.setattr(nodes.zemax, "wavefront_map_rms_waves", lambda path: 0.4)
-    monkeypatch.setattr(nodes, "fit_x_spacing", lambda bench, index, found: 1.0)
-    monkeypatch.setattr(nodes, "phase_at_nodes", lambda bench, index, spacing, shape: ours)
+    monkeypatch.setattr(nodes, "leaves_collimated", lambda bench, index: False)
+    monkeypatch.setattr(nodes, "fit_x_spacing", lambda bench, index, found, from_plane: 1.0)
+    monkeypatch.setattr(
+        nodes, "phase_at_nodes", lambda bench, index, spacing, shape, from_plane: ours
+    )
     monkeypatch.setattr(nodes, "raycrafter_map_rms_waves", lambda bench, index: 0.405)
     return nodes.stopped_field_wavefront(None, 0, Path("map.csv"))
 
@@ -143,3 +148,25 @@ def test_a_stopped_field_whose_nodes_are_not_found_keeps_the_whole_map(monkeypat
     assert not found["scored_at_nodes"]
     assert (found["zemax"], found["raycrafter"]) == (0.4, 0.405)
     assert rows.node_wavefront_note([found], ["0.25"]).startswith("Whole map, nodes not found")
+
+
+def test_an_aberrated_field_of_parallel_light_is_measured_from_a_plane():
+    # By its own rays the 0.5 mm field of this collimating mirror does not look collimated; from a
+    # sphere it would be 400 waves from Zemax's map (raycrafter #406), and the nodes not found.
+    folder = FROM_RAYCRAFTER / "oap_stop_filled_collimating"
+    bench = Bench(empty=True)
+    bench.load_project(folder / f"{folder.name}.raycrafter")
+    output = folder / "Zemax_reference_output" / "as_exported" / "field_+0p5_mm"
+    theirs = zemax.grid(output / "wavefront_map_grid.csv")
+
+    assert nodes.leaves_collimated(bench, 1)
+    ours = nodes.phase_at_nodes(bench, 1, 1.000146, theirs.shape, from_plane=True)
+    difference, missing = nodes.difference_rms_waves(ours, theirs)
+    assert missing == 0
+    assert difference < 1e-5
+
+    def rms_waves(phase):
+        kept = np.where(np.isfinite(theirs), phase, np.nan)
+        return zemax.map_rms_waves(kept, np.arange(64), np.arange(64))
+
+    assert rms_waves(ours) == pytest.approx(rms_waves(theirs), abs=1e-5)

@@ -42,7 +42,7 @@ from dataclasses import replace
 import numpy as np
 from raycrafter import Bench
 from raycrafter.core.evaluation_plane import evaluated_state
-from raycrafter.core.wavefront import trace_pupil_points
+from raycrafter.core.wavefront import output_is_collimated, trace_pupil_points
 from scipy.optimize import minimize_scalar
 
 from evaluation_tools.from_raycrafter.wavefront_map_fit import raycrafter_map_rms_waves
@@ -80,11 +80,20 @@ def map_is_too_coarse(values: np.ndarray) -> bool:
     return median_step_waves(values) >= COARSE_MEDIAN_STEP_WAVES
 
 
+def leaves_collimated(bench: Bench, index: int) -> bool:
+    """Whether RayCrafter measures the field's wavefront from a plane. It decides that from the
+    design's light on the axis: a field beside it may be too aberrated to look collimated by itself
+    (raycrafter #406), and rays traced at chosen pupil points alone do not say it."""
+    state = evaluated_state(replace(bench.state(), selected_field_index=index))
+    return output_is_collimated(state, state.selected_field)
+
+
 def phase_at_nodes(
-    bench: Bench, index: int, spacing_x: float, shape: tuple[int, int]
+    bench: Bench, index: int, spacing_x: float, shape: tuple[int, int], from_plane: bool = False
 ) -> np.ndarray:
     """RayCrafter's phase (waves, in Zemax's sign) at every node of a map of ``shape``; NaN
-    where the ray does not get through. ``spacing_x`` is ``s``, in units of 1/31 per column."""
+    where the ray does not get through. ``spacing_x`` is ``s``, in units of 1/31 per column;
+    ``from_plane`` is ``leaves_collimated``."""
     rows, columns = np.indices(shape)
     pupil_x = ((columns - CENTRE_NODE) * spacing_x / Y_NODES_PER_RADIUS).ravel()
     pupil_y = ((rows - CENTRE_NODE) / Y_NODES_PER_RADIUS).ravel()
@@ -93,7 +102,7 @@ def phase_at_nodes(
     phase = np.full(pupil_x.size, np.nan)
     if wave.unavailable_reason:
         return phase.reshape(shape)
-    if wave.is_collimated and not wave.has_image:  # as ``wavefront_map._referenced``
+    if from_plane or (wave.is_collimated and not wave.has_image):  # ``wavefront_map._referenced``
         wave = wave.against_plane_wave()
     phase[wave.row] = -wave.phase_mm / wave.wavelength_mm
     return phase.reshape(shape)
@@ -112,12 +121,13 @@ def difference_rms_waves(ours: np.ndarray, theirs: np.ndarray) -> tuple[float, i
     return zemax.map_rms_waves(np.where(both, ours - theirs, np.nan), columns, rows), missing
 
 
-def fit_x_spacing(bench: Bench, index: int, theirs: np.ndarray) -> float:
+def fit_x_spacing(bench: Bench, index: int, theirs: np.ndarray, from_plane: bool = False) -> float:
     """The ``s`` at which RayCrafter at the nodes agrees best with Zemax's map: a coarse scan
     (the difference has several minima, being steep), then a bounded search round the best."""
 
     def score(spacing: float) -> float:
-        found = difference_rms_waves(phase_at_nodes(bench, index, spacing, theirs.shape), theirs)[0]
+        ours = phase_at_nodes(bench, index, spacing, theirs.shape, from_plane)
+        found = difference_rms_waves(ours, theirs)[0]
         return math.inf if math.isnan(found) else found
 
     scan = np.arange(S_RANGE[0], S_RANGE[1], S_COARSE_STEP)
@@ -138,8 +148,9 @@ def node_comparison(bench: Bench, index: int, map_path) -> dict:
     fitted ``s``, the nodes RayCrafter has no number at, the worst node and Zemax's own RMS and
     the median step that made the map too coarse for its RMS."""
     theirs = zemax.grid(map_path)
-    spacing = fit_x_spacing(bench, index, theirs)
-    ours = phase_at_nodes(bench, index, spacing, theirs.shape)
+    from_plane = leaves_collimated(bench, index)
+    spacing = fit_x_spacing(bench, index, theirs, from_plane)
+    ours = phase_at_nodes(bench, index, spacing, theirs.shape, from_plane)
     rms, missing = difference_rms_waves(ours, theirs)
     both = np.isfinite(ours) & np.isfinite(theirs)
     return {
@@ -166,8 +177,9 @@ def stopped_field_wavefront(bench: Bench, index: int, map_path) -> dict:
     (``raycrafter_map_rms_waves``), which are also always kept beside for the row's note.
     """
     theirs = zemax.grid(map_path)
-    spacing = fit_x_spacing(bench, index, theirs)
-    ours = phase_at_nodes(bench, index, spacing, theirs.shape)
+    from_plane = leaves_collimated(bench, index)
+    spacing = fit_x_spacing(bench, index, theirs, from_plane)
+    ours = phase_at_nodes(bench, index, spacing, theirs.shape, from_plane)
     rows, columns = np.indices(theirs.shape)
     # The corners of the grid lie outside the pupil, where a traced ray means nothing.
     radius = np.hypot(columns - CENTRE_NODE, (rows - CENTRE_NODE) / spacing) * spacing

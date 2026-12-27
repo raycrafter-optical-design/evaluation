@@ -31,6 +31,9 @@ EACH_CONFIGURATION = "as_exported_configurations"
 # Every configuration of a file made in Zemax in turn, the system read back in each (a zoom's
 # positions; raycrafter #524): ``zemax_configurations.read_back_each_configuration``.
 EACH_OWN_CONFIGURATION = "own_fields_configurations"
+# The same, for a file whose light leaves parallel in them: with "Afocal Image Space" ticked, and
+# every analysis window of each beam (raycrafter #596).
+EACH_AFOCAL_CONFIGURATION = "own_fields_afocal_configurations"
 # Evaluating at a plane inside the design (raycrafter #245): the image moved there, and the whole
 # system with the analyses taken at a dummy surface (``zemax_evaluation_plane.py``).
 EVALUATION_PLANE = "as_exported_evaluation_plane"
@@ -392,6 +395,8 @@ def planned_systems(settings: dict[str, Any]) -> list[str]:
         names.append(EACH_OWN_CONFIGURATION)
     if settings.get("own_fields", {}).get("also_afocal"):
         names.append("own_fields_afocal")
+        if settings["own_fields"].get("also_each_configuration"):
+            names.append(EACH_AFOCAL_CONFIGURATION)
     for setting in settings.get("own_fields", {}).get("also_ray_aiming", []):
         if setting not in RAY_AIMING_SETTINGS:
             raise SystemExit(f"also_ray_aiming: {setting!r} is not one of {RAY_AIMING_SETTINGS}.")
@@ -935,6 +940,15 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
                 f"    each of the file's {expected} configurations (scan positions) in turn: "
                 "numbers and rays of each field (configurations.csv, rays_at_image.csv) and "
                 "configuration_<n>/field_<angle>_<unit>/:",
+                ", ".join(a[0] for a in beam_analyses(sampling, 1)),
+            )
+            continue
+        if name == EACH_AFOCAL_CONFIGURATION:
+            expected = settings["own_fields"].get("configurations", "every")
+            print(
+                f"    each of the file's {expected} configurations in turn with Afocal Image Space "
+                "ticked: numbers and rays of each field (configurations.csv, rays_at_image.csv) "
+                "and configuration_<n>/field_<angle>_<unit>/:",
                 ", ".join(a[0] for a in beam_analyses(sampling, 1)),
             )
             continue

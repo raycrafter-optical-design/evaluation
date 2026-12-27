@@ -78,6 +78,19 @@ def test_every_recorded_row_is_a_row_of_its_design(entries):
     assert not unknown, "not_working names rows the page does not have:\n" + "\n".join(unknown)
 
 
+def test_no_page_records_a_cause_for_a_row_that_matches(entries):
+    outdated = []
+    for entry in entries:
+        for tool, label in recorded_causes(entry["design"]):
+            results = {row["label"]: row["result"] for row in entry.get(ROWS_OF[tool], [])}
+            if results.get(label) == "match":
+                outdated.append(f"{entry['dir_name']}: {tool} row {label!r}")
+    assert not outdated, (
+        "These rows match now. Take them out of not_working, and re-read the page's lede:\n"
+        + "\n".join(outdated)
+    )
+
+
 def test_every_cause_of_a_row_has_a_kind(entries):
     for entry in entries:
         recorded = recorded_causes(entry["design"])

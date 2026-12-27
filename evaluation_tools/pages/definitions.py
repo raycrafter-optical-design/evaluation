@@ -7,7 +7,8 @@ A row is only set aside here if it passes checks, so that this cannot hide a fai
 * the tool gave a number (a refusal, or no number, still fails);
 * the same quantity is still scored like for like, and does not fail there (if it does, the
   definition is not the whole difference): for Optiland's own analyses by another row of
-  the table, for the focal length and the divergence of collimated light by Zemax's own rays.
+  the table, for the focal length and the divergence of collimated light by Zemax's own rays, for
+  the f-number and the Zernike terms by RayCrafter's definition applied to Zemax's own output.
 
 An analysis that means the same thing as Zemax's stays scored, however it is called:
 ``FieldCurvature``, and the afocal wavefront, whose sign contradicts Optiland's own default.
@@ -19,9 +20,23 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
+
+from evaluation_tools.from_zemax import zemax_beam
 from evaluation_tools.from_zemax import zemax_reference as zemax
 from evaluation_tools.pages import tolerances
-from evaluation_tools.pages.rows import ANOTHER_VIEW, DEFINITION, DETAIL_MARK, ORDER, with_detail
+from evaluation_tools.pages.rows import (
+    ANOTHER_VIEW,
+    DEFINITION,
+    DETAIL_MARK,
+    ORDER,
+    detail_of,
+    first_order_row,
+    row,
+    summary_of,
+    with_detail,
+)
+from evaluation_tools.pages.zernike_section import zernike_rows
 
 # Optiland's own analysis: the start of the label of the row that scores the same quantity with
 # Zemax's definition.
@@ -125,6 +140,99 @@ ZERNIKE_PLANE_DEFINITION = (
 ZERNIKE_PLANE_NOT_ALL = (
     "Only part of the difference is the reference: with Zemax's Afocal Image Space ticked, which "
     "takes a plane as RayCrafter does, the terms are still {} waves apart. "
+)
+
+# The f-number (evaluation #225): Zemax divides the focal length by its whole entrance pupil (or
+# gives the angle of the outermost ray), RayCrafter by the beam that gets through. The row the two
+# numbers share is split where RayCrafter's is shown to be its definition on Zemax's own output
+# (``from_zemax/zemax_beam.py``): the focal length stays counted, and so does the f-number, like for
+# like.
+FOCAL_LENGTH_AND_F_NUMBER = "Focal length and f-number"
+FOCAL_LENGTH = "Focal length"
+F_NUMBER = "f-number"
+F_NUMBER_LIKE_FOR_LIKE = "f-number, RayCrafter's definition on Zemax's own data"
+# The visible note of the f-number row, by the kind of beam ({pupil} and {beam}: the two widths
+# in mm, {focal} the focal length in mm, {theirs} and {ours} the two f-numbers, {percent} how far
+# apart they are).
+F_NUMBER_DEFINITIONS = {
+    zemax_beam.GAUSSIAN: (
+        "The f-number is the focal length over the beam's width, and the programs take different "
+        "widths for the same beam. A laser beam has no hard edge, so the file given to Zemax lets it "
+        "through an opening {ratio} times its width. Zemax divides by that opening ({focal} / "
+        "{pupil} mm = {theirs}), RayCrafter by the beam's own 1/e² width ({focal} / {beam} mm = "
+        "{ours}). The {percent} % is only this choice of width"
+    ),
+    zemax_beam.CUT: (
+        "Same focal length, but apertures cut the beam. Zemax still divides the focal length by "
+        "the beam as it was set ({focal} / {pupil} mm = {theirs}). RayCrafter divides it by the "
+        "light that gets through, as a circle of the same area ({focal} / {beam} mm = {expected}{near})"
+    ),
+    zemax_beam.FILLED_STOP: (
+        "Same focal length and same stop, but the width of the beam that fills it is worked out "
+        "differently. Zemax uses the simplified (paraxial) lens formula: {focal} / {pupil} mm = "
+        "{theirs}. RayCrafter uses the width that real rays need: {focal} / {beam} mm = {ours}. "
+        "Zemax's own real rays need that width too"
+    ),
+}
+F_NUMBER_WORKING_DEFINITION = (
+    "Same focal length and same beam. Zemax's Working F/# ({theirs}) comes from the angle of the "
+    "outermost ray at the image. RayCrafter's f-number is the focal length over the width of the "
+    "beam ({focal} / {beam} mm = {ours}). Zemax's own rays have that width too"
+)
+F_NUMBER_NOTE_DETAIL = (
+    "Both numbers in the brackets are Zemax's: its focal length, and the beam's width {how}. "
+    "Zemax's printed f-number is what its own definition gives, to rounding."
+)
+WIDTH_FROM = {
+    zemax_beam.GAUSSIAN: (
+        "at 1/e² (14 %) of the intensity in its middle, from the apodization factor in the file it "
+        "traced"
+    ),
+    zemax_beam.CUT: (
+        "from its own rays, taken back through the apertures of the file it saved to find the edge "
+        "of the light between them"
+    ),
+    zemax_beam.FILLED_STOP: "from its outermost real ray at the first surface",
+}
+F_NUMBER_LIKE_FOR_LIKE_NOTE = (
+    "RayCrafter's f-number ({ours}) against its own definition worked out from Zemax's output "
+    "alone ({expected}): the difference is what the different definition leaves unexplained"
+)
+# RayCrafter finds the edge of a cut beam that is not round by the last of its rays to get through
+# along each line, 1/100 of the beam's radius apart (raycrafter ``OUTLINE_PROBE_RAYS``), so its
+# width is a little small. With that step, Zemax's rays give RayCrafter's numbers for
+# send_light_back_tilted and cube_return_pass_tilted_mirror to 1e-13 (log.md, 2026-12-27). A
+# RayCrafter that finds the edge finely leaves nothing here: then drop this allowance and its note.
+F_NUMBER_STEP = 0.01  # of the radius of the beam as it was set
+F_NUMBER_STEP_NOTE = (
+    "RayCrafter looks for the edge of the light in steps of 1/100 of the beam's radius, so its "
+    "width is a little small"
+)
+# Starts the note of the row that stays counted because the definition is not the whole difference.
+F_NUMBER_NOT_ALL = (
+    "Only part of the difference is a different definition (Zemax divides by {pupil} mm, its "
+    "whole entrance pupil, RayCrafter by the light that gets through): with RayCrafter's "
+    "definition, Zemax's own data give {expected}, and RayCrafter's {ours} is still {leftover} % "
+    "off. "
+)
+
+# The Zernike terms of a Gaussian beam (evaluation #303): Zemax fits them over its whole entrance
+# pupil, RayCrafter over the beam's 1/e² circle.
+ZERNIKE_SAME_CIRCLE_LABEL = "Zernike terms Z2 to Z21, Zemax's taken over to RayCrafter's circle"
+ZERNIKE_CIRCLE_DEFINITION = (
+    "Same wavefront, described inside two different circles. Zernike terms give a wavefront's "
+    "shape inside a circle, so a wider circle gives other numbers. Zemax's circle is the whole "
+    "{pupil} mm opening in the file it was given, RayCrafter's the laser beam's own 1/e² width, "
+    "{beam} mm. Inside the same circle, all terms agree to within {leftover} waves (evaluation #303)"
+)
+ZERNIKE_SAME_CIRCLE_NOTE = (
+    "The same comparison on one circle, RayCrafter's: Zemax's printed terms describe one "
+    "wavefront, which is read inside the smaller circle and fitted again there"
+)
+# Starts the note of that row where the like-for-like row is not a match ({} is its difference).
+ZERNIKE_CIRCLE_NOT_ALL = (
+    "Only part of the difference is the size of the circle: taken over to RayCrafter's circle, "
+    "Zemax's terms are still {} waves apart. "
 )
 
 
@@ -355,3 +463,168 @@ def collimated_zernike(rows: list[dict]) -> list[dict]:
         return set_aside(entry) | {"note": with_detail(note, detail)}
 
     return [judged(entry) for entry in rows]
+
+
+def replaced(rows: list[dict], label: str, instead: list[dict]) -> list[dict]:
+    """The rows, with others in the place of the one with this label."""
+    return [new for entry in rows for new in (instead if entry["label"] == label else [entry])]
+
+
+def f_number_definition(rows: list[dict], first_order: dict, folder: Path) -> list[dict]:
+    """RayCrafter's rows, with an f-number that differs from Zemax's only by definition set aside,
+    and the focal length and the f-number, like for like, counted in rows of their own.
+
+    It is set aside only if Zemax's printed number is what Zemax's definition gives on Zemax's own
+    numbers, and RayCrafter's is what RayCrafter's definition gives on Zemax's own output
+    (``zemax_beam.raycrafter_definition_beam``): to within a match (``tolerances.FIRST_ORDER``,
+    0.01 %), as nothing but rounding should be left. Only for a beam cut by apertures may more be
+    left, up to a Partial (1 %) and only what RayCrafter's step of 1/100 of the beam's radius can
+    do: a width too small, by less than one step. What is left is counted in the like-for-like row.
+    If more is left, or the width is too large, the shared row stays counted, its note says so, and
+    the like-for-like row is another view of it.
+
+    A row that matches, or whose f-number Zemax's output cannot show, is left as it is.
+
+    Parameters
+    ----------
+    rows : list of dict
+        The verdict rows.
+    first_order : dict
+        ``effective_focal_length_mm`` and maybe ``f_number``, each with ``raycrafter`` and
+        ``zemax`` (``f_number`` maybe with ``zemax_basis``: "image_space" or "working").
+    folder : pathlib.Path
+        The Zemax output of the system.
+    """
+    shared = next((each for each in rows if each["label"] == FOCAL_LENGTH_AND_F_NUMBER), None)
+    pair = first_order.get("f_number")
+    if shared is None or shared["result"] not in ("partial", "fail") or not pair:
+        return rows
+    ours, theirs = pair["raycrafter"], pair["zemax"]
+    if ours is None or not math.isfinite(ours):
+        return rows
+    basis = pair.get("zemax_basis", "image_space")
+    match = tolerances.match_limit(tolerances.FIRST_ORDER)  # %
+    try:
+        beam = zemax_beam.raycrafter_definition_beam(folder)
+        misprint = 100 * zemax_beam.zemax_f_number_is_as_defined(folder, theirs, basis)
+    except zemax_beam.NotKnown:
+        return rows
+    if misprint > match:
+        return rows
+
+    leftover = 100 * abs(ours / beam.f_number - 1)
+    values = {
+        "focal": f"{beam.focal_length_mm:.5g}",
+        "pupil": f"{beam.pupil_diameter_mm:.5g}",
+        "beam": f"{beam.diameter_mm:.5g}",
+        "ratio": f"{beam.pupil_diameter_mm / beam.diameter_mm:.3g}",
+        "theirs": f"{theirs:.5g}",
+        "ours": f"{ours:.5g}",
+        "expected": f"{beam.f_number:.5g}",
+        "leftover": f"{leftover:.2g}",
+        "percent": f"{100 * abs(ours / theirs - 1):.3g}",
+    }
+    like_for_like = row(
+        F_NUMBER_LIKE_FOR_LIKE,
+        leftover,
+        tolerances.FIRST_ORDER,
+        F_NUMBER_LIKE_FOR_LIKE_NOTE.format(**values),
+    )
+    missing_width = 1 - beam.f_number / ours  # of Zemax's: positive where RayCrafter's is narrower
+    is_step = (
+        beam.kind == zemax_beam.CUT
+        and 0 < missing_width < F_NUMBER_STEP * beam.pupil_diameter_mm / beam.diameter_mm
+    )
+    if is_step and like_for_like["result"] != "match":
+        like_for_like["note"] += ". " + F_NUMBER_STEP_NOTE
+    limit = tolerances.partial_limit(tolerances.FIRST_ORDER) if is_step else match
+    if leftover > limit:
+        detail = shared["note"].replace(DETAIL_MARK, ". ")
+        note = with_detail(F_NUMBER_NOT_ALL.format(**values).strip(), detail)
+        kept = replaced(rows, FOCAL_LENGTH_AND_F_NUMBER, [shared | {"note": note}, like_for_like])
+        return another_view(kept, {F_NUMBER_LIKE_FOR_LIKE: FOCAL_LENGTH_AND_F_NUMBER})
+
+    text = F_NUMBER_WORKING_DEFINITION if basis == "working" else F_NUMBER_DEFINITIONS[beam.kind]
+    # What is left, for a cut beam, is counted in the like-for-like row.
+    values["near"] = (
+        "" if leftover <= match else f"; RayCrafter gives {values['ours']}, counted in its own row"
+    )
+    how = F_NUMBER_NOTE_DETAIL.format(how=WIDTH_FROM[beam.kind])
+    focal = first_order["effective_focal_length_mm"]
+    return replaced(
+        rows,
+        FOCAL_LENGTH_AND_F_NUMBER,
+        [
+            first_order_row(
+                FOCAL_LENGTH,
+                {"effective_focal_length_mm": ([focal["raycrafter"]], [focal["zemax"]])},
+            ),
+            set_aside(row(F_NUMBER, 100 * abs(ours / theirs - 1), tolerances.FIRST_ORDER))
+            | {"note": with_detail(text.format(**values), how)},
+            like_for_like,
+        ],
+    )
+
+
+def gaussian_zernike(rows: list[dict], entries: list[dict] | None, reference: Path) -> list[dict]:
+    """RayCrafter's rows, with the Zernike terms of a Gaussian beam set aside as a different
+    definition where Zemax's own terms, taken over to RayCrafter's circle, match RayCrafter's
+    (evaluation #303).
+
+    The size of the circle is read from the file Zemax traced (its apodization factor), never
+    from RayCrafter. The like-for-like row's difference is what the size of the circle leaves
+    unexplained, so it must be within a match (``tolerances.ZERNIKE``). If it is not, the row
+    stays counted and its note says so. A row that matches, or a field with no Gaussian beam wider
+    than RayCrafter's circle, is left as it is.
+
+    Parameters
+    ----------
+    rows : list of dict
+        The verdict rows.
+    entries : list of dict or None
+        ``results["zernike"]`` (``from_raycrafter/zernike_comparison.py``).
+    reference : pathlib.Path
+        The design's ``Zemax_reference_output``.
+    """
+    own = next((entry for entry in rows if entry["label"] == ZERNIKE_LABEL), None)
+    compared = [entry for entry in entries or [] if "declined" not in entry]
+    if own is None or own["result"] not in ("partial", "fail") or not compared:
+        return rows
+    same_circle, beam = [], None
+    for entry in compared:
+        listing = reference / entry["source"]
+        try:
+            beam = zemax_beam.raycrafter_definition_beam(listing.parent.parent)
+        except zemax_beam.NotKnown:
+            return rows
+        if beam.kind != zemax_beam.GAUSSIAN:
+            return rows
+        radius = beam.diameter_mm / beam.pupil_diameter_mm
+        coefficients = zemax.zernike_coefficients(listing)
+        theirs = zemax_beam.zernike_on_smaller_circle(coefficients, radius)
+        theirs = theirs[: len(entry["raycrafter_waves"])]
+        differences = np.abs(np.asarray(entry["raycrafter_waves"]) - theirs)[1:]  # not piston
+        same_circle.append(
+            entry
+            | {
+                "zemax_waves": theirs.tolist(),
+                "worst_difference_waves": float(differences.max()),
+                "worst_term": int(np.argmax(differences)) + 2,
+            }
+        )
+    partner = zernike_rows(same_circle, ZERNIKE_SAME_CIRCLE_LABEL)[0]
+    found = f"{ZERNIKE_SAME_CIRCLE_NOTE}. {summary_of(partner['note'])}"
+    partner["note"] = with_detail(found, detail_of(partner["note"]))
+    leftover = f"{partner['delta']:.2g}"
+    if partner["result"] != "match":
+        kept = own | {"note": ZERNIKE_CIRCLE_NOT_ALL.format(leftover) + own["note"]}
+        rows = replaced(rows, ZERNIKE_LABEL, [kept, partner])
+        return another_view(rows, {ZERNIKE_SAME_CIRCLE_LABEL: ZERNIKE_LABEL})
+    note = ZERNIKE_CIRCLE_DEFINITION.format(
+        pupil=f"{beam.pupil_diameter_mm:.4g}",
+        beam=f"{beam.diameter_mm:.4g}",
+        leftover=leftover,
+    )
+    detail = own["note"].replace(DETAIL_MARK, ". ")
+    aside = set_aside(own) | {"note": with_detail(note, detail)}
+    return replaced(rows, ZERNIKE_LABEL, [aside, partner])

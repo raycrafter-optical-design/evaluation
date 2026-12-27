@@ -16,19 +16,20 @@
  "raycrafter_issues": [
   575
  ],
- "lede": "Two galvos and three black boxes (the TL200-2P2 turned round), 11 scan positions. At every one, the rays that get through in both match Zemax's to 1e-7 mm and the RMS spot to a tenth of a percent: the Forward TL200 box is the turned-round surrogate. <strong>The four corners have light since the SL50-2P2 was fitted to a wider field</strong> (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/575\">raycrafter #575</a>); before, RayCrafter stopped every ray there.<!--more-->At the corners Zemax stops 247 to 249 of 331 pupil points (204 on the axis) and RayCrafter the same ones but for one; Zemax's Huygens Strehl ratio is 0.357 to 0.358 there. RayCrafter's other seven positions have a Strehl ratio of 0.23 to 0.28 against Zemax's Huygens 0.20 to 0.23 (Zemax's own Strehl numbers differ by 0.098 on the axis: Zemax unsure). The MTF is Zemax unsure: RayCrafter is 0.006 from Zemax's Huygens MTF, which is 0.063 from Zemax's own FFT MTF (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/303\">evaluation #303</a>). The f-number and the Zernike terms fail on a definition: Zemax's pupil is the export's stop, 1.5 times the beam, RayCrafter's the beam. Zemax's RMS-against-field steps abort on this file and are skipped (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>).",
+ "lede": "Two galvos and three black-box lenses, at 11 scan positions. At every one, the rays that get through land where Zemax's do, to 1e-7 mm. <strong>The f-number and the Zernike terms look far apart, but only because the two programs take a different width for the same laser beam</strong>: they are shown, not counted, and with the same width they match.<!--more-->The RMS spot agrees to a tenth of a percent at every position, which also shows that the TL200-2P2's box for light the other way round is its surrogate turned round. The four corners have light since the SL50-2P2 was fitted to a wider field (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/575\">raycrafter #575</a>); before, RayCrafter stopped every ray there. At the corners Zemax stops 247 to 249 of 331 pupil points (204 on the axis) and RayCrafter the same ones but for one; Zemax's Huygens Strehl ratio is 0.357 to 0.358 there. RayCrafter's other seven positions have a Strehl ratio of 0.23 to 0.28 against Zemax's Huygens 0.20 to 0.23 (Zemax's own Strehl numbers differ by 0.098 on the axis: Zemax unsure). The MTF is Zemax unsure: RayCrafter is 0.006 from Zemax's Huygens MTF, which is 0.063 from Zemax's own FFT MTF (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/303\">evaluation #303</a>). Zemax's RMS-against-field steps abort on this file and are skipped (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>).",
  "not_working": [
   {
-   "what": "Focal length and f-number, and the Zernike terms (Fail).",
-   "cause": "Zemax's pupil is the export's 7.35 mm stop (1.5 times the 4.9 mm beam), RayCrafter's the beam. Zemax's F/# is the focal length over that stop: 0.6808 x 1.5 = 1.0212, RayCrafter's number (the focal lengths agree to 1e-6). Its Zernike terms are fitted over that stop: taken over to RayCrafter's circle they give RayCrafter's to 1e-4 waves (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/303\">evaluation #303</a>).",
+   "what": "The f-number and the Zernike terms differ by definition (shown, not counted).",
+   "cause": "A laser beam has no hard edge, so the file given to Zemax lets it through an opening 1.5 times its width. Zemax takes that whole opening as the beam, RayCrafter the beam's own 1/e² width. The f-number and the Zernike terms both depend on that width; with the same width the two programs agree (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/303\">evaluation #303</a>).",
    "name": "the pupil of a Gaussian beam in a wider stop",
    "kind": "definition",
    "rows": {
     "raycrafter": [
-     "Focal length and f-number",
+     "f-number",
      "Zernike terms Z2 to Z21 (Zernike Standard)"
     ]
-   }
+   },
+   "detail": "<!--more-->The focal length is 5.004 mm in both: 5.004 / 7.35 = 0.6808 in Zemax, 5.004 / 4.9 = 1.021 in RayCrafter. Zemax's Zernike terms, read inside RayCrafter's circle and fitted again there, give RayCrafter's to 1.4e-4 waves, a match."
   },
   {
    "what": "Ray slope at the image (Partial, 1.3e-7).",

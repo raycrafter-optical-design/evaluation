@@ -14,7 +14,8 @@ third. Two commands write it, from the repository root::
     uv run python -m evaluation_tools.progress --rescore  # all of them: after a rule changes
 
 One process reads only the small files the verdicts need, straight from git, into a temporary
-folder (about 15 MB), and scores a design again only where its files changed.
+folder (about 15 MB, and 150 MB of Zemax's rays, each file once), and scores a design again only
+where its files changed.
 
 A result too old for today's code (its file lacks a number a row needs) cannot be scored: the
 design is left out at that commit and counted in ``not_scored``.
@@ -26,6 +27,7 @@ import argparse
 import contextlib
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -46,6 +48,13 @@ KINDS = (FROM_ZEMAX, FROM_RAYCRAFTER, BLACKBOX)
 # Files a verdict is worked out from; everything else in a design (rays, maps, pictures) is large
 NEEDED_NAMES = ("fields.csv", "template.html")
 NEEDED_SUFFIXES = (".json", ".zmx", ".ZMX")
+# What shows that an f-number or Zernike row is a different definition (``from_zemax/zemax_beam.py``):
+# without it a past result would count as a Fail what today's page sets aside.
+NEEDED_FOR_DEFINITIONS = re.compile(
+    r"/Zemax_reference_output/(as_exported|own_fields)/"
+    r"(rays_at_image\.csv|surfaces\.csv|saved_by_zemax\.zmx"
+    r"|field_\+0_[a-z]+/ray_fan_curves\.csv|field_[^/]+/zernike_standard\.txt)$"
+)
 # Zemax's own numbers that newer comparisons store beside a difference: {name: where it is needed}
 REFERENCE_VALUES = {
     "zemax_opd_rms_waves": "opd_worst_difference_waves",
@@ -91,8 +100,12 @@ class BlobReader:
 def needed(path: str) -> bool:
     """Whether a file of a design is one a verdict may be worked out from."""
     name = path.rsplit("/", 1)[-1]
-    if "/superseded/" in path or (name.lower().endswith(".zmx") and path.count("/") != 3):
-        return False  # an old run, or a changed copy of the lens file
+    if "/superseded/" in path:
+        return False  # an old run
+    if NEEDED_FOR_DEFINITIONS.search(path):
+        return True
+    if name.lower().endswith(".zmx") and path.count("/") != 3:
+        return False  # a changed copy of the lens file
     return name.endswith(NEEDED_SUFFIXES) or name in NEEDED_NAMES
 
 
@@ -218,6 +231,13 @@ def _score_version(
         for path, blob in files.items():
             target = Path(folder) / path
             target.parent.mkdir(parents=True, exist_ok=True)
+            if NEEDED_FOR_DEFINITIONS.search(path):  # large, and the same at most commits
+                once = temporary / "large" / blob
+                if not once.exists():
+                    once.parent.mkdir(exist_ok=True)
+                    once.write_bytes(reader.read(blob))
+                target.symlink_to(once)
+                continue
             content = reader.read(blob)
             today = root / path
             if path.endswith("_analysis/zemax_comparison.json") and today.exists():
