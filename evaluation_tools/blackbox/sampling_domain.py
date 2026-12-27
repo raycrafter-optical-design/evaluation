@@ -31,7 +31,11 @@ SAMPLED_FIELD_DEG = {
     "TL200": 5.0,  # the file's own largest is 3.16 deg, at an image height of 11 mm
     # A precaution: the files' own largest, 10.6 and 14.5 deg, are already the corners of a scan
     "LSM04": 16.0,
-    "LSM54": 21.0,
+    "LSM54-850": 21.0,
+    # Its sister lens, the LSM54-850, with the same pupil, scan range and barrel, starts to cut its
+    # own 6 mm beam at 17.5 deg and passes 57 % of it at 20.5 deg. A little further, so that most of
+    # the fall-off is inside even if this lens's rims are slightly wider.
+    "LSM54-1050": 24.0,
 }
 # The pupil margin (mm) of a lens that needs another than ``PUPIL_MARGIN_MM``
 PUPIL_MARGIN_BY_LENS_MM = {
@@ -40,7 +44,14 @@ PUPIL_MARGIN_BY_LENS_MM = {
 }
 # Times the usual number of rays, so that they lie about as close together in the wider domain
 # (its volume goes as field squared times pupil radius squared)
-RAYS_FACTOR = {"SL50": 2.0, "Cousa": 1.5, "TL200": 2.5, "LSM04": 1.5, "LSM54": 1.5}
+RAYS_FACTOR = {
+    "SL50": 2.0,
+    "Cousa": 1.5,
+    "TL200": 2.5,
+    "LSM04": 1.5,
+    "LSM54-850": 1.5,
+    "LSM54-1050": 2.0,
+}
 
 
 def of_lens(table: dict[str, float], name: str, usual: float | None) -> float | None:

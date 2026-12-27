@@ -571,6 +571,25 @@ evaluation_tools.blackbox.reference_overlap Cousa Cousa_wide_field +3_deg` must 
 Done on 2026-12-24: the slopes are 7.4e-8, 2.3e-7 and 1.5e-7 at 0.91, 0.92 and 0.93 um (Match),
 and the overlap check passes. Nothing here needs running again.
 
+## The LSM54-1050
+
+A new black box (Thorlabs' scan lens for 1050 nm), never run. The PC needs
+`designs\blackbox\LSM54-1050\vendor\LSM54-1050-Zemax-ZAR---Forward-Black-Box.zar`. One command:
+
+```
+cd "<project folder>\evaluation\evaluation_tools\from_zemax"
+uv run run_zemax_session.py LSM54-1050 --list     # five steps, all of this lens (no Zemax needed)
+uv run run_zemax_session.py LSM54-1050
+```
+
+The steps are the probe, the probe's transmission, the samples for the fit (to 24 degrees), the layout
+picture, and the reference run. It should end with `5 of 5 steps worked`; the design's `zemax_analyses.md` has the numbers
+expected and what counts as a pass. Afterwards, on any machine:
+
+```
+uv run python -m evaluation_tools.blackbox.fit_blackbox blackbox_files/samples_range/LSM54-1050 blackbox_files/probe_output/LSM54-1050/probe.json blackbox_files/surrogates_range/LSM54-1050.json --transfer-order 8
+```
+
 ## Pictures of the layout
 
 `uv run save_zemax_layouts.py` saves Zemax's 3D layout of every folded design made in RayCrafter,

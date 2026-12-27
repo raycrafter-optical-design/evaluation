@@ -69,6 +69,7 @@ BOXES: dict[str, tuple[str, ...]] = {
     "TL200-2P2": (RANGE,),
     "LSM04-BB": (RANGE,),
     "LSM54-850": (RANGE,),
+    "LSM54-1050": (RANGE,),
 }
 
 
