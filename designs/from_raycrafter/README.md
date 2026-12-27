@@ -209,7 +209,7 @@ RayCrafter's Hubble instrument (the Allen report's prescription: a 2400 mm prima
 baffle, f/24, EFL 57611.9 mm) with the primary as flown (conic -1.013236, 0.44 waves RMS of spherical aberration at
 550 nm, Strehl 0.1055) and with its intended conic (Strehl 0.9997). A collimated beam as wide as the primary at 0 and
 0.05 degrees, 550 nm, image at the wavefront's best focus (1521.5 and 1500.1 mm behind the primary); the standard set
-with the Diffraction Encircled Energy, and no `chromatic` or `optimise` steps. Not yet run in Zemax.
+with the Diffraction Encircled Energy, and no `chromatic` or `optimise` steps. Both are run in Zemax.
 `python -m evaluation_tools.from_raycrafter.hubble_designs` rebuilds them.
 
 `parabolic_scan_engine` (added 2026-12-16, raycrafter #367, group "scanners") was saved from a RayCrafter example
@@ -218,7 +218,8 @@ the scanners at the OAPs' parent foci, in a U (two 90 degree OAPs of RFL 100 mm,
 positions of +/-10 degrees optical). Every chief ray must meet scanner 2's pivot, and the beam leave every
 configuration with 0.0074 waves RMS. Zemax stopped every ray in the runs of 2026-12-17 and 2026-12-21: behind a mirror it
 met the collimating OAP 1 behind the ray (raycrafter #367, probes in the design's folder). Since raycrafter bcb57e9c the
-export writes that OAP with its own axes turned half a turn about x, which a probe traced right; its run is pending.
+export writes that OAP with its own axes turned half a turn about x, which a probe traced right,
+and so did Zemax's next run, later on 2026-12-21: every row matches but the angular magnification (Partial).
 
 `gvs002_clipping` and `parabolic_scan_engine_catalogue` (added 2026-12-21, raycrafter #451, #483, group
 "scanners") are built from catalogue scanners (`python -m evaluation_tools.from_raycrafter.scanner_catalogue_designs` writes the first).
@@ -226,7 +227,9 @@ The first is a Thorlabs GVS002 pair under its rated 5 mm beam, scanning +/-20 de
 over a third of the beam at the scan's corners; Save ZMX writes each plate as the rectangle that holds it, and
 for this beam RayCrafter cuts the same rays with the rectangles as with the polygons (the script checks it), so
 Zemax checks the clipping. The second is RayCrafter's example "Parabolic scan engine from catalogue parts",
-as it was before a scan lens took the place of its aperture: the PSE built by hand from two MPD249-P01 OAPs between a QS7X-AG and a QS7Y-AG galvo. Not yet run in Zemax.
+as it was before a scan lens took the place of its aperture: the PSE built by hand from two MPD249-P01 OAPs
+between a QS7X-AG and a QS7Y-AG galvo. Both are run in Zemax: every row matches but the second's angular
+magnification (Partial).
 
 Added 2026-12-16 (raycrafter #416, #418; exported with the RayCrafter branch `zmx-gaps-416-418`,
 the pin is now the dev commit that merges them):
@@ -239,7 +242,7 @@ the body's surface, at the spider's place in unturned axes. `cylinder_pcx_rectan
 "Cylindrical lenses") is the plano-convex cylinder cut to 30 x 12 mm and turned by 90 degrees, under a
 20 mm beam the rectangle cuts in x (`SQAP 6 15`, which RayCrafter now reads back as the rectangle).
 `newtonian_200mm_f5`'s export changed with the pin (dev 6469e91): its 45-degree vanes are no longer left
-out, so its Zemax run is pending.
+out, and Zemax has run it since.
 
 `cylinder_catalogue_expander_y` and `cylinder_catalogue_expander_x` (added 2026-12-20, raycrafter #365,
 group "Cylindrical lenses") are the first designs of catalogue cylinders: Thorlabs' LK1662L1-A (f = -50 mm,
@@ -349,7 +352,7 @@ cylinders, with the pupil laid out on the reference sphere.
 is a 4 mm (1/e^2) Gaussian beam on a round 4 mm scanner (RayCrafter's "Fill" 100 %: the face cuts the beam at 13.5 % of
 its peak), scanning -5, 0 and +5 degrees in front of a 4f relay of ideal f = 50 mm lenses. The export writes the pupil
 1.5 times the beam (`ENPD 6`, `GFAC 2.25 1`) and the mirror as an elliptical aperture, so Zemax must stop the same 204
-of the 331 rays RayCrafter's face does (127 through) in every configuration. Not yet run in Zemax.
+of the 331 rays RayCrafter's face does (127 through) in every configuration, and does.
 `python -m evaluation_tools.from_raycrafter.scanner_fill_designs` rebuilds its project.
 
 `plate_tilt_in_water`, `two_folds_in_water` and `conic_image_paraboloid_r4` (added 2026-12-23) test three things
@@ -362,4 +365,4 @@ rebuilds their projects.
 lens D of raycrafter #252, five Thorlabs lenses with the scanner 18 mm in front, on which RayCrafter's tolerance analysis
 was first tried. With `250mm_TL_achro_obj_at_infinity` it carries the `tolerancing` step: the export with one build
 error each in `tolerancing/`, traced by Zemax through focus at RayCrafter's 13 field points, against `evaluate_errors`.
-Not yet run in Zemax. `python -m evaluation_tools.from_raycrafter.tolerancing_designs --write` rebuilds it.
+It is run in Zemax. `python -m evaluation_tools.from_raycrafter.tolerancing_designs --write` rebuilds it.
