@@ -1,0 +1,17 @@
+{
+ "name": "tissue_emitter_bare",
+ "group": "immersion",
+ "title": "A tissue phantom's emitter, its top in air",
+ "summary": "The unscattered light of an emitter 0.3 mm deep in a tissue phantom of index 1.36, on the axis and at its edge (0.5 mm), leaves the tissue into air and is imaged at 2x by a Thorlabs AC254-050-A, a 10 mm iris at its back focus and an AC254-100-A. NA 0.1, 520 nm.",
+ "tests": "RayCrafter launches these rays already refracted at the tissue's top. The file instead has the object inside the tissue, a model glass, with a surface at its top, and a telecentric object space: Zemax must refract the light there itself and fill the same iris.",
+ "raycrafter_project": "tissue_emitter_bare.raycrafter",
+ "zmx": "tissue_emitter_bare.zmx",
+ "wavelengths_um": [
+  0.52
+ ],
+ "export_leaves_out": [
+  "- the back aperture mark",
+  "- the tissue phantom and its emitter (a sequential file has no scattering volume; the fields written are the unscattered rays, from the emitter's depth in the tissue)",
+  "- how the unscattered rays are spread in their cone (evenly over the objective's back aperture; the cones themselves are written, with a telecentric object space)"
+ ]
+}

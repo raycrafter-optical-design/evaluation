@@ -1,0 +1,11 @@
+{
+ "raycrafter": "tissue_emitter_bare.raycrafter",
+ "raycrafter_sha256": "12d54c9c22cfea6cc26d66bda43e250135fee649e241d4bbad871f39521bfa12",
+ "zmx": "tissue_emitter_bare.zmx",
+ "zmx_sha256": "f1720112c173168ab1f6bb4b9296b1d1f52d7cfc1c53e1c1c7a6ff403e418627",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.9.dev413+g43b3ba858",
+  "raycrafter_commit": "43b3ba858b0dfd491b49107f62ccd2075c9bb56d"
+ }
+}

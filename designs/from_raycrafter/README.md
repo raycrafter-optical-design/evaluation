@@ -366,3 +366,16 @@ lens D of raycrafter #252, five Thorlabs lenses with the scanner 18 mm in front,
 was first tried. With `250mm_TL_achro_obj_at_infinity` it carries the `tolerancing` step: the export with one build
 error each in `tolerancing/`, traced by Zemax through focus at RayCrafter's 13 field points, against `evaluate_errors`.
 It is run in Zemax. `python -m evaluation_tools.from_raycrafter.tolerancing_designs --write` rebuilds it.
+
+`diesel2p` (added 2026-12-27, group "Scanning mirrors part way along the path") is RayCrafter's instrument of one scan path
+of the Diesel2p two-photon mesoscope, from the lenses published by Yu et al. 2021, Nature Communications 12, 6639,
+doi 10.1038/s41467-021-26736-4 (CC BY 4.0): two galvos with a relay between them, scan lens, polarising cube, tube lens,
+objective and coverslip, 0.5 mm of sea water, 3 x 3 scan points (a Zemax configuration each). Not run in Zemax yet; its
+`zemax_analyses.md` has RayCrafter's numbers for every scan point, written beforehand, and two checks made without Zemax.
+`python -m evaluation_tools.from_raycrafter.diesel2p_designs` rebuilds its project.
+
+`tissue_emitter_bare` and `tissue_emitter_under_coverslip` (added 2026-12-27, group "Immersion: media and coverslips") are the unscattered light of
+the emitter in RayCrafter's tissue phantom, 0.3 mm deep in tissue of index 1.36, imaged at 2x and NA 0.1. The file has the
+object inside the tissue, in a model glass, with a telecentric object space; the first also has a surface at the tissue's
+top, in air. Zemax has never been shown such a file: `zemax_analyses.md` says what each outcome would mean. Not run in Zemax
+yet. `python -m evaluation_tools.from_raycrafter.tissue_emitter_designs` rebuilds their projects.

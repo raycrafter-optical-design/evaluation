@@ -828,3 +828,18 @@ what was written; the other goes on without it.
 Afterwards, on any machine, `uv run python -m evaluation_tools.from_raycrafter.cube_pass_check` says whether the cube and
 the image stand where RayCrafter has them, and `uv run python -m evaluation_tools.from_raycrafter.compare_zemax` with the two
 names compares the rest. Each design's `zemax_analyses.md` has the numbers expected and the pass rule.
+
+## The Diesel2p mesoscope; a tissue phantom's emitter
+
+Written on 2026-12-27, not run yet. Three ordinary runs (no new step): `diesel2p` (the file at rest, then its nine scan
+positions), `tissue_emitter_bare` and `tissue_emitter_under_coverslip`. In the `from_zemax` folder:
+
+```
+uv run make_zemax_reference.py --pending --list     # names the three, if nothing else is waiting
+uv run make_zemax_reference.py --pending
+```
+
+About 150 analysis windows, 98 of them for `diesel2p`; its 20 Huygens PSFs and MTFs on fine grids take most of the time. If it stops
+with "Zemax has no data for" a glass, its catalogue no longer has it: report the name, change nothing; the other designs go
+on. Each design's `zemax_analyses.md` has the numbers expected and the pass rule. Afterwards, on any machine,
+`uv run python -m evaluation_tools.from_raycrafter.compare_zemax` with the three names, then `build_summary.py`.
