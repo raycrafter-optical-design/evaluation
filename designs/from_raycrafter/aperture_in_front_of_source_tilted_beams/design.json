@@ -17,13 +17,13 @@
  "compare_zmx_round_trip": true,
  "not_working": [
   {
-   "what": "Focal length and f-number: the f-number (Fail, expected).",
-   "cause": "RayCrafter's f-number is of the light that gets through: 100.035 mm over the 3 mm the aperture in front lets through, f/33.35. Zemax's is of its entrance pupil, the 4 mm beam, f/25.01, which the aperture in front then clips. The focal lengths agree.",
+   "what": "The f-number differs by definition (shown, not counted).",
+   "cause": "The aperture in front lets 3 mm of the 4 mm beam through. Zemax divides the focal length by the beam as it was set, f/25.01, RayCrafter by the light that gets through, f/33.35. The focal lengths agree, and Zemax's own rays that get through give f/33.35 too.",
    "name": "f-number of the clipped beam against Zemax's pupil",
    "kind": "definition",
    "rows": {
     "raycrafter": [
-     "Focal length and f-number"
+     "f-number"
     ]
    }
   },

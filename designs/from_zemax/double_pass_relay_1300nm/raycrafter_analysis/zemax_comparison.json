@@ -81,6 +81,20 @@
     },
     "strehl_refocused": 0.968731841569316,
     "airy_radius_urad": 444.2260397739462
+   },
+   {
+    "field": 0.0,
+    "configuration": 1,
+    "rms_wavefront_waves": {
+     "raycrafter": 0.10276758270978092,
+     "waits": "Zemax was not run with Afocal Image Space ticked in the file's other configuration"
+    },
+    "strehl": {
+     "raycrafter": 0.6467329224405002,
+     "waits": "Zemax was not run with Afocal Image Space ticked in the file's other configuration"
+    },
+    "strehl_refocused": 0.9677262498497103,
+    "airy_radius_urad": 444.2154439783183
    }
   ],
   "chief_ray_height_worst_difference_mm": 1.4104929159107684e-14,

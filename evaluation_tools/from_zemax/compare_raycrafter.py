@@ -93,6 +93,7 @@ from evaluation_tools.from_zemax.optiland_fields import fields_set_for_zemax
 from evaluation_tools.from_zemax.optiland_fields import settings_of as zemax_settings_of
 from evaluation_tools.from_zemax.parallel_light import (
     PARALLEL,
+    compare_other_configurations,
     compare_parallel_light,
     leaves_parallel,
 )
@@ -568,6 +569,8 @@ def compare_fields(bench: Bench, design_dir: Path, system: str | None = None) ->
         refusal = PARALLEL
         result["parallel_light"] = compare_parallel_light(
             bench, indices, [float(field) for field in fields], unit, design_dir
+        ) + compare_other_configurations(
+            single_file(design_dir, ".zmx"), [float(field) for field in fields], unit, design_dir
         )
     rms_given = (
         bool(refusal)

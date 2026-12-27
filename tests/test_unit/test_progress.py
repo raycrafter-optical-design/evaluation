@@ -4,7 +4,10 @@ import json
 import subprocess
 from pathlib import Path
 
-from evaluation_tools import progress
+import pytest
+
+from evaluation_tools import build_summary, progress
+from evaluation_tools.designs import REPO_ROOT
 from evaluation_tools.pages import progress_section
 
 LENS = "from_zemax/lens"
@@ -36,9 +39,32 @@ def test_only_the_small_files_a_verdict_needs_are_read():
     design = "designs/from_zemax/lens"
     assert progress.needed(f"{design}/lens.ZMX")
     assert progress.needed(f"{design}/Zemax_reference_output/own_fields/fields.csv")
+    assert progress.needed(f"{design}/Zemax_reference_output/own_fields/rays_at_image.csv")
     assert not progress.needed(f"{design}/Zemax_reference_output/own_fields/rays.csv")
     assert not progress.needed(f"{design}/superseded/old/run.json")
     assert not progress.needed(f"{design}/Zemax_reference_output/copy.zmx")
+
+
+@pytest.mark.parametrize(
+    "design",
+    [
+        "from_raycrafter/scan_system_SL50_TL200_Cousa",  # a Gaussian beam, its Zernike terms too
+        "from_raycrafter/send_light_back_tilted",  # a beam that apertures cut
+        "from_raycrafter/partly_filled_stop_lens_back_face",  # a filled stop
+        "from_zemax/US005899585_Example01P",  # made in Zemax
+    ],
+)
+def test_the_history_sets_aside_what_the_page_sets_aside(design, tmp_path):
+    source = REPO_ROOT / "designs" / design
+    copy = tmp_path / "designs" / design
+    for path in source.rglob("*"):
+        relative = path.relative_to(REPO_ROOT).as_posix()
+        if path.is_file() and progress.needed(relative):
+            (tmp_path / relative).parent.mkdir(parents=True, exist_ok=True)
+            (tmp_path / relative).symlink_to(path)
+    entry = build_summary.build_design(source, write=False)
+    counts = entry["raycrafter_counts"]
+    assert progress.score(copy)["raycrafter"][:3] == [counts[each] for each in progress.STATUSES]
 
 
 def test_an_old_comparison_takes_only_zemax_numbers_it_lacks():

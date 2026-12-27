@@ -68,7 +68,7 @@ F_NUMBER_WORKING_NOTE = (
     "The two definitions differ by a few thousandths when the pupil is aberrated"
     f"{DETAIL_MARK}RayCrafter's f-number is the focal length over the real beam it traces "
     "through the stop; Zemax's own trace of that beam gives the same (3.4568 against "
-    "RayCrafter's 3.4569 on US005899585_Example01P)."
+    "RayCrafter's 3.4568 on US005899585_Example01P)."
 )
 
 

@@ -145,9 +145,6 @@
  "scan_system_SL50_TL200_Cousa": {
   "0.357": "Zemax's Huygens Strehl ratio at the corner scan positions (as_exported_configurations/configuration_{1,3,9,11}/field_+0_deg/huygens_psf.txt)",
   "0.28": "RayCrafter's Strehl ratio at scan position (0, +10) (Bench.psf): no row scores the scan positions' Strehl ratio",
-  "7.35": "mm, Zemax's entrance pupil (aperture_value of zemax_analyses.json)",
-  "4.9": "mm, the beam's width, the project's own setting",
-  "1.0212": "0.6808 x 1.5: arithmetic on Zemax's f-number, which the table holds",
   "0.358": "as 0.357: the Strehl ratio at the other two corner scan positions"
  },
  "curved_mirror_sphere_f5": {
@@ -193,8 +190,5 @@
  "double_pass_relay_1300nm": {
   "3.76": "mm, twice the largest ray height at the image in Zemax's run (own_fields_configurations/rays_at_image.csv: 1.8798 and 1.8036 mm)",
   "3.61": "mm, twice the largest ray height at the image in Zemax's run (own_fields_configurations/rays_at_image.csv: 1.8798 and 1.8036 mm)"
- },
- "oap_stop_filled_collimating": {
-  "11.6362": "waves, the RMS at 0.5 mm over the 345 rays that both programs' own ray files hold, worked out from each program's OPD ray by ray (2026-12-27); no analysis file holds it"
  }
 }

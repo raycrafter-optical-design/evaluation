@@ -48,5 +48,5 @@ bench's (a bug on #564: the export must write this case another way). **none:** 
 No step failed and `run.json` has no warning. **DIAM: pass.** At both fields the 469 rays
 reach 3.000000 mm on the stop, the EPDI is 7.176837 mm and none is stopped. The chief ray lands at
 3.487236460 mm at 2 degrees in both programs (2e-11 mm apart). The footprint rows at the stop and
-the `Round trip:` rows match. The f-number is Partial (0.053 %): Zemax's is over the
+the `Round trip:` rows match. The f-number differs by definition (0.053 %, shown on the page as a different definition, not counted): Zemax's is over the
 paraxial pupil, RayCrafter's over the 7.173 mm its real rays need.

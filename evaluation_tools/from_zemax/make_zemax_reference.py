@@ -37,6 +37,10 @@ A design is analysed as one or more *systems*, each in a folder of its own. Desi
 ``own_fields_afocal``
     As ``own_fields``, with "Afocal Image Space" ticked, so that the wavefront of a nearly
     collimated output is measured from a plane.
+``own_fields_afocal_configurations``
+    Where both are asked for (``also_afocal`` and ``also_each_configuration``): the file with "Afocal
+    Image Space" ticked in each of its configurations, with every analysis window of each beam
+    (``zemax_configurations.trace_each_configuration``, raycrafter #596).
 ``own_fields_ray_aiming_off``, ``_paraxial``, ``_real``
     Where asked for (``own_fields.also_ray_aiming``): as ``own_fields``, with Zemax's ray aiming set
     through Zemax and the system saved as ``system.zmx`` (raycrafter #204). ``surfaces.csv`` of
@@ -187,6 +191,7 @@ from evaluation_tools.from_zemax.zemax_relative_illumination import (  # noqa: E
 from evaluation_tools.from_zemax.zemax_sections import do_sections  # noqa: E402
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     CHROMATIC,
+    EACH_AFOCAL_CONFIGURATION,
     EACH_CONFIGURATION,
     EACH_OWN_CONFIGURATION,
     EVALUATION_PLANE,
@@ -872,14 +877,19 @@ def do_surfaces_and_fields(run: Run, name: str, system: dict[str, Any]) -> None:
     do_fields(run, name, system)
 
 
-def do_own_fields_afocal(run: Run, source: Path, name: str) -> None:
-    """The file at its own fields with "Afocal Image Space" ticked, saved as ``system.zmx``."""
-    LOG.info("==== %s", name)
-    open_design(run, source)
+def tick_afocal_image_space(run: Run) -> None:
+    """Tick "Afocal Image Space" in the loaded system, and check that it is."""
     run.oss.SystemData.Aperture.AFocalImageSpace = True
     if not run.oss.SystemData.Aperture.AFocalImageSpace:
         raise RuntimeError("Afocal Image Space was not ticked")
     run.oss.update_status()
+
+
+def do_own_fields_afocal(run: Run, source: Path, name: str) -> None:
+    """The file at its own fields with "Afocal Image Space" ticked, saved as ``system.zmx``."""
+    LOG.info("==== %s", name)
+    open_design(run, source)
+    tick_afocal_image_space(run)
     run.oss.save_as(run.path(f"{name}/system.zmx").resolve())
     system = read_system(run)
     run.write_json(f"{name}/system.json", system)
@@ -1089,6 +1099,27 @@ def do_each_own_configuration(run: Run, source: Path, name: str) -> None:
         run.warn(f"{name}: the file has {found} configurations; the design says {expected}")
     unit = FIELD_UNITS[system["field_type"]]
     count = read_back_each_configuration(run, name, read_system, numbered_fields, unit)
+    LOG.info("  %d configurations", count)
+
+
+def do_each_afocal_configuration(run: Run, source: Path, name: str) -> None:
+    """A file made in Zemax with "Afocal Image Space" ticked, in each of its own configurations:
+    each field's numbers, rays and analysis windows, as for an exported file's configurations
+    (``zemax_configurations.trace_each_configuration``). The number of configurations is checked
+    by ``do_each_own_configuration``."""
+    LOG.info("==== %s", name)
+    open_design(run, source)
+    tick_afocal_image_space(run)
+    system = read_system(run)
+    run.write_json(f"{name}/system.json", system)
+    count = trace_each_configuration(
+        run,
+        name,
+        numbered_fields(system),
+        FIELD_UNITS[system["field_type"]],
+        True,
+        system["configurations"],
+    )
     LOG.info("  %d configurations", count)
 
 
@@ -1514,6 +1545,9 @@ def do_design(
             run, source, EACH_OWN_CONFIGURATION
         ),
         "own_fields_afocal": lambda: do_own_fields_afocal(run, source, "own_fields_afocal"),
+        EACH_AFOCAL_CONFIGURATION: lambda: do_each_afocal_configuration(
+            run, source, EACH_AFOCAL_CONFIGURATION
+        ),
         FLOAT_BY_STOP: lambda: do_float_by_stop_size(run, source, FLOAT_BY_STOP),
         SET_APODIZATION: lambda: do_set_apodization(run, source, SET_APODIZATION),
         QUICK_FOCUS: lambda: do_quick_focus(run, source, QUICK_FOCUS),

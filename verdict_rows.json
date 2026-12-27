@@ -2612,9 +2612,9 @@
 "result": "match",
 "route_b": 1e-06
 },
-"raycrafter|from_raycrafter/aperture_in_front_of_source_tilted_beams|Focal length and f-number": {
-"delta": 33.33333333333335,
-"result": "fail",
+"raycrafter|from_raycrafter/aperture_in_front_of_source_tilted_beams|Focal length": {
+"delta": 2.220446049250313e-14,
+"result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/aperture_in_front_of_source_tilted_beams|MTF (all wavelengths), cutoff frequency, every field": {
@@ -2711,6 +2711,16 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_raycrafter/aperture_in_front_of_source_tilted_beams|f-number": {
+"delta": 33.33333333333335,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/aperture_in_front_of_source_tilted_beams|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 1.5487611193520934e-11,
+"result": "match",
+"route_b": 0.0001
 },
 "raycrafter|from_raycrafter/apodization_gaussian_filled_stop|Chief ray at the image, every field": {
 "delta": 0.0,
@@ -4402,9 +4412,9 @@
 "result": "match",
 "route_b": 1e-06
 },
-"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Focal length and f-number": {
-"delta": 0.4631985315241893,
-"result": "partial",
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Focal length": {
+"delta": 2.3314683517128287e-13,
+"result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|Fold mirrors (2): distance along the light": {
@@ -4542,14 +4552,24 @@
 "result": "match",
 "route_b": 0.0
 },
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|f-number": {
+"delta": 0.4631985315241893,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/cube_return_pass_tilted_mirror|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 0.0732063838869923,
+"result": "partial",
+"route_b": 0.0001
+},
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|Chief ray at the image, every field": {
 "delta": 1.4261350322897215e-08,
 "result": "match",
 "route_b": 1e-06
 },
-"raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|Focal length and f-number": {
-"delta": 0.08929093536835797,
-"result": "partial",
+"raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|Focal length": {
+"delta": 2.220446049250313e-14,
+"result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|MTF (all wavelengths), cutoff frequency, every field": {
@@ -4656,6 +4676,16 @@
 "delta": 2.3387657099860348e-07,
 "result": "match",
 "route_b": 0.001
+},
+"raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|f-number": {
+"delta": 0.08929093536835797,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/cube_source_on_entry_face_in_water_filled_stop|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 1.0084378865293786e-05,
+"result": "match",
+"route_b": 0.0001
 },
 "raycrafter|from_raycrafter/cube_source_on_entry_face_in_water|Chief ray at the image, every field": {
 "delta": 1.437426799810737e-08,
@@ -6107,9 +6137,9 @@
 "result": "match",
 "route_b": 0.01
 },
-"raycrafter|from_raycrafter/evaluation_plane_stop_behind|Focal length and f-number": {
-"delta": 0.2296433536044029,
-"result": "partial",
+"raycrafter|from_raycrafter/evaluation_plane_stop_behind|Focal length": {
+"delta": 8.215650382226158e-13,
+"result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/evaluation_plane_stop_behind|Grid distortion, largest": {
@@ -6206,6 +6236,16 @@
 "delta": 9.086352525944363e-08,
 "result": "match",
 "route_b": 0.001
+},
+"raycrafter|from_raycrafter/evaluation_plane_stop_behind|f-number": {
+"delta": 0.2296433536044029,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/evaluation_plane_stop_behind|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 9.97979148209538e-06,
+"result": "match",
+"route_b": 0.0001
 },
 "raycrafter|from_raycrafter/finite_object_distortion_defocused|Chief ray at the image, every field": {
 "delta": 2.6645352591003757e-15,
@@ -9648,8 +9688,8 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/oap_stop_filled_collimating|RMS wavefront, every field": {
-"delta": 0.01378126999851581,
-"result": "partial",
+"delta": 6.086091808299443e-07,
+"result": "match",
 "route_b": 0.001
 },
 "raycrafter|from_raycrafter/oap_stop_filled_collimating|Share of the pupil's rays that get through the apertures": {
@@ -10867,9 +10907,9 @@
 "result": "match",
 "route_b": 1e-06
 },
-"raycrafter|from_raycrafter/partly_filled_stop_aperture_behind|Focal length and f-number": {
-"delta": 0.05317037048944151,
-"result": "partial",
+"raycrafter|from_raycrafter/partly_filled_stop_aperture_behind|Focal length": {
+"delta": 2.220446049250313e-14,
+"result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/partly_filled_stop_aperture_behind|Footprint at surface 5 (aperture (the stop)): largest radius": {
@@ -10961,6 +11001,16 @@
 "delta": 1.0433978993307225e-08,
 "result": "match",
 "route_b": 0.001
+},
+"raycrafter|from_raycrafter/partly_filled_stop_aperture_behind|f-number": {
+"delta": 0.05317037048944151,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/partly_filled_stop_aperture_behind|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 1.0305814268640745e-05,
+"result": "match",
+"route_b": 0.0001
 },
 "raycrafter|from_raycrafter/partly_filled_stop_aperture_in_front|Chief ray at the image, every field": {
 "delta": 6.217248937900877e-15,
@@ -11067,9 +11117,9 @@
 "result": "match",
 "route_b": 1e-06
 },
-"raycrafter|from_raycrafter/partly_filled_stop_lens_back_face|Focal length and f-number": {
-"delta": 0.5100732971479394,
-"result": "partial",
+"raycrafter|from_raycrafter/partly_filled_stop_lens_back_face|Focal length": {
+"delta": 2.220446049250313e-14,
+"result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/partly_filled_stop_lens_back_face|Footprint at surface 4 (AC254-100-A, back (the stop)): largest radius": {
@@ -11161,6 +11211,16 @@
 "delta": 4.2346887385580345e-08,
 "result": "match",
 "route_b": 0.001
+},
+"raycrafter|from_raycrafter/partly_filled_stop_lens_back_face|f-number": {
+"delta": 0.5100732971479394,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/partly_filled_stop_lens_back_face|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 1.0543919515271227e-05,
+"result": "match",
+"route_b": 0.0001
 },
 "raycrafter|from_raycrafter/partly_filled_stop_oap_disc|Chief ray at the image, every field": {
 "delta": 4.440892098500629e-14,
@@ -11711,6 +11771,11 @@
 "delta": 0.0,
 "result": "match",
 "route_b": 0.0
+},
+"raycrafter|from_raycrafter/rectangular_aperture_and_block|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 1.075676950492066,
+"result": "another view",
+"route_b": 0.0001
 },
 "raycrafter|from_raycrafter/refractor_achromat_12in_f4|Chief ray at the image, every field": {
 "delta": 1.7763568394002505e-15,
@@ -12342,9 +12407,9 @@
 "result": "match",
 "route_b": 1e-06
 },
-"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Focal length and f-number": {
-"delta": 49.999928052570944,
-"result": "fail",
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Focal length": {
+"delta": 4.796495272074708e-05,
+"result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Fold mirrors (2): distance along the light": {
@@ -12439,8 +12504,23 @@
 },
 "raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Zernike terms Z2 to Z21 (Zernike Standard)": {
 "delta": 2.677535106275232,
-"result": "fail",
+"result": "definition",
 "route_b": 0.001
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|Zernike terms Z2 to Z21, Zemax's taken over to RayCrafter's circle": {
+"delta": 0.0001395751090390862,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|f-number": {
+"delta": 49.999928052570944,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/scan_system_SL50_TL200_Cousa|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 4.796495272074708e-05,
+"result": "match",
+"route_b": 0.0001
 },
 "raycrafter|from_raycrafter/scanner_overfilled_gaussian|Angular magnification (size)": {
 "delta": 4.118927421359331e-11,
@@ -13862,9 +13942,9 @@
 "result": "match",
 "route_b": 1e-06
 },
-"raycrafter|from_raycrafter/send_light_back_tilted|Focal length and f-number": {
-"delta": 8.977127919413297,
-"result": "fail",
+"raycrafter|from_raycrafter/send_light_back_tilted|Focal length": {
+"delta": 6.661338147750939e-14,
+"result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_raycrafter/send_light_back_tilted|Fold mirrors (3): distance along the light": {
@@ -14001,6 +14081,16 @@
 "delta": 4.397594135643318e-06,
 "result": "match",
 "route_b": 0.001
+},
+"raycrafter|from_raycrafter/send_light_back_tilted|f-number": {
+"delta": 8.977127919413297,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/send_light_back_tilted|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 0.140962050148441,
+"result": "partial",
+"route_b": 0.0001
 },
 "raycrafter|from_raycrafter/simple_paraxial_microscope|Chief ray at the image, every field": {
 "delta": 1.7763568394002505e-15,
@@ -15062,9 +15152,9 @@
 "result": "match",
 "route_b": 0.5
 },
-"raycrafter|from_zemax/US005899585_Example01P|Focal length and f-number": {
-"delta": 0.1299081274395375,
-"result": "partial",
+"raycrafter|from_zemax/US005899585_Example01P|Focal length": {
+"delta": 7.960840653353785e-07,
+"result": "match",
 "route_b": 0.0001
 },
 "raycrafter|from_zemax/US005899585_Example01P|OPD of every ray": {
@@ -15121,6 +15211,16 @@
 "delta": 8.196050148567835e-07,
 "result": "match",
 "route_b": 0.001
+},
+"raycrafter|from_zemax/US005899585_Example01P|f-number": {
+"delta": 0.1299081274395375,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_zemax/US005899585_Example01P|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 1.0113632553654384e-05,
+"result": "match",
+"route_b": 0.0001
 },
 "raycrafter|from_zemax/US02158507-1|Chief ray at the image, every field": {
 "delta": 9.393931854617676e-09,

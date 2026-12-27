@@ -2,8 +2,9 @@
 
 import numpy as np
 import pytest
-from evaluation_tools.from_zemax.wavefront_sweep import wavefront_at_angles
 from raycrafter import Bench
+
+from evaluation_tools.from_zemax.wavefront_sweep import wavefront_at_angles
 
 
 @pytest.fixture(scope="module")

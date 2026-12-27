@@ -17,17 +17,6 @@
  "findings": [],
  "not_working": [
   {
-   "what": "RMS wavefront at the 0.5 mm field, whose rays the mirror's rim cuts (Partial): 11.345 waves in RayCrafter, 11.359 in Zemax's Wavefront Map, 0.12 %.",
-   "cause": "Zemax's map holds this steep wavefront on a grid of 64 x 64 points, which follows the cut edge coarsely. Ray by ray the two programs agree: over the same 345 rays the RMS is 11.6362 waves in both, and no ray differs by more than 6e-6 waves.",
-   "name": "Zemax's Wavefront Map: a coarse grid over a cut, steep wavefront",
-   "kind": "zemax",
-   "rows": {
-    "raycrafter": [
-     "RMS wavefront, every field"
-    ]
-   }
-  },
-  {
    "what": "Divergence of the light leaving the stopped fields (Fail).",
    "cause": "A relative difference between two near-zero divergences, not a difference in the rays, which agree one by one (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/406\">raycrafter #406</a>).",
    "ref": "raycrafter #406",

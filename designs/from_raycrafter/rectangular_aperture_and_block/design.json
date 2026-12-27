@@ -12,12 +12,12 @@
  "wavelengths_um": [
   0.5876
  ],
- "lede": "A rectangular aperture and a rectangular glass block, each exported as SQAP. Zemax cuts the beam where RayCrafter does: the same 366 of 469 rays are stopped on the axis and 381 at 8 degrees, and rays and Strehl ratio match. The MTF is Partial: Zemax's FFT MTF is off against its own rays (evaluation #312). The f-number differs by definition: 3.33 in Zemax, 6.91 in RayCrafter.",
+ "lede": "A rectangular aperture and a rectangular glass block, each exported as SQAP. Zemax cuts the beam where RayCrafter does: the same 366 of 469 rays are stopped on the axis and 381 at 8 degrees, and rays and Strehl ratio match. The MTF is Partial: Zemax's FFT MTF is off against its own rays (evaluation #312). The f-number is a Fail: mostly a definition (3.33 against 6.91), but 1.1 % is not.",
  "findings": [],
  "not_working": [
   {
    "what": "RayCrafter: f-number.",
-   "cause": "Zemax divides the focal length by the beam as set (3.33), RayCrafter by the circle with the area of the light that gets through (6.91). The focal length matches.",
+   "cause": "Zemax divides the focal length by the beam as set (3.33), RayCrafter by the light that gets through, as a circle of the same area (6.91). That is most of the difference. But Zemax's own rays give 6.84 for that: RayCrafter looks for the edge of the light in steps of 1/100 of the beam's radius, so its width is 1.1 % small. The focal length matches.",
    "name": "f-number of a beam that apertures cut",
    "kind": "definition",
    "rows": {

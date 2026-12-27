@@ -48,10 +48,10 @@ The two configurations are two paths, one for each polarisation:
 | `own_fields` | The file untouched, in configuration 2 | Is it read correctly? Rays, spot, ray fan, Seidel |
 | `own_fields_configurations` | Both configurations in turn: the system as Zemax holds it, first-order numbers, rays at the image | Are the pickups and the editor's rows followed? |
 | `own_fields_afocal` | Configuration 2 with "Afocal Image Space" ticked | The output is nearly collimated, so the wavefront needs a plane reference |
+| `own_fields_afocal_configurations` | Both configurations in turn with "Afocal Image Space" ticked: first-order numbers, rays, fans, wavefront, Huygens PSF (asked for since 2026-12-27) | Configuration 1's wavefront and PSF |
 
-**Left out:** field analyses (one field, on axis), MTF, PSF and focus scans (the image is not at a
-focus). The windows (fans, wavefront) are of configuration 2 only; configuration 1 has rays and
-first-order numbers.
+**Left out:** field analyses (one field, on axis), MTF and focus scans (the image is not at a
+focus).
 
 ## The known answers
 
@@ -124,9 +124,10 @@ in `skip`. The run of 2026-12-25 has none; the next one makes it. RayCrafter (de
 | Strehl ratio with the divergence taken out | 0.968 | 0.969 |
 | Airy radius | 444 urad | 444 urad |
 
-- **What the run checks:** the Strehl ratio of configuration 2, in `own_fields_afocal`: match within the
-  tolerance every design uses. The script makes analysis windows only of the configuration the file is
-  saved in, so nothing of Zemax's is yet compared with configuration 1's PSF.
+- **What the run checks:** the Strehl ratio of configuration 2, in `own_fields_afocal`, and the Strehl
+  ratio and RMS wavefront of configuration 1, in `own_fields_afocal_configurations`: match within the
+  tolerances every design uses. `own_fields_afocal_configurations` makes configuration 2 again: it must
+  give what `own_fields_afocal` does.
 - **Not a prediction:** configuration 2's RMS wavefront. Zemax gave it on 2026-12-25 (0.0871657 waves,
   `own_fields_afocal/fields.csv`), and RayCrafter agrees to 1e-8 waves.
 - **A check without RayCrafter:** the Strehl ratio worked out from Zemax's own OPD fan of that run, with
@@ -171,5 +172,6 @@ The design has a run from before the Huygens PSF was asked for: `--overwrite` mo
   different definition, and so are the Zernike terms, 0.356 waves apart (Z4): the light leaves nearly
   collimated, and RayCrafter measures the wavefront from a plane, Zemax from a sphere centred on the
   image. In `own_fields_afocal`, where Zemax takes a plane too, all terms agree to 2e-9 waves (scored,
-  a match). The Fail is the PSF, which RayCrafter declines for collimated light.
+  a match). The Fail is the PSF, which RayCrafter declined for collimated light until raycrafter #596 (see
+  the predictions of 2026-12-27).
 - Optiland cannot load the file.

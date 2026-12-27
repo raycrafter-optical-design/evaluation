@@ -6,6 +6,7 @@ from evaluation_tools.pages.diffraction_rows import strehl_rows
 from evaluation_tools.pages.rows import not_given, wavefront_row, with_detail
 
 RMS_LABEL = "RMS wavefront of the parallel light, Zemax's Afocal Image Space ticked"
+RMS_WAITS_LABEL = "RMS wavefront of the parallel light: waits for Zemax"
 STREHL_WAITS_LABEL = "PSF and Strehl ratio of the parallel light: waits for Zemax"
 RMS_NOTE = (
     "The light leaves parallel, so both measure the wavefront from a plane, piston and tilt taken "
@@ -34,11 +35,11 @@ def parallel_light_rows(sweep: dict) -> list[dict]:
         )
     waiting = [entry for entry in entries if "waits" in entry["rms_wavefront_waves"]]
     if waiting:
-        rows.append(not_given(RMS_LABEL, waiting_note(waiting, "rms_wavefront_waves", unit)))
+        rows.append(not_given(RMS_WAITS_LABEL, waiting_note(waiting, "rms_wavefront_waves", unit)))
 
     made = [entry for entry in entries if "zemax" in entry["strehl"]]
     if made:
-        names = [f"{entry['field']:g} {unit}" for entry in made]
+        names = [name_of(entry, unit) for entry in made]
         rows += strehl_rows([entry["strehl"] for entry in made], names, STREHL_NOTE)
     waiting = [entry for entry in entries if "waits" in entry["strehl"]]
     if waiting:
@@ -57,10 +58,18 @@ def parallel_light_rows(sweep: dict) -> list[dict]:
     return rows
 
 
+def name_of(entry: dict, unit: str) -> str:
+    """The beam's name on the page: its field, and its configuration if not the saved one."""
+    configuration = entry.get("configuration")
+    return f"{entry['field']:g} {unit}" + (
+        f" in configuration {configuration}" if configuration else ""
+    )
+
+
 def waiting_note(entries: list[dict], key: str, unit: str) -> str:
     """Why there is no verdict yet, and the number RayCrafter gives at each field."""
     reasons = "; ".join(sorted({entry[key]["waits"] for entry in entries}))
     ours = ", ".join(
-        f"{entry[key]['raycrafter']:.3f} at {entry['field']:g} {unit}" for entry in entries
+        f"{entry[key]['raycrafter']:.3f} at {name_of(entry, unit)}" for entry in entries
     )
     return f"No verdict: {reasons}. RayCrafter gives {ours}."
