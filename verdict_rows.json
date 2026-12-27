@@ -15407,6 +15407,11 @@
 "result": "definition",
 "route_b": 1e-06
 },
+"raycrafter|from_zemax/double_pass_relay_1300nm|Strehl ratio, every field": {
+"delta": 0.0022670775594998416,
+"result": "match",
+"route_b": 0.005
+},
 "raycrafter|from_zemax/double_pass_relay_1300nm|Zernike terms Z2 to Z21 (Zernike Standard)": {
 "delta": 0.356479499220144,
 "result": "definition",

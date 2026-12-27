@@ -2,7 +2,7 @@
 
 What Zemax is asked for, why, and what we expect. The settings are in `zemax_analyses.json`. A
 person runs `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which
-writes `Zemax_reference_output/`. Run on 2026-12-25 ("Result", at the end). The predictions below were
+writes `Zemax_reference_output/`. Run on 2026-12-25 and 2026-12-27 ("Result", at the end). The predictions below were
 written before any run (evaluation #5).
 
 ## The design
@@ -115,7 +115,7 @@ RayCrafter draws (1.79 mm with 6 rings).
 
 RayCrafter gives the PSF and the Strehl ratio of light that leaves parallel since raycrafter #596, as an
 angle, as Zemax's Huygens PSF does with Afocal Image Space ticked. `huygens_psf` is therefore no longer
-in `skip`. The run of 2026-12-25 has none; the next one makes it. RayCrafter (dev 8cdfa915) gives:
+in `skip`. The run of 2026-12-25 has none; that of 2026-12-27 has it (results at the end). RayCrafter (dev 8cdfa915) gives:
 
 | Quantity | Configuration 1 | Configuration 2 |
 |---|---|---|
@@ -157,8 +157,7 @@ uv run make_zemax_reference.py double_pass_relay_1300nm --list
 uv run make_zemax_reference.py double_pass_relay_1300nm --overwrite
 ```
 
-The design has a run from before the Huygens PSF was asked for: `--overwrite` moves it whole to
-`superseded/` first.
+`--overwrite` moves the run that is there whole to `superseded/` first.
 
 ## Result (run of 2026-12-25, no failed step)
 
@@ -175,3 +174,18 @@ The design has a run from before the Huygens PSF was asked for: `--overwrite` mo
   a match). The Fail is the PSF, which RayCrafter declined for collimated light until raycrafter #596 (see
   the predictions of 2026-12-27).
 - Optiland cannot load the file.
+
+## Result (run of 2026-12-27, no failed step)
+
+The Huygens PSF of the parallel light, against the predictions written before the run:
+
+| Strehl ratio | Predicted | Zemax |
+|---|---|---|
+| Configuration 1 | 0.647 | 0.649 |
+| Configuration 2 | 0.734 | 0.735 |
+
+- The RMS wavefront from a plane agrees to about 1e-9 waves in both configurations. Configuration 1's (0.103
+  waves) was a prediction.
+- `own_fields_afocal_configurations` gives configuration 2 the Strehl ratio that `own_fields_afocal` does.
+- Everything the run of 2026-12-25 had made still passes in `configuration_import`; that run is kept in
+  `superseded/2026-12-25_settings_changed/`.
