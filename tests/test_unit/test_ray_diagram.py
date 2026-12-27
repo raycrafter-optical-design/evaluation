@@ -2,7 +2,9 @@
 
 from types import SimpleNamespace
 
-from evaluation_tools.ray_diagram import colour_by_angle, ray_diagram
+import pytest
+
+from evaluation_tools.ray_diagram import PLAIN_CAPTION, colour_by_angle, ray_diagram, scan_caption
 
 
 class FakeBench:
@@ -50,3 +52,25 @@ def test_a_rule_the_design_already_has_is_left_alone() -> None:
 def test_extra_wavelength_fields_do_not_stop_a_scan_being_coloured_by_angle() -> None:
     bench = FakeBench([850.0, 850.0, 850.0, 750.0, 950.0], angles=[0, 10, 14, 0, 0])
     assert colour_by_angle(bench)
+
+
+def scanner(turn_deg: float) -> dict:
+    return {"type": "fold_mirror", "turn_deg": turn_deg, "scan": {"max_angle_deg": 5.0}}
+
+
+@pytest.mark.parametrize(
+    ("turns", "words"),
+    [
+        ([0.0], "from above, as it scans in x"),
+        ([270.0], "from the side, as it scans in y"),
+        ([0.0, 270.0], "from above (the X scan) and from the side (the Y scan)"),
+    ],
+)
+def test_the_caption_says_which_way_a_scan_is_seen(turns: list[float], words: str) -> None:
+    caption = scan_caption({"elements": [scanner(turn) for turn in turns]})
+    assert words in caption and len(caption) < 150
+
+
+def test_a_plain_fold_has_the_plain_caption() -> None:
+    fold = {"type": "fold_mirror", "turn_deg": 90.0, "scan": None}
+    assert scan_caption({"elements": [fold, {"type": "lens"}]}) == PLAIN_CAPTION
