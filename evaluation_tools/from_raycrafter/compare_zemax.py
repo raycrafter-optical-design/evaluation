@@ -1795,7 +1795,7 @@ class Comparison:
             )
             plot_zemax_mtf(axes, theirs, huygens, geometric_curves=geometric, exact_curves=exact)
             axes.set_xlim(0, theirs["Tangential"][0][-1])
-            axes.legend(fontsize=8)
+            legend_below(figure, axes)
             save(figure, f"{kind}_field_{index + 1}")
 
     def drawn_points(self, index: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -1947,6 +1947,24 @@ class Comparison:
         axes.legend(fontsize=8)
         figure.tight_layout()
         return figure
+
+
+def legend_below(figure: Any, axes: Any) -> None:
+    """Put a plot's legend under it, in a figure made taller for it: ten entries inside the axes
+    cover the curves."""
+    width_in, height_in = figure.get_size_inches()
+    entries = len(axes.get_legend_handles_labels()[0])
+    legend_in = 0.35 + 0.2 * math.ceil(entries / 2)  # two columns
+    if axes.get_legend():
+        axes.get_legend().remove()
+    figure.set_size_inches(width_in, height_in + legend_in)
+    legend = figure.legend(
+        *axes.get_legend_handles_labels(), loc="lower center", ncol=2, fontsize=8
+    )
+    room = 0.98 * figure.bbox.width / legend.get_window_extent().width
+    for text in legend.get_texts() if room < 1 else ():  # a long entry: smaller, not cut off
+        text.set_fontsize(8 * room)
+    figure.tight_layout(rect=(0, legend_in / (height_in + legend_in), 1, 1))
 
 
 def write_readme(design_dir: Path, figures: dict[str, str]) -> None:

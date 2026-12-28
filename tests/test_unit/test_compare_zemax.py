@@ -3,6 +3,7 @@
 import math
 from types import SimpleNamespace
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 
@@ -539,3 +540,19 @@ def test_optiland_is_given_the_fields_zemax_was_given_when_fields_are_compared(
     with pytest.raises(Stop):
         compare_optiland.compare_fields(tmp_path, "own_fields", tmp_path / "f.zmx", tmp_path)
     assert given == [{"own_fields": {"set_fields": True}}]
+
+
+def test_an_mtf_plots_legend_covers_no_curve_and_is_not_cut_off():
+    """Inside the axes, ten entries lay over the curves of a design near the diffraction limit."""
+    figure, axes = plt.subplots(figsize=(4.4, 4.4))
+    for number in range(9):
+        axes.plot([0, 1], [1, 0], label=f"Zemax Huygens, tangential {number}")
+    axes.plot([0, 1], [1, 0], label="up to 0.123 apart, more than the 0.03 scale S")
+    axes.legend()
+    compare_zemax.legend_below(figure, axes)
+    figure.canvas.draw()
+    legend = figure.legends[0].get_window_extent()
+    assert axes.get_legend() is None
+    assert legend.y1 < axes.get_window_extent().y0
+    assert legend.x0 >= 0 and legend.x1 <= figure.bbox.width
+    plt.close(figure)
