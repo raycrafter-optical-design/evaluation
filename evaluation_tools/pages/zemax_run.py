@@ -76,8 +76,8 @@ FOUND_BY = {"zemax": "Zemax's own rays", "raycrafter": "RayCrafter's vignetting 
 SPOT_OF_OWN_RAYS = "spot of its traced rays that get through (raycrafter #231)"
 SPOT_OF_OWN_RAYS_DETAIL = (
     f"{DETAIL_MARK}The rays are in rays_at_image.csv, RayCrafter's launched at the same pupil "
-    "points. Not its Spot Diagram, which is cut by the image surface's opening by a rule we "
-    "cannot reproduce."
+    "points. Not its Spot Diagram, which is cut by the image surface's opening by a rule "
+    "that could not be reproduced."
 )
 STREHL_NOTE = (
     "Against Zemax's Huygens PSF, which prints three decimals and is itself a little above what "

@@ -34,12 +34,12 @@ STATUS_LABEL = {
     "declined": "Not filing",
 }
 STATUS_MEANING = {
-    "planned": "we are preparing a pull request that fixes it",
+    "planned": "preparing a pull request that fixes it",
     "unfiled": "a draft is ready; the human coder has not filed it",
     "filed": "an upstream issue or PR is open",
     "accepted": "a maintainer acknowledged the report",
     "merged": "an upstream PR is merged, from our report or already there",
-    "declined": "we decided not to report it; the row says why",
+    "declined": "decided not to report it; the row says why",
 }
 RATINGS = ("low", "medium", "high")
 # (value, label) of the sort menu; "number" is the order the page is written in.
@@ -55,7 +55,7 @@ EVALUATION_REPOSITORY = "https://github.com/raycrafter-optical-design/evaluation
 
 LEDE = (
     "Every problem found in Optiland, and where it stands upstream. "
-    "Nothing here is posted for us: a person files each report after searching upstream. "
+    "Nothing here is posted automatically: a person files each report after searching upstream. "
     f'The full write-ups are in <a href="{EVALUATION_REPOSITORY}/blob/main/upstream/'
     'optiland_issues_found.md">optiland_issues_found.md</a>.'
 )

@@ -862,8 +862,8 @@ def strehl_explanation_html(
   from its own Wavefront Map, so its Strehl ratio is not that of the wavefront it reports and
   the two cannot be compared: an inconsistency in Zemax's output
   (<a href="{ISSUE_STREHL}">evaluation #84</a>). RayCrafter's, from the map's wavefront
-  ({map_agreement}).{MORE_MARK}We
-  do not claim to know that Zemax's code is wrong. {map_detail}</p></div>
+  ({map_agreement}).{MORE_MARK}This
+  does not show that Zemax's code is wrong. {map_detail}</p></div>
   <p>Strehl ratios here are read on the pixel grid of Zemax's Huygens PSF. Where RayCrafter's
   sum with the reference sphere reversed reproduces that grid and the sphere as it is does not,
   Zemax's Huygens PSF used the opposite sign.{MORE_MARK}The grid differences are the largest
@@ -891,7 +891,7 @@ def strehl_explanation_html(
   not computed: Zemax gives no unaberrated PSF of the same sampling. The peak is a pixel of the
   256 x 256 grid, so it can sit a little below the true peak.</p>
   <p><strong>What is and is not shown.</strong> Zemax's Huygens grid is reproduced by RayCrafter
-  with the sphere reversed, and by nothing else we tried. Why Zemax's Huygens PSF uses that sign
+  with the sphere reversed, and by nothing else that was tried. Why Zemax's Huygens PSF uses that sign
   is not shown, nor why the wavefront map's and FFT PSF's Strehl ratios differ from RayCrafter's
   (Zemax's FFT takes plane waves, RayCrafter and Zemax's Huygens PSF sum the wavelets of the
   reference sphere).</p>

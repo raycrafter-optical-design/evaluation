@@ -1,7 +1,7 @@
 @@ZEMAX_RUN@@
 <section id="stored-semi-diameters">
   <h2>Semi-diameters stored in the file</h2>
-  <p>An older check, from the authors' Zemax (22.2.1): Zemax stores the largest ray radius for every surface with an automatic semi-diameter, and we compare it with Optiland's trace of the same file. These are Zemax output, not read off a plot.</p>
+  <p>An older check, from the authors' Zemax (22.2.1): Zemax stores the largest ray radius for every surface with an automatic semi-diameter, which is compared with Optiland's trace of the same file. These are Zemax output, not read off a plot.</p>
   <div class="tally">@@TALLY@@</div>
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">Zemax</th><th class="num">Optiland</th><th class="num">Difference</th><th>Result</th></tr></thead>
@@ -38,7 +38,7 @@
 
 <section id="spots">
   <div class="title-row"><h2>Spots and scan linearity</h2><span class="chip ok">Works</span></div>
-  <p>At each of the 20 distinct galvo angles we traced a 24-ring hexapolar pupil to the image plane (Zemax surface 39, after the ideal objective). The chief ray moves -45.7 µm per degree of galvo angle, in a straight line to within a few µm, and the RMS spot radius stays below 0.35 µm. Dashed: the Airy radius from the real marginal-ray NA of 0.63.</p>
+  <p>At each of the 20 distinct galvo angles a 24-ring hexapolar pupil was traced to the image plane (Zemax surface 39, after the ideal objective). The chief ray moves -45.7 µm per degree of galvo angle, in a straight line to within a few µm, and the RMS spot radius stays below 0.35 µm. Dashed: the Airy radius from the real marginal-ray NA of 0.63.</p>
   <div class="pair">
     <figure><div class="plate"><img src="../optiland_analysis/figs/rms_spot.png" alt="RMS spot radius against galvo angle"></div><figcaption>Geometric RMS spot radius against the Airy radius. It is smallest near ±4° to ±5° and rises towards ±10°, the same trend as the Zemax FWHM above.</figcaption></figure>
     <figure><div class="plate"><img src="../optiland_analysis/figs/chief_ray_position.png" alt="Chief-ray position against galvo angle"></div><figcaption>Chief-ray position on the image plane against galvo angle.</figcaption></figure>

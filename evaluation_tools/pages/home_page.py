@@ -86,8 +86,8 @@ def build_landing(entries: list[dict], root: Path, records: list[dict] | None = 
         f'<section id="kinds">\n  <div class="tiles">{tiles}</div>\n'
         "  <p>Each page gives the verdict first (match, partial or fail, from stated tolerances; "
         "a fail as a discrepancy or a failure), "
-        'then the evidence. <a href="upstream/index.html">Upstream issues found</a> lists what we '
-        "found in Optiland and where each report stands.</p>\n"
+        'then the evidence. <a href="upstream/index.html">Upstream issues found</a> lists the '
+        "problems found in Optiland and where each report stands.</p>\n"
         f"</section>\n\n{LEGEND}\n\n"
         + progress_section.summary_html(progress.with_gaps_held(progress.load(root)))
     )

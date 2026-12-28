@@ -33,7 +33,7 @@
    }
   },
   {
-   "what": "Strehl ratio at the four side positions of the scan: Zemax reads 0.020 to 0.039 lower; we had set 0.01 beforehand (not scored).",
+   "what": "Strehl ratio at the four side positions of the scan: Zemax reads 0.020 to 0.039 lower; 0.01 had been set beforehand (not scored).",
    "cause": "Zemax gives the highest pixel of its PSF, and there the peak lies between two. A plain trace read at Zemax's own pixels is within 0.009 of it, and within 0.003 with the reference sphere turned round too, as Zemax has it elsewhere (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/84\">evaluation #84</a>).",
    "detail": "<!--more-->Zemax 0.858, 0.876, 0.858 and 0.850 (configurations 2, 4, 6 and 8); RayCrafter 0.884, 0.896, 0.897 and 0.884; the plain trace 0.883, 0.892, 0.894 and 0.883 at the peak, 0.857, 0.868, 0.849 and 0.849 at Zemax's 0.25 µm pixels, 0.856, 0.879, 0.861 and 0.848 with the sphere turned round. At the 13 x 13 pixels round the peak the plain trace is then within 0.005 of Zemax's PSF."
   }
