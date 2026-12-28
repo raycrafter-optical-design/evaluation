@@ -312,7 +312,7 @@
   },
   "42": {
    "status": "filed",
-   "note": "Another user's #1529 (2026-12-27) reports it for spheres and conics and proposes a rule for refracting surfaces, which fixes our patent lens; the maintainer has not answered. We commented on #1264, the same fault on aspheres.",
+   "note": "Another user's #1529 (2026-12-27) reports it for spheres and conics and proposes a rule for refracting surfaces, which fixes our patent lens; the maintainer has not answered. We posted the lens there on 2026-12-28, after commenting on #1264, the same fault on aspheres.",
    "found": "2026-12-04",
    "complexity": "low",
    "importance": "high",
