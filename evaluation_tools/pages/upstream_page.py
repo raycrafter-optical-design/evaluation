@@ -5,11 +5,10 @@ evaluation issue that tracks it), with where it stands upstream. The status is f
 ``upstream/upstream_status.json`` and the upstream links from ``upstream/upstream_issues.json``:
 both are committed data, so building the page makes no call to GitHub and posts nothing.
 
-Statuses, in the page's order: planned (we have decided to fix it and are preparing the pull
-request), unfiled (a draft is ready for the human coder), filed (an upstream issue or pull request
-is open), accepted (a maintainer acknowledged it), merged (an upstream pull request fixing it is
-merged, whether from our report or already there) and declined (we have decided not to file it; its
-note says why).
+Statuses, in the page's order: unfiled (nothing is filed upstream yet; its note says how far the
+draft or the fix is), filed (an upstream issue or pull request is open), accepted (a maintainer
+acknowledged it), merged (an upstream pull request fixing it is merged, whether from our report or
+already there) and declined (decided not to file it; its note says why).
 """
 
 from __future__ import annotations
@@ -24,9 +23,8 @@ from evaluation_tools import problem_names
 from evaluation_tools.pages import site_frame
 from evaluation_tools.pages.output import write_page
 
-STATUSES = ("planned", "unfiled", "filed", "accepted", "merged", "declined")
+STATUSES = ("unfiled", "filed", "accepted", "merged", "declined")
 STATUS_LABEL = {
-    "planned": "Fix planned",
     "unfiled": "Unfiled",
     "filed": "Filed",
     "accepted": "Accepted",
@@ -34,8 +32,7 @@ STATUS_LABEL = {
     "declined": "Not filing",
 }
 STATUS_MEANING = {
-    "planned": "preparing a pull request that fixes it",
-    "unfiled": "a draft is ready; the human coder has not filed it",
+    "unfiled": "not reported upstream yet; the row says what is ready",
     "filed": "an upstream issue or PR is open",
     "accepted": "a maintainer acknowledged the report",
     "merged": "an upstream PR is merged, from our report or already there",
@@ -213,7 +210,7 @@ def row_html(problem: dict) -> str:
 
 
 def body_html(problems: list[dict]) -> str:
-    """The tally and the table, in the order of ``STATUSES``: the fixes under way come first."""
+    """The tally and the table, in the order of ``STATUSES``: the unfiled ones come first."""
     ordered = sorted(problems, key=lambda p: (STATUSES.index(p["status"]), int(p["number"])))
     rows = "\n".join(row_html(problem) for problem in ordered)
     return (
