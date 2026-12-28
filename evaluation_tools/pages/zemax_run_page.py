@@ -260,8 +260,8 @@ RAYCRAFTER_CAPTIONS = {
     "ray_fan": "Ray fan, last field.",
     "mtf_field_1": "MTF (one wavelength), first field.",
     "mtf_field_2": "MTF (one wavelength), second field.",
-    "mtf_field_3": "MTF (one wavelength), middle field.",
-    "colour_mtf_field_3": "MTF (all wavelengths), middle field.",
+    "mtf_field_3": "MTF (one wavelength), third field.",
+    "colour_mtf_field_3": "MTF (all wavelengths), third field.",
     "colour_mtf_field_5": "MTF (all wavelengths), last field.",
 }
 
