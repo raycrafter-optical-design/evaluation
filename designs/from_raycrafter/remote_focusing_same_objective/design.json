@@ -2,8 +2,8 @@
  "name": "remote_focusing_same_objective",
  "group": "folds",
  "title": "Remote focusing, the same objective twice: the mirror at rest",
- "summary": "RayCrafter's instrument Remote focusing: the microscope's own objective in water in front of the mirror too, with a 2x telescope, so that the two are not matched. The mirror is at the focus of the lens in front of it. A Gaussian beam at 920 nm, 2.4 mm wide (1/e²) where it enters and about 9.6 mm at the objective (Olympus 20x/1.0 W, from its patent); 3 x 3 scan points, about ±0.1 mm.",
- "tests": "The microscope a user gets from RayCrafter's Instruments menu: the light goes through a cube, a wave plate and the lenses in front of a small mirror twice, then over two scanners to the objective. With the mirror 0.05 mm nearer (remote_focusing_same_objective_moved_0p05mm) Zemax must find the focus 24 µm deeper, as RayCrafter does.",
+ "summary": "RayCrafter's instrument Remote focusing: the microscope's own objective in water in front of the mirror too, with a 2x telescope, so that the two are not matched. The mirror is at the focus of the lens in front of it. A 920 nm Gaussian beam, 2.4 mm wide (1/e²), about 9.6 mm at the objective (Olympus 20x/1.0 W, from its patent); 3 x 3 scan points, about ±0.1 mm.",
+ "tests": "The microscope a user gets from RayCrafter's Instruments menu: the light goes through a cube, a wave plate and the lenses in front of a small mirror twice, then over two scanners to the objective. With the mirror 0.05 mm nearer, Zemax must find the focus 24 µm deeper, as RayCrafter does.",
  "raycrafter_issues": [
   605
  ],
@@ -21,10 +21,22 @@
   "- the coatings of windows",
   "- the coatings given to lenses"
  ],
- "lede": "One of RayCrafter's remote focusing microscopes, at every scan position. The file for Zemax leaves out how the cube shares the light, what the wave plate does to the polarisation, and the coatings, so neither the light left nor the polarisation is compared.",
+ "lede": "A remote focusing microscope with the same objective at the mirror and at the sample, its small mirror at rest. Zemax agrees on where the light lands and how sharp it is at all nine scan positions. <a href=\"../../remote_focusing_same_objective_moved_0p05mm/HTML_summary/index.html\">With the mirror 0.05 mm nearer</a>, the focus is 24 µm deeper in both programs, within 0.01 µm. The file leaves out polarisation, coatings and how the cube shares the light.<!--more-->Remote focusing: a small mirror near the focus of a lens in front of the scanners moves, and the focus in the sample moves with it, while the objective and the sample stand still. The kind of microscope is that of Rupprecht, P., Prendergast, A., Wyart, C. &amp; Friedrich, R. W., Biomed. Opt. Express 7, 1656 (2016), <a href=\"https://doi.org/10.1364/BOE.7.001656\">doi 10.1364/BOE.7.001656</a>; this pair of objectives is RayCrafter's own.",
  "raycrafter_project": "remote_focusing_same_objective.raycrafter",
  "zmx": "remote_focusing_same_objective.zmx",
  "wavelengths_um": [
   0.92
+ ],
+ "not_working": [
+  {
+   "what": "Ray slopes at the image, scanners at rest (Partial, 1.2e-7).",
+   "cause": "The file holds the water as a model glass, whose index in Zemax is 1.5e-7 from RayCrafter's. Traced with Zemax's own indices, the file gives Zemax's slopes to 1e-12.",
+   "ref": "raycrafter #569",
+   "rows": {
+    "raycrafter": [
+     "Rays at the image, ray by ray: slope"
+    ]
+   }
+  }
  ]
 }

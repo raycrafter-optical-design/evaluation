@@ -1,0 +1,22 @@
+Listing of Spot Diagram Data
+
+File : remote_focusing_matched_pair.zmx
+Title: 
+Date : 28/12/2026
+Configuration 6 of 9
+
+Angle in degrees
+Image units: Millimeters
+Reference  : Centroid
+Reference  : Centroid
+Surface    : Image
+Wavelength : Monochromatic at 0.92 µm
+
+                              	X                	Y
+Field coordinate  :	  0.00000000E+00	  0.00000000E+00
+Image coordinate  :	  2.06952437E-16	 -1.01932630E-01
+RMS Spot Radius   :	  1.69699583E-01 µm
+RMS Spot X Size   :	  1.38479389E-01 µm
+RMS Spot Y Size   :	  9.80887714E-02 µm
+Max Spot Radius   :	  5.41075547E-01 µm
+

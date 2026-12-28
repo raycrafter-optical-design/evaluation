@@ -3,6 +3,7 @@
 import math
 from types import SimpleNamespace
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 
@@ -159,6 +160,7 @@ def test_a_field_with_no_drawn_ray_at_the_image_still_gets_a_spot_diagram():
     comparison.bench, comparison.afocal, comparison.unit = bench, False, "mm"
     comparison.run = {"settings": {"sampling": {"ray_rings": 10}}}
     comparison.numbers, comparison.field_values = [{"field": 1}], [0.5]
+    comparison.scanning_index = None
     comparison.rays = {1: zemax_rays}
     figure = comparison.spots_figure()
     assert len(figure.axes[0].lines) == 2
@@ -387,8 +389,22 @@ def test_raycrafter_draws_as_many_rings_as_zemax_ran():
     comparison = object.__new__(compare_zemax.Comparison)
     comparison.run = {"settings": {"sampling": {"ray_rings": 10}}}
     comparison.bench = SimpleNamespace(spots=lambda rings: asked.append(rings) or ["spot"])
+    comparison.scanning_index, comparison.afocal, comparison.numbers = None, False, [{}]
     assert comparison.spots() == ["spot"]
     assert asked == [10]
+
+
+@pytest.mark.parametrize("afocal, expected", [(False, "saved, at rest"), (True, "stopped")])
+def test_a_scanned_gaussian_beams_rays_come_from_the_bench_as_saved(afocal, expected):
+    """With its scanners stopped RayCrafter cuts the beam at its 1/e^2 radius, which the exported
+    file does not: 204 of Zemax's 331 rays then seemed to be stopped in RayCrafter."""
+    comparison = object.__new__(compare_zemax.Comparison)
+    comparison.run = {"settings": {"sampling": {"ray_rings": 10}}}
+    comparison.bench = SimpleNamespace(spots=lambda rings: ["stopped"])
+    comparison.scanning = SimpleNamespace(spots=lambda rings: ["a scan end", "saved, at rest"])
+    comparison.scanning_index = [1]
+    comparison.afocal, comparison.numbers = afocal, [{}]
+    assert comparison.spots() == [expected]
 
 
 def test_hexapolar_ring_and_place_of_each_point():
@@ -524,3 +540,19 @@ def test_optiland_is_given_the_fields_zemax_was_given_when_fields_are_compared(
     with pytest.raises(Stop):
         compare_optiland.compare_fields(tmp_path, "own_fields", tmp_path / "f.zmx", tmp_path)
     assert given == [{"own_fields": {"set_fields": True}}]
+
+
+def test_an_mtf_plots_legend_covers_no_curve_and_is_not_cut_off():
+    """Inside the axes, ten entries lay over the curves of a design near the diffraction limit."""
+    figure, axes = plt.subplots(figsize=(4.4, 4.4))
+    for number in range(9):
+        axes.plot([0, 1], [1, 0], label=f"Zemax Huygens, tangential {number}")
+    axes.plot([0, 1], [1, 0], label="up to 0.123 apart, more than the 0.03 scale S")
+    axes.legend()
+    compare_zemax.legend_below(figure, axes)
+    figure.canvas.draw()
+    legend = figure.legends[0].get_window_extent()
+    assert axes.get_legend() is None
+    assert legend.y1 < axes.get_window_extent().y0
+    assert legend.x0 >= 0 and legend.x1 <= figure.bbox.width
+    plt.close(figure)

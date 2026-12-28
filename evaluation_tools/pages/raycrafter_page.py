@@ -27,6 +27,7 @@ from evaluation_tools.pages.light_guide_rows import light_guide_rows, losses_htm
 from evaluation_tools.pages.opd_probe_rows import opd_probe_rows
 from evaluation_tools.pages.output import write_page
 from evaluation_tools.pages.plate_tilt_section import plate_tilt_rows
+from evaluation_tools.pages.predictions_section import predictions_html
 from evaluation_tools.pages.progress_section import insert_design_progress
 from evaluation_tools.pages.raycrafter_image_rows import (
     distortion_rows,
@@ -58,6 +59,11 @@ from evaluation_tools.pages.raycrafter_sections import (
     straight_layout_html,
     tested_html,
     zemax_layouts_html,
+)
+from evaluation_tools.pages.refused_export_page import (
+    is_refused,
+    refused_body_html,
+    refused_rows,
 )
 from evaluation_tools.pages.rows import (
     not_compared_html,
@@ -329,8 +335,9 @@ def rays_html(results: dict) -> str:
     return f"""<section id="rays">
   <h2>Rays</h2>
   <p>Both programs trace a hexapolar pupil, with the first point of each ring at +x, so the rays
-  that both trace can be paired one by one: RayCrafter's spot diagram (6 rings) with Zemax's ray trace
-  ({results["fields"][0].get("zemax_ray_rings", 10)} rings).{partly}{AFOCAL_RAYS if results["afocal"] else ""}</p>
+  that both trace can be paired one by one: RayCrafter's rays are launched at the
+  points of Zemax's {results["fields"][0].get("zemax_ray_rings", 10)}
+  rings.{partly}{AFOCAL_RAYS if results["afocal"] else ""}</p>
   <div class="pair">
 {spots}
 {differences}
@@ -499,7 +506,7 @@ def body_html(design_dir: Path, design: dict, results: dict, rows: list[dict]) -
 {retired.note_html(design_dir)}
 </section>
 
-{strehl_explanation(results)}
+{predictions_html(design_dir)}{strehl_explanation(results)}
 {"" if "layout_3d" in figures else straight_layout_html(design_dir)}{rays_html(results)}
 {plots_html(results, labels)}
 {footprint_figures_html(results.get("footprints", []), figures)}{zemax_layouts_html(design_dir, results)}
@@ -535,6 +542,31 @@ uv run python -m evaluation_tools.build_summary</pre>
 """
 
 
+def annotated_rows(design_dir: Path, design: dict, results: dict) -> list[dict]:
+    """The verdict rows, with the definitions, spreads and notes that apply to this design."""
+    conditions = conditions_of(
+        design, results, reference=design_dir / "Zemax_reference_output" / "as_exported"
+    )
+    with tolerances.working_conditions(conditions):
+        rows = zemax_spread.annotate_rows(verdict_rows(results), zemax_spread.summarise(results))
+        rows = definitions.raycrafter_definitions(
+            rows,
+            results.get("first_order", {}),
+            design_dir / "Zemax_reference_output" / "as_exported",
+        )
+        rows = definitions.f_number_definition(
+            rows,
+            results.get("first_order", {}),
+            design_dir / "Zemax_reference_output" / "as_exported",
+        )
+        rows = definitions.divergence_definitions(rows)
+        rows = definitions.telecentric_cones(rows)
+        rows = definitions.gaussian_zernike(
+            rows, results.get("zernike"), design_dir / "Zemax_reference_output"
+        )
+    return linear_mapping.annotate_rows(rows, design_dir.name, results)
+
+
 def build_design(design_dir: Path, write: bool = True) -> dict:
     """Write ``HTML_summary/index.html`` for one design made in RayCrafter.
 
@@ -556,35 +588,18 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     if retired.export_retired(results, design_dir):
         # an export replaced by a realistic one: not scored at any date, as if never run
         return entry | {"new_export": True}
-    conditions = conditions_of(
-        design, results, reference=design_dir / "Zemax_reference_output" / "as_exported"
-    )
-    with tolerances.working_conditions(conditions):
-        rows = zemax_spread.annotate_rows(verdict_rows(results), zemax_spread.summarise(results))
-        rows = definitions.raycrafter_definitions(
-            rows,
-            results.get("first_order", {}),
-            design_dir / "Zemax_reference_output" / "as_exported",
-        )
-        rows = definitions.f_number_definition(
-            rows,
-            results.get("first_order", {}),
-            design_dir / "Zemax_reference_output" / "as_exported",
-        )
-        rows = definitions.divergence_definitions(rows)
-        rows = definitions.telecentric_cones(rows)
-        rows = definitions.gaussian_zernike(
-            rows, results.get("zernike"), design_dir / "Zemax_reference_output"
-        )
-    rows = linear_mapping.annotate_rows(rows, design_dir.name, results)
+    refused = is_refused(results)  # Zemax does not open the file: one Fail row, no other
+    rows = refused_rows(results) if refused else annotated_rows(design_dir, design, results)
     scored = [row for row in rows if row["result"]]
     entry |= {"raycrafter_counts": tally_counts(scored), "raycrafter_rows": verdicts(scored)}
-    spread = zemax_spread.parts_for(results, rows, design_dir / "Zemax_reference_output" / "pop")
+    pop = design_dir / "Zemax_reference_output" / "pop"
+    spread = None if refused else zemax_spread.parts_for(results, rows, pop)
     if spread:
         entry["zemax_spread"] = spread["landing"]
     if not write:
         return entry
-    body = body_html(design_dir, design, results, rows)
+    page_body = refused_body_html if refused else body_html
+    body = page_body(design_dir, design, results, rows)
     if spread:
         body = zemax_spread.insert_section(body, spread["section"])
     versions = results["versions"]

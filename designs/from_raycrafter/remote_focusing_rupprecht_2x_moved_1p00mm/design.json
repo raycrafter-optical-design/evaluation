@@ -2,8 +2,8 @@
  "name": "remote_focusing_rupprecht_2x_moved_1p00mm",
  "group": "folds",
  "title": "Remote focusing, Rupprecht 2016, 2x telescope: the mirror 1.00 mm nearer",
- "summary": "RayCrafter's instrument Remote focusing: a 30 mm achromat in front of the mirror and a 2x telescope. The mirror is 1.00 mm nearer the lens in front of it than that lens's focus, and the image plane 59 µm deeper in the sample. A Gaussian beam at 920 nm, 2.4 mm wide (1/e²) where it enters and about 9.6 mm at the objective (Olympus 20x/1.0 W, from its patent); 3 x 3 scan points, about ±0.1 mm. Focal lengths from Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, doi 10.1364/BOE.7.001656.",
- "tests": "The microscope a user gets from RayCrafter's Instruments menu: the light goes through a cube, a wave plate and the lenses in front of a small mirror twice, then over two scanners to the objective. Against the mirror at rest (remote_focusing_rupprecht_2x) Zemax must find the focus 59 µm deeper, as RayCrafter does.",
+ "summary": "RayCrafter's instrument Remote focusing: a 30 mm achromat in front of the mirror and a 2x telescope. The mirror is 1.00 mm nearer its lens than the focus, and the image plane 59 µm deeper in the sample. A 920 nm Gaussian beam, 2.4 mm wide (1/e²), about 9.6 mm at the objective (Olympus 20x/1.0 W); 3 x 3 scan points, about ±0.1 mm. Focal lengths from Rupprecht et al. 2016.",
+ "tests": "The microscope a user gets from RayCrafter's Instruments menu: the light goes through a cube, a wave plate and the lenses in front of a small mirror twice, then over two scanners to the objective. Against the mirror at rest, Zemax must find the focus 59 µm deeper, as RayCrafter does.",
  "raycrafter_issues": [
   605
  ],
@@ -21,10 +21,32 @@
   "- the coatings of windows",
   "- the coatings given to lenses"
  ],
- "lede": "One of RayCrafter's remote focusing microscopes, at every scan position. The file for Zemax leaves out how the cube shares the light, what the wave plate does to the polarisation, and the coatings, so neither the light left nor the polarisation is compared. The focal lengths are those of Rupprecht et al. 2016 (<a href=\"https://doi.org/10.1364/BOE.7.001656\">Biomed. Opt. Express 7, 1656</a>); the lenses are catalogue ones.",
+ "lede": "A remote focusing microscope after <a href=\"https://doi.org/10.1364/BOE.7.001656\">Rupprecht et al. 2016</a>, its mirror 1.00 mm nearer the lens. The focus is 59 µm deeper than <a href=\"../../remote_focusing_rupprecht_2x/HTML_summary/index.html\">with the mirror at rest</a> in both programs, within 0.03 µm. At all nine scan positions Zemax agrees on where the light lands, and on the Strehl ratio within 0.007; one wavefront number is a Partial. The file leaves out polarisation, coatings and how the cube shares the light.<!--more-->Remote focusing: a small mirror near the focus of a lens in front of the scanners moves, and the focus in the sample moves with it, while the objective and the sample stand still. The focal lengths are those of Rupprecht, P., Prendergast, A., Wyart, C. &amp; Friedrich, R. W., Biomed. Opt. Express 7, 1656 (2016), <a href=\"https://doi.org/10.1364/BOE.7.001656\">doi 10.1364/BOE.7.001656</a>; the lenses are catalogue ones. Nothing is copied from the paper.",
  "raycrafter_project": "remote_focusing_rupprecht_2x_moved_1p00mm.raycrafter",
  "zmx": "remote_focusing_rupprecht_2x_moved_1p00mm.zmx",
  "wavelengths_um": [
   0.92
+ ],
+ "not_working": [
+  {
+   "what": "Ray slopes at the image, scanners at rest (Partial, 1.3e-7).",
+   "cause": "The file holds the water as a model glass, whose index in Zemax is 1.5e-7 from RayCrafter's. Traced with Zemax's own indices, the file gives Zemax's slopes to 1e-12.",
+   "ref": "raycrafter #569",
+   "rows": {
+    "raycrafter": [
+     "Rays at the image, ray by ray: slope"
+    ]
+   }
+  },
+  {
+   "what": "RMS wavefront, scanners at rest (Partial: 0.2189 waves, Zemax 0.2161).",
+   "cause": "Each program measures it from its own exit pupil: RayCrafter from the image of the fast scanner, 1.9 mm from the focus, Zemax from that of the start of the beam, at infinity. With its pupil put at infinity RayCrafter gives 0.2161 waves too.",
+   "ref": "evaluation #269",
+   "rows": {
+    "raycrafter": [
+     "RMS wavefront, every field"
+    ]
+   }
+  }
  ]
 }

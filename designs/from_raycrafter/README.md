@@ -393,7 +393,8 @@ evaluation_tools.from_raycrafter.remote_focusing_designs` rebuilds their project
 `remote_focusing_matched_pair` with their `_moved_<distance>` (group "Folds") were added 2026-12-28 (raycrafter #606, #605). They are
 RayCrafter's instruments as a user gets them: Twinkle, the open-source two-photon microscope of Schottdorf et al. 2025, PLoS ONE
 20(2), e0318924, doi 10.1371/journal.pone.0318924 (CC BY 4.0), at its defaults, and three remote focusing microscopes, each with its mirror
-at rest and moved. The first of those has the focal lengths of Rupprecht et al. 2016, doi 10.1364/BOE.7.001656. **Not run in
-Zemax yet**: no verdict. The predictions are in each one's `predictions.json`, and in `twinkle/zemax_analyses.md` and
-`remote_focusing_rupprecht_2x/zemax_analyses.md` with what they mean; a plain trace of the exported files gives the same
+at rest and moved. The first of those has the focal lengths of Rupprecht et al. 2016, doi 10.1364/BOE.7.001656. Run in
+Zemax on 2026-12-28: on the six remote focusing designs every prediction held; **Zemax refused `twinkle`**, as RayCrafter exports
+the glass E-FKH1 by name and uses it outside the range of its formula. The predictions are in each one's `predictions.json`, and
+in the `zemax_analyses.md` of each design with the mirror at rest, and of `twinkle`, with what they mean and the result; a plain trace of the exported files gives the same
 (`from_raycrafter/instrument_check.py`). `python -m evaluation_tools.from_raycrafter.instrument_designs` rebuilds their projects and settings.

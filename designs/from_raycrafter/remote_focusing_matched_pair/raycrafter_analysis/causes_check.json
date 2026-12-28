@@ -1,0 +1,25 @@
+{
+ "ray_slope_worst_difference": {
+  "with_raycrafter_indices": 1.2928823192471082e-07,
+  "with_zemax_indices": 3.5464525862260835e-14
+ },
+ "rms_wavefront_waves": {
+  "zemax": 0.007841679262923337,
+  "raycrafter": 0.007849899014068481,
+  "raycrafter_exit_pupil_at_infinity": 0.007843846445052882,
+  "raycrafter_exit_pupil_mm": -1.998095395573013,
+  "zemax_exit_pupil_mm": 10000000000.0
+ },
+ "strehl": {
+  "configuration": 3,
+  "zemax": 0.987315498421,
+  "raycrafter": 0.9900603716076551,
+  "raycrafter_summed_as_zemax": 0.9870471550047067
+ },
+ "strehl_through_focus": {
+  "defocus_mm": 0.001,
+  "zemax": 0.826565136043,
+  "raycrafter": 0.823949536759402,
+  "raycrafter_summed_as_zemax": 0.8242151448350529
+ }
+}

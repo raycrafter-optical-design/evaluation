@@ -18,6 +18,10 @@ Two things are compared with them:
 and every Strehl ratio with it. So Zemax's own indices are put into the plain trace: if that gives
 what Zemax gives, the glass explains the whole difference; if not, something else is wrong.
 
+Once Zemax has been run, a few of the numbers, and how far the focus moves with the mirror, are
+written to ``raycrafter_analysis/predictions_check.json``, which the design's page shows
+(``pages/predictions_section.py``).
+
 Run from the repository root (under a minute a design)::
 
     uv run python -m evaluation_tools.from_raycrafter.instrument_check [<design> ...]
@@ -46,6 +50,7 @@ from evaluation_tools.from_raycrafter.instrument_designs import (
     PUPIL_OVER_BEAM,
     WAVELENGTH_UM,
 )
+from evaluation_tools.from_raycrafter.zemax_refusal import refused_by_zemax, zemax_message
 from evaluation_tools.from_raycrafter.zmx_plain_trace import (
     ExportedFile,
     in_configuration,
@@ -57,8 +62,9 @@ from evaluation_tools.from_zemax.zemax_huygens_defocus import defocus_name
 
 OUTPUT = "Zemax_reference_output"
 PREDICTIONS = "predictions.json"
+CHECKED = "raycrafter_analysis/predictions_check.json"
 CHIEF_TOLERANCE_MM = 1e-4  # a tenth of the spot's width
-STREHL_TOLERANCE = 0.01  # the site's own limit for a Strehl ratio
+STREHL_TOLERANCE = 0.01  # wider than a Match in the pages' verdict table (``tolerances.STREHL``)
 FOCUS_TOLERANCE_MM = 2e-4  # a tenth of the two-photon spot's length or less
 INDEX_TOLERANCE = 1e-6  # two programs with the same formula agree far better
 SEARCH_UM = 3.0  # each way from the middle of the light
@@ -369,6 +375,101 @@ def zemax_rows(folder: Path, name: str, predicted: dict[str, Any]) -> list[Row]:
     return rows
 
 
+def with_its_pair(name: str) -> tuple[str, str] | None:
+    """The design with the mirror at rest and the one with it moved, whichever ``name`` is; None
+    for an instrument without a moving mirror."""
+    at_rest = name.split("_moved_")[0]
+    moved = next((other for other in DESIGNS if other.startswith(f"{at_rest}_moved_")), None)
+    return (at_rest, moved) if moved else None
+
+
+def focus_behind_objective_mm(name: str) -> tuple[float, float]:
+    """How far behind the objective the light is sharpest: predicted, and in Zemax. Each is where
+    the image plane is, and how far from it the Strehl ratio is highest."""
+    folder = FROM_RAYCRAFTER / name
+    predicted = load_json(folder / PREDICTIONS)
+    away_mm = DESIGNS[name].defocus_mm
+    keys = (f"{away_mm:+g}", "+0", f"{-away_mm:+g}")
+    record = load_json(folder / OUTPUT / "huygens_defocus" / "huygens_defocus_run.json")
+    image_mm = record["variants"]["planar"]["image_distance_mm"][defocus_name(0)]
+    through_focus = zemax_numbers(folder / OUTPUT, name, predicted)[2]
+    expected = predicted["strehl_by_defocus_mm"]
+    return (
+        predicted["image_behind_objective_mm"]
+        + focus_offset_mm(away_mm, *(expected[key] for key in keys)),
+        abs(image_mm) + focus_offset_mm(away_mm, *(through_focus[key] for key in keys)),
+    )
+
+
+def checked_numbers(name: str) -> list[dict[str, Any]]:
+    """The predictions a reader cares for beside Zemax's numbers: ``what``, ``unit``,
+    ``predicted``, ``zemax`` and ``limit`` (None for the shift: each focus has its own)."""
+    folder = FROM_RAYCRAFTER / name
+    predicted = load_json(folder / PREDICTIONS)
+    away_mm = DESIGNS[name].defocus_mm
+    numbers = zemax_numbers(folder / OUTPUT, name, predicted)
+    chief_x, chief_y, worst_strehl, at_rest, *_ = number_rows("", away_mm, *numbers, predicted)
+    chief = max(chief_x, chief_y, key=lambda row: apart(row[1], row[2]))
+    indices = zemax_indices(folder / OUTPUT, name, predicted["glass_indices"])
+    glass = max(indices, key=lambda each: apart(indices[each], predicted["glass_indices"][each]))
+
+    def entry(what: str, unit: str, ours: float, theirs: float, limit: float | None) -> dict:
+        return {"what": what, "unit": unit, "predicted": ours, "zemax": theirs, "limit": limit}
+
+    entries = []
+    pair = with_its_pair(name)
+    if pair:
+        (rest, rest_zemax), (moved, moved_zemax) = map(focus_behind_objective_mm, pair)
+        behind = "Focus behind the objective, mirror"
+        limit = FOCUS_TOLERANCE_MM
+        entries += [
+            entry(f"{behind} at rest", "mm", rest, rest_zemax, limit),
+            entry(f"{behind} moved", "mm", moved, moved_zemax, limit),
+            entry(
+                "So the focus moves deeper by",
+                "µm",
+                1000.0 * (moved - rest),
+                1000.0 * (moved_zemax - rest_zemax),
+                None,
+            ),
+        ]
+    return entries + [
+        entry("Strehl ratio, scanners at rest", "", at_rest[2], at_rest[1], STREHL_TOLERANCE),
+        entry(
+            "Strehl ratio, the scan position that differs most",
+            "",
+            worst_strehl[2],
+            worst_strehl[1],
+            STREHL_TOLERANCE,
+        ),
+        entry(
+            "Where the light lands, the scan position that differs most",
+            "mm",
+            chief[2],
+            chief[1],
+            CHIEF_TOLERANCE_MM,
+        ),
+        entry(
+            "Refractive index, the medium that differs most",
+            "",
+            predicted["glass_indices"][glass],
+            indices[glass],
+            INDEX_TOLERANCE,
+        ),
+    ]
+
+
+def write_checked(name: str) -> None:
+    """Write ``checked_numbers`` for the page."""
+    path = FROM_RAYCRAFTER / name / CHECKED
+    path.parent.mkdir(exist_ok=True)
+    record = {
+        "predicted_by_raycrafter": load_json(FROM_RAYCRAFTER / name / PREDICTIONS)["raycrafter"],
+        "numbers": checked_numbers(name),
+    }
+    path.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     """Print every number beside its prediction; 1 if one fails or Zemax has not been run."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -388,12 +489,17 @@ def main() -> int:
         predicted = load_json(path)
         numbers = plain_trace_numbers(name, predicted["glass_indices"].__getitem__, predicted)
         rows = number_rows("plain trace", DESIGNS[name].defocus_mm, *numbers, predicted)
-        if has_run:
+        refused = has_run and refused_by_zemax(folder)
+        if has_run and not refused:
             rows += zemax_rows(folder, name, predicted)
+            write_checked(name)
         for what, value, expected, passes in rows:
             failed |= not passes
             verdict = "PASS" if passes else "FAIL"
             print(f"  {what:75s} {value:10.6f} {expected:10.6f}  {verdict}")
+        if refused:
+            failed = True
+            print(f"  Zemax refuses the file: {zemax_message(folder)}")
         if not has_run:
             waiting = True
             print("  Zemax: not run yet")

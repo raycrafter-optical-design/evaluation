@@ -1,0 +1,54 @@
+{
+ "predicted_by_raycrafter": "1e829f792429e1a5b63a0a39321aeb056c2f3774",
+ "numbers": [
+  {
+   "what": "Focus behind the objective, mirror at rest",
+   "unit": "mm",
+   "predicted": 2.0435630151543296,
+   "zemax": 2.043566285976458,
+   "limit": 0.0002
+  },
+  {
+   "what": "Focus behind the objective, mirror moved",
+   "unit": "mm",
+   "predicted": 2.237357894455736,
+   "zemax": 2.2373709625840146,
+   "limit": 0.0002
+  },
+  {
+   "what": "So the focus moves deeper by",
+   "unit": "\u00b5m",
+   "predicted": 193.79487930140638,
+   "zemax": 193.80467660755673,
+   "limit": null
+  },
+  {
+   "what": "Strehl ratio, scanners at rest",
+   "unit": "",
+   "predicted": 0.9583550362773618,
+   "zemax": 0.960124027022,
+   "limit": 0.01
+  },
+  {
+   "what": "Strehl ratio, the scan position that differs most",
+   "unit": "",
+   "predicted": 0.27540660454913335,
+   "zemax": 0.279886811226,
+   "limit": 0.01
+  },
+  {
+   "what": "Where the light lands, the scan position that differs most",
+   "unit": "mm",
+   "predicted": 0.09162177180543347,
+   "zemax": 0.09162178501484905,
+   "limit": 0.0001
+  },
+  {
+   "what": "Refractive index, the medium that differs most",
+   "unit": "",
+   "predicted": 1.3266788642905678,
+   "zemax": 1.3266790112783189,
+   "limit": 1e-06
+  }
+ ]
+}

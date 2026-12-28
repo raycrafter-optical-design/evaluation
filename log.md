@@ -1323,3 +1323,11 @@ too, as the results of a run are of the vendor's file as it is.
 **Why:** the pages must say what a user gets. Scanners at rest would have been quicker to run but are not the default. Uncoated, unpolarised files say nothing of the light left, so that is not compared.
 **A glass or a fault:** E-FKH1 is used at 0.92 um and its formula ends at 0.7 um. Zemax's own index of every glass goes into a plain trace of the file; if that gives Zemax's numbers, the glass explains the difference. No tolerance is widened for it.
 **Also:** RayCrafter's example "Remote focusing" has a Gaussian beam since 0b3a81ad; the three designs made from it keep the evenly bright beam that Zemax was run on, and their script now sets it.
+
+## 2026-12-28: Zemax run of the seven instrument designs (raycrafter #605, #606)
+**Decision:** the output is committed as Zemax wrote it. On the six remote focusing designs every prediction held, none changed and no limit moved. Zemax refused `twinkle` (E-FKH1 at 0.92 um), so that design is one Fail row with Zemax's message (`zemax_refusal.py`), taken from `run.log`, which git ignores.
+**Why:** a file Zemax does not open is a fault of the export for a user, whatever the reason; a row for each number never computed would count one refusal many times.
+
+## 2026-12-28: A scanned Gaussian beam's rays also come from the bench as saved
+**Decision:** the rays at the image, the spot, the ray fans and the share of rays let through of a Gaussian beam on a scanner are compared with the bench as saved, at the scan position at rest (`Comparison.ray_field`), as the wavefront, PSF, Strehl ratio and MTF already were (2026-12-25, #303). Light that leaves parallel keeps the stopped bench.
+**Why:** the stopped bench cuts the beam at its 1/e^2 radius (127 of 331 rays), which neither the file nor RayCrafter's scan does; it gave three false Fails on each remote focusing design. Shown apart from this: configuration 5, at rest on the bench as saved, pairs all 331 rays. `scan_system_SL50_TL200_Cousa` is the one older design it touches; no verdict of it moved.
