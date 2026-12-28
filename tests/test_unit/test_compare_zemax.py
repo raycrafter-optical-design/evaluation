@@ -159,6 +159,7 @@ def test_a_field_with_no_drawn_ray_at_the_image_still_gets_a_spot_diagram():
     comparison.bench, comparison.afocal, comparison.unit = bench, False, "mm"
     comparison.run = {"settings": {"sampling": {"ray_rings": 10}}}
     comparison.numbers, comparison.field_values = [{"field": 1}], [0.5]
+    comparison.scanning_index = None
     comparison.rays = {1: zemax_rays}
     figure = comparison.spots_figure()
     assert len(figure.axes[0].lines) == 2
@@ -387,8 +388,22 @@ def test_raycrafter_draws_as_many_rings_as_zemax_ran():
     comparison = object.__new__(compare_zemax.Comparison)
     comparison.run = {"settings": {"sampling": {"ray_rings": 10}}}
     comparison.bench = SimpleNamespace(spots=lambda rings: asked.append(rings) or ["spot"])
+    comparison.scanning_index, comparison.afocal, comparison.numbers = None, False, [{}]
     assert comparison.spots() == ["spot"]
     assert asked == [10]
+
+
+@pytest.mark.parametrize("afocal, expected", [(False, "saved, at rest"), (True, "stopped")])
+def test_a_scanned_gaussian_beams_rays_come_from_the_bench_as_saved(afocal, expected):
+    """With its scanners stopped RayCrafter cuts the beam at its 1/e^2 radius, which the exported
+    file does not: 204 of Zemax's 331 rays then seemed to be stopped in RayCrafter."""
+    comparison = object.__new__(compare_zemax.Comparison)
+    comparison.run = {"settings": {"sampling": {"ray_rings": 10}}}
+    comparison.bench = SimpleNamespace(spots=lambda rings: ["stopped"])
+    comparison.scanning = SimpleNamespace(spots=lambda rings: ["a scan end", "saved, at rest"])
+    comparison.scanning_index = [1]
+    comparison.afocal, comparison.numbers = afocal, [{}]
+    assert comparison.spots() == [expected]
 
 
 def test_hexapolar_ring_and_place_of_each_point():

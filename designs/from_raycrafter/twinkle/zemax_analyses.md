@@ -1,6 +1,6 @@
 # Zemax analyses: RayCrafter's instrument Twinkle
 
-What Zemax is asked for and why. The settings are in `zemax_analyses.json`. **Zemax has not been run yet.** A person runs
+What Zemax is asked for and why. The settings are in `zemax_analyses.json`. **Zemax was run on 2026-12-28, after this was written, and refused the file** ("Result", below). A person runs
 `evaluation_tools/from_zemax/run_zemax_session.py` (`RUN_ZEMAX.md` beside it); nothing is set by hand in OpticStudio.
 
 ## The design
@@ -94,3 +94,9 @@ peak between them. The page's other rows have the site's usual limits.
 The exported file was traced by `zmx_plain_trace.py`, which uses neither RayCrafter nor Optiland, and the Strehl ratios summed from its rays. Its
 chief rays, Strehl ratios and focus pass the same limits; the largest Strehl difference in the seven designs is 0.004. It takes RayCrafter's
 indices, so it says nothing about the glasses, and it is not a Zemax result.
+
+## Result (Zemax run of 2026-12-28): refused
+
+Zemax stopped before any analysis: "Wavelength 0.92000000 is not within valid range of dispersion formula for glass E-FKH1!" This is the first of the outcomes
+foreseen above. It was called "not a fault of the export" there; we now count it as one: a file that Zemax will not open is of no use to a user, so it is the design's one Fail. No
+prediction has been tested. The export is to be changed, and Zemax run again.

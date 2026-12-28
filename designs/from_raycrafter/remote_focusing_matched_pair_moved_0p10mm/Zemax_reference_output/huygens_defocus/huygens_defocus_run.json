@@ -1,0 +1,41 @@
+{
+ "plan": {
+  "field": 1,
+  "defocus_mm": [
+   0,
+   0.001,
+   -0.001
+  ],
+  "variants": {
+   "auto": {},
+   "planar": {
+    "huygens_integral": "ForcePlanar"
+   }
+  },
+  "huygens_pupil": "S_256x256",
+  "huygens_image": "S_256x256",
+  "huygens_image_delta_um": 0.05,
+  "reason": "The Strehl ratio at the image and either side of it says where Zemax has the focus, summed over the exit pupil's sphere and over a plane (raycrafter #605, #606)."
+ },
+ "variants": {
+  "auto": {
+   "huygens_integral": "Auto",
+   "stop_surface": 1,
+   "image_distance_mm": {
+    "defocus_+0_mm": 2.23732372618997,
+    "defocus_+0.001_mm": 2.23832372618997,
+    "defocus_-0.001_mm": 2.23632372618997
+   }
+  },
+  "planar": {
+   "huygens_integral": "Planar",
+   "stop_surface": 1,
+   "image_distance_mm": {
+    "defocus_+0_mm": 2.23732372618997,
+    "defocus_+0.001_mm": 2.23832372618997,
+    "defocus_-0.001_mm": 2.23632372618997
+   }
+  }
+ },
+ "failed": []
+}

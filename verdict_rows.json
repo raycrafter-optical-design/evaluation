@@ -12592,6 +12592,251 @@
 "result": "match",
 "route_b": 0.001
 },
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Focal length": {
+"delta": 1.1435297153639112e-12,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Fold mirrors (4): distance along the light": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|MTF (all wavelengths), every field": {
+"delta": 0.0016118524429049597,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|MTF (one wavelength), every field": {
+"delta": 0.0016118524429049597,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|RMS spot against focus, every field": {
+"delta": 0.0026102731014677766,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|RMS wavefront, every field": {
+"delta": 0.00010660747333338105,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Ray fans, tangential and sagittal": {
+"delta": 7.309925349474611e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Rays at the image, ray by ray: position": {
+"delta": 7.309930813401029e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Rays at the image, ray by ray: slope": {
+"delta": 5.1490080998188537e-08,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Refractive index of each glass": {
+"delta": 1.4698775108179518e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Scan positions: RMS spot radius": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Scan positions: chief ray at the image, x and y": {
+"delta": 1.3209415575254901e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Scan positions: rays at the image, ray by ray": {
+"delta": 8.444351430321705e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Strehl ratio, every field": {
+"delta": 0.00022446276083554206,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 9.237055564881302e-14,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 0.04369854224083944,
+"result": "definition",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|Zernike terms Z2 to Z21, Zemax's taken over to RayCrafter's circle": {
+"delta": 0.00016287995260653998,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|f-number": {
+"delta": 49.999999999998266,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair_moved_0p10mm|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 1.1657341758564144e-12,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Focal length": {
+"delta": 1.0658141036401503e-12,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Fold mirrors (4): distance along the light": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Fold mirrors: half widths of the outline": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|MTF (all wavelengths), every field": {
+"delta": 8.771210150032571e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|MTF (one wavelength), every field": {
+"delta": 8.771210150032571e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|RMS spot against focus, every field": {
+"delta": 0.0026311116245719135,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|RMS wavefront, every field": {
+"delta": 8.21975114514463e-06,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Ray fans, tangential and sagittal": {
+"delta": 7.411915603494634e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Rays at the image, ray by ray: position": {
+"delta": 7.411916322596996e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Rays at the image, ray by ray: slope": {
+"delta": 1.2928826652327617e-07,
+"result": "partial",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Refractive index of each glass": {
+"delta": 1.4698775108179518e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Scan positions: RMS spot radius": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Scan positions: chief ray at the image, x and y": {
+"delta": 1.2065381929660113e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Scan positions: rays at the image, ray by ray": {
+"delta": 8.443046006708599e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Strehl ratio, every field": {
+"delta": 2.7481504381587918e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 9.237055564881302e-14,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 0.012187904098475037,
+"result": "definition",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|Zernike terms Z2 to Z21, Zemax's taken over to RayCrafter's circle": {
+"delta": 0.0001637142426074937,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|f-number": {
+"delta": 49.99999999999838,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_matched_pair|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 1.0769163338864018e-12,
+"result": "match",
+"route_b": 0.0001
+},
 "raycrafter|from_raycrafter/remote_focusing_mirror_0p60mm|Chief ray at the image, every field": {
 "delta": 0.0,
 "result": "match",
@@ -12861,6 +13106,496 @@
 "delta": 7.27240615925398e-05,
 "result": "match",
 "route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Focal length": {
+"delta": 2.7755575615628914e-13,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Fold mirrors (4): distance along the light": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|MTF (all wavelengths), every field": {
+"delta": 0.0005819321971825275,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|MTF (one wavelength), every field": {
+"delta": 0.0005819321971825275,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|RMS spot against focus, every field": {
+"delta": 0.0008828631984826857,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|RMS wavefront, every field": {
+"delta": 0.002787713951214882,
+"result": "partial",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Ray fans, tangential and sagittal": {
+"delta": 2.7445548367310835e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Rays at the image, ray by ray: position": {
+"delta": 2.7445560769355093e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Rays at the image, ray by ray: slope": {
+"delta": 1.3065599695910352e-07,
+"result": "partial",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Refractive index of each glass": {
+"delta": 1.4698775108179518e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Scan positions: RMS spot radius": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Scan positions: chief ray at the image, x and y": {
+"delta": 1.4501783496267961e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Scan positions: rays at the image, ray by ray": {
+"delta": 4.297967979031076e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Strehl ratio, every field": {
+"delta": 0.0013200143938885134,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 2.2737367544323206e-13,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 0.31335273529815094,
+"result": "definition",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|Zernike terms Z2 to Z21, Zemax's taken over to RayCrafter's circle": {
+"delta": 2.3863036074912858e-05,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|f-number": {
+"delta": 49.99999999999958,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x_moved_1p00mm|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 2.886579864025407e-13,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Focal length": {
+"delta": 5.88418203051333e-13,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Fold mirrors (4): distance along the light": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Fold mirrors: half widths of the outline": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|MTF (all wavelengths), every field": {
+"delta": 0.00014834618878256656,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|MTF (one wavelength), every field": {
+"delta": 0.00014834618878256656,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|RMS spot against focus, every field": {
+"delta": 0.0009077940184186103,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|RMS wavefront, every field": {
+"delta": 3.7385793959149316e-05,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Ray fans, tangential and sagittal": {
+"delta": 2.6199752523048403e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Rays at the image, ray by ray: position": {
+"delta": 2.6199767395335545e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Rays at the image, ray by ray: slope": {
+"delta": 1.2833604163295163e-07,
+"result": "partial",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Refractive index of each glass": {
+"delta": 1.4698775108179518e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Scan positions: RMS spot radius": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Scan positions: chief ray at the image, x and y": {
+"delta": 1.4093784916902052e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Scan positions: rays at the image, ray by ray": {
+"delta": 3.8696417951102544e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Strehl ratio, every field": {
+"delta": 0.00020246331927986638,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 2.2737367544323206e-13,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 0.04619675730446188,
+"result": "definition",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|Zernike terms Z2 to Z21, Zemax's taken over to RayCrafter's circle": {
+"delta": 6.298387345526207e-05,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|f-number": {
+"delta": 49.99999999999911,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_rupprecht_2x|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 5.995204332975845e-13,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Focal length": {
+"delta": 3.1086244689504383e-13,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Fold mirrors (4): distance along the light": {
+"delta": 1.1368683772161603e-13,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|MTF (all wavelengths), every field": {
+"delta": 0.00016520356983201756,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|MTF (one wavelength), every field": {
+"delta": 0.00016520356983201756,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|RMS spot against focus, every field": {
+"delta": 0.0012869152036011618,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|RMS wavefront, every field": {
+"delta": 0.00010544710077996233,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Ray fans, tangential and sagittal": {
+"delta": 3.443568439287503e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Rays at the image, ray by ray: position": {
+"delta": 3.4435696205475934e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Rays at the image, ray by ray: slope": {
+"delta": 1.1987540888912924e-07,
+"result": "partial",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Refractive index of each glass": {
+"delta": 1.4698775108179518e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Scan positions: RMS spot radius": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Scan positions: chief ray at the image, x and y": {
+"delta": 1.4271020198908246e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Scan positions: rays at the image, ray by ray": {
+"delta": 4.774056652450296e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Strehl ratio, every field": {
+"delta": 0.00027469583606420933,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 1.1368683772161603e-13,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 0.057895024008903596,
+"result": "definition",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|Zernike terms Z2 to Z21, Zemax's taken over to RayCrafter's circle": {
+"delta": 5.0157486442995586e-05,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|f-number": {
+"delta": 49.99999999999951,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective_moved_0p05mm|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 3.4416913763379853e-13,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Focal length": {
+"delta": 5.329070518200751e-13,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Fold mirrors (4): distance along the light": {
+"delta": 1.1368683772161603e-13,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Fold mirrors: half widths of the outline": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|MTF (all wavelengths), every field": {
+"delta": 4.6525210673331596e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|MTF (one wavelength), every field": {
+"delta": 4.6525210673331596e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|RMS spot against focus, every field": {
+"delta": 0.0012883523353369995,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|RMS wavefront, every field": {
+"delta": 1.823704532889249e-06,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Ray fans, tangential and sagittal": {
+"delta": 3.4260497616678265e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Rays at the image, ray by ray: position": {
+"delta": 3.426052784603991e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Rays at the image, ray by ray: slope": {
+"delta": 1.2017232178846229e-07,
+"result": "partial",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Refractive index of each glass": {
+"delta": 1.4698775108179518e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Scan positions: RMS spot radius": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Scan positions: chief ray at the image, x and y": {
+"delta": 1.4105512202711168e-08,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Scan positions: rays at the image, ray by ray": {
+"delta": 4.6729450430139733e-07,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Strehl ratio, every field": {
+"delta": 5.4870354018188294e-06,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 1.1368683772161603e-13,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 0.0050986772727893565,
+"result": "definition",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|Zernike terms Z2 to Z21, Zemax's taken over to RayCrafter's circle": {
+"delta": 6.589218923533954e-05,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|f-number": {
+"delta": 49.999999999999226,
+"result": "definition",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/remote_focusing_same_objective|f-number, RayCrafter's definition on Zemax's own data": {
+"delta": 5.440092820663267e-13,
+"result": "match",
+"route_b": 0.0001
 },
 "raycrafter|from_raycrafter/remote_focusing|Chief ray at the image, every field": {
 "delta": 0.0,

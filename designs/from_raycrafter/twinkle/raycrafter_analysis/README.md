@@ -1,0 +1,8 @@
+# RayCrafter analysis: twinkle
+
+RayCrafter (at the version and commit recorded in the results) on the `.raycrafter` project, against our Zemax run of the `.zmx` exported from it. Regenerate with `uv run python -m evaluation_tools.from_raycrafter.compare_zemax twinkle`.
+
+| File | What it is |
+|---|---|
+| `zemax_comparison.json` | Versions, and every number beside Zemax's |
+| `figs/layout.png` | RayCrafter's ray diagram |

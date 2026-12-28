@@ -170,7 +170,7 @@
     "zemax_rays_traced": 331,
     "raycrafter_pattern_rays_through": 127,
     "raycrafter_pattern_size": 331,
-    "raycrafter_pattern_refitted": false,
+    "raycrafter_pattern_refitted": true,
     "zemax_share": {
      "estimate": 0.42250000000000015,
      "low": 0.36250000000000016,
@@ -184,7 +184,7 @@
    "ray_slope_worst_difference": 1.2603569213492994e-07,
    "rms_spot_mm": {
     "zemax": 0.0,
-    "raycrafter": 0.002271441522232126
+    "raycrafter": 0.0024014271449059373
    },
    "zemax_own_rays_rms_spot_mm": 0.0022308110682422643,
    "zemax_ray_rings": 10,
@@ -193,8 +193,8 @@
     "disagree": 0,
     "rms_mm": 0.0022308145646544692
    },
-   "raycrafter_fine_rms_spot_mm": 0.0022714426856860056,
-   "raycrafter_fine_rms_pattern": "quadrature",
+   "raycrafter_fine_rms_spot_mm": 0.002402927710666501,
+   "raycrafter_fine_rms_pattern": "grid",
    "ray_fan_worst_difference_mm": 4.071703685326611e-08,
    "rms_wavefront_waves": {
     "zemax": 0.0,

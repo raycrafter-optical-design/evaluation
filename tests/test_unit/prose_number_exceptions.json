@@ -211,16 +211,38 @@
   "20": "the citation of Schottdorf et al. 2025, PLoS ONE 20(2), e0318924, CC BY 4.0, a name",
   "2": "the citation of Schottdorf et al. 2025, PLoS ONE 20(2), e0318924, CC BY 4.0, a name",
   "2025": "the citation of Schottdorf et al. 2025, PLoS ONE 20(2), e0318924, CC BY 4.0, a name",
-  "4.0": "the citation of Schottdorf et al. 2025, PLoS ONE 20(2), e0318924, CC BY 4.0, a name"
+  "4.0": "the citation of Schottdorf et al. 2025, PLoS ONE 20(2), e0318924, CC BY 4.0, a name",
+  "0.4": "um, an end of the range the formula of E-FKH1 is given for (Optiland's glass database, hikari/E-FKH1.yml); Zemax's refusal names no range",
+  "0.7": "um, an end of the range the formula of E-FKH1 is given for (Optiland's glass database, hikari/E-FKH1.yml); Zemax's refusal names no range"
  },
  "remote_focusing_rupprecht_2x": {
   "2016": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
-  "7": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
-  "1656": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name"
+  "1656": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
+  "10.1364": "the doi of Rupprecht et al. 2016, a name"
  },
  "remote_focusing_rupprecht_2x_moved_1p00mm": {
   "2016": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
-  "7": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
-  "1656": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name"
+  "1656": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
+  "10.1364": "the doi of Rupprecht et al. 2016, a name"
+ },
+ "remote_focusing_same_objective": {
+  "2016": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
+  "1656": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
+  "10.1364": "the doi of Rupprecht et al. 2016, a name"
+ },
+ "remote_focusing_same_objective_moved_0p05mm": {
+  "2016": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
+  "1656": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
+  "10.1364": "the doi of Rupprecht et al. 2016, a name"
+ },
+ "remote_focusing_matched_pair": {
+  "2016": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
+  "1656": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
+  "10.1364": "the doi of Rupprecht et al. 2016, a name"
+ },
+ "remote_focusing_matched_pair_moved_0p10mm": {
+  "2016": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
+  "1656": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
+  "10.1364": "the doi of Rupprecht et al. 2016, a name"
  }
 }

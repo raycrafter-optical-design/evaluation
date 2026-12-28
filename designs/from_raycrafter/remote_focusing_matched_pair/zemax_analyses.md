@@ -1,7 +1,6 @@
 # Zemax analyses: remote_focusing_matched_pair, the mirror at rest and moved
 
-What Zemax is asked for and why, for this design and `remote_focusing_matched_pair_moved_0p10mm`. The settings are in each one's `zemax_analyses.json`. **Zemax has not
-been run yet.** A person runs `evaluation_tools/from_zemax/run_zemax_session.py` (`RUN_ZEMAX.md` beside it); nothing is set by hand in OpticStudio.
+What Zemax is asked for and why, for this design and `remote_focusing_matched_pair_moved_0p10mm`. The settings are in each one's `zemax_analyses.json`. **Zemax was run on 2026-12-28**, after this was written. A person runs `evaluation_tools/from_zemax/run_zemax_session.py` (`RUN_ZEMAX.md` beside it); nothing is set by hand in OpticStudio.
 
 ## The design
 
@@ -84,3 +83,27 @@ peak between them. The page's other rows have the site's usual limits.
 The exported file was traced by `zmx_plain_trace.py`, which uses neither RayCrafter nor Optiland, and the Strehl ratios summed from its rays. Its
 chief rays, Strehl ratios and focus pass the same limits; the largest Strehl difference in the seven designs is 0.004. It takes RayCrafter's
 indices, so it says nothing about the glasses, and it is not a Zemax result.
+
+## Result (Zemax run of 2026-12-28)
+
+No step failed. Every number is inside the limits above (`instrument_check.py`; the page shows the main ones):
+
+| | Predicted | Zemax |
+|---|---|---|
+| Focus behind the objective, mirror at rest | 2.04356 mm | 2.04357 mm |
+| Focus behind the objective, mirror moved | 2.23736 mm | 2.23737 mm |
+| So the focus moves deeper by | 193.79 µm | 193.80 µm |
+| Strehl ratio, scanners at rest, mirror at rest | 0.9976 | 0.9977 |
+| Strehl ratio, the scan position that differs most, mirror at rest | 0.9901 | 0.9873 |
+| Where the light lands, the scan position that differs most, mirror at rest | 0.10189 mm | 0.10189 mm |
+| Refractive index, the medium that differs most, mirror at rest | 1.3266789 | 1.3266790 |
+| Strehl ratio, scanners at rest, mirror moved | 0.9584 | 0.9601 |
+| Strehl ratio, the scan position that differs most, mirror moved | 0.2754 | 0.2799 |
+| Where the light lands, the scan position that differs most, mirror moved | 0.09162 mm | 0.09162 mm |
+
+**Strehl ratios.** Some differ by more than the 0.005 expected, by up to 0.0078 in the six designs (Rupprecht, mirror moved, +1 µm), inside the limit of 0.01.
+RayCrafter sums the light from the exit pupil of the fast scanner, 2 mm from the focus; Zemax's exit pupil is at infinity, and it counts every ray the same. Summed that
+way RayCrafter comes nearer where the difference was above 0.005, but up to 0.0043 is left (matched pair, mirror moved, +1 µm). **The cause of what is left is not known.**
+
+The page's rows that are not a full match are the ray slopes and, for Rupprecht with the mirror moved, the RMS wavefront. `instrument_causes.py` puts the cause of
+each to a test, and the Strehl ratio at the scan position that differs most; its numbers are in `raycrafter_analysis/causes_check.json`.

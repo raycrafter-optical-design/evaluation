@@ -273,6 +273,9 @@ evaluation_tools/
     instrument_check.py      their predictions.json (RayCrafter's numbers, written before any Zemax run) against a plain trace
                              of the exported files, and against Zemax's run once there is one; where Zemax has another
                              index for a glass, also the trace with Zemax's indices
+    instrument_causes.py     why some numbers of the remote focusing instruments differ from Zemax's: water's index in the
+                             file, and which exit pupil the wavefront is measured from, each put to a test
+    zemax_refusal.py         an exported file that Zemax refuses: its message, kept as the design's one result
     huygens_defocus_check.py Zemax's PSFs out of focus (`huygens_defocus`) against the numbers predicted (raycrafter #558)
     vergent_beam_seidel_designs.py   a beam with vergence launched in front of an LA1509-A, converging and through a
                              focus (raycrafter #539): their .raycrafter
@@ -368,6 +371,8 @@ evaluation_tools/
                            psf_caption.py (the words under RayCrafter's PSF figure, and the link from Optiland's),
                            concise.py (the <!--more--> marker: short visible prose, the rest collapsed as "More detail"),
                            lens_data.py (closes the table of the "Lens data" section on every page),
+                           refused_export_page.py (the page of an export Zemax refuses: one Fail row),
+                           predictions_section.py (an instrument's numbers predicted before Zemax's run, beside Zemax's),
                            raycrafter_page.py (the page and its verdict assembly), raycrafter_rows.py and
                            raycrafter_image_rows.py (its rows: ray, light and glass; spot, wavefront, MTF), raycrafter_sections.py, cut_beam_rows.py, light_guide_rows.py (a light guide's rows, loss table and method text),
                            row_links.py (each verdict row's label links to the plot or table it comes from),
@@ -432,7 +437,8 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
                            a black box's 2D layout (cross_section.png), shown first on its page
   raycrafter_layout.png    folded designs: RayCrafter's picture of the same
   thorlabs_file/           clipped_negative_lens only: Zemax on the vendor's file of the lens
-  raycrafter_analysis/     RayCrafter against that output (README.md lists the files)
+  raycrafter_analysis/     RayCrafter against that output (README.md lists the files; the instruments also have
+                           predictions_check.json and causes_check.json)
   HTML_summary/index.html  generated page; zemax_view_*.png beside it, Zemax_layouts/ cut to the drawing (generated)
 
 designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2, or a system built

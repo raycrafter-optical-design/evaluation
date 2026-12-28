@@ -114,6 +114,7 @@ from evaluation_tools.from_raycrafter.tolerancing_builds import compare_builds
 from evaluation_tools.from_raycrafter.tolerancing_designs import compare_tolerancing
 from evaluation_tools.from_raycrafter.tolerancing_sensitivity import compare_sensitivity
 from evaluation_tools.from_raycrafter.wavefront_map_nodes import stopped_field_wavefront
+from evaluation_tools.from_raycrafter.zemax_refusal import refused_by_zemax, refused_results
 from evaluation_tools.from_raycrafter.zernike_comparison import compare_zernike
 from evaluation_tools.from_raycrafter.zmx_round_trip import compare_zmx_round_trip
 from evaluation_tools.from_zemax import zemax_reference as zemax
@@ -859,6 +860,13 @@ class Comparison:
             return self.bench, index
         return self.scanning, self.scanning_index[index]
 
+    def ray_field(self, index: int) -> tuple[Bench, int]:
+        """The bench and the field on it that give a field's rays, spot, fans and share of the
+        light. As ``diffraction_field``: with its scanners stopped RayCrafter cuts a Gaussian beam
+        at its 1/e^2 radius, where the bench as saved, like the exported file, leaves it to the
+        apertures. The exception is light that leaves parallel, whose sweep needs them stopped."""
+        return (self.bench, index) if self.afocal else self.diffraction_field(index)
+
     def slopes(self, traced: dict[str, np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
         """dx/dz and dy/dz of Zemax's rays in front of the image."""
         return geometric_slopes(traced, self.system)
@@ -1090,8 +1098,11 @@ class Comparison:
         return int(self.run["settings"]["sampling"]["ray_rings"])
 
     def spots(self) -> list[Any]:
-        """RayCrafter's spots, drawn with as many rings as Zemax's, so the rays pair one to one."""
-        return self.bench.spots(rings=self.zemax_rings())
+        """RayCrafter's spot of each field, drawn with as many rings as Zemax's, so the rays pair
+        one to one."""
+        fields = [self.ray_field(index) for index in range(len(self.numbers))]
+        spots = fields[0][0].spots(rings=self.zemax_rings())  # every field is on the same bench
+        return [spots[index] for _bench, index in fields]
 
     def field_results(self) -> list[dict[str, Any]]:
         """``one_field`` of every field, worked out once (each costs several analyses)."""
@@ -1102,6 +1113,8 @@ class Comparison:
     def one_field(self, index: int) -> dict[str, Any]:
         """Rays, spot, fans, wavefront, Strehl ratio and MTF of one field."""
         number, spot = self.numbers[index], self.spots()[index]
+        ray_bench, ray_index = self.ray_field(index)
+        as_saved = ray_bench is not self.bench  # a Gaussian beam on a scanner (``ray_field``)
         traced = self.rays[number["field"]]
         x, y = rays_on_image(traced, self.afocal)
         their_rings = self.zemax_rings()
@@ -1112,7 +1125,10 @@ class Comparison:
         theirs = np.column_stack([x, y, slope_x, slope_y])
         # Where RayCrafter's pupil is not Zemax's (a Gaussian beam on a scanner), its rays are
         # launched at Zemax's own points instead of its pattern's (``scanned_pupil``).
-        at_points = scanned_pupil.rays_at_zemax_points(self.bench, index, self.system, traced)
+        # On a bench that scans, always: its own vignetting analysis swings a beam, not a scan.
+        at_points = scanned_pupil.rays_at_zemax_points(
+            ray_bench, ray_index, self.system, traced, even_if_same=as_saved
+        )
         if at_points is None:
             found = pair_ray_differences(spot, theirs, through(traced), their_rings)
         else:
@@ -1180,17 +1196,17 @@ class Comparison:
                 # (raycrafter #231); Zemax's hexapolar rings do not meet a rim that cuts the cone.
                 # Where Zemax's pupil is not RayCrafter's (a Gaussian beam on a scanner), the
                 # points are mapped into RayCrafter's (``scanned_pupil``).
-                mapped = scanned_pupil.mapped_points(self.bench, index, self.system, traced)
+                mapped = scanned_pupil.mapped_points(ray_bench, ray_index, self.system, traced)
                 result["raycrafter_at_zemax_pupil_points"] = rms_spot_at_pupil_points(
-                    self.bench,
-                    index,
+                    ray_bench,
+                    ray_index,
                     traced["px"] if mapped is None else mapped[0],
                     traced["py"] if mapped is None else mapped[1],
                     hexapolar_weights(traced["px"], traced["py"]),
                     through(traced),
                     None if mapped is None else mapped[2],
                 )
-            fine = fine_rms_spot(self.bench, index)
+            fine = fine_rms_spot(ray_bench, ray_index)
             result["raycrafter_fine_rms_spot_mm"], result["raycrafter_fine_rms_pattern"] = fine
             if self.has_fans:
                 worst, blocked = self.ray_fan(index)
@@ -1341,7 +1357,8 @@ class Comparison:
         """Worst difference (mm) of both ray fans (Zemax's are in um), and the fans whose every
         ray both programs stop (a fan along a spider's vane, raycrafter #393), which have nothing
         to compare. The difference is None if no fan has a ray through."""
-        fan = self.bench.ray_fan(index)
+        bench, field = self.ray_field(index)
+        fan = bench.ray_fan(field)
         fans = zemax.curves(self.details(index) / "ray_fan_curves.csv")
         differences = []
         blocked: list[str] = []
@@ -1357,11 +1374,11 @@ class Comparison:
                 # Where Zemax's pupil is wider than RayCrafter's (a Gaussian beam on a scanner),
                 # its axis is mapped into RayCrafter's (``scanned_pupil``).
                 mapped = scanned_pupil.fan_at_zemax_pupil(
-                    self.bench, index, self.system, pupil, name == "Sagittal"
+                    bench, field, self.system, pupil, name == "Sagittal"
                 )
                 ours = ray_fan_at_pupil_points(
-                    self.bench,
-                    index,
+                    bench,
+                    field,
                     pupil if mapped is None else mapped[0],
                     sagittal=name == "Sagittal",
                 )
@@ -1392,8 +1409,7 @@ class Comparison:
     def through_focus(self, index: int) -> dict[str, Any]:
         """RMS spot against focus where the two ranges overlap."""
         return through_focus_against_curve(
-            self.bench,
-            index,
+            *self.ray_field(index),
             self.folder / "rms_spot_vs_focus_curves.csv",
             f"Field  {index + 1}",
             self.parity,
@@ -1835,12 +1851,11 @@ class Comparison:
         )
         for axes in all_axes.flat[count:]:
             axes.set_axis_off()
-        chiefs_mm = self.bench.summary().chief_ray_image_mm
         for index, axes in enumerate(all_axes.flat[:count]):
             # About RayCrafter's chief ray, not its first drawn ray: a field may have no drawn
             # ray at the image, or a first one that is not the chief ray.
             drawn_x, drawn_y, kept = self.drawn_points(index)
-            chief_x_mm, chief_y_mm = chiefs_mm[index][0], chiefs_mm[index][1]
+            chief_x_mm, chief_y_mm = self.chief_ray_mm(index)
             rays = self.rays[self.numbers[index]["field"]]
             x, y = rays_on_image(rays, self.afocal)
             axes.plot(
@@ -1970,8 +1985,37 @@ def write_readme(design_dir: Path, figures: dict[str, str]) -> None:
     lines += [f"| `{figures[name]}` | {other.get(name, plot)} |" for name in rest]
     if (design_dir / OUTPUT / "wave_check.json").exists():
         lines.append("| `wave_check.json` | Written by `from_raycrafter/diesel2p_wave_check.py` |")
+    if (design_dir / OUTPUT / "predictions_check.json").exists():
+        lines.append(
+            "| `predictions_check.json` | Zemax against the numbers predicted before its run, "
+            "written by `from_raycrafter/instrument_check.py` |"
+        )
+    if (design_dir / OUTPUT / "causes_check.json").exists():
+        lines.append(
+            "| `causes_check.json` | Why some numbers differ from Zemax's, each cause put to a "
+            "test by `from_raycrafter/instrument_causes.py` |"
+        )
     path = design_dir / OUTPUT / "README.md"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_refused(design_dir: Path) -> Path:
+    """The comparison of a file Zemax refuses: its message, and RayCrafter's ray diagram."""
+    results = refused_results(design_dir)  # first: it stops if the log does not hold the message
+    output = design_dir / OUTPUT
+    (output / "figs").mkdir(parents=True, exist_ok=True)
+    for old in (output / "figs").glob("*.png"):
+        old.unlink()
+    bench = Bench(empty=True)
+    bench.load_project(design_dir / load_json(design_dir / RECORD_FILE)["raycrafter"])
+    figure = ray_diagram(bench)
+    figure.savefig(output / "figs" / "layout.png", dpi=130)
+    plt.close(figure)
+    results["figs"] = {"layout": "figs/layout.png"}
+    path = output / COMPARISON
+    path.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
+    write_readme(design_dir, results["figs"])
+    return path
 
 
 def compare_design(design_dir: Path) -> Path:
@@ -1981,6 +2025,8 @@ def compare_design(design_dir: Path) -> Path:
         problems.append("the Zemax output is of another export")
     if problems:
         raise SystemExit(f"{design_dir.name}: " + "; ".join(problems))
+    if refused_by_zemax(zemax.reference_folder(design_dir)):
+        return write_refused(design_dir)
     # Imported here: ``cut_beam`` and ``light_guide_throughput`` build on this module.
     from evaluation_tools.from_raycrafter import cut_beam, light_guide_throughput
 
