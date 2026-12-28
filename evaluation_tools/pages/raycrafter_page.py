@@ -335,8 +335,8 @@ def rays_html(results: dict) -> str:
     return f"""<section id="rays">
   <h2>Rays</h2>
   <p>Both programs trace a hexapolar pupil, with the first point of each ring at +x, so the rays
-  that both trace can be paired one by one: RayCrafter's spot diagram (6 rings) with Zemax's ray trace
-  ({results["fields"][0].get("zemax_ray_rings", 10)} rings).{partly}{AFOCAL_RAYS if results["afocal"] else ""}</p>
+  that both trace can be paired one by one: RayCrafter's rays are launched at
+  the points of Zemax's {results["fields"][0].get("zemax_ray_rings", 10)} rings.{partly}{AFOCAL_RAYS if results["afocal"] else ""}</p>
   <div class="pair">
 {spots}
 {differences}

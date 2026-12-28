@@ -103,7 +103,7 @@ No step failed. Every number is inside the limits above (`instrument_check.py`; 
 
 **Strehl ratios.** Some differ by more than the 0.005 expected, by up to 0.0078 in the six designs (Rupprecht, mirror moved, +1 µm), inside the limit of 0.01.
 RayCrafter sums the light from the exit pupil of the fast scanner, 2 mm from the focus; Zemax's exit pupil is at infinity, and it counts every ray the same. Summed that
-way RayCrafter comes nearer where the difference was above 0.005, but up to 0.0043 is left (matched pair, mirror moved, +1 µm). **The cause of what is left is not known.**
+way RayCrafter comes nearer where the difference was above 0.005, but up to 0.0043 is left (the same objective twice, mirror moved, +1 µm). **The cause of what is left is not known.**
 
 The page's rows that are not a full match are the ray slopes and, for Rupprecht with the mirror moved, the RMS wavefront. `instrument_causes.py` puts the cause of
-each to a test, and the Strehl ratio at the scan position that differs most; its numbers are in `raycrafter_analysis/causes_check.json`.
+each to a test, and the Strehl ratios that differ most, over the scan positions and through focus; its numbers are in `raycrafter_analysis/causes_check.json`.

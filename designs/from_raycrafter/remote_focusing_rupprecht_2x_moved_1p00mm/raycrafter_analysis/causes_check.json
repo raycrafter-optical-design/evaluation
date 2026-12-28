@@ -15,5 +15,11 @@
   "zemax": 0.428577777433,
   "raycrafter": 0.42194965719009236,
   "raycrafter_summed_as_zemax": 0.4263198568691456
+ },
+ "strehl_through_focus": {
+  "defocus_mm": 0.001,
+  "zemax": 0.541265595573,
+  "raycrafter": 0.5335147858495124,
+  "raycrafter_summed_as_zemax": 0.5387667697418247
  }
 }

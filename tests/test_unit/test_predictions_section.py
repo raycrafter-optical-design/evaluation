@@ -44,3 +44,19 @@ def test_an_index_is_shown_finely_enough_for_its_limit():
     entry = {"unit": "", "predicted": 1.3266788643, "zemax": 1.3266790113, "limit": 1e-6}
     assert predictions_section.number_text(entry, "predicted") == "1.3266789"
     assert predictions_section.number_text(entry, "zemax") == "1.3266790"
+
+
+def test_what_is_left_unexplained_of_the_strehl_ratios_is_said(tmp_path):
+    """The verdict table has no Strehl ratio of the other scan positions or out of focus."""
+    write_check(tmp_path, 0.945)
+    assert "not\n  known" not in predictions_section.predictions_html(tmp_path)
+    scan = {"zemax": 0.4286, "raycrafter": 0.4220, "raycrafter_summed_as_zemax": 0.4263}
+    focus = {"zemax": 0.5413, "raycrafter": 0.5383, "raycrafter_summed_as_zemax": 0.5388}
+    path = tmp_path / predictions_section.CAUSES
+    path.write_text(json.dumps({"strehl": scan, "strehl_through_focus": focus}))
+    text = predictions_section.predictions_html(tmp_path)
+    assert "by up to 0.0066, more than the 0.005 of a Match there" in text
+    assert "up to 0.0025 is left" in text  # the largest of the two, not that of the worst position
+    scan["raycrafter"] = 0.4246
+    path.write_text(json.dumps({"strehl": scan, "strehl_through_focus": focus}))
+    assert "of a Match" not in predictions_section.predictions_html(tmp_path)

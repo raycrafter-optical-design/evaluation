@@ -9,9 +9,9 @@ test (``instrument_designs``, raycrafter #605).
   that of its stop, the start of the beam, which is at infinity here. RayCrafter's number is worked
   out again with its pupil put at infinity, nothing else changed. The rest of the difference is
   what the cause does not explain.
-- **The Strehl ratio**, at the scan position that differs most (inside its limit). The same pupil at
-  infinity, every ray counted the same, as Zemax does, and read at Zemax's pixels. It explains part
-  of the larger differences only; what is left has no known cause.
+- **The Strehl ratio**, at the scan position, and at the plane in or out of focus, that differ most.
+  The same pupil at infinity, every ray counted the same, as Zemax does, and read at Zemax's pixels.
+  It explains part of the larger differences only; what is left has no known cause.
 
 Run from the repository root (about three minutes for all six), once Zemax has been run. It writes
 ``raycrafter_analysis/causes_check.json``, which the text of the pages quotes::
@@ -99,24 +99,49 @@ def field_of(bench: Bench, configuration: dict[str, Any]) -> int:
     return next(field.index for field in bench.fields if np.allclose(field.scan_angles_deg, angles))
 
 
+def strehl_summed_as_zemax(bench: Bench, folder: Path, field: int) -> float:
+    """RayCrafter's Strehl ratio of a field, summed and read as Zemax's (module docstring)."""
+    pixel_um = load_json(folder / "run.json")["settings"]["sampling"]["huygens_image_delta_um"]
+    with exit_pupil_at_infinity(), equal_amplitude_rays():
+        return float(bench.psf(field, pixel_um=pixel_um).strehl_on_grid)
+
+
 def strehl_numbers(
     bench: Bench, folder: Path, name: str, predicted: dict[str, Any]
 ) -> dict[str, float]:
     """The Strehl ratio at the scan position that differs most: Zemax's, RayCrafter's, and
-    RayCrafter's summed and read as Zemax's (module docstring)."""
+    RayCrafter's summed as Zemax's."""
     strehls = zemax_numbers(folder, name, predicted)[1]
     worst = max(
         predicted["configurations"],
         key=lambda each: apart(strehls[each["configuration"]], each["strehl"]),
     )
-    pixel_um = load_json(folder / "run.json")["settings"]["sampling"]["huygens_image_delta_um"]
-    with exit_pupil_at_infinity(), equal_amplitude_rays():
-        as_zemax = bench.psf(field_of(bench, worst), pixel_um=pixel_um).strehl_on_grid
     return {
         "configuration": worst["configuration"],
         "zemax": strehls[worst["configuration"]],
         "raycrafter": worst["strehl"],
-        "raycrafter_summed_as_zemax": float(as_zemax),
+        "raycrafter_summed_as_zemax": strehl_summed_as_zemax(bench, folder, field_of(bench, worst)),
+    }
+
+
+def defocused_strehl_numbers(
+    bench: Bench, folder: Path, name: str, predicted: dict[str, Any]
+) -> dict[str, float]:
+    """The same three, scanners at rest, of the plane that differs most: the image plane, or the
+    one ``defocus_mm`` farther from the objective."""
+    through_focus = zemax_numbers(folder, name, predicted)[2]
+    expected = predicted["strehl_by_defocus_mm"]
+    worst = max(expected, key=lambda each: apart(through_focus[each], expected[each]))
+    image_z_mm = bench.image_z_mm
+    bench.set_image_z(image_z_mm + float(worst))
+    field = field_of(bench, at_rest_configuration(predicted["configurations"]))
+    as_zemax = strehl_summed_as_zemax(bench, folder, field)
+    bench.set_image_z(image_z_mm)
+    return {
+        "defocus_mm": float(worst),
+        "zemax": through_focus[worst],
+        "raycrafter": expected[worst],
+        "raycrafter_summed_as_zemax": as_zemax,
     }
 
 
@@ -150,6 +175,7 @@ def main() -> None:
             "ray_slope_worst_difference": slope_differences(folder, name, predicted),
             "rms_wavefront_waves": wavefront_numbers(bench, folder, predicted),
             "strehl": strehl_numbers(bench, folder, name, predicted),
+            "strehl_through_focus": defocused_strehl_numbers(bench, folder, name, predicted),
         }
         path = FROM_RAYCRAFTER / name / CHECKED
         path.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
