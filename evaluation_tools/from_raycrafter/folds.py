@@ -224,7 +224,7 @@ def is_source_stop(surface: dict, project: dict) -> bool:
         and surface["radius_mm"] is None
         and in_source_medium(bool(surface["material"]), project)
         and (
-            first["type"] in ("lens", "paraxial", "obstruction", CUBE_TYPE)
+            first["type"] in ("lens", "paraxial", "obstruction", "window", PLATE_TYPE, CUBE_TYPE)
             or is_curved_mirror(first)
             or before_aperture
         )

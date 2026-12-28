@@ -1,6 +1,7 @@
 """Taking Zemax's folded surfaces back to a straight path."""
 
 import numpy as np
+import pytest
 
 from evaluation_tools.from_raycrafter import blocked_rays, folds
 
@@ -61,6 +62,16 @@ def test_a_stop_elsewhere_than_the_source_is_not_dropped() -> None:
 
     assert folds.is_source_stop(stop, PROJECT)
     assert not folds.is_source_stop(stop, {**PROJECT, "source_z_mm": 10.0})
+
+
+@pytest.mark.parametrize("kind", ["window", "polarisation_plate"])
+def test_the_stop_at_the_source_is_dropped_in_front_of_a_plate(kind: str) -> None:
+    # The export writes that stop in front of a first window or wave plate too.
+    stop = folded_system()["surfaces"][1]
+    first, *others = PROJECT["elements"]
+    plate_first = {**PROJECT, "elements": [{**first, "type": kind}, *others]}
+
+    assert folds.is_source_stop(stop, plate_first)
 
 
 def test_the_stop_at_the_source_is_in_the_source_medium() -> None:
