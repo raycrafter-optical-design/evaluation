@@ -23,7 +23,7 @@ elliptical aperture. The four spider vanes are at 45 degrees, off Zemax's arm di
 writes Zemax's spider (`SPID`) between two coordinate breaks that turn it about z by +45 and -45
 degrees ([raycrafter #418](https://github.com/raycrafter-optical-design/raycrafter/issues/418); before it
 the vanes were left out, [#393](https://github.com/raycrafter-optical-design/raycrafter/issues/393)). The
-old export and its Zemax output are in `superseded/`. `newtonian_200mm_f5_spider_45deg` probes the same
+old export and its Zemax output are in the git history, commit ce244c057 (`superseded/86b74d3d_bfada45b/`). `newtonian_200mm_f5_spider_45deg` probes the same
 vanes arm by arm. Zemax's standard set is
 run, with its Diffraction Encircled Energy (`encircled_energy`), 12 rings (469 rays).
 

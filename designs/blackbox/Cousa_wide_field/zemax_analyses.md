@@ -6,8 +6,8 @@ beyond the 3 deg of the vendor's file. It is not a new lens: `zemax_analyses.jso
 repeats `Cousa/zemax_analyses.json` exactly except for the paths and the fields.
 
 **Why a separate design.** `Cousa/Zemax_reference_output/` is ground truth and is not touched.
-Adding fields to `Cousa`'s settings would make `--pending` move its run to `superseded/` and
-re-run everything, so the old and new numbers could not be compared on the same files. This
+Adding fields to `Cousa`'s settings would make `--pending` re-run everything
+and replace its run, so the old and new numbers could not be compared on the same files. This
 folder has no `design.json`, so it has no page and no scoreboard row: it is a reference set
 that the Cousa page and 2p_tissue_phantom read, not a design to be judged.
 
@@ -36,10 +36,10 @@ answer there to check it against.
 ## The water was refitted (evaluation #272)
 
 `replaced_glass` is now the refit of raycrafter #569, as in `Cousa` (its nd, Vd and dPgF changed),
-so this design is pending again and its run of 2026-12-13 (the old glass) moves to `superseded/`
+so this design is pending again and its run of 2026-12-13 (the old glass) is replaced
 when it is re-run. Do not read the overlap check of `Cousa` against an old run of either design:
 run both, then `python -m evaluation_tools.blackbox.reference_overlap Cousa Cousa_wide_field +3_deg`.
 
 Result (2026-12-24): both designs were re-run with the refitted water. The run of 2026-12-13 is in
-`superseded/2026-12-13_settings_changed/`, and `reference_overlap Cousa Cousa_wide_field +3_deg`
+the git history, commit ce244c057 (`superseded/2026-12-13_settings_changed/`), and `reference_overlap Cousa Cousa_wide_field +3_deg`
 says OVERLAP PASS (12 files, limit 1e-06 of the largest value).

@@ -202,7 +202,8 @@ until the run is compared.
 ## Result of the second run (2026-12-25, 10:42, OpticStudio 24.1.3)
 
 No step failed, `run.json` has no warning, and every position has a Huygens MTF. The rays and the
-FFT MTF on the axis are those of the first run (`superseded/2026-12-24_settings_changed/`).
+FFT MTF on the axis are those of the first run (in the git history, commit ce244c057,
+`superseded/2026-12-24_settings_changed/`).
 
 | On the axis | MTF at 100 cycles/mm | Ends at (cycles/mm) | What it shows |
 |---|---|---|---|
