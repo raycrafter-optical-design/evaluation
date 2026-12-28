@@ -218,8 +218,8 @@
    "kind": "optics"
   },
   "31": {
-   "status": "planned",
-   "note": "Issue and pull request drafted, waiting to be checked and filed. Today the file holds the index at the primary wavelength, so it reads back as a different glass. RayCrafter corrects the line in its own exports.",
+   "status": "filed",
+   "note": "Our report #1550 and our PR #1551, filed 2026-12-28, open. In a release without the fix the file holds the index at the primary wavelength, so it reads back as a different glass. RayCrafter corrects the line in its own exports.",
    "found": "2026-12-02",
    "complexity": "low",
    "importance": "medium",
