@@ -855,7 +855,7 @@ Run on 2026-12-27, with no warning: `diesel2p` (the file at rest, then its nine 
 
 ## Remote focusing (raycrafter #603)
 
-Not run yet. Three designs, one for each position of a mirror: ordinary runs with Quick Focus and the step
+Run on 2026-12-28, with no warning. Three designs, one for each position of a mirror: ordinary runs with Quick Focus and the step
 `huygens_defocus`, which has run before; then Zemax's layout pictures of the first. A few minutes together:
 
 ```
@@ -864,7 +864,7 @@ uv run run_zemax_session.py remote_focusing remote_focusing_mirror_0p60mm remote
 ```
 
 `--list` names two steps. The aspheres are of D-ZK3M, in OpticStudio's LIGHTPATH catalogue, which no file run here before
-needed. If Zemax has no data for it the run stops with that message and analyses nothing: hand that over.
+needed. OpticStudio had it.
 
 Afterwards, on any machine, `uv run python -m evaluation_tools.from_raycrafter.remote_focusing_check` says whether the focus and
 the Strehl ratios are those predicted, and `uv run python -m evaluation_tools.from_raycrafter.compare_zemax` with the three

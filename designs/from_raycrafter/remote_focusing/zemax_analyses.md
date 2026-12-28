@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/run_zemax_session.py` with the three names below (`RUN_ZEMAX.md` beside it).
-Nothing is set by hand in OpticStudio, and no step is new. **Not run in Zemax yet.**
+Nothing is set by hand in OpticStudio, and no step is new. Run in Zemax on 2026-12-28 (the end of this file).
 
 ## The design
 
@@ -83,3 +83,21 @@ There are two mirrors, an even number, so Zemax's Huygens PSF has the usual sign
 `remote_focusing_check` traces the exported files by plain vector refraction (`zmx_plain_trace.py`: no RayCrafter, no Optiland, the glasses from
 their makers' formulas). It gives all six gaps to 0.01 um, the RMS wavefronts to 0.0001 waves and the Strehl ratios to 0.0005. That is not
 a Zemax result: a rule of Zemax's that we read wrongly would be wrong in both.
+
+## Result (Zemax run of 2026-12-28)
+
+The predictions above are left as they were written. No step failed and there was no warning. `remote_focusing_check` says PASS on
+every line, and none of the faults of the table is there.
+
+| Mirror gap (mm) | Quick Focus's gap (mm) | Strehl there, predicted | Zemax | Strehl at the least RMS wavefront, predicted | Zemax |
+|---|---|---|---|---|---|
+| 0.69681 | 0.69791 | 0.9936 | 0.9935 | 0.9981 | 0.9981 |
+| 0.60000 | 0.88634 | 0.9688 | 0.9681 | 0.9874 | 0.9878 |
+| 0.80000 | 0.48554 | 0.9563 | 0.9562 | 0.9838 | 0.9842 |
+
+Quick Focus's gaps are the predicted ones to 0.00001 mm. Zemax's Strehl ratios are the same over the sphere (`auto`) and over the plane (`planar`).
+
+Every row of `compare_zemax` is Match. With the mirror at 0.6 mm the two MTF rows are 0.0096 from Zemax's FFT MTF, beyond the 0.005 of a Match:
+they match only because that MTF takes the direction cosine as linear in the pupil ([#263](https://github.com/raycrafter-optical-design/evaluation/issues/263)).
+RayCrafter made to do the same is 0.0047 from it. The exact MTF of Zemax's own rays is no reference there: how the rays are weighted moves it by
+0.0076, more than its guard allows (`exact_mtf.py`). At the other two positions the guards hold, and RayCrafter is within 0.0001 of it.
