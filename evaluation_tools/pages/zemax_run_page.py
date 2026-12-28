@@ -455,6 +455,7 @@ def raycrafter_html(
             noted, raycrafter["own_fields"], pop_folder.parent / "own_fields"
         )
     noted = definitions.galvo_wavefront(noted)  # evaluation #269
+    noted = definitions.tilted_plate_axis(noted)  # raycrafter #425
     noted = definitions.collimated_zernike(noted)  # evaluation #5
     authored_rows, rows = noted[:galvo_count], noted[galvo_count:]
     # Rows with no verdict (not comparable) are listed apart and explained, not counted.

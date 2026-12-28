@@ -1311,3 +1311,9 @@ too, as the results of a run are of the vendor's file as it is.
 **Why:** they were 2.9 GB of a 5.1 GB checkout, and no verdict reads them. Rewriting the history was rejected: the runs must stay retrievable.
 **Also:** an old export stays in `superseded/` until its new run is compared: that folder is what says that a design waits for Zemax. A mark in the export's record was rejected, as the waiting design's tests also read the old run.
 **Supersedes:** 2026-12-03, "Zemax batch 2", its last paragraph; 2026-12-25, "`--only` sets a step's earlier output aside", for a committed output.
+
+## 2026-12-28: TWINKLE excitation's chief rays and wavefront are a different definition, scored like for like
+**Decision:** on `twinkle_excitation` the two chief-ray rows (Fail) and the RMS wavefront (Partial) of the galvo scan are shown as a different definition. Beside each is a counted row of RayCrafter's bench with the objective and image moved sideways by what Zemax's `surfaces.csv` gives (1.148 mm), the wavefront also with Zemax's phase rule at the ideal lens. Unless that row matches, nothing is set aside; a ray that only one program blocks stays a Fail.
+**Why:** so moved, the chief rays agree to 1.8e-11 mm at 18 angles and the wavefront to 2.5e-4 waves at 11 (2e-5 from -8 to +8 degrees). The place alone leaves the wavefront 0.0024 waves off, so both causes are named. The phase rule was not fitted here: on the Keplerian and Galilean telescopes' 2 degree fields it takes the difference from Zemax's OPD, ray by ray, from 0.019 and 0.017 waves rms to 9e-6 and 2e-5.
+**Also:** the other designs' ideal-lens rows (raycrafter #510) stay counted; they have no such like-for-like row.
+**Supersedes:** 2026-12-24, "twinkle_excitation ... cites raycrafter #425 and #510": its "Verdict stays Partial".

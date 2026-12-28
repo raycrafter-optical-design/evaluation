@@ -104,6 +104,7 @@ from evaluation_tools.from_zemax.raycrafter_rays_focus import (
     through_focus_of_field,
     zemax_rays_at_image,
 )
+from evaluation_tools.from_zemax.tilted_plate_axis import add_placed_as_in_zemax
 from evaluation_tools.from_zemax.wavefront_sweep import wavefront_at_angles
 from evaluation_tools.from_zemax.zemax_settings import planned_systems
 from evaluation_tools.grid_distortion_plot import grid_distortion_comparison_figure
@@ -1418,7 +1419,10 @@ def compare_authored_galvo(bench: Bench, design_dir: Path) -> dict:
             with_apertures(
                 row, zemax.galvo_folder(design_dir, row["galvo_angle_deg"]), bench, index
             )
-    return {"angles": rows}
+    # Behind a tilted plate the file's parts are not where RayCrafter centres them: also compared
+    # with them where Zemax has them (raycrafter #425)
+    moved = add_placed_as_in_zemax(bench, rows, beams, folder / "surfaces.csv")
+    return {"angles": rows, **moved}
 
 
 def zemax_blocks_chief_ray(rays: dict) -> bool:

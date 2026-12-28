@@ -448,7 +448,7 @@ def authored_galvo_rows(results: dict) -> list[dict]:
         return [failed(IMPORT_AS_AUTHORED, "not compared", authored["not_compared"])]
     if "angles" not in authored:
         return []
-    label = "As authored: galvo scan"
+    label = definitions.AUTHORED_GALVO
     image = ", on the curved image" if "field_sweep" in results else ""
     angles = authored["angles"]
     # Angles at which RayCrafter gives no chief ray are a failure of their own: the chief-ray rows
@@ -495,7 +495,67 @@ def authored_galvo_rows(results: dict) -> list[dict]:
                 f". Zemax blocks the chief ray at {named} degrees and RayCrafter does not"
             )
     zemax_run_cases.note_listing_angles(rows, angles)
-    return rows
+    return rows + placed_as_in_zemax_rows(authored)
+
+
+# The keys of ``from_zemax/tilted_plate_axis.py``'s numbers (which imports RayCrafter; pages do not)
+PLACED_KEY = "placed_as_in_zemax"
+PLACED_OFFSET_KEY = "zemax_axis_offset_mm"
+PLACED_CHIEF_NOTE = (
+    "Not RayCrafter's bench as it imports the file: its lens and image behind the tilted plate are "
+    "moved {offset} mm sideways, to where Zemax's own list of surfaces has them, and traced again. "
+    "The chief ray is measured from Zemax's axis"
+)
+PLACED_WAVEFRONT_NOTE = (
+    "Not RayCrafter's bench as it imports the file: the lens and image are moved to where Zemax has "
+    "them, and the ideal lens adds the phase that Zemax's rule gives (raycrafter #510). Compared "
+    "at {count} angles, those with a Wavefront Map from Zemax"
+    f"{DETAIL_MARK}The rule is applied to RayCrafter's own rays "
+    "(from_raycrafter/zemax_ideal_lens_phase.py). It was found on other designs (raycrafter #511)"
+)
+
+
+def placed_as_in_zemax_rows(authored: dict) -> list[dict]:
+    """The like-for-like rows of a galvo scan behind a tilted plate: RayCrafter's bench with the
+    parts behind the plate where Zemax has them (``from_zemax/tilted_plate_axis.py``); none where
+    the analysis has no such numbers. ``definitions.tilted_plate_axis`` reads them; ``placed`` is
+    what its notes quote."""
+    if PLACED_OFFSET_KEY not in authored:
+        return []
+    angles = [
+        angle | angle[PLACED_KEY] for angle in authored["angles"] if not is_blocked_in_both(angle)
+    ]
+    offset = f"{math.hypot(*authored[PLACED_OFFSET_KEY]):.3f}"
+    pairs = [angle["chief_distance_from_axis_mm"] for angle in angles]
+    chief = definitions.PLACED_CHIEF_LABEL
+    rows = [
+        row(
+            f"{chief}: distance of the chief ray from the axis",
+            worst_absolute([p["raycrafter"] for p in pairs], [p["zemax"] for p in pairs]),
+            tolerances.RAY_POSITION,
+            PLACED_CHIEF_NOTE.format(offset=offset),
+        ),
+        chief_position_row(angles, chief),
+    ]
+    waves = [
+        angle[PLACED_KEY]["rms_wavefront_waves"]
+        for angle in authored["angles"]
+        if "rms_wavefront_waves" in angle[PLACED_KEY]
+    ]
+    waves = [pair for pair in waves if not math.isnan(pair["zemax"])]
+    if waves:
+        theirs = [pair["zemax"] for pair in waves]
+        place_alone = worst_absolute([p["raycrafter_own_lens_phase"] for p in waves], theirs)
+        rows.append(
+            wavefront_row(
+                f"{definitions.PLACED_WAVEFRONT_LABEL}: RMS wavefront",
+                [pair["raycrafter"] for pair in waves],
+                theirs,
+                PLACED_WAVEFRONT_NOTE.format(count=len(waves)),
+            )
+            | {"placed": {"offset": offset, "place_alone": f"{place_alone:.2g}"}}
+        )
+    return [{"placed": {"offset": offset}} | entry for entry in rows]
 
 
 def is_blocked_in_both(angle: dict) -> bool:
