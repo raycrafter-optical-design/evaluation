@@ -1,0 +1,68 @@
+{
+ "zmx": "twinkle.zmx",
+ "as_exported": {
+  "field_type": "Angle",
+  "fields_y": [
+   0.0
+  ],
+  "afocal_image_space": false,
+  "wavelengths_um": [
+   0.92
+  ],
+  "aperture_type": "EntrancePupilDiameter",
+  "aperture_value": 3.5999999999999996,
+  "apodization": {
+   "type": "Gaussian",
+   "factor": 2.25
+  },
+  "also_each_configuration": true,
+  "configurations": 25
+ },
+ "index_wavelengths_um": [
+  0.5875618,
+  0.7,
+  0.92
+ ],
+ "sampling": {
+  "ray_rings": 10,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_256x256",
+  "huygens_image": "S_256x256",
+  "huygens_image_delta_um": 0.05,
+  "huygens_integral": "ForcePlanar",
+  "mtf_max_per_mm": 1200,
+  "focus_range_mm": 0.03,
+  "huygens_mtf": true,
+  "huygens_mtf_pupil": "S_256x256",
+  "huygens_mtf_image": "S_512x512",
+  "huygens_mtf_image_delta_um": 0.25,
+  "fft_psf": true,
+  "skip": [
+   "field_curvature_distortion_f_tan",
+   "field_curvature_distortion_f_theta",
+   "grid_distortion",
+   "rms_spot_vs_field",
+   "rms_wavefront_vs_field",
+   "strehl_vs_field"
+  ]
+ },
+ "huygens_defocus": {
+  "field": 1,
+  "defocus_mm": [
+   0,
+   0.002,
+   -0.002
+  ],
+  "variants": {
+   "auto": {},
+   "planar": {
+    "huygens_integral": "ForcePlanar"
+   }
+  },
+  "huygens_pupil": "S_256x256",
+  "huygens_image": "S_256x256",
+  "huygens_image_delta_um": 0.05,
+  "reason": "The Strehl ratio at the image and either side of it says where Zemax has the focus, summed over the exit pupil's sphere and over a plane (raycrafter #605, #606)."
+ }
+}

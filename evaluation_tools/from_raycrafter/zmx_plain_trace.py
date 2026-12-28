@@ -7,9 +7,9 @@ the file. No code is shared with RayCrafter or Optiland: the file is followed su
 
 What it reads: flat and spherical ``STANDARD`` surfaces, ``EVENASPH`` (a conic with terms in even
 powers of the distance from the axis), ``COORDBRK`` (order 0: decentre, then tilts about x, y and
-z), ``MIRROR``, the openings ``CLAP`` (round) and ``SQAP`` (rectangular), the rows ``PRAM`` of the
-configurations, and one collimated beam along the axis as wide as ``ENPD`` (or rays that the
-caller starts). Any other surface stops it.
+z), ``MIRROR``, the openings ``CLAP`` (round), ``SQAP`` (rectangular) and ``ELAP`` (elliptical), the
+rows ``PRAM`` of the configurations, and one collimated beam along the axis as wide as ``ENPD`` (or
+rays that the caller starts). Any other surface stops it.
 
 Run from the repository root, for a design whose glasses ``diesel2p_snell_check`` has::
 
@@ -52,6 +52,7 @@ class Surface:
     parameters: list[float]  # a coordinate break's six, or an even asphere's eight
     round_opening: float = math.inf  # its radius
     rectangle: tuple[float, float] | None = None  # its half-widths in x and y
+    ellipse: tuple[float, float] | None = None  # its semi-axes in x and y
     conic: float = 0.0  # of an even asphere
 
 
@@ -112,6 +113,8 @@ def _read_surface(block: str) -> Surface:
         surface.round_opening = float(rows["CLAP"][1])
     if "SQAP" in rows:
         surface.rectangle = (float(rows["SQAP"][0]), float(rows["SQAP"][1]))
+    if "ELAP" in rows:
+        surface.ellipse = (float(rows["ELAP"][0]), float(rows["ELAP"][1]))
     return surface
 
 
@@ -132,7 +135,8 @@ class TracedRays(NamedTuple):
     path_mm : numpy.ndarray
         Each ray's optical path (index times length) from where it was started.
     index : float
-        The refractive index in front of the image.
+        The refractive index of what ``directions`` are in: behind the image, or in front of it
+        without ``into_image`` (``trace``).
     """
 
     points: np.ndarray
@@ -158,6 +162,7 @@ def trace(
     directions: np.ndarray | None = None,
     index: float = 1.0,
     index_of: Callable[[str], float] | None = None,
+    into_image: bool = True,
 ) -> TracedRays:
     """Rays from these points of the plane of surface 1, to the image.
 
@@ -174,6 +179,10 @@ def trace(
     index_of : callable, optional
         The index of a glass by its name in the file; ``diesel2p_snell_check``'s, at 910 nm, if
         not given.
+    into_image : bool
+        Whether the rays are refracted at the image into its own medium (air in an exported file),
+        as Zemax gives their directions. Without, they keep those in front of the image, along
+        which the light goes if the image is moved.
     """
     points = np.column_stack([x_mm, y_mm, np.zeros_like(x_mm)])
     if directions is None:
@@ -197,8 +206,12 @@ def trace(
         stops = across > surface.round_opening
         if surface.rectangle is not None:
             stops |= (np.abs(points[:, :2]) > surface.rectangle).any(axis=1)
+        if surface.ellipse is not None:
+            stops |= np.sum((points[:, :2] / surface.ellipse) ** 2, axis=1) > 1.0
         if stops.any():
             stopped_at[number] = stops
+        if number == len(surfaces) - 1 and not into_image:
+            break
         normals = np.column_stack(
             [-surface.curvature * points[:, :2], 1.0 - surface.curvature * points[:, 2]]
         )

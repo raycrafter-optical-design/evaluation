@@ -350,9 +350,18 @@ def pending_designs(parents: list[Path] = DESIGNS) -> list[str]:
 
 
 # Designs made in RayCrafter whose layout Zemax is asked for: folded, or with a cube that turns
-# the light. ``layouts.json`` also holds the outline Zemax has for each mirror. (The other two
-# positions of ``remote_focusing``'s mirror look the same.)
-FOLDED_DESIGNS = ("fold_*", "cube_turns_*", "cube_return_*", "remote_focusing")
+# the light. ``layouts.json`` also holds the outline Zemax has for each mirror. (The other
+# positions of a remote focusing design's mirror look the same.)
+FOLDED_DESIGNS = (
+    "fold_*",
+    "cube_turns_*",
+    "cube_return_*",
+    "remote_focusing",
+    "remote_focusing_rupprecht_2x",
+    "remote_focusing_same_objective",
+    "remote_focusing_matched_pair",
+    "twinkle",
+)
 
 
 def designs_without_layouts(parents: list[Path] = DESIGNS) -> list[str]:

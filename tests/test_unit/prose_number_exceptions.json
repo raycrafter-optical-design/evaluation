@@ -206,5 +206,21 @@
   "3.4e-11": "a plain trace of the file started evenly in the tangent, with Zemax's own indices, against rays_at_image.csv (zemax_analyses.md)",
   "0.30000009": "mm, the object's thickness in the exported .zmx",
   "0.295": "mm, the tissue between the object and RayCrafter's source plane, which is 5 um in front of the coverslip"
+ },
+ "twinkle": {
+  "20": "the citation of Schottdorf et al. 2025, PLoS ONE 20(2), e0318924, CC BY 4.0, a name",
+  "2": "the citation of Schottdorf et al. 2025, PLoS ONE 20(2), e0318924, CC BY 4.0, a name",
+  "2025": "the citation of Schottdorf et al. 2025, PLoS ONE 20(2), e0318924, CC BY 4.0, a name",
+  "4.0": "the citation of Schottdorf et al. 2025, PLoS ONE 20(2), e0318924, CC BY 4.0, a name"
+ },
+ "remote_focusing_rupprecht_2x": {
+  "2016": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
+  "7": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
+  "1656": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name"
+ },
+ "remote_focusing_rupprecht_2x_moved_1p00mm": {
+  "2016": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
+  "7": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",
+  "1656": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name"
  }
 }

@@ -1,0 +1,144 @@
+{
+ "raycrafter": "1e829f792429e1a5b63a0a39321aeb056c2f3774",
+ "image_behind_objective_mm": 2.0671694619090886,
+ "glass_indices": {
+  "BPM4": 1.6002157494011349,
+  "FPL53": 1.4341875947835934,
+  "LITHOSIL-Q": 1.4514498507091118,
+  "N-BAF10": 1.656824893047418,
+  "N-BK7": 1.508680160930162,
+  "N-LAK22": 1.6399513791338705,
+  "N-SF6HT": 1.7783248430197094,
+  "PBM2Y": 1.6048407449669115,
+  "S-BSL7": 1.5082280861282003,
+  "S-FPL51Y": 1.4910370518773715,
+  "S-YGH51": 1.7410969927009723,
+  "SILICA": 1.4514726596691458,
+  "SSL2": 1.519529879168522,
+  "___BLANK": 1.3266788642905678
+ },
+ "strehl_by_defocus_mm": {
+  "+0": 0.9357870253791685,
+  "+0.001": 0.784278543496283,
+  "-0.001": 0.7600240368393842
+ },
+ "configurations": [
+  {
+   "configuration": 1,
+   "scan_angles_deg": [
+    -2.54480438,
+    -2.54480438
+   ],
+   "chief_x_mm": 0.09855872359431153,
+   "chief_y_mm": 0.10106255212785763,
+   "rms_spot_um": 0.8535464901741207,
+   "strehl": 0.45031167914228043,
+   "rms_wavefront_waves": 0.20644155488477192,
+   "light_through": 1.0
+  },
+  {
+   "configuration": 2,
+   "scan_angles_deg": [
+    -2.54480438,
+    0.0
+   ],
+   "chief_x_mm": 0.09905566592112093,
+   "chief_y_mm": 0.0,
+   "rms_spot_um": 0.5670783293684,
+   "strehl": 0.7054316675913666,
+   "rms_wavefront_waves": 0.12416478639912079,
+   "light_through": 1.0
+  },
+  {
+   "configuration": 3,
+   "scan_angles_deg": [
+    -2.54480438,
+    2.54480438
+   ],
+   "chief_x_mm": 0.0985587988493089,
+   "chief_y_mm": -0.10106553306208167,
+   "rms_spot_um": 0.8536085912257875,
+   "strehl": 0.4502871653031719,
+   "rms_wavefront_waves": 0.20644922975672575,
+   "light_through": 1.0
+  },
+  {
+   "configuration": 4,
+   "scan_angles_deg": [
+    0.0,
+    -2.54480438
+   ],
+   "chief_x_mm": 0.0,
+   "chief_y_mm": 0.1016708214971457,
+   "rms_spot_um": 0.46978978322688875,
+   "strehl": 0.7272697927770351,
+   "rms_wavefront_waves": 0.10209622176373485,
+   "light_through": 1.0
+  },
+  {
+   "configuration": 5,
+   "scan_angles_deg": [
+    0.0,
+    0.0
+   ],
+   "chief_x_mm": 0.0,
+   "chief_y_mm": 0.0,
+   "rms_spot_um": 0.3113552233277009,
+   "strehl": 0.9357870253791685,
+   "rms_wavefront_waves": 0.041394968888336284,
+   "light_through": 1.0
+  },
+  {
+   "configuration": 6,
+   "scan_angles_deg": [
+    0.0,
+    2.54480438
+   ],
+   "chief_x_mm": 0.0,
+   "chief_y_mm": -0.10167372882890507,
+   "rms_spot_um": 0.46992625764740686,
+   "strehl": 0.727222829321078,
+   "rms_wavefront_waves": 0.10212607220983178,
+   "light_through": 1.0
+  },
+  {
+   "configuration": 7,
+   "scan_angles_deg": [
+    2.54480438,
+    -2.54480438
+   ],
+   "chief_x_mm": -0.09856567508332145,
+   "chief_y_mm": 0.10106272046560186,
+   "rms_spot_um": 0.8528464302696003,
+   "strehl": 0.4503833468772918,
+   "rms_wavefront_waves": 0.2062974829637401,
+   "light_through": 1.0
+  },
+  {
+   "configuration": 8,
+   "scan_angles_deg": [
+    2.54480438,
+    0.0
+   ],
+   "chief_x_mm": -0.09906248712774596,
+   "chief_y_mm": 0.0,
+   "rms_spot_um": 0.5663038985377075,
+   "strehl": 0.7055823292029125,
+   "rms_wavefront_waves": 0.12399089707993517,
+   "light_through": 1.0
+  },
+  {
+   "configuration": 9,
+   "scan_angles_deg": [
+    2.54480438,
+    2.54480438
+   ],
+   "chief_x_mm": -0.09856575031140485,
+   "chief_y_mm": -0.10106570131772956,
+   "rms_spot_um": 0.8529085725375054,
+   "strehl": 0.4503586937615953,
+   "rms_wavefront_waves": 0.20630518510015278,
+   "light_through": 1.0
+  }
+ ]
+}

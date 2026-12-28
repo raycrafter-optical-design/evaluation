@@ -267,6 +267,12 @@ evaluation_tools/
                              zemax_analyses.json (run to rebuild them)
     remote_focusing_check.py their predicted focus, RMS wavefront and Strehl ratio against a plain trace of the exported
                              files (no Zemax), and against Zemax's run once there is one
+    instrument_designs.py    RayCrafter's instruments as a user gets them: Twinkle (raycrafter #606) and three remote focusing
+                             microscopes, the mirror at rest and moved (#605): their .raycrafter and zemax_analyses.json
+                             (run to rebuild them)
+    instrument_check.py      their predictions.json (RayCrafter's numbers, written before any Zemax run) against a plain trace
+                             of the exported files, and against Zemax's run once there is one; where Zemax has another
+                             index for a glass, also the trace with Zemax's indices
     huygens_defocus_check.py Zemax's PSFs out of focus (`huygens_defocus`) against the numbers predicted (raycrafter #558)
     vergent_beam_seidel_designs.py   a beam with vergence launched in front of an LA1509-A, converging and through a
                              focus (raycrafter #539): their .raycrafter
@@ -282,7 +288,8 @@ evaluation_tools/
     diesel2p_snell_check.py  the same at rest, traced by plain Snell's law from the published tables typed again: a check
                              without Zemax
     zmx_plain_trace.py       an exported .zmx traced in every configuration by plain vector refraction (breaks, mirrors,
-                             even aspheres, openings), against the bench: a check of the export without Zemax
+                             even aspheres, openings round, rectangular and elliptical), against the bench: a check of the
+                             export without Zemax
     seidel_ideal_designs.py, seidel_ideal_comparison.py   Seidel coefficients of designs with an ideal lens (raycrafter
                              #232, part 3): the three .raycrafter, and Bench.seidel's S1 to S5, CL and CT against
                              Zemax's seidel.txt (design.json `"compare_seidel_ideal"`; rows in pages/seidel_ideal_section.py)
@@ -416,6 +423,7 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
   zemax_tolerancer/        250mm_TL_achro_obj_at_infinity: the file and predictions for Zemax's own sensitivity table
                            (tolerancing_sensitivity.py)
   design.json, zemax_analyses.md/.json   as above; the settings also say what Zemax should read
+  predictions.json         (the instruments) RayCrafter's numbers, written by instrument_check.py before any Zemax run
   Zemax_reference_output/  what Zemax gives for that .zmx; ground truth, never edited
   superseded/              an older export with its Zemax output while the new one waits for Zemax, and the few old
                            runs something still reads (each says why in WHY_KEPT.md); see "An old Zemax run"
