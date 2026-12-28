@@ -431,8 +431,8 @@
    "kind": "optics"
   },
   "56": {
-   "status": "planned",
-   "note": "The pull request is drafted and waits to be checked and filed. Confirmed in Zemax. RayCrafter reads coordinate breaks itself.",
+   "status": "filed",
+   "note": "Our report #1560 and our PR #1561, filed 2026-12-28, open. Confirmed in Zemax. RayCrafter reads coordinate breaks itself.",
    "found": "2026-12-16",
    "complexity": "low",
    "importance": "high",

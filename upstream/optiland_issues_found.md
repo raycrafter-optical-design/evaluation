@@ -1051,7 +1051,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#202](https://github.com/raycrafter-optical-design/evaluation/issues/202) (the issue to file and the pull request are drafted there).
 
-**Upstream:** not filed; no duplicate found (searched 2026-12-16 and 2026-12-25). A patch is ready: [`patches/zemax_break_order.master.patch`](patches/zemax_break_order.master.patch) (made on `master` 2c59d383) and [`.0.7.1.patch`](patches/zemax_break_order.0.7.1.patch).
+**Upstream:** filed 2026-12-28 (ours): [optiland#1560](https://github.com/optiland/optiland/issues/1560) and the fix, [PR #1561](https://github.com/optiland/optiland/pull/1561), both open. The patch: [`patches/zemax_break_order.master.patch`](patches/zemax_break_order.master.patch) (on `master` e85a39ad) and [`.0.7.1.patch`](patches/zemax_break_order.0.7.1.patch).
 
 **Symptom:** with order flag (`PARM 6`) 0, Zemax decenters, then tilts by Rx.Ry.Rz; otherwise it tilts by Rz.Ry.Rx, then decenters (User's Manual, "The order flag"). The reader gives the three tilts to `CoordinateSystem`, which is Rz.Ry.Rx, and ignores the flag; the writer writes those angles as order-0 tilts and closes with their negatives, also at order 0. A break of order 0 tilted about two axes puts everything after it on the wrong axes, with no warning. Single tilts of order 0 are not affected.
 
@@ -1059,6 +1059,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 - Flag 0: 41 of our Zemax outputs hold global matrices (`surfaces.csv`) for a file with breaks. `master` is wrong on four (`oap_collimating_90deg`, both parabolic scan engines, `coordbrk_tilt_order`; 98 to 610 mm) and the patched reader agrees on all (3e-13 mm, axes to 6e-16).
 - Flag 1, tilts: `cylinder_crossed_pair/perturbed/lens2_all.zmx` brings a lens back with a break of -1, 0, 3 degrees at flag 1. Rz.Ry.Rx gives Zemax's 662 rays at the image to 1.1e-11 mm; Rx.Ry.Rz is 0.033 mm off, and so is `master`.
 - Flag 1, decenter after the tilts: the first probe of `parabolic_scan_engine` (`probes/pse_from_the_face.zmx`, 100 mm and 90 degrees at flag 1): Zemax's chief ray meets the paraboloid at y = 100 mm; decentered first it would miss it.
+- Again on 2026-12-28, on `master` e85a39ad, which computes its rotation matrices in a new way: of 52 outputs with global matrices, `master` is wrong on six (the four, `send_light_back_tilted` by 0.20 mm and `cube_return_pass_tilted_mirror` by 0.05 mm) and the patched reader agrees on all (5e-13 mm, axes to 1e-15).
 - Not run in Zemax: a flag-1 break with both a decenter and several tilts, and `SCBD` order 1.
 
 **Repro:** [`repro_zemax_break_tilt_order.py`](repro_zemax_break_tilt_order.py), the same on 0.7.1 and `master` 2c59d383: a collimating off-axis parabola with tilts -90, -90 gives NaN, a focusing one turned 45 degrees misses its focus by 1.2e5 µm, the way back with order flag 1 does not return, and a saved tilted surface has the wrong axes in Zemax.

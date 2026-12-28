@@ -1,9 +1,17 @@
-From 943bf9ded33be8056240d3107858ec1ef323e54b Mon Sep 17 00:00:00 2001
+From 1ba2a8c2c595c9b983347daff934fbfb9ffa72bd Mon Sep 17 00:00:00 2001
 From: Rob Campbell <git@raacampbell.com>
 Date: Fri, 25 Dec 2026 14:03:43 +0000
 Subject: [PATCH] fix(fileio): read and write Zemax coordinate breaks in their
  order of tilts and decenters
 
+The order flag of a coordinate break sets the order of its tilts, and whether
+its decenters come before or after them. The reader ignored it, and turned the
+axes in the order of flag 1 at flag 0. Follow the flag in the reader, for
+COORDBRK and SCBD, and write Zemax's order.
+
+Fixes #1560
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
  optiland/fileio/zemax/_tilts.py               |  39 ++++
  optiland/fileio/zemax/reader/converter.py     |  37 +--
@@ -17,7 +25,7 @@ Subject: [PATCH] fix(fileio): read and write Zemax coordinate breaks in their
 
 diff --git a/optiland/fileio/zemax/_tilts.py b/optiland/fileio/zemax/_tilts.py
 new file mode 100644
-index 0000000..c453722
+index 00000000..c4537223
 --- /dev/null
 +++ b/optiland/fileio/zemax/_tilts.py
 @@ -0,0 +1,39 @@
@@ -61,7 +69,7 @@ index 0000000..c453722
 +        )
 +    return tuple(float(angle) for angle in angles)
 diff --git a/optiland/fileio/zemax/reader/converter.py b/optiland/fileio/zemax/reader/converter.py
-index 7016e96..34e5cde 100644
+index 7016e961..34e5cde5 100644
 --- a/optiland/fileio/zemax/reader/converter.py
 +++ b/optiland/fileio/zemax/reader/converter.py
 @@ -17,6 +17,7 @@ import optiland.backend as be
@@ -124,7 +132,7 @@ index 7016e96..34e5cde 100644
              reference_cs=cs_rot,
          )
 diff --git a/optiland/fileio/zemax/reader/parser.py b/optiland/fileio/zemax/reader/parser.py
-index 2a9920e..59f92ca 100644
+index 2a9920ec..59f92ca4 100644
 --- a/optiland/fileio/zemax/reader/parser.py
 +++ b/optiland/fileio/zemax/reader/parser.py
 @@ -554,13 +554,12 @@ class ZemaxDataParser:
@@ -160,7 +168,7 @@ index 2a9920e..59f92ca 100644
              "param_0": values[3],
              "param_1": values[4],
 diff --git a/optiland/fileio/zemax/writer/formatter.py b/optiland/fileio/zemax/writer/formatter.py
-index 608ac46..65d4263 100644
+index 608ac466..65d42635 100644
 --- a/optiland/fileio/zemax/writer/formatter.py
 +++ b/optiland/fileio/zemax/writer/formatter.py
 @@ -22,6 +22,7 @@ from optiland.fileio.common import (
@@ -209,7 +217,7 @@ index 608ac46..65d4263 100644
          self,
 diff --git a/tests/test_fileio/test_zemax_break_order.py b/tests/test_fileio/test_zemax_break_order.py
 new file mode 100644
-index 0000000..0f44982
+index 00000000..0f44982c
 --- /dev/null
 +++ b/tests/test_fileio/test_zemax_break_order.py
 @@ -0,0 +1,215 @@
@@ -429,7 +437,7 @@ index 0000000..0f44982
 +            _frame(loaded, index)[0][:2], _frame(optic, index)[0][:2], atol=1e-9
 +        )
 diff --git a/tests/test_fileio/test_zemax_tilt_decenter.py b/tests/test_fileio/test_zemax_tilt_decenter.py
-index 98b2012..a0cc9b0 100644
+index 98b20128..a0cc9b01 100644
 --- a/tests/test_fileio/test_zemax_tilt_decenter.py
 +++ b/tests/test_fileio/test_zemax_tilt_decenter.py
 @@ -44,8 +44,11 @@ def _plane(index: int, thickness: str, *extra: str) -> str:
