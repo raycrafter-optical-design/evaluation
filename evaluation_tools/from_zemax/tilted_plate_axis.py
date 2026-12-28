@@ -1,15 +1,16 @@
 """A galvo scan compared with the parts behind a tilted plate where Zemax's file has them.
 
 A Zemax file may carry its axis on through the back face of a tilted plate, so that every part
-behind the plate is centred on a line to the side of the one before it. RayCrafter centres them on
-the line before the plate, as a cage or a tube would (raycrafter #425). On twinkle_excitation the
-ideal objective then sits 1.148 mm from where the file has it.
+behind the plate is centred on a line to the side of the one before it. RayCrafter's import leaves
+that side step out and centres them on the line before the plate (raycrafter #425). On
+twinkle_excitation the ideal objective then sits 1.148 mm from where the file has it.
 
 Here RayCrafter's own bench is traced again with those parts moved to Zemax's line, so that the two
 programs trace the same system. The move is read from where Zemax itself puts its surfaces
 (``surfaces.csv``), never from the difference it is to explain, and RayCrafter makes it
-(``perturbation.perturbed``, the decentre of its tolerance analysis). The rows made from this decide
-whether the place is the whole difference (``pages/definitions.tilted_plate_axis``).
+(``perturbation.perturbed``, the decentre of its tolerance analysis). This is not the file as
+RayCrafter imports it: the rows made from it only show where the as-authored rows' differences come
+from. They are not counted, and those rows stay scored (``pages/zemax_run_raycrafter.py``).
 """
 
 from __future__ import annotations
@@ -36,9 +37,11 @@ PARALLEL = 1e-12  # 1 - cos of the angle between two parallel axes
 
 
 def _offset_of_last_axis_mm(surfaces: list[dict]) -> tuple[float, float] | None:
-    """How far the image's axis is to the side of the last parallel axis in front of it (x and y in
-    that surface's own frame, mm), from one configuration's surfaces in order; None if the light
-    reaches the image along one line."""
+    """How far the image's axis steps to the side at the last tilted surfaces in front of it (x and
+    y, mm, in the frame of the surface before them), from one configuration's surfaces in order.
+
+    None if the axis goes straight on there. Also None if a part behind the tilted surfaces is off
+    the image's axis: that is a decentred part, not a step of the axis at a plate."""
 
     def placed(surface: dict) -> tuple[np.ndarray, np.ndarray]:
         turn = np.array(
@@ -47,13 +50,16 @@ def _offset_of_last_axis_mm(surfaces: list[dict]) -> tuple[float, float] | None:
         return turn, np.array([surface[f"global_{name}_mm"] for name in "xyz"])
 
     image_turn, image_place = placed(surfaces[-1])
+    past_tilted = False
     for surface in reversed(surfaces[:-1]):
         turn, place = placed(surface)
         if 1 - float(turn[:, 2] @ image_turn[:, 2]) > PARALLEL:
-            continue  # a tilted surface, such as the plate's own, or an earlier leg of the path
+            past_tilted = True  # such as the plate's own faces
+            continue
         x_mm, y_mm, _ = turn.T @ (image_place - place)
-        if math.hypot(x_mm, y_mm) > SAME_LINE_MM:
-            return float(x_mm), float(y_mm)
+        off_the_axis = math.hypot(x_mm, y_mm) > SAME_LINE_MM
+        if past_tilted or off_the_axis:
+            return (float(x_mm), float(y_mm)) if past_tilted and off_the_axis else None
     return None
 
 
@@ -103,10 +109,11 @@ def add_placed_as_in_zemax(
     """Add to each angle of a galvo scan (``rows``, whose beams are ``beams``) RayCrafter's numbers
     with the parts behind the tilted plate where Zemax has them, under ``PLACED``.
 
-    The chief ray is measured from Zemax's axis there. The RMS wavefront is given twice: with
-    Zemax's phase at an ideal lens as well (``raycrafter``), and with the place alone
-    (``raycrafter_own_lens_phase``), which shows how much each of the two does. It is of the same
-    map as the row it stands beside, so only where that has Zemax's Wavefront Map.
+    The chief ray is measured from Zemax's axis there. The RMS wavefront is given three times: with
+    Zemax's phase at an ideal lens as well (``raycrafter``), with the place alone
+    (``raycrafter_own_lens_phase``), and with that phase alone, the parts where RayCrafter's import
+    has them (``raycrafter_own_place``): how much each of the two does. It is of the same map as the
+    row it stands beside, so only where that has Zemax's Wavefront Map.
 
     Returns the scan's ``OFFSET``, or nothing where this does not apply (``rows`` are then left).
     """
@@ -125,14 +132,16 @@ def add_placed_as_in_zemax(
         theirs = row["rms_wavefront_waves"]["zemax"]
         if not row.get("zemax_from_listings"):
             continue
-        ours = own_phase = math.nan
+        ours = own_phase = own_place = math.nan
         if math.isfinite(theirs):
             own_phase = map_rms_waves_of(state, index)
             with zemax_ideal_lens_phase():
                 ours = map_rms_waves_of(state, index)
+                own_place = map_rms_waves_of(bench.state(), index)
         row[PLACED]["rms_wavefront_waves"] = {
             "zemax": theirs,
             "raycrafter": ours,
             "raycrafter_own_lens_phase": own_phase,
+            "raycrafter_own_place": own_place,
         }
     return {OFFSET: list(offset_mm)}

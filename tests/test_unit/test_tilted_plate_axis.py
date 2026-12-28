@@ -1,8 +1,9 @@
 """A galvo scan with the parts behind a tilted plate where Zemax's file has them (raycrafter #425,
 #510): the move read from Zemax's surfaces, the moved bench, Zemax's phase at an ideal lens, and
-the rows it lets the page set aside as a different definition."""
+the rows made from it, which explain the as-authored rows and never replace them."""
 
 import copy
+import html
 import math
 
 import numpy as np
@@ -14,11 +15,14 @@ from evaluation_tools.from_raycrafter.opd_probe import phase_waves
 from evaluation_tools.from_raycrafter.zemax_ideal_lens_phase import zemax_ideal_lens_phase
 from evaluation_tools.from_zemax import tilted_plate_axis
 from evaluation_tools.note_length import MAX_VISIBLE_CHARACTERS
-from evaluation_tools.pages import definitions, zemax_run_raycrafter
-from evaluation_tools.pages.rows import summary_of
-from evaluation_tools.pages.zemax_run_raycrafter import authored_galvo_rows
+from evaluation_tools.pages import zemax_run_raycrafter
+from evaluation_tools.pages.comparison import tally_counts
+from evaluation_tools.pages.rows import ANOTHER_VIEW, summary_of
+from evaluation_tools.pages.zemax_run_page import raycrafter_html
+from evaluation_tools.pages.zemax_run_raycrafter import PLACED_VIEWS, authored_galvo_rows
 
-DISTANCE, POSITION, WAVEFRONT = definitions.PLATE_LIKE_FOR_LIKE
+DISTANCE, POSITION, WAVEFRONT = PLACED_VIEWS.values()
+PLACED_DISTANCE, PLACED_POSITION, PLACED_WAVEFRONT = PLACED_VIEWS
 OFFSET_MM = 1.148
 SHIFT_MM = 0.001138  # what the move does to the chief ray
 
@@ -58,6 +62,28 @@ def test_there_is_no_move_where_the_axis_goes_straight_on_or_moves_between_confi
     surfaces_csv(path, steps_mm)
 
     assert tilted_plate_axis.zemax_axis_offset_mm(path) is None
+
+
+STRAIGHT, TILTED = np.eye(3), np.array([[1, 0, 0], [0, 0.6, -0.8], [0, 0.8, 0.6]])
+
+
+@pytest.mark.parametrize(
+    "in_order",
+    [
+        # a lens off the axis behind a plate the axis goes straight through: a decentred part
+        [(STRAIGHT, 0.0), (TILTED, 0.0), (STRAIGHT, 0.7), (STRAIGHT, 0.0)],
+        # a plate the axis goes straight through, and behind two folds an earlier, parallel leg
+        [(STRAIGHT, 300.0), (TILTED, 300.0), (TILTED, 0.0), (STRAIGHT, 0.0), (TILTED, 0.0)]
+        + [(STRAIGHT, 0.0)],
+    ],
+)
+def test_only_a_step_of_the_axis_at_the_last_tilted_surfaces_counts(in_order):
+    surfaces = []
+    for turn, y_mm in in_order:
+        surface = {f"global_r{i + 1}{j + 1}": turn[i, j] for i in range(3) for j in range(3)}
+        surfaces.append(surface | {"global_x_mm": 0.0, "global_y_mm": y_mm, "global_z_mm": 0.0})
+
+    assert tilted_plate_axis._offset_of_last_axis_mm(surfaces) is None
 
 
 # ---- the bench with its lens moved -----------------------------------------------------------------
@@ -155,6 +181,7 @@ def galvo_results(x_fault_mm: float = 0.0, wavefront_left_waves: float = 2e-4) -
                 "zemax": 0.0075,
                 "raycrafter": 0.0075 + wavefront_left_waves,
                 "raycrafter_own_lens_phase": 0.0099,
+                "raycrafter_own_place": 0.0092,
             }
         }
         angles.append(
@@ -170,9 +197,8 @@ def galvo_results(x_fault_mm: float = 0.0, wavefront_left_waves: float = 2e-4) -
     return {"as_authored": {"angles": angles, tilted_plate_axis.OFFSET: [0.0, -OFFSET_MM]}}
 
 
-def judged(results: dict) -> dict[str, dict]:
-    rows = definitions.tilted_plate_axis(authored_galvo_rows(results))
-    return {entry["label"]: entry for entry in rows}
+def rows_of(results: dict) -> dict[str, dict]:
+    return {entry["label"]: entry for entry in authored_galvo_rows(results)}
 
 
 def test_the_pages_and_the_analysis_use_the_same_keys():
@@ -180,47 +206,59 @@ def test_the_pages_and_the_analysis_use_the_same_keys():
     assert zemax_run_raycrafter.PLACED_OFFSET_KEY == tilted_plate_axis.OFFSET
 
 
-def test_rows_the_lenss_place_explains_are_set_aside_and_scored_like_for_like():
-    rows = judged(galvo_results())
+def test_rows_with_parts_moved_never_replace_or_outnumber_the_failures_as_authored():
+    """The import leaves out a step the file states, so its rows stay Fail and Partial, and a match
+    with parts moved adds nothing to the counts (PR #357 first set the Fails aside)."""
+    rows = rows_of(galvo_results())
 
-    for label, partner in definitions.PLATE_LIKE_FOR_LIKE.items():
-        assert rows[label]["result"] == "definition"
-        assert rows[partner]["result"] == "match"
-        for entry in (rows[label], rows[partner]):
-            assert len(summary_of(entry["note"])) <= MAX_VISIBLE_CHARACTERS
-    assert "1.148 mm" in rows[POSITION]["note"]
-    assert "#510" in rows[WAVEFRONT]["note"] and "0.0024 waves" in rows[WAVEFRONT]["note"]
-    assert rows["As authored: galvo scan: RMS spot"]["result"] == "match"  # nothing to set aside
+    assert rows[DISTANCE]["result"] == rows[POSITION]["result"] == "fail"
+    assert rows[WAVEFRONT]["result"] == "partial"
+    for label in PLACED_VIEWS:
+        assert rows[label]["result"] == ANOTHER_VIEW
+        assert rows[label]["delta"] <= rows[label]["route_b"]  # it would match
+        assert rows[label]["note"].count("Not ") == 1
+        assert len(summary_of(rows[label]["note"])) <= MAX_VISIBLE_CHARACTERS
+    counts = tally_counts(list(rows.values()))
+    assert (counts["match"], counts["partial"], counts["fail"]) == (1, 1, 2)
+    assert "1.148 mm" in rows[PLACED_POSITION]["note"]
+    for alone in ("0.0017", "0.0024"):  # what the phase alone and the move alone leave
+        assert alone in rows[PLACED_WAVEFRONT]["note"]
 
 
-def test_a_fault_the_place_does_not_explain_stays_a_fail():
-    rows = judged(galvo_results(x_fault_mm=0.002))
+def test_a_difference_the_place_does_not_explain_shows_in_the_moved_row_too():
+    rows = rows_of(galvo_results(x_fault_mm=0.002))
 
     assert rows[POSITION]["result"] == "fail"
-    assert rows[POSITION]["note"].startswith("Only part of the difference")
-    assert rows[definitions.PLATE_LIKE_FOR_LIKE[POSITION]]["result"] == "fail"
+    assert rows[PLACED_POSITION]["delta"] == pytest.approx(0.002)
 
 
-def test_a_wavefront_the_two_rules_do_not_explain_stays_partial():
-    rows = judged(galvo_results(wavefront_left_waves=0.0015))
+def test_a_moved_row_worse_than_the_one_it_explains_is_counted():
+    rows = rows_of(galvo_results(wavefront_left_waves=0.02))
 
     assert rows[WAVEFRONT]["result"] == "partial"
-    assert rows[POSITION]["result"] == "definition"  # judged on its own
+    assert rows[PLACED_WAVEFRONT]["result"] == "fail"
 
 
-def test_a_chief_ray_blocked_in_one_program_only_is_never_set_aside():
-    results = galvo_results()
-    results["as_authored"]["angles"][0]["zemax_blocks_chief_ray"] = True
-    rows = judged(results)
+def test_the_page_shows_the_moved_rows_after_the_file_as_authored_under_their_own_heading():
+    results = galvo_results() | {
+        "import_notes": [],
+        "versions": {"raycrafter_commit": "0" * 40},
+        "figs": {},
+    }
+    page, rows, _, _ = raycrafter_html(results, {}, None)
+    as_authored, moved = page.split("moved (not the file as authored)")
 
-    assert rows[DISTANCE]["result"] == rows[POSITION]["result"] == "fail"
+    assert "The file as authored" in as_authored
+    for label, partner in PLACED_VIEWS.items():
+        # The first mention of a row in its own table; the moved rows' notes name the others
+        assert html.escape(partner) in as_authored and html.escape(label) not in as_authored
+        assert html.escape(label) in moved
+    assert [entry["label"] for entry in rows][-3:] == list(PLACED_VIEWS)
 
 
-def test_without_the_like_for_like_numbers_the_rows_stay_scored():
+def test_without_the_numbers_of_the_moved_parts_only_the_rows_as_authored_are_there():
     results = copy.deepcopy(galvo_results())
     del results["as_authored"][tilted_plate_axis.OFFSET]
-    rows = judged(results)
 
-    assert rows[DISTANCE]["result"] == rows[POSITION]["result"] == "fail"
-    assert rows[WAVEFRONT]["result"] == "partial"
-    assert len(rows) == 4
+    assert not set(rows_of(results)) & set(PLACED_VIEWS)
+    assert len(rows_of(results)) == 4

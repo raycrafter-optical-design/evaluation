@@ -5,4 +5,4 @@ RayCrafter (its `dev` branch, at the commit pinned in `pyproject.toml` and recor
 
 | File | What it is |
 |---|---|
-| `zemax_comparison.json` | Versions, import notes, and the chief ray, RMS spot and RMS wavefront at each galvo angle beside Zemax's; under `placed_as_in_zemax`, the same with RayCrafter's objective and image where Zemax's surfaces have them (`zemax_axis_offset_mm`), and with Zemax's phase at the ideal lens |
+| `zemax_comparison.json` | Versions, import notes, and the chief ray, RMS spot and RMS wavefront at each galvo angle beside Zemax's; under `placed_as_in_zemax`, the same with RayCrafter's objective and image where Zemax's surfaces have them (`zemax_axis_offset_mm`), and with Zemax's phase at the ideal lens (`raycrafter`: both; `raycrafter_own_lens_phase`: the move alone; `raycrafter_own_place`: the phase alone) |

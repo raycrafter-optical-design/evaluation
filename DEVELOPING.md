@@ -182,7 +182,7 @@ evaluation_tools/
     black_box_splice.py      the vendor's box put into an exported .zmx in place of its placeholder, before
                              Zemax loads it (stdlib only; the Zemax PC has no RayCrafter)
     tilted_plate_axis.py     a galvo scan with RayCrafter's parts behind a tilted plate moved to where Zemax's own surfaces
-                             have them (raycrafter #425): what lets `pages/definitions.py` set those rows aside
+                             have them (raycrafter #425): shows where the as-authored rows' differences come from; not counted
     parallel_light.py        RayCrafter's RMS wavefront and Strehl ratio of light that leaves parallel, beside Zemax's run
                              with Afocal Image Space ticked (`own_fields_afocal`), in every configuration of the file; says what waits for Zemax
     wavefront_sweep.py       RayCrafter's wavefront against field at Zemax's own angles, one by one (fields given as heights)

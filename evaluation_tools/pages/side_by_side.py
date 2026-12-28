@@ -274,7 +274,7 @@ QUANTITIES: list[Quantity] = [
             "As authored: galvo scan: distance of the chief ray from the axis": "as authored",
             "Galvo scan: distance of the chief ray from the axis": "equivalent beams",
             "Galvo scan, parts behind the tilted plate placed as in Zemax: distance of the chief "
-            "ray from the axis": "parts placed as in Zemax",
+            "ray from the axis": "parts moved to Zemax's place",
         },
     ),
     Quantity(
@@ -282,7 +282,7 @@ QUANTITIES: list[Quantity] = [
         raycrafter={
             "As authored: galvo scan: where the chief ray lands (x and y)": "as authored",
             "Galvo scan, parts behind the tilted plate placed as in Zemax: where the chief ray "
-            "lands (x and y)": "parts placed as in Zemax",
+            "lands (x and y)": "parts moved to Zemax's place",
         },
     ),
     Quantity(
@@ -302,7 +302,7 @@ QUANTITIES: list[Quantity] = [
                 "equivalent beams, Zemax's stop on the galvo"
             ),
             "Galvo scan, parts placed and ideal lens's phase as in Zemax: RMS wavefront": (
-                "parts and lens phase as in Zemax"
+                "parts moved to Zemax's place, Zemax's lens phase"
             ),
         },
     ),

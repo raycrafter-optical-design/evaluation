@@ -66,7 +66,8 @@
      "rms_wavefront_waves": {
       "zemax": 0.012258240951589002,
       "raycrafter": 0.01214433649417244,
-      "raycrafter_own_lens_phase": 0.012796557384677042
+      "raycrafter_own_lens_phase": 0.012796557384677042,
+      "raycrafter_own_place": 0.013421820065666518
      }
     }
    },
@@ -114,7 +115,8 @@
      "rms_wavefront_waves": {
       "zemax": NaN,
       "raycrafter": NaN,
-      "raycrafter_own_lens_phase": NaN
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
      }
     }
    },
@@ -163,7 +165,8 @@
      "rms_wavefront_waves": {
       "zemax": 0.007459413159882414,
       "raycrafter": 0.007465712318333661,
-      "raycrafter_own_lens_phase": 0.009827945739919637
+      "raycrafter_own_lens_phase": 0.009827945739919637,
+      "raycrafter_own_place": 0.007381058785102846
      }
     }
    },
@@ -211,7 +214,8 @@
      "rms_wavefront_waves": {
       "zemax": NaN,
       "raycrafter": NaN,
-      "raycrafter_own_lens_phase": NaN
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
      }
     }
    },
@@ -260,7 +264,8 @@
      "rms_wavefront_waves": {
       "zemax": 0.003243092745677426,
       "raycrafter": 0.003255401903800651,
-      "raycrafter_own_lens_phase": 0.004613492680600128
+      "raycrafter_own_lens_phase": 0.004613492680600128,
+      "raycrafter_own_place": 0.0035007263378222086
      }
     }
    },
@@ -308,7 +313,8 @@
      "rms_wavefront_waves": {
       "zemax": NaN,
       "raycrafter": NaN,
-      "raycrafter_own_lens_phase": NaN
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
      }
     }
    },
@@ -357,7 +363,8 @@
      "rms_wavefront_waves": {
       "zemax": 0.002917505117814195,
       "raycrafter": 0.0029113536873681847,
-      "raycrafter_own_lens_phase": 0.002710184338320475
+      "raycrafter_own_lens_phase": 0.002710184338320475,
+      "raycrafter_own_place": 0.0031417669726767337
      }
     }
    },
@@ -406,7 +413,8 @@
      "rms_wavefront_waves": {
       "zemax": 0.003972492174490547,
       "raycrafter": 0.003992684530331473,
-      "raycrafter_own_lens_phase": 0.0038772717275179463
+      "raycrafter_own_lens_phase": 0.0038772717275179463,
+      "raycrafter_own_place": 0.004162482806953637
      }
     }
    },
@@ -454,7 +462,8 @@
      "rms_wavefront_waves": {
       "zemax": NaN,
       "raycrafter": NaN,
-      "raycrafter_own_lens_phase": NaN
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
      }
     }
    },
@@ -503,7 +512,8 @@
      "rms_wavefront_waves": {
       "zemax": 0.004469375838100901,
       "raycrafter": 0.004487130826856059,
-      "raycrafter_own_lens_phase": 0.004487378243218841
+      "raycrafter_own_lens_phase": 0.004487378243218841,
+      "raycrafter_own_place": 0.004504045209829686
      }
     }
    },
@@ -551,7 +561,8 @@
      "rms_wavefront_waves": {
       "zemax": NaN,
       "raycrafter": NaN,
-      "raycrafter_own_lens_phase": NaN
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
      }
     }
    },
@@ -600,7 +611,8 @@
      "rms_wavefront_waves": {
       "zemax": 0.004172282640732489,
       "raycrafter": 0.004192571646462573,
-      "raycrafter_own_lens_phase": 0.0037232257191316554
+      "raycrafter_own_lens_phase": 0.0037232257191316554,
+      "raycrafter_own_place": 0.00406648897337831
      }
     }
    },
@@ -648,7 +660,8 @@
      "rms_wavefront_waves": {
       "zemax": NaN,
       "raycrafter": NaN,
-      "raycrafter_own_lens_phase": NaN
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
      }
     }
    },
@@ -697,7 +710,8 @@
      "rms_wavefront_waves": {
       "zemax": 0.0032308992628594397,
       "raycrafter": 0.0032439770050939395,
-      "raycrafter_own_lens_phase": 0.002383801276636418
+      "raycrafter_own_lens_phase": 0.002383801276636418,
+      "raycrafter_own_place": 0.0029809434932597917
      }
     }
    },
@@ -745,7 +759,8 @@
      "rms_wavefront_waves": {
       "zemax": NaN,
       "raycrafter": NaN,
-      "raycrafter_own_lens_phase": NaN
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
      }
     }
    },
@@ -794,7 +809,8 @@
      "rms_wavefront_waves": {
       "zemax": 0.0037246247751379353,
       "raycrafter": 0.0037391494087538495,
-      "raycrafter_own_lens_phase": 0.004077954528933635
+      "raycrafter_own_lens_phase": 0.004077954528933635,
+      "raycrafter_own_place": 0.003252224621213004
      }
     }
    },
@@ -842,7 +858,8 @@
      "rms_wavefront_waves": {
       "zemax": NaN,
       "raycrafter": NaN,
-      "raycrafter_own_lens_phase": NaN
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
      }
     }
    },
@@ -891,7 +908,8 @@
      "rms_wavefront_waves": {
       "zemax": 0.007542358742849386,
       "raycrafter": 0.007526183545010873,
-      "raycrafter_own_lens_phase": 0.0089429294286715
+      "raycrafter_own_lens_phase": 0.0089429294286715,
+      "raycrafter_own_place": 0.007335766552352464
      }
     }
    },
@@ -939,7 +957,8 @@
      "rms_wavefront_waves": {
       "zemax": NaN,
       "raycrafter": NaN,
-      "raycrafter_own_lens_phase": NaN
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
      }
     }
    },
@@ -988,7 +1007,8 @@
      "rms_wavefront_waves": {
       "zemax": 0.014240045751090287,
       "raycrafter": 0.013994142013125727,
-      "raycrafter_own_lens_phase": 0.012620598025719418
+      "raycrafter_own_lens_phase": 0.012620598025719418,
+      "raycrafter_own_place": 0.012532129097142327
      }
     }
    }

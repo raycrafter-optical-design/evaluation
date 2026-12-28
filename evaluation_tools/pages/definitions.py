@@ -9,8 +9,7 @@ A row is only set aside here if it passes checks, so that this cannot hide a fai
   definition is not the whole difference): for Optiland's own analyses by another row of
   the table, for the focal length and the divergence of collimated light by Zemax's own rays, for
   the f-number and the Zernike terms by RayCrafter's definition applied to Zemax's own output,
-  for the rays of a telecentric cone by RayCrafter's own rays launched at Zemax's angles, for the
-  parts behind a tilted plate by RayCrafter's bench with them where Zemax's output has them.
+  for the rays of a telecentric cone by RayCrafter's own rays launched at Zemax's angles.
 
 An analysis that means the same thing as Zemax's stays scored, however it is called:
 ``FieldCurvature``, and the afocal wavefront, whose sign contradicts Optiland's own default.
@@ -123,38 +122,6 @@ GALVO_WAVEFRONT_DEFINITION = (
 GALVO_WAVEFRONT_NOT_ALL = (
     "Only part of the difference is the reference sphere: with Zemax's stop moved to the galvo, "
     "Zemax is still {} waves from RayCrafter. "
-)
-
-# The galvo scan of a file whose axis carries on through a tilted plate's back face (raycrafter
-# #425): the parts behind the plate are to the side of where RayCrafter centres them. The
-# like-for-like rows are RayCrafter's bench with those parts moved to where Zemax's own output has
-# them (``from_zemax/tilted_plate_axis.py``). The wavefront has a second difference, the phase an
-# ideal lens adds (raycrafter #510), so its row also takes Zemax's rule for that.
-AUTHORED_GALVO = "As authored: galvo scan"
-PLACED_CHIEF_LABEL = "Galvo scan, parts behind the tilted plate placed as in Zemax"
-PLACED_WAVEFRONT_LABEL = "Galvo scan, parts placed and ideal lens's phase as in Zemax"
-PLATE_LIKE_FOR_LIKE = {
-    f"{AUTHORED_GALVO}: {quantity}": f"{placed}: {quantity}"
-    for quantity, placed in (
-        ("distance of the chief ray from the axis", PLACED_CHIEF_LABEL),
-        ("where the chief ray lands (x and y)", PLACED_CHIEF_LABEL),
-        ("RMS wavefront", PLACED_WAVEFRONT_LABEL),
-    )
-}
-PLATE_CHIEF_DEFINITION = (
-    "The lens behind the tilted plate is not in the same place. The Zemax file's centre line "
-    "steps {offset} mm sideways at the plate, and the lens and image are centred on the new line. "
-    "RayCrafter keeps them on the line in front of the plate, as in a cage or tube. With them moved to "
-    "Zemax's place, the difference is {leftover} (raycrafter #425)"
-)
-PLATE_WAVEFRONT_DEFINITION = (
-    "Two choices differ. The ideal lens is {offset} mm to the side of Zemax's (raycrafter #425), "
-    "and Zemax has its own rule for the phase such a lens adds (raycrafter #510). With both as in "
-    "Zemax, the difference is {leftover}. With the place alone it is still {place_alone} waves"
-)
-# Starts the note of such a row where the like-for-like row is not a match ({} is its difference).
-PLATE_NOT_ALL = (
-    "Only part of the difference is how the programs define it: like for like it is {}. "
 )
 
 # The rays of a telecentric cone, from a tissue phantom's emitter: RayCrafter spreads them evenly in
@@ -479,44 +446,6 @@ def galvo_wavefront(rows: list[dict]) -> list[dict]:
         note = GALVO_WAVEFRONT_DEFINITION.format(leftover)
         detail = entry["note"].replace(DETAIL_MARK, ". ")
         return set_aside(entry) | {"note": with_detail(note, detail)}
-
-    return [judged(entry) for entry in rows]
-
-
-def tilted_plate_axis(rows: list[dict]) -> list[dict]:
-    """RayCrafter's rows, with those of a galvo scan behind a tilted plate set aside as a different
-    definition where the like-for-like row, RayCrafter's parts placed as Zemax has them, is a
-    match (raycrafter #425, #510).
-
-    The parts are moved by the distance Zemax's own surfaces give, not by the difference, so
-    whatever else is wrong with a ray stays in the like-for-like row. Each quantity is judged by
-    its own: if that is not a match, the row stays scored and its note says so. A row that fails
-    outright (a ray that one program blocks and the other does not) is no matter of definition and
-    stays a Fail. A row that matches, or has no like-for-like row, is left as it is.
-    """
-    by_label = {entry["label"]: entry for entry in rows}
-
-    def judged(entry: dict) -> dict:
-        partner = by_label.get(PLATE_LIKE_FOR_LIKE.get(entry["label"]))
-        if (
-            partner is None
-            or entry["result"] not in ("partial", "fail")
-            or math.isinf(entry.get("fail_ratio", 0.0))
-            or not math.isfinite(entry.get("delta", math.nan))
-            or not math.isfinite(partner.get("delta", math.nan))
-        ):
-            return entry
-        if partner["result"] != "match":
-            return entry | {"note": PLATE_NOT_ALL.format(partner["difference"]) + entry["note"]}
-        text = (
-            PLATE_WAVEFRONT_DEFINITION
-            if partner["label"].startswith(PLACED_WAVEFRONT_LABEL)
-            else PLATE_CHIEF_DEFINITION
-        )
-        note = text.format(leftover=partner["difference"], **partner["placed"])
-        return set_aside(entry) | {
-            "note": with_detail(note, entry["note"].replace(DETAIL_MARK, ". "))
-        }
 
     return [judged(entry) for entry in rows]
 
