@@ -77,7 +77,8 @@ compared either: Zemax has none.
 
 `instrument_check.py` compares Zemax with `predictions.json`: chief rays within 0.1 µm, Strehl ratios within 0.01 (the site's own limit), the
 focus within 0.2 µm, indices within 1e-6. We expect far less for the chief rays and the indices, and up to about 0.005 for the Strehl
-ratios: that is how far the plain trace below is from RayCrafter. The page's other rows have the site's usual limits.
+ratios: that is how far the plain trace below is from RayCrafter. Zemax gives the highest of its pixels, which lies up to 0.003 under the
+peak between them. The page's other rows have the site's usual limits.
 
 ## Checked without Zemax
 

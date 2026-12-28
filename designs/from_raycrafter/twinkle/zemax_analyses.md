@@ -49,7 +49,9 @@ Two scanners, folds and a plate at 45° in one path; an objective of high apertu
 | 24 | +8.00, +4.00 | -0.45216, -0.22413 | 0.600 | 0.1014 | 0.7050 | 1.000 |
 | 25 | +8.00, +8.00 | -0.45062, -0.44667 | 0.939 | 0.1635 | 0.5467 | 0.899 |
 
-The image is 3.0198 mm behind the objective. Strehl through focus, scanners at rest: 0.9918 at the image, 0.8319 at +2 µm, 0.8375 at -2 µm.
+The image is 3.0198 mm behind the objective. Strehl through focus, scanners at rest: 0.9918 at the image, 0.8319 at +2 µm (farther from the
+objective), 0.8375 at -2 µm. Behind five mirrors the light goes towards -z in the file, so Zemax's `defocus_+0.002_mm` is the one 2 µm *nearer* the objective;
+`instrument_check.py` allows for it.
 
 ## E-FKH1: a glass or a fault?
 
@@ -84,7 +86,8 @@ compared either: Zemax has none.
 
 `instrument_check.py` compares Zemax with `predictions.json`: chief rays within 0.1 µm, Strehl ratios within 0.01 (the site's own limit), the
 focus within 0.2 µm, indices within 1e-6. We expect far less for the chief rays and the indices, and up to about 0.005 for the Strehl
-ratios: that is how far the plain trace below is from RayCrafter. The page's other rows have the site's usual limits.
+ratios: that is how far the plain trace below is from RayCrafter. Zemax gives the highest of its pixels, which lies up to 0.003 under the
+peak between them. The page's other rows have the site's usual limits.
 
 ## Checked without Zemax
 

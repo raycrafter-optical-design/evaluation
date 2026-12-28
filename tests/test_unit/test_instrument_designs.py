@@ -52,6 +52,10 @@ def test_a_plain_trace_of_the_file_gives_the_predicted_numbers(name):
     numbers = check.plain_trace_numbers(name, predicted["glass_indices"].__getitem__, predicted)
     rows = check.number_rows("plain trace", DESIGNS[name].defocus_mm, *numbers, predicted)
     assert [row for row in rows if not row[-1]] == []
+    # Nearer the objective or farther is not mixed up: behind Twinkle's five mirrors the light goes
+    # towards -z, and a swap leaves a difference of 0.007 there, inside the limit
+    for key, value in numbers[2].items():
+        assert value == pytest.approx(predicted["strehl_by_defocus_mm"][key], abs=0.005)
 
 
 def write_run(folder, name, predicted, indices, numbers):
@@ -74,27 +78,90 @@ def write_run(folder, name, predicted, indices, numbers):
         each / f"configuration_{number}" / "field_+0_deg" / "huygens_psf_grid.csv": value
         for number, value in strehls.items()
     }
+    along = math.copysign(1.0, check.file_of(name).surfaces[-2].thickness)
     for variant in ("auto", "planar"):
         for key, value in through_focus.items():
-            path = folder / "huygens_defocus" / variant / f"{defocus_name(float(key))}_grid.csv"
+            thicker_mm = along * float(key) + 0.0  # what Zemax adds to the thickness; never -0
+            path = folder / "huygens_defocus" / variant / f"{defocus_name(thicker_mm)}_grid.csv"
             peaks[path] = value
     for path, value in peaks.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(f"# a grid's header\n0.1,{value}\n0.0,0.1\n")
 
 
-def test_a_run_with_the_predicted_numbers_passes(tmp_path):
-    predicted = predictions(SMALL)
+def numbers_of(predicted):
+    """The chief rays, Strehl ratios and Strehl ratios through focus predicted."""
     each = {entry["configuration"]: entry for entry in predicted["configurations"]}
-    numbers = (
+    return (
         {n: (entry["chief_x_mm"], entry["chief_y_mm"]) for n, entry in each.items()},
         {n: entry["strehl"] for n, entry in each.items()},
-        predicted["strehl_by_defocus_mm"],
+        dict(predicted["strehl_by_defocus_mm"]),
     )
-    write_run(tmp_path, SMALL, predicted, predicted["glass_indices"], numbers)
-    rows = check.zemax_rows(tmp_path, SMALL, predicted)
+
+
+@pytest.mark.parametrize("name", [SMALL, "twinkle"])
+def test_a_run_with_the_predicted_numbers_passes(tmp_path, name):
+    predicted = predictions(name)
+    write_run(tmp_path, name, predicted, predicted["glass_indices"], numbers_of(predicted))
+    rows = check.zemax_rows(tmp_path, name, predicted)
     assert all(passes for *_, passes in rows)
     assert not any("Zemax's glasses" in what for what, *_ in rows)
+
+
+def test_twinkles_image_farther_from_the_objective_is_the_smaller_thickness_in_zemax(tmp_path):
+    predicted = predictions("twinkle")
+    chiefs, strehls, _ = numbers_of(predicted)
+    through_focus = {"+0": 0.9, "+0.002": 0.8, "-0.002": 0.7}
+    write_run(tmp_path, "twinkle", predicted, {}, (chiefs, strehls, through_focus))
+    nearer = tmp_path / "huygens_defocus" / "planar" / "defocus_+0.002_mm_grid.csv"
+    assert np.nanmax(np.loadtxt(nearer, delimiter=",")) == 0.7
+    assert check.zemax_numbers(tmp_path, "twinkle", predicted)[2] == through_focus
+
+
+@pytest.mark.parametrize("which", ["chief ray", "Strehl"])
+def test_a_number_missing_in_one_configuration_fails(tmp_path, which):
+    """A NaN is never the largest difference, so it has to be looked for."""
+    predicted = predictions(SMALL)
+    chiefs, strehls, through_focus = numbers_of(predicted)
+    if which == "chief ray":
+        chiefs[7] = (math.nan, math.nan)
+    write_run(
+        tmp_path, SMALL, predicted, predicted["glass_indices"], (chiefs, strehls, through_focus)
+    )
+    if which == "Strehl":
+        each = tmp_path / "as_exported_configurations" / "configuration_7" / "field_+0_deg"
+        (each / "huygens_psf_grid.csv").write_text("nan,nan\nnan,nan\n")
+    failed = [
+        what for what, *_, passes in check.zemax_rows(tmp_path, SMALL, predicted) if not passes
+    ]
+    assert failed and all("configuration 7" in what for what in failed)
+
+
+def test_another_index_on_one_surface_of_a_glass_fails(tmp_path):
+    predicted = predictions(SMALL)
+    write_run(tmp_path, SMALL, predicted, predicted["glass_indices"], numbers_of(predicted))
+    path = tmp_path / "as_exported" / "system.json"
+    system = load_json(path)
+    surfaces = [n for n, each in enumerate(check.file_of(SMALL).surfaces) if each.glass == "N-BK7"]
+    assert len(surfaces) > 1
+    system["surfaces"][surfaces[0]]["index"] += 1e-4
+    path.write_text(json.dumps(system))
+    rows = {what: passes for what, *_, passes in check.zemax_rows(tmp_path, SMALL, predicted)}
+    assert not rows["Zemax, index of N-BK7"]
+
+
+@pytest.mark.parametrize("name", [SMALL, "twinkle"])
+def test_a_beam_read_as_evenly_bright_fails(tmp_path, monkeypatch, name):
+    predicted = predictions(name)
+    glasses = predicted["glass_indices"]
+    monkeypatch.setattr(check, "PUPIL_OVER_BEAM", 0.0)  # no apodization
+    numbers = check.plain_trace_numbers(name, glasses.__getitem__, predicted)
+    write_run(tmp_path, name, predicted, glasses, numbers)
+    failed = [
+        what for what, *_, passes in check.zemax_rows(tmp_path, name, predicted) if not passes
+    ]
+    assert any("Strehl, worst" in what for what in failed)
+    assert any("Strehl at" in what for what in failed)
 
 
 def test_another_index_in_zemax_fails_and_is_told_from_a_fault(tmp_path):

@@ -109,9 +109,15 @@ def light_at_image(
     return (float(rays.points[0, 0]), float(rays.points[0, 1])), light
 
 
+def onwards(file: ExportedFile) -> int:
+    """1, or -1 where the light meets the image going towards -z, as behind Twinkle's five mirrors:
+    there Zemax's larger thickness in front of the image is nearer the objective, not farther."""
+    return 1 if file.surfaces[-2].thickness > 0 else -1
+
+
 def strehl(light: Light, defocus_mm: float = 0.0) -> float:
-    """The highest intensity on the plane this far behind the image, over that with every wave in
-    step."""
+    """The highest intensity on the plane this far along z from the image (``onwards``), over that
+    with every wave in step."""
     middle = np.average(light.points[:, :2], axis=0, weights=light.amplitude)
     slopes = light.directions[:, :2] / light.directions[:, 2:]
     middle = middle + defocus_mm * np.average(slopes, axis=0, weights=light.amplitude)
@@ -221,6 +227,12 @@ def at_rest_configuration(configurations: list[dict[str, Any]]) -> dict[str, Any
 # ---------------------------------------------------------------------------- the checks
 
 
+def apart(value: float, expected: float) -> float:
+    """How far apart two numbers are; infinitely if one is missing, so that it is the worst."""
+    distance = abs(value - expected)
+    return math.inf if math.isnan(distance) else distance
+
+
 def compared(what: str, value: float, expected: float, limit: float) -> Row:
     """A number, what was expected, and whether it is within the limit."""
     return what, value, expected, abs(value - expected) <= limit
@@ -239,10 +251,10 @@ def number_rows(
     each = {entry["configuration"]: entry for entry in predicted["configurations"]}
     rows = []
     for axis, key in enumerate(("chief_x_mm", "chief_y_mm")):
-        worst = max(each, key=lambda n: abs(chiefs[n][axis] - each[n][key]))
+        worst = max(each, key=lambda n: apart(chiefs[n][axis], each[n][key]))
         what = f"{label}, {key[:7].replace('_', ' ')} (mm), worst: configuration {worst}"
         rows.append(compared(what, chiefs[worst][axis], each[worst][key], CHIEF_TOLERANCE_MM))
-    worst = max(each, key=lambda n: abs(strehls[n] - each[n]["strehl"]))
+    worst = max(each, key=lambda n: apart(strehls[n], each[n]["strehl"]))
     what = f"{label}, Strehl, worst: configuration {worst}"
     rows.append(compared(what, strehls[worst], each[worst]["strehl"], STREHL_TOLERANCE))
     return rows + focus_rows(label, defocus_mm, through_focus, predicted)
@@ -251,7 +263,8 @@ def number_rows(
 def focus_rows(
     label: str, defocus_mm: float, through_focus: dict[str, float], predicted: dict[str, Any]
 ) -> list[Row]:
-    """The Strehl ratio at the image and either side of it, and the focus that gives."""
+    """The Strehl ratio at the image and either side of it (+: farther from the objective), and the
+    focus that gives."""
     expected = predicted["strehl_by_defocus_mm"]
     rows = [
         compared(f"{label}, Strehl at {key} mm", value, expected[key], STREHL_TOLERANCE)
@@ -279,21 +292,24 @@ def plain_trace_numbers(
     return (
         {n: chief for n, (chief, _) in lights.items()},
         {n: strehl(light) for n, (_, light) in lights.items()},
-        {f"{mm:+g}": strehl(lights[rest][1], mm) for mm in (0, away_mm, -away_mm)},
+        {f"{mm:+g}": strehl(lights[rest][1], onwards(file) * mm) for mm in (0, away_mm, -away_mm)},
     )
 
 
-def zemax_indices(folder: Path, name: str) -> dict[str, float]:
-    """The index Zemax has for each glass of the file, by the file's name for it."""
+def zemax_indices(folder: Path, name: str, expected: dict[str, float]) -> dict[str, float]:
+    """The index Zemax has for each glass of the file, by the file's name for it: of a glass on
+    several surfaces, the one farthest from what is expected."""
     held = {
         row["surface"]: row["index"]
         for row in load_json(folder / "as_exported" / "system.json")["surfaces"]
     }
-    return {
-        surface.glass: abs(float(held[number]))
-        for number, surface in enumerate(file_of(name).surfaces)
-        if surface.glass and surface.glass != "MIRROR"
-    }
+    indices = dict(expected)
+    for number, surface in enumerate(file_of(name).surfaces):
+        glass = surface.glass
+        if glass and glass != "MIRROR":
+            index = abs(float(held[number]))
+            indices[glass] = max(index, indices[glass], key=lambda n: apart(n, expected[glass]))
+    return indices
 
 
 def zemax_numbers(
@@ -303,7 +319,7 @@ def zemax_numbers(
     lens has 1) is its Strehl ratio."""
 
     def peak(path: Path) -> float:
-        return float(np.nanmax(zemax.grid(path)))
+        return float(np.fmax.reduce(zemax.grid(path), axis=None))  # NaN only if every pixel is
 
     psf = "field_+0_deg/huygens_psf_grid.csv"
     each = folder / "as_exported_configurations"
@@ -314,8 +330,11 @@ def zemax_numbers(
     }
     chiefs = {int(row["configuration"]): (row["chief_x_mm"], row["chief_y_mm"]) for row in table}
     away_mm = DESIGNS[name].defocus_mm
+    sign = onwards(file_of(name))
     through_focus = {
-        f"{mm:+g}": peak(folder / "huygens_defocus" / variant / f"{defocus_name(mm)}_grid.csv")
+        f"{mm:+g}": peak(
+            folder / "huygens_defocus" / variant / f"{defocus_name(sign * mm)}_grid.csv"
+        )
         for mm in (0, away_mm, -away_mm)
     }
     return chiefs, strehls, through_focus
@@ -325,8 +344,8 @@ def zemax_rows(folder: Path, name: str, predicted: dict[str, Any]) -> list[Row]:
     """Zemax's glasses and numbers against the predictions; where a glass differs, Zemax's numbers
     also against the plain trace with Zemax's own indices (module docstring)."""
     away_mm = DESIGNS[name].defocus_mm
-    indices = zemax_indices(folder, name)
     expected = predicted["glass_indices"]
+    indices = zemax_indices(folder, name, expected)
     rows = [
         compared(f"Zemax, index of {glass}", value, expected[glass], INDEX_TOLERANCE)
         for glass, value in indices.items()
