@@ -252,6 +252,7 @@ from evaluation_tools.from_zemax.zemax_windows import (  # noqa: E402
     run_analysis,
     write_analyses,
 )
+from evaluation_tools.replaced_runs import remove_if_in_git  # noqa: E402
 
 LOG = logging.getLogger("make_zemax_reference")
 
@@ -1619,6 +1620,15 @@ def connect() -> tuple[Any, Any]:
     return zos, zos.connect("standalone")
 
 
+def log_earlier_output(design_dir: Path, what: str, aside: Path) -> None:
+    """Remove an earlier output that was set aside if git has all of it, now that the new one is
+    in its place; say where it is."""
+    if remove_if_in_git(aside):
+        LOG.info("%s: the earlier %s is replaced (git has it)", design_dir.name, what)
+    else:
+        LOG.info("%s: the earlier %s is now in %s", design_dir.name, what, aside)
+
+
 def run_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -> int:
     """Do one design in a temporary folder, log it and copy it; return how many steps failed."""
     destination = design_dir / OUTPUT_FOLDER
@@ -1643,12 +1653,11 @@ def run_design(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any]) -
         finally:
             LOG.removeHandler(handler)
             handler.close()
-            if finished:  # ground truth is only added to: an earlier run is set aside, not replaced
-                aside = set_old_run_aside(design_dir)
-                if aside:
-                    LOG.info("%s: the earlier run is now in %s", design_dir.name, aside)
+            aside = set_old_run_aside(design_dir) if finished else None
             if finished or not (destination / "run.json").exists():
                 copy_output(output, destination)  # a run that stopped keeps an earlier one intact
+            if aside:
+                log_earlier_output(design_dir, "run", aside)
         new = {path.relative_to(output) for path in output.rglob("*")}
         for path in sorted(p for p in destination.rglob("*") if p.is_file()):
             if path.relative_to(destination) not in new:
@@ -1697,8 +1706,9 @@ def run_only(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], nam
     ``<name>/<name>_run.log``); return how many steps failed.
 
     If the step has run before, its earlier folder is first moved whole to ``superseded/``
-    (``set_old_step_aside``), as long as the new run wrote anything but its log: a run that could
-    not open the design leaves the earlier one where it is."""
+    (``set_old_step_aside``; removed at the end if git has it), as long as the new run wrote
+    anything but its log: a run that could not open the design leaves the earlier one where it
+    is."""
     destination = design_dir / OUTPUT_FOLDER
     if not (destination / "run.json").exists():
         raise SystemExit(f"{design_dir.name} has not been run: run it first (without --only).")
@@ -1725,15 +1735,14 @@ def run_only(zos: Any, oss: Any, design_dir: Path, settings: dict[str, Any], nam
             handler.close()
         stamp_step_record(output / name / f"{name}_run.json")
         written = [p for p in (output / name).rglob("*") if p.is_file() and p != log_path]
-        if written:  # ground truth is only added to: an earlier output is set aside, not replaced
-            aside = set_old_step_aside(design_dir, name)
-            if aside:
-                LOG.info("%s: the earlier %s is now in %s", design_dir.name, name, aside)
+        aside = set_old_step_aside(design_dir, name) if written else None
         for path in sorted(p for p in (output / name).rglob("*") if p.is_file()):
             target = destination / path.relative_to(output)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target)
             LOG.info("  wrote %s", target.relative_to(design_dir))
+        if aside:
+            log_earlier_output(design_dir, name, aside)
     for step in run.failed:
         LOG.info("  FAILED: %s", step)
     return len(run.failed)
@@ -1780,7 +1789,7 @@ def main() -> int:
     parser.add_argument(
         "--overwrite",
         action="store_true",
-        help="run again; the earlier run is moved to superseded/",
+        help="run again; the earlier run is replaced if git has it, else moved to superseded/",
     )
     parser.add_argument(
         "--only",
@@ -1810,7 +1819,7 @@ def main() -> int:
         if options.designs or options.overwrite:
             parser.error("--pending takes no design names and no --overwrite")
         options.designs = pending_designs()
-        options.overwrite = True  # a pending design may have an older run: set aside, not replaced
+        options.overwrite = True  # a pending design may have an older run
         layouts = designs_without_layouts()
         if layouts:
             print(

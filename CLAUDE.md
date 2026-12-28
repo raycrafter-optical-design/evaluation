@@ -128,9 +128,12 @@ Optiland problems and their reproductions, and `log.md` the decisions.
 - **Zemax reference files are ground truth.** Never edit or regenerate them. Values read off a
   plot (digitised) are labelled as such wherever they are shown. A pre-commit hook
   (`reference_guard.py`) refuses a commit that modifies or deletes a file in a
-  `*_reference_output/` folder; adding files, and moves into `superseded/`, are allowed. Only when
-  a person has deliberately re-run Zemax over an existing output may it be skipped
-  (`SKIP=reference-output-unchanged git commit`), with the reason in the commit message.
+  `*_reference_output/` folder. Adding files, moves into `superseded/`, and a whole run replaced by a
+  new one (its `run.json` has another date or time) are allowed. For anything else done on purpose it may be
+  skipped (`SKIP=reference-output-unchanged git commit`), with the reason in the commit message.
+- **A replaced run is not kept twice.** Git has it (`DEVELOPING.md`, "An old Zemax run"); the scripts
+  remove it from `superseded/` only if every file of it is committed. A note that names an old run gives
+  its commit. The few that a test or a page still needs stay, with a `WHY_KEPT.md`.
 - **Tables, charts and chips come from files** in `optiland_analysis/`, `raycrafter_analysis/`
   or the `*_reference_output/` folders. Do not type results into them. Explanatory prose in a design's
   `template.html` may quote numbers; re-check them when the analysis is re-run. Status chips (match / partial /
@@ -169,7 +172,7 @@ Optiland problems and their reproductions, and `log.md` the decisions.
   `build_summary.py`.
 - **A Zemax output is of one exported file.** For a design made in RayCrafter, if a newer
   RayCrafter writes a different `.zmx`, `export_zmx.py` moves the old one and its Zemax output to
-  `superseded/` (named by commit). The design has no verdict until a person has run Zemax on the
+  `superseded/` (named by commit) until the new export is run and compared. The design has no verdict until a person has run Zemax on the
   new file.
 - **The `.zmx` must not drift from its `.raycrafter`.** Run `export_zmx.py` after changing either the
   design or the RayCrafter pin. pytest, a pre-commit hook and `make_zemax_reference.py` check it.

@@ -151,6 +151,7 @@ from evaluation_tools.plot_style import (
 from evaluation_tools.ray_diagram import ray_diagram
 from evaluation_tools.raycrafter_label import branch_text
 from evaluation_tools.refraction import direction_before, sphere_normals
+from evaluation_tools.replaced_runs import remove_if_in_git, replaced_runs
 from evaluation_tools.strehl_plot import strehl_spread_figure
 from evaluation_tools.versions import versions
 from evaluation_tools.zemax_spread import mtf_two_methods
@@ -2024,6 +2025,9 @@ def main() -> None:
             print(f"{design_dir.name}: Zemax has not been run")
             continue
         print("wrote", compare_design(design_dir))
+        for folder in replaced_runs(design_dir):  # the new run is in and compared
+            if remove_if_in_git(folder):
+                print(f"removed superseded/{folder.name} (git has it)")
 
 
 if __name__ == "__main__":

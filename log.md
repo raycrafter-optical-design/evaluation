@@ -1305,3 +1305,9 @@ too, as the results of a run are of the vendor's file as it is.
 **Decision:** RayCrafter's example "Remote focusing" (raycrafter #603) is `remote_focusing`, and the same bench with its mirror at 0.6 and 0.8 mm is `remote_focusing_mirror_0p60mm` and `_0p80mm`. The predictions are in the first one's `zemax_analyses.md`, written before any run.
 **Why:** RayCrafter writes a Zemax configuration only for each scan position. Adding the mirror's gap to the exported file by hand would make it a file RayCrafter does not write, and `export_zmx --check` refuses that.
 **Also:** Zemax's Huygens PSF is asked for at the smallest spot and at the least RMS wavefront, over the exit pupil's sphere and over a plane, with the existing step `huygens_defocus`.
+
+## 2026-12-28: Replaced Zemax runs are left to the git history
+**Decision:** the replaced runs in `superseded/` are removed from `main` (commit ce244c057 has them), but for the few a test, a page's number or a probe's note needs; each of those has a `WHY_KEPT.md`. From now on a run that git has whole is replaced in place; one it does not have, or if git cannot be asked, is set aside as before.
+**Why:** they were 2.9 GB of a 5.1 GB checkout, and no verdict reads them. Rewriting the history was rejected: the runs must stay retrievable.
+**Also:** an old export stays in `superseded/` until its new run is compared: that folder is what says that a design waits for Zemax. A mark in the export's record was rejected, as the waiting design's tests also read the old run.
+**Supersedes:** 2026-12-03, "Zemax batch 2", its last paragraph; 2026-12-25, "`--only` sets a step's earlier output aside", for a committed output.
