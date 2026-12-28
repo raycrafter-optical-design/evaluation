@@ -356,6 +356,7 @@ evaluation_tools/
                            raycrafter_curved.py (RayCrafter failing on a curved image),
                            psf_caption.py (the words under RayCrafter's PSF figure, and the link from Optiland's),
                            concise.py (the <!--more--> marker: short visible prose, the rest collapsed as "More detail"),
+                           lens_data.py (closes the table of the "Lens data" section on every page),
                            raycrafter_page.py (the page and its verdict assembly), raycrafter_rows.py and
                            raycrafter_image_rows.py (its rows: ray, light and glass; spot, wavefront, MTF), raycrafter_sections.py, cut_beam_rows.py, light_guide_rows.py (a light guide's rows, loss table and method text),
                            row_links.py (each verdict row's label links to the plot or table it comes from),
