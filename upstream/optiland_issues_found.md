@@ -875,13 +875,15 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#87](https://github.com/raycrafter-optical-design/evaluation/issues/87).
 
-**Upstream:** [our comment](https://github.com/optiland/optiland/issues/1264#issuecomment-8147938746) of 2026-12-28 on [optiland#1264](https://github.com/optiland/optiland/issues/1264) (open, another user's, found 2026-12-25), which reports the same rule on even aspheres, where the ray becomes NaN; the maintainer answered that travelling back (t < 0) is meant to work. The fix agreed there is for aspheres only, so our comment adds the sphere and asks which rule the maintainer wants.
+**Upstream:** [our comment](https://github.com/optiland/optiland/issues/1264#issuecomment-8147938746) of 2026-12-28 on [optiland#1264](https://github.com/optiland/optiland/issues/1264) (open, another user's, found 2026-12-25), which reports the same rule on even aspheres, where the ray becomes NaN; the maintainer answered that travelling back (t < 0) is meant to work. The fix agreed there is for aspheres only, so our comment adds the sphere and asks which rule the maintainer wants. The sphere has an issue of its own, [optiland#1529](https://github.com/optiland/optiland/issues/1529) (open, AshF98's, 2026-12-27), which proposes that a refracting surface takes the crossing that leads from the material in front into the one behind, also behind the ray, and that mirrors keep the present rule. AshF98 plans the PR; the maintainer has not answered. They asked us for the patent lens there.
+
+**AshF98's rule on the patent lens (2026-12-28):** `master` 1b3e4d43 loses 9 of 331 rays at 16 degrees (RMS spot 22.3 µm). With the rule on its spheres all 331 pass and agree with Zemax to 5e-5 mm (31.1 µm in both), and no other ray changes.
 
 **Symptom:** `StandardGeometry.distance` prefers any root ahead of the ray on the front half of the sphere, and takes the near one behind the ray only if there is none. So of the rays that must travel back a little, the steep ones are moved forward to a point near the sphere's equator and traced on from there. A rear surface or an aperture then usually stops them, which looks like ordinary vignetting. A stop 0.4 mm inside the sag of an R = 3 mm lens: 4 of 127 rays at 35 degrees, 34 at 45, 3 mm from the axis where the others are within 1.5. Where lens rims overlap: US08964096-2, 9 of 331 rays of the 16 degree field are moved 110 mm, where Zemax meets the lens 0.08 mm back (RayCrafter's RMS spot was 4 to 16 % off at 11.5 to 19.5 degrees before its workaround). Same on 0.7.1 and `master` 2c59d383.
 
 **Not a one-line fix:** always taking the root nearest the vertex plane is close to the rule that optiland#753 replaced, and fails its tests for off-axis parabolas (74 of the 415 conic tests that run on `master` 2c59d383). RayCrafter's narrower rule, which it uses on lens surfaces only, fails 62. The rule is the maintainers' choice.
 
-**Repro:** [`repro_sphere_overlap_far_root.py`](repro_sphere_overlap_far_root.py).
+**Repro:** [`repro_sphere_overlap_far_root.py`](repro_sphere_overlap_far_root.py), and the whole patent lens in [`repro_sphere_overlap_patent_lens.py`](repro_sphere_overlap_patent_lens.py).
 
 ## 43. `AbbeMaterialE` keeps n_e but not V_e — CONFIRMED, fixed on main
 
