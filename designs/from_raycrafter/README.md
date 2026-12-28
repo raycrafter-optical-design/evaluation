@@ -125,7 +125,7 @@ Compared by `from_raycrafter/seidel_ideal_comparison.py` (`"compare_seidel_ideal
 Added 2026-12-16 (night batch), each built with the pinned RayCrafter's `Bench`:
 `newtonian_200mm_f5` (raycrafter #369, #377; group "Curved mirrors") is the Newtonian instrument, 200 mm
 F/5 at prime focus, its diagonal's offset off, its four spider vanes (at 45 degrees) written as a turned spider since raycrafter #418 (before, they were
-left out and its rays-stopped row failed; the old export and Zemax output are in `superseded/`). `scanner_relay_4f_ideal` (raycrafter #366) is the scanner relay
+left out and its rays-stopped row failed; the old export and Zemax output are in the git history, commit ce244c057). `scanner_relay_4f_ideal` (raycrafter #366) is the scanner relay
 instrument (f1 = 50, f2 = 100 mm, 25 scan positions) with a scan and tube lens: the light leaves collimated,
 so each configuration is compared on the back aperture and by its divergence. `cylinder_pcx` and
 `cylinder_crossed_pair` (raycrafter #365, group "Cylindrical lenses") are a plano-convex cylinder and a
@@ -306,7 +306,7 @@ Run in Zemax on 2026-12-26. `python -m evaluation_tools.from_raycrafter.beam_spl
   HTML_summary/index.html  generated page
   zemax_analyses.json      the same as settings, and what Zemax should read in the file
   Zemax_reference_output/  what Zemax gives for that exported .zmx; ground truth, never edited
-  superseded/              older exports, each with the Zemax output that belongs to it
+  superseded/              an older export with its Zemax output, until the new one is run and compared
 ```
 
 ## Keeping the .zmx and the .raycrafter together
@@ -327,7 +327,8 @@ uv run python -m evaluation_tools.from_raycrafter.export_zmx --check    # only c
 
 The fingerprints are checked by pytest, by a pre-commit hook, and by `make_zemax_reference.py`, which
 analyses nothing if they do not fit. When an export changes after Zemax was run on it, the old
-export and its Zemax output go together to `superseded/`.
+export and its Zemax output go together to `superseded/`. They stay there until the new export has been
+run in Zemax and compared (`compare_zemax.py` then removes them, if git has them).
 
 ## How a design gets a verdict
 

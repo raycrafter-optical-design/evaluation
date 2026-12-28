@@ -11,7 +11,9 @@ with ``zmx_export.json`` (see ``export_record.py``).
 
 A design whose export has not changed is left alone. If it has, and Zemax has been run on the old
 one, the old export, its record, its Zemax output and layout pictures are first moved to
-``superseded/<commit>_<fingerprint>/``: a Zemax output is only of the file it was made from.
+``superseded/<commit>_<fingerprint>/``: a Zemax output is only of the file it was made from. They stay
+there, as the sign that a new export waits for Zemax, until ``compare_zemax.py`` has compared the
+new run (``replaced_runs.py``).
 """
 
 from __future__ import annotations

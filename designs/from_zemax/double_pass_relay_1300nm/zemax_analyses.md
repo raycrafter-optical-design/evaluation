@@ -157,7 +157,7 @@ uv run make_zemax_reference.py double_pass_relay_1300nm --list
 uv run make_zemax_reference.py double_pass_relay_1300nm --overwrite
 ```
 
-`--overwrite` moves the run that is there whole to `superseded/` first.
+`--overwrite` replaces the run that is there (`DEVELOPING.md`, "An old Zemax run").
 
 ## Result (run of 2026-12-25, no failed step)
 
@@ -187,5 +187,5 @@ The Huygens PSF of the parallel light, against the predictions written before th
 - The RMS wavefront from a plane agrees to about 1e-9 waves in both configurations. Configuration 1's (0.103
   waves) was a prediction.
 - `own_fields_afocal_configurations` gives configuration 2 the Strehl ratio that `own_fields_afocal` does.
-- Everything the run of 2026-12-25 had made still passes in `configuration_import`; that run is kept in
-  `superseded/2026-12-25_settings_changed/`.
+- Everything the run of 2026-12-25 had made still passes in `configuration_import`; that run is in
+  the git history, commit ce244c057 (`superseded/2026-12-25_settings_changed/`).

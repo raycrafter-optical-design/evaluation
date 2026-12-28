@@ -82,7 +82,8 @@ evaluation_tools/
                            it, with the peak's offset and width; shown, not scored
   zemax_spread.py          where Zemax's own two MTFs (and Strehl numbers) differ, and where RayCrafter sits against
                            the band: the numbers the plots, notes and the page box use (no verdicts, no tolerances)
-  reference_guard.py       pre-commit hook: Zemax reference output is only ever added to
+  reference_guard.py       pre-commit hook: Zemax reference output is only added to, or replaced by a whole new run
+  replaced_runs.py         removes a replaced Zemax run from superseded/ once git has every file of it
   from_zemax/              designs made in Zemax:
     load_system.py           Zemax file to Optiland (the place for any local Optiland patch; none on 0.7.0)
     zemax_text.py            fixes to the .ZMX text before Optiland reads it (a galvo configuration and its pickups)
@@ -413,7 +414,8 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
                            (tolerancing_sensitivity.py)
   design.json, zemax_analyses.md/.json   as above; the settings also say what Zemax should read
   Zemax_reference_output/  what Zemax gives for that .zmx; ground truth, never edited
-  superseded/              older exports, each with the Zemax output that belongs to it
+  superseded/              an older export with its Zemax output while the new one waits for Zemax, and the few old
+                           runs something still reads (each says why in WHY_KEPT.md); see "An old Zemax run"
   Zemax_layouts/           Zemax's 3D layout as pictures (save_zemax_layouts.py); every view of a
                            folded design, the side and oblique views of a straight one;
                            a black box's 2D layout (cross_section.png), shown first on its page
@@ -489,6 +491,23 @@ python3 -m http.server                                         # preview at http
 ```
 
 The generated HTML is not committed: `publish_pages.py` builds it and pushes it to `gh-pages`.
+
+
+## An old Zemax run
+
+A replaced run is not kept beside the new one: git has it. The runs replaced before 2026-12-28 are in
+commit `ce244c057`, under `<design>/superseded/<name>/`; a later one is where it was, in the commit before
+the one that replaced it (`git log -- <design>/Zemax_reference_output/run.json`). To list, read or get back:
+
+```
+git ls-tree --name-only ce244c057:<design>/superseded      # which runs there are
+git show ce244c057:<design>/superseded/<name>/Zemax_reference_output/run.json
+git checkout ce244c057 -- <design>/superseded/<name>       # the whole folder
+```
+
+The scripts remove a run only if every file of it is in the last commit. What they left (Zemax was run
+on a PC without git) goes with `uv run python -m evaluation_tools.replaced_runs --remove`. To keep an old
+run in the checkout, put a `WHY_KEPT.md` in its folder.
 
 
 ## A local, unfinished RayCrafter

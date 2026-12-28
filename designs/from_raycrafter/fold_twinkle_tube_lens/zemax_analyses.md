@@ -12,10 +12,11 @@ The beams start at z = 0, 120 mm in front of the fold mirror, and pivot at the f
 file's stop used to be. Until 2026-12-21 the project put its source plane there, behind the mirror, which RayCrafter refuses since
 raycrafter #486 (it opened such a file with the source moved to z = 0). The export now writes the pivot as a virtual stop
 (raycrafter #433): a flat surface 1 at the lens, with a thickness of -270 mm back to the source plane, in front of the fold. The
-run of 2026-12 on the old export, with the stop on the lens, is in `superseded/`; Zemax must give the same chief rays as it.
+run of 2026-12 on the old export, with the stop on the lens, is in the git history, commit ce244c057
+(`superseded/6dc820f2_39f09504/`); Zemax must give the same chief rays as it.
 
 **Pass (the virtual stop through a fold):** chief rays at the image within 1e-4 mm of 0, 3.305403 and 6.608777 mm (RayCrafter;
-the superseded run gave 3.3054029 and 6.6087766). **Fail:** near 3.305722 and 6.610779 mm, the beams pivoting at the source
+that run gave 3.3054029 and 6.6087766). **Fail:** near 3.305722 and 6.610779 mm, the beams pivoting at the source
 plane instead.
 
 ## What is tested ([raycrafter #159](https://github.com/raycrafter-optical-design/raycrafter/issues/159))

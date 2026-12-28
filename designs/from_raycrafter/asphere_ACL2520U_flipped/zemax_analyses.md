@@ -68,7 +68,7 @@ message and ask again with what this OpticStudio accepts.
 **When it comes in.** `--only` runs the whole step again (Geometric Image Analysis too,
 unchanged) and first moves the first run's `image_simulation/` whole to
 `superseded/<date>_image_simulation_settings_changed/` itself (`set_old_step_aside`; `<date>` is
-that run's own, 2026-12-22): nothing is moved by hand. The new run is the reference: a window
+that run's own, 2026-12-22): nothing is moved by hand. That first output is now in the git history, commit ce244c057. The new run is the reference: a window
 that holds the PSF is Zemax's own advice, not a test of a mode it would not use (the PSF window
 has no Auto that it overrides), and Image Simulation is not scored.
 

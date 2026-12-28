@@ -45,7 +45,8 @@ bitmap pixels) gives 1.00 at N = 32 or 64, 0.25 at 128, 0.12 at 256, 0.063 at 51
 give 0.04 to 0.12; the diffraction panel should stay near 1.00.
 
 **Pass rule and when it comes in:** as on `asphere_ACL2520U_flipped`. The script moves the first
-run's `image_simulation/` to `superseded/2026-12-22_image_simulation_settings_changed/` itself,
+run's `image_simulation/` to `superseded/2026-12-22_image_simulation_settings_changed/` itself
+(now in the git history, commit ce244c057),
 and the new run is the reference.
 
 **Run 2026-12-25 11:06 (no failed step, `not_taken` empty): the default PSF window was the cause.** With the window

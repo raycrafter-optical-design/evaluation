@@ -36,8 +36,9 @@ uv run make_zemax_reference.py --pending
 It runs every design that has settings and no `Zemax_reference_output/run.json`, and every design
 whose `run.json` records other settings than those now in `zemax_analyses.json` (more rings, an
 analysis added): `--list` says why for each ("settings changed since the run: ..."), and the run
-moves that design's old output to `superseded/<date>_settings_changed/` (nothing is deleted) before
-writing the new run. An analysis only added to `skip` asks for nothing new and does not make a
+replaces that design's old output. The old one is first moved to `superseded/<date>_settings_changed/`
+and removed at the end only if git has every file of it unchanged; otherwise, or if this PC has no
+working git, it stays there (`DEVELOPING.md`, "An old Zemax run"). An analysis only added to `skip` asks for nothing new and does not make a
 design pending. A design that cannot be analysed is named at the end and does
 not stop the others. Nothing is done by hand. The same happens with `--overwrite`.
 
@@ -168,7 +169,7 @@ uv run make_zemax_reference.py --pending
 ```
 
 Each design whose settings changed has its old output moved to `superseded/<date>_settings_changed/`
-first (nothing is deleted).
+first (removed at the end only if git has it).
 
 - `floating_stop_*` (#557, in `designs/from_zemax/`): a curved front stop floated by its size whose
   clear aperture (CLAP) is not its semi-diameter (DIAM). Afterwards, on any machine,
@@ -310,7 +311,7 @@ Image Simulation's sampling is Zemax's default unless a design sets it (`"settin
 bitmap, so a large blur needs a large one (evaluation #193). What Zemax held is read back into
 `image_simulation_run.json`; a setting not held as given fails that analysis, its image kept.
 Run again with `--only`, a step's earlier folder is moved whole to
-`superseded/<date>_<step>_settings_changed/` first, so nothing needs moving by hand.
+`superseded/<date>_<step>_settings_changed/` first (removed at the end only if git has it), so nothing needs moving by hand.
 
 ## A spider checked with rays (raycrafter #393, #418)
 
@@ -602,7 +603,7 @@ and the 2D layout (Cross-Section) of every black-box lens, opened from the vendo
   analysed, on purpose. Find the catalogue that has it, or say so; do not substitute another glass.
 - **Connection or licence error**: send the output. It needs a licence that allows the ZOS-API.
 - **Any other `FAILED`**: send `run.log`. Usually one name to correct.
-- To run again: add `--overwrite`. The earlier run is first moved to `superseded/`.
+- To run again: add `--overwrite`. The earlier run is replaced if git has it, else moved to `superseded/`.
 
 ## A new design
 
