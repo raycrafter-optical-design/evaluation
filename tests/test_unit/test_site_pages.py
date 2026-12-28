@@ -262,13 +262,13 @@ def test_a_problem_we_will_not_file_says_why():
             assert problem["note"], problem
 
 
-def test_fixes_under_way_come_first_and_declined_ones_last():
+def test_unfiled_problems_come_first_and_declined_ones_last():
     base = {"title": "T", "issue": "", "note": "", "links": []} | dict.fromkeys(
         ("found", "complexity", "importance"), ""
     )
-    statuses = {"1": "declined", "2": "unfiled", "3": "merged", "4": "planned"}
+    statuses = {"1": "declined", "2": "unfiled", "3": "merged", "4": "filed"}
     body = upstream_page.body_html([base | {"number": n, "status": s} for n, s in statuses.items()])
-    assert re.findall(r'id="problem-(\d+)"', body) == ["4", "2", "3", "1"]
+    assert re.findall(r'id="problem-(\d+)"', body) == ["2", "4", "3", "1"]
 
 
 def test_every_unfiled_problem_is_rated_so_that_it_can_be_sorted():

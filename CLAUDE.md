@@ -215,6 +215,9 @@ person you are working with in this session; they approve what needs approval.
   for what it does, with a pull request into `main`; delete the branch once it is merged. Always
   use a branch and pull request for a change listed under "Review" below.
 - **Before committing**, run `uv run pre-commit run --all-files` and `uv run pytest`.
+  **Exception:** for a small change to a page's wording, labels or styling that touches no number,
+  verdict or calculation, run pre-commit and only the tests of the pages it touches (e.g.
+  `tests/test_unit/test_site_pages.py`); CI runs the rest.
 - Use GitHub issues for substantial work, bugs and design questions. Reference them in commits
   and pull requests.
 - **Ask the human** before merging a pull request, adding or removing a design, changing Pages

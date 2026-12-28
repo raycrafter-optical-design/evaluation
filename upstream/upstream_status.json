@@ -1,5 +1,5 @@
 {
- "description": "Where each numbered problem of upstream/optiland_issues_found.md stands, for the page upstream/index.html. status is one of planned (we have decided to fix it and are preparing a pull request), declined (we have decided not to file it; note says why), unfiled (draft ready), filed (an upstream issue or PR is open), accepted (a maintainer acknowledged it), merged (an upstream PR fixing it is merged, whether from our report or already there); overview is not a report. The upstream links come from upstream_issues.json. A problem absent here counts as unfiled. An unfiled problem also has found (the date it was first written up), complexity (low, medium, high: the work left to file or fix it) and importance (low, medium, high: how far it can mislead a user), by which the page sorts. Edit here; build_summary.py reads it. name is the problem's short visible name on every page and kind what sort of problem it is (optics: a wrong number; file: reading or writing a Zemax file), both read by evaluation_tools/problem_names.py; upstream, where given, is the upstream issue the pages name it by (else the first issue in upstream_issues.json).",
+ "description": "Where each numbered problem of upstream/optiland_issues_found.md stands, for the page upstream/index.html. status is one of declined (we have decided not to file it; note says why), unfiled (nothing filed upstream yet; note says how far the draft or the fix is), filed (an upstream issue or PR is open), accepted (a maintainer acknowledged it), merged (an upstream PR fixing it is merged, whether from our report or already there); overview is not a report. The upstream links come from upstream_issues.json. A problem absent here counts as unfiled. An unfiled problem also has found (the date it was first written up), complexity (low, medium, high: the work left to file or fix it) and importance (low, medium, high: how far it can mislead a user), by which the page sorts. Edit here; build_summary.py reads it. name is the problem's short visible name on every page and kind what sort of problem it is (optics: a wrong number; file: reading or writing a Zemax file), both read by evaluation_tools/problem_names.py; upstream, where given, is the upstream issue the pages name it by (else the first issue in upstream_issues.json).",
  "statuses": {
   "1": {
    "status": "merged",
@@ -68,7 +68,7 @@
    "kind": "optics"
   },
   "11": {
-   "status": "planned",
+   "status": "unfiled",
    "note": "The pull request is drafted and waits to be checked and filed: a Python warning in place of the printed one. Everything else that is read privately is public already.",
    "found": "2026-11-29",
    "complexity": "low",
