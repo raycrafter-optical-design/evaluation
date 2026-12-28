@@ -5,10 +5,11 @@ this reads the file as we believe Zemax does, so a wrong belief about Zemax pass
 what tracing the bench alone cannot: a wrong break, sign, gap, glass, opening or configuration in
 the file. No code is shared with RayCrafter or Optiland: the file is followed surface by surface.
 
-What it reads: flat and spherical ``STANDARD`` surfaces, ``COORDBRK`` (order 0: decentre, then
-tilts about x, y and z), ``MIRROR``, the openings ``CLAP`` (round) and ``SQAP`` (rectangular), the
-rows ``PRAM`` of the configurations, and one collimated beam along the axis as wide as ``ENPD``
-(or rays that the caller starts). Any other surface stops it.
+What it reads: flat and spherical ``STANDARD`` surfaces, ``EVENASPH`` (a conic with terms in even
+powers of the distance from the axis), ``COORDBRK`` (order 0: decentre, then tilts about x, y and
+z), ``MIRROR``, the openings ``CLAP`` (round) and ``SQAP`` (rectangular), the rows ``PRAM`` of the
+configurations, and one collimated beam along the axis as wide as ``ENPD`` (or rays that the
+caller starts). Any other surface stops it.
 
 Run from the repository root, for a design whose glasses ``diesel2p_snell_check`` has::
 
@@ -34,7 +35,9 @@ from evaluation_tools.from_zemax.zemax_text import split_surfaces
 
 RINGS = 10  # as Zemax's own ray trace of the designs
 AGREE_MM = 1e-7
-ALLOWED_TYPES = ("STANDARD", "COORDBRK")
+ALLOWED_TYPES = ("STANDARD", "EVENASPH", "COORDBRK")
+EVEN_ASPHERE_TERMS = 8  # Zemax's: parameter n is the factor of r^(2n)
+NEWTON_STEPS = 20  # far more than an asphere needs; the last ones change nothing
 
 
 @dataclasses.dataclass
@@ -46,9 +49,10 @@ class Surface:
     thickness: float
     glass: str  # "" for air
     comment: str
-    parameters: list[float]  # a coordinate break's six
+    parameters: list[float]  # a coordinate break's six, or an even asphere's eight
     round_opening: float = math.inf  # its radius
     rectangle: tuple[float, float] | None = None  # its half-widths in x and y
+    conic: float = 0.0  # of an even asphere
 
 
 @dataclasses.dataclass
@@ -85,13 +89,15 @@ def _read_surface(block: str) -> Surface:
     words = [line.split() for line in block.splitlines()]
     rows = {row[0]: row[1:] for row in words if row and row[0] != "PARM"}
     kind = rows["TYPE"][0]
-    if kind not in ALLOWED_TYPES or "CONI" in rows and float(rows["CONI"][0]) != 0.0:
+    conic = float(rows["CONI"][0]) if "CONI" in rows else 0.0
+    is_asphere = kind == "EVENASPH"
+    if kind not in ALLOWED_TYPES or conic != 0.0 and not is_asphere:
         raise ValueError(f"not followed here: {block}")
-    parameters = [0.0] * 6
+    parameters = [0.0] * (EVEN_ASPHERE_TERMS if is_asphere else 6)
     for row in words:
         if row[:1] == ["PARM"]:
             parameters[int(row[1]) - 1] = float(row[2])
-    if parameters[5] != 0.0:
+    if kind == "COORDBRK" and parameters[5] != 0.0:
         raise ValueError("a coordinate break of order 1 is not followed here")
     surface = Surface(
         kind,
@@ -100,6 +106,7 @@ def _read_surface(block: str) -> Surface:
         rows["GLAS"][0] if "GLAS" in rows else "",
         " ".join(rows.get("COMM", [])),
         parameters,
+        conic=conic,
     )
     if "CLAP" in rows:
         surface.round_opening = float(rows["CLAP"][1])
@@ -183,6 +190,8 @@ def trace(
             continue
         started = points
         points = _met(points, directions, surface.curvature)
+        if surface.kind == "EVENASPH":
+            points = _met_asphere(points, directions, surface)
         path_mm = path_mm + index * np.sum((points - started) * directions, axis=1)
         across = np.hypot(points[:, 0], points[:, 1])
         stops = across > surface.round_opening
@@ -193,6 +202,8 @@ def trace(
         normals = np.column_stack(
             [-surface.curvature * points[:, :2], 1.0 - surface.curvature * points[:, 2]]
         )
+        if surface.kind == "EVENASPH":
+            normals = _asphere_normals(points, surface)
         cos_in = np.sum(normals * directions, axis=1)
         if surface.glass == "MIRROR":
             directions = directions - 2.0 * cos_in[:, None] * normals
@@ -219,6 +230,34 @@ def _met(points: np.ndarray, directions: np.ndarray, curvature: float) -> np.nda
         root = np.sqrt(half_b**2 - curvature * constant)
     distance = constant / (-half_b + np.sign(directions[:, 2]) * root)
     return points + distance[:, None] * directions
+
+
+def _asphere(squared: np.ndarray, surface: Surface) -> tuple[np.ndarray, np.ndarray]:
+    """An even asphere's height at a squared distance from the axis, and that height's derivative
+    by the squared distance."""
+    curvature = surface.curvature
+    with np.errstate(invalid="ignore"):  # beyond the surface: not a number from here on
+        root = np.sqrt(1.0 - (1.0 + surface.conic) * curvature**2 * squared)
+    terms = np.polynomial.Polynomial([0.0, *surface.parameters])
+    height = curvature * squared / (1.0 + root) + terms(squared)
+    return height, curvature / (2.0 * root) + terms.deriv()(squared)
+
+
+def _met_asphere(points: np.ndarray, directions: np.ndarray, surface: Surface) -> np.ndarray:
+    """Where rays meet an even asphere, by Newton's method from the points on its sphere."""
+    for _ in range(NEWTON_STEPS):
+        height, slope = _asphere(np.sum(points[:, :2] ** 2, axis=1), surface)
+        above = points[:, 2] - height
+        rate = directions[:, 2] - 2.0 * slope * np.sum(points[:, :2] * directions[:, :2], axis=1)
+        points = points - (above / rate)[:, None] * directions
+    return points
+
+
+def _asphere_normals(points: np.ndarray, surface: Surface) -> np.ndarray:
+    """An even asphere's unit normals, on the side a sphere's are here."""
+    _, slope = _asphere(np.sum(points[:, :2] ** 2, axis=1), surface)
+    normals = np.column_stack([-2.0 * slope[:, None] * points[:, :2], np.ones(len(points))])
+    return normals / np.linalg.norm(normals, axis=1)[:, None]
 
 
 def _index(glass: str) -> float:

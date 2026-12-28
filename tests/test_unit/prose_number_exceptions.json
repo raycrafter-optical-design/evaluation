@@ -86,6 +86,13 @@
   "0.4861": "a wavelength (um) of Zemax's glass index table (as_exported/glass_indices.csv), not an analysis result",
   "0.5876": "a wavelength (um) of Zemax's glass index table (as_exported/glass_indices.csv), not an analysis result"
  },
+ "LSM54-1050": {
+  "63": "% of a 6 mm beam at 20 deg, 786 of 1253 rays: the vendor's black box traced by Zemax for the fit, not in the comparison file (zemax_analyses.md)",
+  "786": "rays of 1253 that get through at 20 deg: the vendor's black box traced by Zemax for the fit, not in the comparison file (zemax_analyses.md)",
+  "1253": "rays of the 6 mm beam at 20 deg: the vendor's black box traced by Zemax for the fit, not in the comparison file (zemax_analyses.md)",
+  "35.4": "mm, the clear aperture at the wide end in Thorlabs' drawing, not a result",
+  "0.124": "mm between the image planes of Thorlabs' files of the LSM54-850 and the LSM54-1050 (130.0122 and 129.8884 mm behind the stop)"
+ },
  "LSM54-850-in-system": {
   "250": "the tube lens's focal length, as Thorlabs gives it (two ACT508-500-B): a part's name, not a result",
   "0.376": "Zemax's RMS wavefront (to centroid) at 10.25 deg, 0.3757 waves, in Zemax_reference_output/own_fields/field_+10p253_deg/zernike_standard.txt: Zemax's run against the expected 0.377 of zemax_analyses.md, not a row's number"

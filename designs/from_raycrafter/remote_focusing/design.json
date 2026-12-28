@@ -1,0 +1,28 @@
+{
+ "name": "remote_focusing",
+ "group": "folds",
+ "title": "Remote focusing: the mirror at the lens's focus",
+ "summary": "A 6 mm beam at 920 nm goes through a beam splitter cube, a wave plate and a 354240-B asphere to a small mirror, at the first lens's focus, comes back through all three, and leaves by the cube's side for a 1:1 relay (two AC254-100-B) and a second 354240-B. The gap in front of the mirror is 0.697 mm; the focus is 0.698 mm behind the second lens's window, at f/1.3.",
+ "tests": "Remote focusing (raycrafter #603): the mirror moves, and the focus of a lens that stands still moves twice as far. Zemax must put the focus where RayCrafter does and find it as sharp, at each of three mirror positions, which are three designs. An asphere is met twice, the second time turned round and behind a mirror.",
+ "raycrafter_issues": [
+  603,
+  588,
+  592
+ ],
+ "raycrafter_project": "remote_focusing.raycrafter",
+ "zmx": "remote_focusing.zmx",
+ "wavelengths_um": [
+  0.92
+ ],
+ "export_leaves_out": [
+  "- which gaps are locked",
+  "- which lenses form an assembly (they come back as separate lenses)",
+  "- the link between the two passes of the return pass (the lenses on the way back ARE in the file, as separate surfaces with no pickups: moving one no longer moves the other)",
+  "- the diagonal of beam splitter cubes the light goes straight through (each is written as its block of glass, and comes back as a square plate)",
+  "- how beam splitter cubes share the light, and their polarisation (a diagonal that turns the light is written as a mirror, which turns all of it)",
+  "- what wave plates and polarisers do to the polarisation (each is written as its plate of glass, and comes back as a window)",
+  "- the polarisation of the light",
+  "- the coatings of windows"
+ ],
+ "compare_zmx_round_trip": true
+}

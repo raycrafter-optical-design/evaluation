@@ -3,6 +3,7 @@ carry each error, read by Optiland, against RayCrafter's builds; the Zemax step 
 comparison with Zemax faked."""
 
 import csv
+import functools
 import json
 import shutil
 import warnings
@@ -11,13 +12,14 @@ from pathlib import Path
 import numpy as np
 import pytest
 from optiland.fileio import load_zemax_file
+from raycrafter import Bench
 from raycrafter.core.perturbation import ElementErrors, perturbed
 
 from evaluation_tools.from_raycrafter import perturbed_designs as P
 from evaluation_tools.from_raycrafter import tolerancing_designs as T
 from evaluation_tools.from_zemax import zemax_settings, zemax_tolerancing
 from evaluation_tools.from_zemax.zemax_text import split_surfaces
-from evaluation_tools.pages.tolerancing_section import REFOCUS, tolerancing_rows
+from evaluation_tools.pages.tolerancing_section import FIELD_CHECK_LIMIT, REFOCUS, tolerancing_rows
 
 ACHROMAT, SCAN_LENS = T.DESIGNS
 ACHROMAT_FOLDER = ACHROMAT.folder  # the committed design, before a test points elsewhere
@@ -414,6 +416,37 @@ def test_the_minimax_focus_is_where_two_curves_cross() -> None:
     assert T.minimax_focus_mm([(moved, bent)]) == pytest.approx(0.05, abs=1e-4)
 
 
+@functools.cache
+def _builds_now() -> list[dict]:
+    """The achromat's builds as the pinned RayCrafter gives them. The committed predictions stay as
+    they were written before Zemax's run, by a RayCrafter that stopped its refocus up to 0.7 um
+    sooner."""
+    entries = json.loads((ACHROMAT_FOLDER / T.ERRORS_FILE).read_text(encoding="utf-8"))
+    bench = Bench(empty=True)
+    bench.load_project(ACHROMAT_FOLDER / f"{ACHROMAT_FOLDER.name}.raycrafter")
+    state = bench.state()
+    return [T.raycrafter_build(state, entry) for entry in entries]
+
+
+def test_the_builds_are_zemaxs_and_those_predicted_before_its_run() -> None:
+    """The faked runs below are made from ``_builds_now``, so they pass whatever RayCrafter gives.
+    Here its builds meet numbers that are not its own: Zemax's committed run, read at the plane
+    RayCrafter picks, and the predictions. Only the refocus run past its stop is compared with the
+    predictions: where RayCrafter stops, and so its RMS there, has changed since."""
+    result = T.compare(ACHROMAT)
+    assert result["field_check"]["largest_relative_difference"] < FIELD_CHECK_LIMIT
+    zemax_rms = np.array([each["zemax_rms_wavefront_waves"] for each in result["files"]])
+    refocus_mm = [each["refocus_fine_mm"] for each in result["files"]]
+    predictions = json.loads((ACHROMAT_FOLDER / T.PREDICTIONS_FILE).read_text(encoding="utf-8"))
+
+    # Zemax's numbers were within 4.2e-7 waves and 1.03e-4 mm on 28 Dec 2026
+    rms = np.array([each["rms_wavefront_waves"] for each in result["files"]])
+    assert zemax_rms.shape == (11, 13) and zemax_rms.min() > 0.1
+    assert rms == pytest.approx(zemax_rms, abs=5e-6)
+    assert refocus_mm == pytest.approx([e["zemax_refocus_mm"] for e in result["files"]], abs=2e-4)
+    assert refocus_mm == pytest.approx([each["refocus_fine_mm"] for each in predictions], abs=2e-5)
+
+
 def _faked_zemax(
     folder: Path, shift_mm: float = 0.0, extra_waves: float = 0.0, diagonal_off: float = 0.0
 ) -> None:
@@ -421,12 +454,11 @@ def _faked_zemax(
     least is RayCrafter's RMS at its refocused plane, run past its stop (moved by ``shift_mm``). The chief rays of
     a round design: the height f tan(angle to the axis), the diagonals' times ``1 +
     diagonal_off``."""
-    predictions = json.loads((folder / T.PREDICTIONS_FILE).read_text(encoding="utf-8"))
     points = json.loads((folder / T.SETTINGS_FILE).read_text(encoding="utf-8"))[T.FOLDER][
         "fields_deg"
     ]
     rows, foci, chiefs = [], [], []
-    for build in predictions:
+    for build in _builds_now():
         for field, rms in enumerate(build["rms_wavefront_waves"], start=1):
             for moved in np.linspace(-0.15, 0.15, 31) + build["refocus_fine_mm"]:
                 variance = (rms + extra_waves) ** 2 + 30.0 * (

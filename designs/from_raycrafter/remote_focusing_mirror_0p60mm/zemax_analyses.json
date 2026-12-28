@@ -1,0 +1,70 @@
+{
+ "zmx": "remote_focusing_mirror_0p60mm.zmx",
+ "as_exported": {
+  "field_type": "Angle",
+  "fields_y": [
+   0.0
+  ],
+  "afocal_image_space": false,
+  "wavelengths_um": [
+   0.92
+  ],
+  "aperture_type": "EntrancePupilDiameter",
+  "aperture_value": 6.0,
+  "also_quick_focus": true
+ },
+ "sampling": {
+  "ray_rings": 40,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_128x128",
+  "huygens_pupil": "S_256x256",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 0.05,
+  "mtf_max_per_mm": 800.0,
+  "focus_range_mm": 0.02,
+  "fft_psf": true,
+  "skip": [
+   "field_curvature_distortion_f_tan",
+   "field_curvature_distortion_f_theta",
+   "grid_distortion",
+   "rms_spot_vs_field",
+   "rms_wavefront_vs_field",
+   "strehl_vs_field"
+  ]
+ },
+ "footprint": [
+  {
+   "surface": 13,
+   "label": "354240-B on the way back, its curved face",
+   "raycrafter": {
+    "element": 6,
+    "surface": 1
+   }
+  },
+  {
+   "surface": 27,
+   "label": "354240-B over the sample, its curved face",
+   "raycrafter": {
+    "element": 11,
+    "surface": 0
+   }
+  }
+ ],
+ "huygens_defocus": {
+  "field": 1,
+  "defocus_mm": [
+   0,
+   0.00091
+  ],
+  "variants": {
+   "auto": {},
+   "planar": {
+    "huygens_integral": "ForcePlanar"
+   }
+  },
+  "huygens_pupil": "S_256x256",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 0.05,
+  "reason": "The Strehl ratio at the smallest spot and at the least RMS wavefront, summed over the exit pupil's sphere and over a plane (raycrafter #603)."
+ }
+}

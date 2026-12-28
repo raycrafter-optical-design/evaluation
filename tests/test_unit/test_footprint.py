@@ -625,6 +625,10 @@ def test_the_designs_footprint_settings_name_real_raycrafter_surfaces():
         # A beam splitter cube that turns the light (raycrafter #592)
         "cube_turns_focusing_light",
         "cube_return_pass_tilted_mirror",
+        # An asphere met twice, and a second one behind it (raycrafter #603)
+        "remote_focusing",
+        "remote_focusing_mirror_0p60mm",
+        "remote_focusing_mirror_0p80mm",
     }
     for entries in chosen.values():
         assert all({"surface", "label", "raycrafter"} <= set(entry) for entry in entries)
