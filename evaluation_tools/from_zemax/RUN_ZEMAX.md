@@ -870,3 +870,22 @@ needed. OpticStudio had it.
 Afterwards, on any machine, `uv run python -m evaluation_tools.from_raycrafter.remote_focusing_check` says whether the focus and
 the Strehl ratios are those predicted, and `uv run python -m evaluation_tools.from_raycrafter.compare_zemax` with the three
 names compares the rest. `designs/from_raycrafter/remote_focusing/zemax_analyses.md` has the numbers expected and the pass rule.
+
+## RayCrafter's instruments: Twinkle and remote focusing (raycrafter #606, #605)
+
+Not run yet. Seven designs, ordinary runs in every configuration (25 for Twinkle, 9 for each of the others), with the glass indices and the step
+`huygens_defocus`, which have both run before; then Zemax's layout pictures of four. About 20 minutes together, going by the
+Diesel2p's 11 seconds a configuration:
+
+```
+uv run run_zemax_session.py twinkle remote_focusing_rupprecht_2x remote_focusing_rupprecht_2x_moved_1p00mm remote_focusing_same_objective remote_focusing_same_objective_moved_0p05mm remote_focusing_matched_pair remote_focusing_matched_pair_moved_0p10mm --list
+uv run run_zemax_session.py twinkle remote_focusing_rupprecht_2x remote_focusing_rupprecht_2x_moved_1p00mm remote_focusing_same_objective remote_focusing_same_objective_moved_0p05mm remote_focusing_matched_pair remote_focusing_matched_pair_moved_0p10mm
+```
+
+`--list` names five steps. Twinkle's objective has a glass, E-FKH1, whose formula ends at 0.7 um, and the light is at 0.92 um. If
+Zemax refuses it there, Twinkle's run stops with a message that names it and analyses nothing: hand that over, it is a
+result. The other six do not have that glass, and run all the same.
+
+Afterwards, on any machine, `uv run python -m evaluation_tools.from_raycrafter.instrument_check` compares the run with the predictions,
+and says whether a glass explains a difference; `uv run python -m evaluation_tools.from_raycrafter.compare_zemax` with the
+seven names compares the rest.

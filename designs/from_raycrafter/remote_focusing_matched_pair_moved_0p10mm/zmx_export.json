@@ -1,0 +1,11 @@
+{
+ "raycrafter": "remote_focusing_matched_pair_moved_0p10mm.raycrafter",
+ "raycrafter_sha256": "4b5e9decfaed6803855afaf0acc7b56637402828947617bafdf16a42d375e0b3",
+ "zmx": "remote_focusing_matched_pair_moved_0p10mm.zmx",
+ "zmx_sha256": "5bd1ac121c69aa5f9a628df2f4943c6b1069d4812dac20180abf3ecffa7c014c",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.9.dev492+g1e829f792",
+  "raycrafter_commit": "1e829f792429e1a5b63a0a39321aeb056c2f3774"
+ }
+}

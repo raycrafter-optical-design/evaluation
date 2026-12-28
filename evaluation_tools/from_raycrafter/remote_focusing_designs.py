@@ -9,9 +9,12 @@ and one lens undoes the spherical aberration the other has away from its focus.
 One design for each position of the mirror, named by the gap between the first lens's window and the
 mirror:
 
-- ``remote_focusing``: the example as it is, the mirror at the lens's focus (0.697 mm);
+- ``remote_focusing``: the mirror as in the example, at the lens's focus (0.697 mm);
 - ``remote_focusing_mirror_0p60mm``, ``remote_focusing_mirror_0p80mm``: the mirror nearer and
   farther.
+
+The beam is evenly bright, as the example's was when Zemax was run; the example's is Gaussian since
+raycrafter commit 0b3a81ad, so ``remote_focusing`` sets it.
 
 They cannot be configurations of one file: RayCrafter writes a Zemax configuration only for each
 scan position, and an exported file is never edited by hand. The image is at the smallest spot in
@@ -57,17 +60,18 @@ HUYGENS_PIXEL_UM = 0.05  # the first dark ring is 1.5 um from the peak
 
 
 def remote_focusing(mirror_gap_mm: float | None) -> Bench:
-    """The example with the mirror this far behind the first lens's window, the image at the
-    smallest spot."""
+    """The example, evenly lit, with the mirror this far behind the first lens's window (None: as in
+    the example), the image at the smallest spot."""
     model = OpticalModel()
     model.new_design_from_example(EXAMPLE)
     with tempfile.TemporaryDirectory() as folder:
         path = str(Path(folder) / "example.raycrafter")
         model.save_project(path)
         bench = Bench.from_project(path)
+    bench.set_beam_profile("uniform")
     if mirror_gap_mm is not None:
         bench.set_gap(WINDOW_BEFORE_MIRROR, mirror_gap_mm)
-        bench.autofocus()
+    bench.autofocus()
     return bench
 
 
