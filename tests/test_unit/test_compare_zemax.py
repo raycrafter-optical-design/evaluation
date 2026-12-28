@@ -242,10 +242,12 @@ def test_each_face_keeps_its_own_semi_diameter():
     assert [row["semi_diameter_mm"] for row in flipped] == [5.95, 3.0]
 
 
-def test_a_window_is_a_plate_with_two_faces():
-    # immersion_diamond_window: a 3 mm diamond window in air, 10 mm in front of the image.
+@pytest.mark.parametrize("kind", ["window", "polarisation_plate"])
+def test_a_window_or_a_wave_plate_is_a_plate_with_two_faces(kind):
+    # immersion_diamond_window: a 3 mm diamond window in air, 10 mm in front of the image. The
+    # wave plates of remote_focusing are held the same way, under a type of their own.
     window = {
-        "type": "window",
+        "type": kind,
         "front_z_mm": 5.0,
         "diameter_mm": 25.4,
         "thickness_mm": 3.0,

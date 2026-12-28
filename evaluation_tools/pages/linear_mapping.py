@@ -44,6 +44,9 @@ FORCED_MAPPING: dict[str, dict] = {
     "fold_one_up": {"before": 0.0101, "after": 0.0039, "kind": "closed"},
     "fold_out_of_plane": {"before": 0.0101, "after": 0.0039, "kind": "closed"},
     "fold_periscope": {"before": 0.0101, "after": 0.0039, "kind": "closed"},
+    # Here the exact MTF of Zemax's own rays (``exact_mtf.py``, its weight guard lifted) was forced,
+    # not RayCrafter's, which is within 0.0001 of it: 0.0043 from Zemax's.
+    "remote_focusing_mirror_0p60mm": {"before": 0.0096, "after": 0.0044, "kind": "closed"},
     "cut_cone_object_point": {"before": 0.0067, "after": 0.0054, "kind": "rim"},
 }
 OUTCOME = {

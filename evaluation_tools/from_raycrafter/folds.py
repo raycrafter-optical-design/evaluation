@@ -46,6 +46,7 @@ from evaluation_tools.from_raycrafter.export_record import fingerprint
 
 MIRROR_TYPE = "fold_mirror"  # of an element in a project file
 CUBE_TYPE = "beam_splitter_cube"
+PLATE_TYPE = "polarisation_plate"  # a wave plate or a polariser
 BLACK_BOX = "Black Box Lens"  # of a surface in Zemax's system.json
 LAYOUTS_FOLDER = "Zemax_layouts"
 # The comments of an off-axis parabola's two breaks in RayCrafter's export (see the module text).
