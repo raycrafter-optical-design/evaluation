@@ -1,0 +1,11 @@
+{
+ "raycrafter": "remote_focusing_mirror_0p80mm.raycrafter",
+ "raycrafter_sha256": "34cd7f755bcc66f95ae38607a86b6ff6dfb80f0f503cef66f5e73abf3dc36489",
+ "zmx": "remote_focusing_mirror_0p80mm.zmx",
+ "zmx_sha256": "0df6a6b7d3194ecafd9a3045c3e5298d5d2a49cf07edaf6178fd4305162a395b",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.9.dev448+g25c48c59f",
+  "raycrafter_commit": "25c48c59f32cc8d29c33ada22f973019c4c28962"
+ }
+}

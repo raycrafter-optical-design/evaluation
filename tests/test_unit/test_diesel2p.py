@@ -112,7 +112,7 @@ def test_the_plain_trace_follows_a_mirror_its_breaks_and_its_configurations():
 
 def test_the_plain_trace_refuses_what_it_does_not_follow():
     with pytest.raises(ValueError, match="not followed"):
-        zmx_plain_trace.read_file(FOLDED.replace("TYPE STANDARD\n  STOP", "TYPE EVENASPH\n  STOP"))
+        zmx_plain_trace.read_file(FOLDED.replace("TYPE STANDARD\n  STOP", "TYPE TOROIDAL\n  STOP"))
 
 
 def test_the_plane_waves_mtf_is_that_of_the_beams_na_and_a_little_below_a_perfect_lens():

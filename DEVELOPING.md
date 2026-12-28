@@ -260,6 +260,10 @@ evaluation_tools/
                              their .raycrafter
     cube_pass_check.py       from Zemax's run of those two: whether the cube is one cube in space, the image where RayCrafter
                              has it, and the chief rays at RayCrafter's x and y
+    remote_focusing_designs.py   remote focusing at three positions of its mirror (raycrafter #603): their .raycrafter and
+                             zemax_analyses.json (run to rebuild them)
+    remote_focusing_check.py their predicted focus, RMS wavefront and Strehl ratio against a plain trace of the exported
+                             files (no Zemax), and against Zemax's run once there is one
     huygens_defocus_check.py Zemax's PSFs out of focus (`huygens_defocus`) against the numbers predicted (raycrafter #558)
     vergent_beam_seidel_designs.py   a beam with vergence launched in front of an LA1509-A, converging and through a
                              focus (raycrafter #539): their .raycrafter
@@ -275,7 +279,7 @@ evaluation_tools/
     diesel2p_snell_check.py  the same at rest, traced by plain Snell's law from the published tables typed again: a check
                              without Zemax
     zmx_plain_trace.py       an exported .zmx traced in every configuration by plain vector refraction (breaks, mirrors,
-                             openings), against the bench: a check of the export without Zemax
+                             even aspheres, openings), against the bench: a check of the export without Zemax
     seidel_ideal_designs.py, seidel_ideal_comparison.py   Seidel coefficients of designs with an ideal lens (raycrafter
                              #232, part 3): the three .raycrafter, and Bench.seidel's S1 to S5, CL and CT against
                              Zemax's seidel.txt (design.json `"compare_seidel_ideal"`; rows in pages/seidel_ideal_section.py)

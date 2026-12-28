@@ -1300,3 +1300,8 @@ too, as the results of a run are of the vendor's file as it is.
 **Decision:** the fit is used to 24 degrees, with no ray left out and no tolerance changed. Both lenses keep a page.
 **Why:** it passes every limit of evaluation #33, the drop-off included. On the rays both runs have, Zemax's directions through the two boxes are equal to the last digit; the files differ in the image plane (0.124 mm) and the wavelengths. The page and RayCrafter's catalogue note say so.
 **Also:** the shares the LSM54-850 passes, in the entry above, are a little high (54 %, not 57, at 20.5 degrees): the samples' angles are spread evenly in the angle, not in its tangent.
+
+## 2026-12-28: Remote focusing as three designs, one for each position of the mirror
+**Decision:** RayCrafter's example "Remote focusing" (raycrafter #603) is `remote_focusing`, and the same bench with its mirror at 0.6 and 0.8 mm is `remote_focusing_mirror_0p60mm` and `_0p80mm`. The predictions are in the first one's `zemax_analyses.md`, written before any run.
+**Why:** RayCrafter writes a Zemax configuration only for each scan position. Adding the mirror's gap to the exported file by hand would make it a file RayCrafter does not write, and `export_zmx --check` refuses that.
+**Also:** Zemax's Huygens PSF is asked for at the smallest spot and at the least RMS wavefront, over the exit pupil's sphere and over a plane, with the existing step `huygens_defocus`.
