@@ -40,7 +40,11 @@ from evaluation_tools.from_zemax.zemax_huygens_defocus import defocus_name
 
 FROM_RAYCRAFTER = REPO_ROOT / "designs" / "from_raycrafter"
 OUTPUT = "Zemax_reference_output"
-GAP_TOLERANCE_MM = 1e-3  # a fifth of the depth of focus (0.92 um at f/1.3)
+# A sixth of the depth of focus (wavelength / NA^2, 6.4 um at f/1.3), and a third of the least
+# that a file wrong in one place moved the focus (3.1 um, zemax_analyses.md, "a mistake")
+GAP_TOLERANCE_MM = 1e-3
+# A third of the least that such a file cost (0.015). Zemax's own Huygens PSF, on its grid of the
+# pupil, has been up to 0.003 from the converged Strehl ratio (evaluation #287, the LSM54-1050)
 STREHL_TOLERANCE = 0.005
 RMS_TOLERANCE_WAVES = 1e-3  # the site's own limit for an RMS wavefront
 PUPIL_POINTS = 40  # Gauss's, along the radius: more change nothing

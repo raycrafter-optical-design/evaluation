@@ -28,7 +28,7 @@ Rebuilt by `uv run python -m evaluation_tools.from_raycrafter.remote_focusing_de
 
 ## What is tested
 
-- **Where the focus goes** as the mirror moves, at f/1.3, where the depth of focus is about 5 um.
+- **Where the focus goes** as the mirror moves, at f/1.3, where the depth of focus (wavelength / NA^2) is about 6 um.
 - **How sharp it is.** The first asphere is met twice, the second time turned round and behind a mirror, so its
   conic constant and its terms in r^4 to r^10 must have the right signs there (surface 13).
 - **A cube met twice** ([raycrafter #592](https://github.com/raycrafter-optical-design/raycrafter/issues/592)), as in `cube_return_pass_tilted_mirror`: surfaces 1 and 2, then 16 to 20.

@@ -153,7 +153,7 @@ def tolerancing_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
                 ),
             )
         )
-    # RayCrafter's refocus run on past its 1e-3 mm stop (tolerancing_designs.raycrafter_build)
+    # RayCrafter's refocus run on past its stop, at most 1e-3 mm short (tolerancing_designs.raycrafter_build)
     differences = [abs(each["zemax_refocus_mm"] - each["refocus_fine_mm"]) for each in files]
     worst = files[max(range(len(files)), key=differences.__getitem__)]
     rows.append(
@@ -167,7 +167,7 @@ def tolerancing_rows(entry: dict[str, Any] | None) -> list[dict[str, Any]]:
                 f"{worst['refocus_fine_mm']:+.5f} mm",
                 "Zemax's is where the largest of its 13 fields' curves (each variance fitted by "
                 "a parabola) is least. RayCrafter's is its own refocus run on to 1e-5 mm: it "
-                "stops at 1e-3 mm, above the match limit where the depth of focus is short.",
+                "may stop 1e-3 mm short, above the match limit where the depth of focus is short.",
             ),
         )
     )

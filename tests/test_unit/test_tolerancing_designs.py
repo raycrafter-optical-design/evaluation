@@ -19,7 +19,7 @@ from evaluation_tools.from_raycrafter import perturbed_designs as P
 from evaluation_tools.from_raycrafter import tolerancing_designs as T
 from evaluation_tools.from_zemax import zemax_settings, zemax_tolerancing
 from evaluation_tools.from_zemax.zemax_text import split_surfaces
-from evaluation_tools.pages.tolerancing_section import REFOCUS, tolerancing_rows
+from evaluation_tools.pages.tolerancing_section import FIELD_CHECK_LIMIT, REFOCUS, tolerancing_rows
 
 ACHROMAT, SCAN_LENS = T.DESIGNS
 ACHROMAT_FOLDER = ACHROMAT.folder  # the committed design, before a test points elsewhere
@@ -426,6 +426,25 @@ def _builds_now() -> list[dict]:
     bench.load_project(ACHROMAT_FOLDER / f"{ACHROMAT_FOLDER.name}.raycrafter")
     state = bench.state()
     return [T.raycrafter_build(state, entry) for entry in entries]
+
+
+def test_the_builds_are_zemaxs_and_those_predicted_before_its_run() -> None:
+    """The faked runs below are made from ``_builds_now``, so they pass whatever RayCrafter gives.
+    Here its builds meet numbers that are not its own: Zemax's committed run, read at the plane
+    RayCrafter picks, and the predictions. Only the refocus run past its stop is compared with the
+    predictions: where RayCrafter stops, and so its RMS there, has changed since."""
+    result = T.compare(ACHROMAT)
+    assert result["field_check"]["largest_relative_difference"] < FIELD_CHECK_LIMIT
+    zemax_rms = np.array([each["zemax_rms_wavefront_waves"] for each in result["files"]])
+    refocus_mm = [each["refocus_fine_mm"] for each in result["files"]]
+    predictions = json.loads((ACHROMAT_FOLDER / T.PREDICTIONS_FILE).read_text(encoding="utf-8"))
+
+    # Zemax's numbers were within 4.2e-7 waves and 1.03e-4 mm on 28 Dec 2026
+    rms = np.array([each["rms_wavefront_waves"] for each in result["files"]])
+    assert zemax_rms.shape == (11, 13) and zemax_rms.min() > 0.1
+    assert rms == pytest.approx(zemax_rms, abs=5e-6)
+    assert refocus_mm == pytest.approx([e["zemax_refocus_mm"] for e in result["files"]], abs=2e-4)
+    assert refocus_mm == pytest.approx([each["refocus_fine_mm"] for each in predictions], abs=2e-5)
 
 
 def _faked_zemax(
