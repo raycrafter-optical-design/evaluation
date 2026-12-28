@@ -3,6 +3,7 @@ carry each error, read by Optiland, against RayCrafter's builds; the Zemax step 
 comparison with Zemax faked."""
 
 import csv
+import functools
 import json
 import shutil
 import warnings
@@ -11,6 +12,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 from optiland.fileio import load_zemax_file
+from raycrafter import Bench
 from raycrafter.core.perturbation import ElementErrors, perturbed
 
 from evaluation_tools.from_raycrafter import perturbed_designs as P
@@ -414,6 +416,18 @@ def test_the_minimax_focus_is_where_two_curves_cross() -> None:
     assert T.minimax_focus_mm([(moved, bent)]) == pytest.approx(0.05, abs=1e-4)
 
 
+@functools.cache
+def _builds_now() -> list[dict]:
+    """The achromat's builds as the pinned RayCrafter gives them. The committed predictions stay as
+    they were written before Zemax's run, by a RayCrafter that stopped its refocus up to 0.7 um
+    sooner."""
+    entries = json.loads((ACHROMAT_FOLDER / T.ERRORS_FILE).read_text(encoding="utf-8"))
+    bench = Bench(empty=True)
+    bench.load_project(ACHROMAT_FOLDER / f"{ACHROMAT_FOLDER.name}.raycrafter")
+    state = bench.state()
+    return [T.raycrafter_build(state, entry) for entry in entries]
+
+
 def _faked_zemax(
     folder: Path, shift_mm: float = 0.0, extra_waves: float = 0.0, diagonal_off: float = 0.0
 ) -> None:
@@ -421,12 +435,11 @@ def _faked_zemax(
     least is RayCrafter's RMS at its refocused plane, run past its stop (moved by ``shift_mm``). The chief rays of
     a round design: the height f tan(angle to the axis), the diagonals' times ``1 +
     diagonal_off``."""
-    predictions = json.loads((folder / T.PREDICTIONS_FILE).read_text(encoding="utf-8"))
     points = json.loads((folder / T.SETTINGS_FILE).read_text(encoding="utf-8"))[T.FOLDER][
         "fields_deg"
     ]
     rows, foci, chiefs = [], [], []
-    for build in predictions:
+    for build in _builds_now():
         for field, rms in enumerate(build["rms_wavefront_waves"], start=1):
             for moved in np.linspace(-0.15, 0.15, 31) + build["refocus_fine_mm"]:
                 variance = (rms + extra_waves) ** 2 + 30.0 * (

@@ -353,8 +353,9 @@ def write_json(path: Path, content: Any) -> None:
 
 # --------------------------------------------------------------------------- RayCrafter ---
 # RayCrafter stops refocusing a build once a step would move its plane by less than
-# ``tolerancing.REFOCUS_TOLERANCE_MM`` (1e-3 mm), so its refocus is within about that of the
-# plane its own criterion picks. That is above the refocus row's match limit where the depth of
+# ``tolerancing.REFOCUS_TOLERANCE_MM`` (1e-3 mm; since 28 Dec 2026 less where that would cost a
+# field 0.001 of Strehl ratio), so its refocus is within about that of the plane its own criterion
+# picks. That is above the refocus row's match limit where the depth of
 # focus is short (0.87 um on the achromat, a hundredth of 87 um), so a row could be Partial by
 # the stop alone. The refocus compared is therefore RayCrafter's own refocus run on to
 # ``FINE_REFOCUS_TOLERANCE_MM``: the same criterion and steps, stopped later. Its RMS rows are the
