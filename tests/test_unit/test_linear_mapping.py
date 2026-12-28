@@ -105,3 +105,13 @@ def test_a_difference_grown_past_the_one_tested_has_no_note():
     # "from 0.0067 to 0.0054", was of another row, whatever its kind.
     assert "0.0067" in linear_mapping.note_for("cut_cone_object_point", rim_results(0.0067))
     assert linear_mapping.note_for("cut_cone_object_point", rim_results(0.050)) == ""
+
+
+def test_the_detail_gives_a_design_its_own_controls():
+    # Remote focusing at 0.6 mm: the constant weight alone helps there, unlike on the others.
+    results = rim_results(0.0096)
+    note = linear_mapping.note_for("remote_focusing_mirror_0p60mm", results)
+
+    assert "alone, with the real cosines, brings it to 0.0033" in note
+    assert "did not help" not in note
+    assert "did not help" in linear_mapping.note_for("fold_one_away", results)

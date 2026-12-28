@@ -46,6 +46,7 @@ from evaluation_tools.from_raycrafter.export_record import fingerprint
 
 MIRROR_TYPE = "fold_mirror"  # of an element in a project file
 CUBE_TYPE = "beam_splitter_cube"
+PLATE_TYPE = "polarisation_plate"  # a wave plate or a polariser
 BLACK_BOX = "Black Box Lens"  # of a surface in Zemax's system.json
 LAYOUTS_FOLDER = "Zemax_layouts"
 # The comments of an off-axis parabola's two breaks in RayCrafter's export (see the module text).
@@ -223,7 +224,7 @@ def is_source_stop(surface: dict, project: dict) -> bool:
         and surface["radius_mm"] is None
         and in_source_medium(bool(surface["material"]), project)
         and (
-            first["type"] in ("lens", "paraxial", "obstruction", CUBE_TYPE)
+            first["type"] in ("lens", "paraxial", "obstruction", "window", PLATE_TYPE, CUBE_TYPE)
             or is_curved_mirror(first)
             or before_aperture
         )

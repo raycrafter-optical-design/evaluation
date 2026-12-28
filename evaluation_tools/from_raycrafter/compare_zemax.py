@@ -203,7 +203,8 @@ def radius_of(rays: dict[str, np.ndarray]) -> np.ndarray:
 def element_faces(element: dict) -> list[dict[str, Any]]:
     """The faces of an element that the project does not list surface by surface.
 
-    A window is a flat plate: its front, its ``thickness_mm`` of ``material``, and its back. A beam
+    A window is a flat plate: its front, its ``thickness_mm`` of ``material``, and its back. So is
+    a wave plate or polariser (raycrafter #592), whose polarisation Zemax's file leaves out. A beam
     splitter cube is one as long as it is wide, whether it turns the light or not (raycrafter
     #592): its diagonal is compared among the mirrors (``folds.project_mirrors``).
     A curved mirror is its face as the light meets it: radius ``-radius_mm`` (Zemax's and
@@ -219,7 +220,7 @@ def element_faces(element: dict) -> list[dict[str, Any]]:
                 "conic": element.get("conic", 0.0),
             }
         ]
-    if element["type"] in ("window", folds.CUBE_TYPE):
+    if element["type"] in ("window", folds.PLATE_TYPE, folds.CUBE_TYPE):
         length = "size_mm" if element["type"] == folds.CUBE_TYPE else "thickness_mm"
         return [
             {

@@ -44,8 +44,19 @@ FORCED_MAPPING: dict[str, dict] = {
     "fold_one_up": {"before": 0.0101, "after": 0.0039, "kind": "closed"},
     "fold_out_of_plane": {"before": 0.0101, "after": 0.0039, "kind": "closed"},
     "fold_periscope": {"before": 0.0101, "after": 0.0039, "kind": "closed"},
+    # Close to the limit, so checked in a second way: see ``REMOTE_FOCUSING_CONTROLS``.
+    "remote_focusing_mirror_0p60mm": {"before": 0.0096, "after": 0.0047, "kind": "closed"},
     "cut_cone_object_point": {"before": 0.0067, "after": 0.0054, "kind": "rim"},
 }
+# What else was tried, for the note's detail: on most designs, and on one with its own controls.
+CONTROLS = "Changing only the pupil weight, or tracing more rays, did not help. "
+REMOTE_FOCUSING_CONTROLS = (
+    "A constant pupil weight alone, with the real cosines, brings it to 0.0033. A model from "
+    "Zemax's own rays, with one linear mapping and a constant weight, gives Zemax's FFT MTF to "
+    "0.0004 on all three remote focusing designs; the mapping's slope was fitted, and is 0.995 of "
+    "the edge ray's in each. "
+)
+OWN_CONTROLS = {"remote_focusing_mirror_0p60mm": REMOTE_FOCUSING_CONTROLS}
 OUTCOME = {
     "closed": "from {before:.4f} to {after:.4f}, within the match limit",
     "rim": "from {before:.4f} to {after:.4f}, not within the match limit (a rim cuts the pupil)",
@@ -139,8 +150,8 @@ def note_for(design: str, results: dict, explained: bool | None = None) -> str:
         "linear (a plane fit of L, M on px, py) over 58 fields. In a scratch run RayCrafter's "
         "MTF used the least-squares plane instead of the real cosines; the largest difference "
         f"from Zemax's FFT MTF at any field of this design went {forced['before']:.4f} to "
-        f"{forced['after']:.4f}. Changing only the pupil weight, or tracing more rays, did not "
-        f"help. Departure of Zemax's rays from linear, by field: {residuals}. "
+        f"{forced['after']:.4f}. {OWN_CONTROLS.get(design, CONTROLS)}"
+        f"Departure of Zemax's rays from linear, by field: {residuals}. "
         "RayCrafter is not changed: it keeps the real cosines. The scratch numbers are quoted "
         "from the issue, not kept in the comparison data."
     )
