@@ -37,6 +37,11 @@ from raycrafter.core.wavefront_map import MAP_PIXELS
 
 
 def raycrafter_map_rms_waves(bench: Bench, index: int) -> float:
+    """``map_rms_waves_of`` for a field of a bench."""
+    return map_rms_waves_of(bench.state(), index)
+
+
+def map_rms_waves_of(design: Any, index: int) -> float:
     """RMS (waves) of RayCrafter's wavefront map of field ``index`` with piston and tilt
     removed over the pupil, the fit of Zemax's map; NaN where RayCrafter has no map.
 
@@ -51,8 +56,11 @@ def raycrafter_map_rms_waves(bench: Bench, index: int) -> float:
     whose points carry no amplitude: RayCrafter's own RMS weights an apodised beam by its
     amplitude (raycrafter #244), which on LSM54-850-in-system at 14.5 deg is 1.954 waves
     against 1.830 with every point alike, and Zemax's map 1.837 (review of #139).
+
+    ``design`` is a bench's ``state()``, or one RayCrafter has moved parts of
+    (``raycrafter.core.perturbation.perturbed``).
     """
-    state = evaluated_state(replace(bench.state(), selected_field_index=index))
+    state = evaluated_state(replace(design, selected_field_index=index))
     (wave,) = trace_wavefronts(state, [state.selected_field], MAP_PIXELS, edge_rays=True)
     if wave.unavailable_reason:
         return math.nan

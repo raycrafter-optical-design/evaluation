@@ -47,7 +47,29 @@
      "raycrafter": 0.012739150591007256,
      "raycrafter_reported": 0.012842143991173406
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.45958763754719867,
+      "raycrafter": NaN
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.05695491834062693,
+       0.4560448814130335
+      ],
+      "raycrafter": [
+       NaN,
+       NaN
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": 0.012258240951589002,
+      "raycrafter": 0.01214433649417244,
+      "raycrafter_own_lens_phase": 0.012796557384677042,
+      "raycrafter_own_place": 0.013421820065666518
+     }
+    }
    },
    {
     "galvo_angle_deg": -9.0,
@@ -74,7 +96,29 @@
      "zemax": NaN,
      "raycrafter": 0.012973202375203606
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.41443942677881107,
+      "raycrafter": 0.4144394267689156
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.04621054983276327,
+       0.4118551001904714
+      ],
+      "raycrafter": [
+       0.04621054981908107,
+       0.41185510018204896
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": NaN,
+      "raycrafter": NaN,
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
+     }
+    }
    },
    {
     "galvo_angle_deg": -8.0,
@@ -102,7 +146,29 @@
      "raycrafter": 0.009201374360722481,
      "raycrafter_reported": 0.009197899171288399
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.36901129882279926,
+      "raycrafter": 0.36901129880999656
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.036566470103442376,
+       0.36719508700834125
+      ],
+      "raycrafter": [
+       0.03656647010975966,
+       0.36719508699484615
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": 0.007459413159882414,
+      "raycrafter": 0.007465712318333661,
+      "raycrafter_own_lens_phase": 0.009827945739919637,
+      "raycrafter_own_place": 0.007381058785102846
+     }
+    }
    },
    {
     "galvo_angle_deg": -7.0,
@@ -129,7 +195,29 @@
      "zemax": NaN,
      "raycrafter": 0.006414239619866705
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.32333328878264916,
+      "raycrafter": 0.32333328879724016
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.028032879697301054,
+       0.32211577622165705
+      ],
+      "raycrafter": [
+       0.02803287970884183,
+       0.32211577623529886
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": NaN,
+      "raycrafter": NaN,
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
+     }
+    }
    },
    {
     "galvo_angle_deg": -6.0,
@@ -157,7 +245,29 @@
      "raycrafter": 0.00423326761373684,
      "raycrafter_reported": 0.004263283110853632
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.2774364636806315,
+      "raycrafter": 0.27743646366571006
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.020618856833461974,
+       0.27666921426587304
+      ],
+      "raycrafter": [
+       0.02061885682249523,
+       0.2766692142517275
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": 0.003243092745677426,
+      "raycrafter": 0.003255401903800651,
+      "raycrafter_own_lens_phase": 0.004613492680600128,
+      "raycrafter_own_place": 0.0035007263378222086
+     }
+    }
    },
    {
     "galvo_angle_deg": -5.0,
@@ -184,7 +294,29 @@
      "zemax": NaN,
      "raycrafter": 0.002795428798721221
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.23135233760847296,
+      "raycrafter": 0.2313523376155504
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.01433227290215894,
+       0.2309079688325262
+      ],
+      "raycrafter": [
+       0.014332272910574567,
+       0.23090796883909492
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": NaN,
+      "raycrafter": NaN,
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
+     }
+    }
    },
    {
     "galvo_angle_deg": -4.0,
@@ -212,7 +344,29 @@
      "raycrafter": 0.002486096694935552,
      "raycrafter_reported": 0.0024177263239847013
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.18511252020627098,
+      "raycrafter": 0.18511252020064026
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.009179760932254309,
+       0.18488476715604166
+      ],
+      "raycrafter": [
+       0.009179760921303695,
+       0.1848847671509477
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": 0.002917505117814195,
+      "raycrafter": 0.0029113536873681847,
+      "raycrafter_own_lens_phase": 0.002710184338320475,
+      "raycrafter_own_place": 0.0031417669726767337
+     }
+    }
    },
    {
     "galvo_angle_deg": -2.0,
@@ -240,7 +394,29 @@
      "raycrafter": 0.0037806120680664622,
      "raycrafter_reported": 0.003735616847319621
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.09229167593064397,
+      "raycrafter": 0.09229167592839863
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.0022972981153010145,
+       0.09226307965517107
+      ],
+      "raycrafter": [
+       0.002297298122502664,
+       0.09226307965274572
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": 0.003972492174490547,
+      "raycrafter": 0.003992684530331473,
+      "raycrafter_own_lens_phase": 0.0038772717275179463,
+      "raycrafter_own_place": 0.004162482806953637
+     }
+    }
    },
    {
     "galvo_angle_deg": -1.0,
@@ -267,7 +443,29 @@
      "zemax": NaN,
      "raycrafter": 0.004291186214697889
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.04577311390064696,
+      "raycrafter": 0.04577311388984474
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.000574471315455981,
+       0.0457695088336036
+      ],
+      "raycrafter": [
+       0.0005744713162358526,
+       0.04576950882279074
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": NaN,
+      "raycrafter": NaN,
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
+     }
+    }
    },
    {
     "galvo_angle_deg": 0.0,
@@ -295,7 +493,29 @@
      "raycrafter": 0.004504142540795484,
      "raycrafter_reported": 0.004509288162130171
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.0007761812031180889,
+      "raycrafter": 0.000776181203114179
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.0,
+       -0.0007761812031180889
+      ],
+      "raycrafter": [
+       0.0,
+       -0.000776181203114179
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": 0.004469375838100901,
+      "raycrafter": 0.004487130826856059,
+      "raycrafter_own_lens_phase": 0.004487378243218841,
+      "raycrafter_own_place": 0.004504045209829686
+     }
+    }
    },
    {
     "galvo_angle_deg": 1.0,
@@ -322,7 +542,29 @@
      "zemax": NaN,
      "raycrafter": 0.004349526357183924
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.047325312099824546,
+      "raycrafter": 0.04732531208901885
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.0005744710204008281,
+       -0.0473218252859346
+      ],
+      "raycrafter": [
+       0.0005744710211810734,
+       -0.047321825275118634
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": NaN,
+      "raycrafter": NaN,
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
+     }
+    }
    },
    {
     "galvo_angle_deg": 2.0,
@@ -350,7 +592,29 @@
      "raycrafter": 0.003851482765679186,
      "raycrafter_reported": 0.0038438843753788444
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.09384338158672588,
+      "raycrafter": 0.09384338158447231
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.0022972957557029494,
+       -0.0938152583530135
+      ],
+      "raycrafter": [
+       0.0022972957629049627,
+       -0.09381525835058291
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": 0.004172282640732489,
+      "raycrafter": 0.004192571646462573,
+      "raycrafter_own_lens_phase": 0.0037232257191316554,
+      "raycrafter_own_place": 0.00406648897337831
+     }
+    }
    },
    {
     "galvo_angle_deg": 3.0,
@@ -377,7 +641,29 @@
      "zemax": NaN,
      "raycrafter": 0.0031306231239591775
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.14029940797169546,
+      "raycrafter": 0.14029940798624102
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.005166705968127266,
+       -0.14020424040180512
+      ],
+      "raycrafter": [
+       0.005166705975314573,
+       -0.1402042404160957
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": NaN,
+      "raycrafter": NaN,
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
+     }
+    }
    },
    {
     "galvo_angle_deg": 4.0,
@@ -405,7 +691,29 @@
      "raycrafter": 0.0026371949322335415,
      "raycrafter_reported": 0.002605294514157063
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.18666225538028114,
+      "raycrafter": 0.18666225537464814
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.009179742082484349,
+       -0.18643639644380697
+      ],
+      "raycrafter": [
+       0.009179742071533728,
+       -0.18643639643870635
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": 0.0032308992628594397,
+      "raycrafter": 0.0032439770050939395,
+      "raycrafter_own_lens_phase": 0.002383801276636418,
+      "raycrafter_own_place": 0.0029809434932597917
+     }
+    }
    },
    {
     "galvo_angle_deg": 5.0,
@@ -432,7 +740,29 @@
      "zemax": NaN,
      "raycrafter": 0.0030098310834277974
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.23290059459231496,
+      "raycrafter": 0.23290059459938192
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.014332236125812343,
+       -0.23245918774935057
+      ],
+      "raycrafter": [
+       0.014332236134227155,
+       -0.23245918775591212
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": NaN,
+      "raycrafter": NaN,
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
+     }
+    }
    },
    {
     "galvo_angle_deg": 6.0,
@@ -460,7 +790,29 @@
      "raycrafter": 0.004484897604175217,
      "raycrafter_reported": 0.004518091646157398
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.278982913597651,
+      "raycrafter": 0.2789829135827284
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.020618793367587582,
+       -0.27821993357683616
+      ],
+      "raycrafter": [
+       0.0206187933566212,
+       -0.2782199335626854
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": 0.0037246247751379353,
+      "raycrafter": 0.0037391494087538495,
+      "raycrafter_own_lens_phase": 0.004077954528933635,
+      "raycrafter_own_place": 0.003252224621213004
+     }
+    }
    },
    {
     "galvo_angle_deg": 7.0,
@@ -487,7 +839,29 @@
      "zemax": NaN,
      "raycrafter": 0.006746907614033541
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.3248776025072594,
+      "raycrafter": 0.3248776025218441
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.028032779072620417,
+       -0.32366590785612637
+      ],
+      "raycrafter": [
+       0.028032779084161352,
+       -0.3236659078697661
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": NaN,
+      "raycrafter": NaN,
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
+     }
+    }
    },
    {
     "galvo_angle_deg": 8.0,
@@ -515,7 +889,29 @@
      "raycrafter": 0.00962000209605248,
      "raycrafter_reported": 0.009619097706793719
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.3705531469140652,
+      "raycrafter": 0.37055314690125607
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.03656632016892454,
+       -0.36874454425417674
+      ],
+      "raycrafter": [
+       0.03656632017524253,
+       -0.36874454424067826
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": 0.007542358742849386,
+      "raycrafter": 0.007526183545010873,
+      "raycrafter_own_lens_phase": 0.0089429294286715,
+      "raycrafter_own_place": 0.007335766552352464
+     }
+    }
    },
    {
     "galvo_angle_deg": 9.0,
@@ -542,7 +938,29 @@
      "zemax": NaN,
      "raycrafter": 0.013371791635355547
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.4159784793933506,
+      "raycrafter": 0.4159784793834509
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.046210336783074686,
+       -0.4134037978693459
+      ],
+      "raycrafter": [
+       0.046210336769392624,
+       -0.41340379786091397
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": NaN,
+      "raycrafter": NaN,
+      "raycrafter_own_lens_phase": NaN,
+      "raycrafter_own_place": NaN
+     }
+    }
    },
    {
     "galvo_angle_deg": 10.0,
@@ -570,8 +988,34 @@
      "raycrafter": 0.012824018337320992,
      "raycrafter_reported": 0.01284188068813261
     },
-    "zemax_from_listings": true
+    "zemax_from_listings": true,
+    "placed_as_in_zemax": {
+     "chief_distance_from_axis_mm": {
+      "zemax": 0.4611235643180737,
+      "raycrafter": NaN
+     },
+     "chief_position_mm": {
+      "zemax": [
+       0.05695462674499654,
+       -0.4575927360237953
+      ],
+      "raycrafter": [
+       NaN,
+       NaN
+      ]
+     },
+     "rms_wavefront_waves": {
+      "zemax": 0.014240045751090287,
+      "raycrafter": 0.013994142013125727,
+      "raycrafter_own_lens_phase": 0.012620598025719418,
+      "raycrafter_own_place": 0.012532129097142327
+     }
+    }
    }
+  ],
+  "zemax_axis_offset_mm": [
+   0.0,
+   -1.1478174593052017
   ],
   "import_notes": [
    "The file picks up some values from other surfaces (the curvature of surface 10). They were imported with their values but without the link: changing one in RayCrafter does not change the other.",

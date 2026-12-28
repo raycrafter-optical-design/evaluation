@@ -448,7 +448,7 @@ def authored_galvo_rows(results: dict) -> list[dict]:
         return [failed(IMPORT_AS_AUTHORED, "not compared", authored["not_compared"])]
     if "angles" not in authored:
         return []
-    label = "As authored: galvo scan"
+    label = AUTHORED_GALVO
     image = ", on the curved image" if "field_sweep" in results else ""
     angles = authored["angles"]
     # Angles at which RayCrafter gives no chief ray are a failure of their own: the chief-ray rows
@@ -495,6 +495,86 @@ def authored_galvo_rows(results: dict) -> list[dict]:
                 f". Zemax blocks the chief ray at {named} degrees and RayCrafter does not"
             )
     zemax_run_cases.note_listing_angles(rows, angles)
+    return definitions.another_view(rows + placed_as_in_zemax_rows(authored), PLACED_VIEWS)
+
+
+# The keys of ``from_zemax/tilted_plate_axis.py``'s numbers (which imports RayCrafter; pages do not)
+PLACED_KEY = "placed_as_in_zemax"
+PLACED_OFFSET_KEY = "zemax_axis_offset_mm"
+AUTHORED_GALVO = "As authored: galvo scan"
+PLACED_CHIEF = "Galvo scan, parts behind the tilted plate placed as in Zemax"
+PLACED_WAVEFRONT = "Galvo scan, parts placed and ideal lens's phase as in Zemax"
+# Each of these rows, and the as-authored row whose difference it explains. That one is counted,
+# this one is not (``definitions.another_view``): leaving the file's side step out is a shortcoming
+# of the import, and an adjusted system does not replace its Fail.
+PLACED_VIEWS = {
+    f"{placed}: {quantity}": f"{AUTHORED_GALVO}: {quantity}"
+    for quantity, placed in (
+        ("distance of the chief ray from the axis", PLACED_CHIEF),
+        ("where the chief ray lands (x and y)", PLACED_CHIEF),
+        ("RMS wavefront", PLACED_WAVEFRONT),
+    )
+}
+PLACED_CHIEF_NOTE = (
+    "Not the file as RayCrafter imports it: its lens and image behind the tilted plate are moved "
+    "{offset} mm sideways, to where Zemax's list of surfaces has them (raycrafter #425)"
+    f"{DETAIL_MARK}The chief ray is measured from Zemax's axis there"
+)
+PLACED_WAVEFRONT_NOTE = (
+    "Not RayCrafter's own result: the ideal lens adds Zemax's phase (raycrafter #510), and the lens "
+    "and image are moved to Zemax's place (raycrafter #425). With that phase alone {phase_alone} "
+    "waves are left, with the move alone {place_alone}"
+    f"{DETAIL_MARK}Compared at {{count}} angles, those with a Wavefront Map from Zemax. The rule is "
+    "applied to RayCrafter's own rays (from_raycrafter/zemax_ideal_lens_phase.py). It was found on "
+    "other designs (raycrafter #511)"
+)
+
+
+def placed_as_in_zemax_rows(authored: dict) -> list[dict]:
+    """The rows that show where the differences of a galvo scan behind a tilted plate come from:
+    RayCrafter's bench with the parts behind the plate where Zemax has them
+    (``from_zemax/tilted_plate_axis.py``); none where the analysis has no such numbers."""
+    if PLACED_OFFSET_KEY not in authored:
+        return []
+    angles = [
+        angle | angle[PLACED_KEY] for angle in authored["angles"] if not is_blocked_in_both(angle)
+    ]
+    offset = f"{math.hypot(*authored[PLACED_OFFSET_KEY]):.3f}"
+    note = PLACED_CHIEF_NOTE.format(offset=offset)
+    pairs = [angle["chief_distance_from_axis_mm"] for angle in angles]
+    rows = [
+        row(
+            f"{PLACED_CHIEF}: distance of the chief ray from the axis",
+            worst_absolute([p["raycrafter"] for p in pairs], [p["zemax"] for p in pairs]),
+            tolerances.RAY_POSITION,
+            note,
+        ),
+        chief_position_row(angles, PLACED_CHIEF) | {"note": note},
+    ]
+    waves = [
+        angle[PLACED_KEY]["rms_wavefront_waves"]
+        for angle in authored["angles"]
+        if "rms_wavefront_waves" in angle[PLACED_KEY]
+    ]
+    waves = [pair for pair in waves if not math.isnan(pair["zemax"])]
+    if waves:
+        theirs = [pair["zemax"] for pair in waves]
+
+        def left_with(key: str) -> str:
+            return f"{worst_absolute([pair[key] for pair in waves], theirs):.2g}"
+
+        rows.append(
+            wavefront_row(
+                f"{PLACED_WAVEFRONT}: RMS wavefront",
+                [pair["raycrafter"] for pair in waves],
+                theirs,
+                PLACED_WAVEFRONT_NOTE.format(
+                    count=len(waves),
+                    phase_alone=left_with("raycrafter_own_place"),
+                    place_alone=left_with("raycrafter_own_lens_phase"),
+                ),
+            )
+        )
     return rows
 
 

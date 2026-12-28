@@ -181,6 +181,8 @@ evaluation_tools/
                              `through_focus`, and each other wavelength's `rays_by_ray` (evaluation #180)
     black_box_splice.py      the vendor's box put into an exported .zmx in place of its placeholder, before
                              Zemax loads it (stdlib only; the Zemax PC has no RayCrafter)
+    tilted_plate_axis.py     a galvo scan with RayCrafter's parts behind a tilted plate moved to where Zemax's own surfaces
+                             have them (raycrafter #425): shows where the as-authored rows' differences come from; not counted
     parallel_light.py        RayCrafter's RMS wavefront and Strehl ratio of light that leaves parallel, beside Zemax's run
                              with Afocal Image Space ticked (`own_fields_afocal`), in every configuration of the file; says what waits for Zemax
     wavefront_sweep.py       RayCrafter's wavefront against field at Zemax's own angles, one by one (fields given as heights)
@@ -305,6 +307,7 @@ evaluation_tools/
     overlays.py              units and axis limits of Zemax's points on RayCrafter's plots
     wavefront_map_fit.py     RayCrafter's own wavefront map fitted (piston and tilt over the pupil) as Zemax's
                              Wavefront Map is, for the rows that compare the two (raycrafter #243)
+    zemax_ideal_lens_phase.py   Zemax's rule for the phase an ideal lens adds, put in place of RayCrafter's (raycrafter #510)
     wavefront_map_nodes.py   RayCrafter traced at the nodes of Zemax's Wavefront Map: node by node where the map is coarse (raycrafter #235), and RMS where rays are stopped
   blackbox/                black box lenses (evaluation #26)
     probe_blackbox.py        on the Zemax PC: what OpticStudio's API gives through a vendor's box

@@ -34,7 +34,7 @@
    "name": "a tilted source: its tilt added to each field's angles, not turned as one body (fixed in RayCrafter 5d3d185d; kept so that older commits score)",
    "kind": "optics"
   },
-  "raycrafter #425": {"name": "Zemax's axis behind a tilted plate", "kind": "definition"},
+  "raycrafter #425": {"name": "a Zemax file's side step of the axis at a tilted plate is left out", "kind": "file"},
   "raycrafter #440": {"name": "no MTF or Strehl where the wavefront is too steep", "kind": "optics"},
   "raycrafter #510": {"name": "Zemax's phase at an ideal lens", "kind": "definition"},
   "raycrafter #413": {"name": "MTF of a pupil with a thin vane: the pupil grid is coarse for it (up to 0.005)", "kind": "optics"},

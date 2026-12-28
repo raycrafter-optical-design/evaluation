@@ -16902,6 +16902,21 @@
 "result": "fail",
 "route_b": 1e-06
 },
+"raycrafter|from_zemax/twinkle_excitation|Galvo scan, parts behind the tilted plate placed as in Zemax: distance of the chief ray from the axis": {
+"delta": 1.492256318513796e-11,
+"result": "another view",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/twinkle_excitation|Galvo scan, parts behind the tilted plate placed as in Zemax: where the chief ray lands (x and y)": {
+"delta": 1.790269274063709e-11,
+"result": "another view",
+"route_b": 1e-06
+},
+"raycrafter|from_zemax/twinkle_excitation|Galvo scan, parts placed and ideal lens's phase as in Zemax: RMS wavefront": {
+"delta": 0.0002459037379645597,
+"result": "another view",
+"route_b": 0.001
+},
 "raycrafter|from_zemax/twinkle_scan_lens|As authored: galvo scan: RMS spot": {
 "delta": 0.0,
 "result": "match",

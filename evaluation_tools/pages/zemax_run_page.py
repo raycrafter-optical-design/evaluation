@@ -57,6 +57,7 @@ from evaluation_tools.pages.zemax_run import (
     optiland_rows,
 )
 from evaluation_tools.pages.zemax_run_raycrafter import (
+    PLACED_VIEWS,
     authored_galvo_rows,
     import_refused_rows,
     is_blocked_in_both,
@@ -460,6 +461,9 @@ def raycrafter_html(
     # Rows with no verdict (not comparable) are listed apart and explained, not counted.
     unscored = [entry for entry in authored_rows + rows if not entry["result"]]
     authored_rows = [entry for entry in authored_rows if entry["result"]]
+    # The rows with parts moved to where Zemax has them are not the file as authored: apart, after it
+    placed_rows = [entry for entry in authored_rows if entry["label"] in PLACED_VIEWS]
+    authored_rows = [entry for entry in authored_rows if entry["label"] not in PLACED_VIEWS]
     rows = [entry for entry in rows if entry["result"]]
     curved_all = (
         zemax_spread.annotate_rows(
@@ -486,6 +490,11 @@ def raycrafter_html(
         authored = f"  <h3>The file as authored</h3>\n{table_html(authored_rows, closed=closed)}\n"
     else:
         authored = ""
+    if placed_rows:
+        authored += (
+            "  <h3>With the parts behind the tilted plate moved (not the file as authored)</h3>\n"
+            f"{table_html(placed_rows, closed=closed)}\n"
+        )
     authored += left_out_note_html(raycrafter)
     flat_heading = (
         "\n  <h3>With the image made flat (not the file as authored)</h3>" if curved_rows else ""
@@ -513,7 +522,9 @@ def raycrafter_html(
         if "surrogate" in raycrafter
         else "What RayCrafter said when it imported the file"
     )
-    spread = zemax_spread.parts_for(raycrafter, [*authored_rows, *rows, *unscored], pop_folder)
+    spread = zemax_spread.parts_for(
+        raycrafter, [*authored_rows, *placed_rows, *rows, *unscored], pop_folder
+    )
     return (
         f"""<section id="verdict-raycrafter">
   <h2>RayCrafter against Zemax</h2>
@@ -524,7 +535,7 @@ def raycrafter_html(
   <details><summary>{notes_title}</summary><ul>{notes}</ul></details>
 </section>
 {strehl_sections_html(raycrafter)}""",
-        authored_rows + rows,
+        authored_rows + placed_rows + rows,
         spread,
         unscored,
     )
