@@ -1,0 +1,52 @@
+{
+ "zmx": "remote_focusing.zmx",
+ "zmx_sha256": "a71ca3151a11fe5a677fe9b3dad366bf5d9ba08d09993fe6df8d513e7e578d5b",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "mirrors": [
+  {
+   "surface": 9,
+   "semi_diameter_mm": 6.35,
+   "aperture_type": "CircularAperture",
+   "MinimumRadius": 0.0,
+   "MaximumRadius": 6.35
+  },
+  {
+   "surface": 18,
+   "semi_diameter_mm": 10.998522628062371,
+   "aperture_type": "RectangularAperture",
+   "XHalfWidth": 6.35,
+   "YHalfWidth": 8.980256121069154
+  }
+ ],
+ "views_rotation_deg": {
+  "view_x0_y0": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "view_x0_y90": [
+   0.0,
+   90.0,
+   0.0
+  ],
+  "view_x90_y0": [
+   90.0,
+   0.0,
+   0.0
+  ],
+  "view_oblique": [
+   30.0,
+   -45.0,
+   0.0
+  ]
+ },
+ "views_saved": [
+  "view_x0_y0",
+  "view_x0_y90",
+  "view_x90_y0",
+  "view_oblique"
+ ]
+}
