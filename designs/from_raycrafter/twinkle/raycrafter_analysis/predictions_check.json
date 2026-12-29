@@ -1,0 +1,40 @@
+{
+ "predicted_by_raycrafter": "1e829f792429e1a5b63a0a39321aeb056c2f3774",
+ "numbers": [
+  {
+   "what": "Focus, from the image plane, scanners at rest",
+   "unit": "\u00b5m",
+   "predicted": -0.019380452299905256,
+   "zemax": -0.014711032206171235,
+   "limit": 0.2
+  },
+  {
+   "what": "Strehl ratio, scanners at rest",
+   "unit": "",
+   "predicted": 0.9917719010578867,
+   "zemax": 0.991662540138,
+   "limit": 0.01
+  },
+  {
+   "what": "Strehl ratio, the scan position that differs most",
+   "unit": "",
+   "predicted": 0.7060570373376536,
+   "zemax": 0.707885513344,
+   "limit": 0.01
+  },
+  {
+   "what": "Where the light lands, the scan position that differs most",
+   "unit": "mm",
+   "predicted": 0.4535137735407971,
+   "zemax": 0.4535138683314715,
+   "limit": 0.0001
+  },
+  {
+   "what": "Refractive index, the medium that differs most",
+   "unit": "",
+   "predicted": 1.3266788642905678,
+   "zemax": 1.3266790112783189,
+   "limit": 1e-06
+  }
+ ]
+}

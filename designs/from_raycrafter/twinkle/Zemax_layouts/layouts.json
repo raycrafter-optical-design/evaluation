@@ -1,0 +1,73 @@
+{
+ "zmx": "twinkle.zmx",
+ "zmx_sha256": "22e3c2fa2a36837b06ba9fa9cd5fca8409d0091a9cfdb660ec786b5a7f3b6dbe",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "mirrors": [
+  {
+   "surface": 5,
+   "semi_diameter_mm": 3.9,
+   "aperture_type": "EllipticalAperture",
+   "XHalfWidth": 3.9,
+   "YHalfWidth": 2.75
+  },
+  {
+   "surface": 11,
+   "semi_diameter_mm": 5.0,
+   "aperture_type": "EllipticalAperture",
+   "XHalfWidth": 5.0,
+   "YHalfWidth": 4.0
+  },
+  {
+   "surface": 25,
+   "semi_diameter_mm": 35.921024484276614,
+   "aperture_type": "EllipticalAperture",
+   "XHalfWidth": 25.4,
+   "YHalfWidth": 35.921024484276614
+  },
+  {
+   "surface": 28,
+   "semi_diameter_mm": 38.1,
+   "aperture_type": "CircularAperture",
+   "MinimumRadius": 0.0,
+   "MaximumRadius": 38.1
+  },
+  {
+   "surface": 37,
+   "semi_diameter_mm": 35.921024484276614,
+   "aperture_type": "EllipticalAperture",
+   "XHalfWidth": 25.4,
+   "YHalfWidth": 35.921024484276614
+  }
+ ],
+ "views_rotation_deg": {
+  "view_x0_y0": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "view_x0_y90": [
+   0.0,
+   90.0,
+   0.0
+  ],
+  "view_x90_y0": [
+   90.0,
+   0.0,
+   0.0
+  ],
+  "view_oblique": [
+   30.0,
+   -45.0,
+   0.0
+  ]
+ },
+ "views_saved": [
+  "view_x0_y0",
+  "view_x0_y90",
+  "view_x90_y0",
+  "view_oblique"
+ ]
+}

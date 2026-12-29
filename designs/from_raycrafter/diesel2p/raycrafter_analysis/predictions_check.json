@@ -1,0 +1,42 @@
+{
+ "predicted_by_raycrafter": "77055fa0627814aeb0c62c86f1bf3ceeb521e385",
+ "numbers": [
+  {
+   "what": "MTF, galvos at rest, at 800 cycles/mm (where it differs most)",
+   "unit": "",
+   "predicted": 0.057,
+   "zemax": 0.05626291781982124,
+   "limit": 0.005
+  },
+  {
+   "what": "Strehl ratio, galvos at rest",
+   "unit": "",
+   "predicted": 0.928,
+   "zemax": 0.927686835022,
+   "limit": 0.01
+  },
+  {
+   "what": "Strehl ratio, the side position that differs most",
+   "unit": "",
+   "predicted": 0.93,
+   "zemax": 0.931701537591,
+   "limit": 0.01
+  },
+  {
+   "what": "Strehl ratio, the corner that differs most",
+   "unit": "",
+   "predicted": 0.089,
+   "zemax": 0.0853354838391,
+   "limit": null,
+   "limit_note": "none was set"
+  },
+  {
+   "what": "RMS wavefront, the side position that differs most",
+   "unit": "waves",
+   "predicted": 0.0385,
+   "zemax": 0.0417644190830007,
+   "limit": null,
+   "limit_note": "none: a difference was expected"
+  }
+ ]
+}

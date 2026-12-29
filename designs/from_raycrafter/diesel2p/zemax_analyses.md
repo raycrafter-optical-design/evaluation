@@ -2,8 +2,9 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. **It waits for a run**: since
-2026-12-29 the instrument has a Gaussian beam. The run of 2026-12-27 was of an evenly lit 8 mm beam (below).
+`Zemax_reference_output/`. Since
+2026-12-29 the instrument has a Gaussian beam, and Zemax was run on it that day ("Measured with the Gaussian beam"). The run of 2026-12-27 was of
+an evenly lit 8 mm beam (below).
 
 ## The design
 
@@ -73,6 +74,35 @@ What we expect to be hard:
 **Pass:** no `as_exported:` warning (the apodization is checked: Gaussian, 2.25) and nine configurations; every ray within 1e-4 mm of
 RayCrafter's and the same rays stopped; at rest the RMS spot within 1 %, the Strehl ratio within 0.01 and the MTF within the site's limit for a
 match; in the four side positions the Strehl ratio of `huygens_psf.txt` within 0.01 of the last column.
+
+### Measured with the Gaussian beam (Zemax OpticStudio 24.1.3, 2026-12-29)
+
+No warning, no failed step, nine configurations. **Every part of the pass is met.** The same rays get through as predicted, and every ray is within
+7e-13 mm of RayCrafter's. Numbers beside the predictions: `python -m evaluation_tools.from_raycrafter.scan_positions_check`.
+
+| Config | RMS wavefront, Zemax (waves) | predicted | Strehl, Zemax | predicted at Zemax's pixels |
+|---|---|---|---|---|
+| 1 | none | 0.537 | 0.083 | 0.086 |
+| 2 | 0.0431 | 0.0430 | 0.915 | 0.915 |
+| 3 | none | 0.536 | 0.085 | 0.088 |
+| 4 | 0.0418 | 0.0385 | 0.932 | 0.930 |
+| 5 | 0.0435 | 0.0437 | 0.928 | 0.928 |
+| 6 | 0.0416 | 0.0384 | 0.917 | 0.916 |
+| 7 | none | 0.537 | 0.084 | 0.086 |
+| 8 | 0.0430 | 0.0430 | 0.910 | 0.910 |
+| 9 | none | 0.535 | 0.085 | 0.089 |
+
+- **MTF at rest: it matches**, as predicted, within 0.0005 of Zemax's Huygens MTF (0.0076 with the even beam).
+- **Strehl ratio, side positions.** The old 0.02 to 0.039 was Zemax's pixels, as found then. On the same pixels the two are now within 0.0015.
+- **Corners.** Zemax's Strehl ratio is 0.003 to 0.004 lower than predicted. No limit was set for them. The cause is not known. Its RMS operands are 0
+  there, as before, so there is no RMS wavefront to compare.
+- **RMS wavefront, configurations 4 and 6**: 0.003 higher in Zemax, as expected. (Its exit pupil is 0.594 mm behind the image, not the 0.79 mm written above.) A plain trace of the file that measures from Zemax's exit pupil
+  gives Zemax's number in all five configurations it has one for, within 0.0001.
+- **Zernike terms at rest: a difference that was not foreseen**, 0.018 waves in Z4. Zemax fits them over the whole 8 mm opening, RayCrafter over the beam's
+  5.33 mm. The plain trace, fitted over 8 mm, gives Zemax's terms within 1e-5 waves, and over 5.33 mm RayCrafter's within 1e-6: the circle is the
+  whole difference. Zemax's printed terms cannot show it: they leave out up to 0.022 waves of its wavefront, and read inside the smaller circle they
+  are still 0.0023 off, a Fail. Its Wavefront Map, fitted inside that circle, gives RayCrafter's terms within 2e-6 waves, so the row is shown as a
+  different definition (`zemax_beam.zernike_inside_circle`).
 
 ## The run with an even beam (2026-12-27)
 

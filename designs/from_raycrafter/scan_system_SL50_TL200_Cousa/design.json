@@ -29,7 +29,7 @@
      "Zernike terms Z2 to Z21 (Zernike Standard)"
     ]
    },
-   "detail": "<!--more-->The focal length is 5.004 mm in both: 5.004 / 7.35 = 0.6808 in Zemax, 5.004 / 4.9 = 1.021 in RayCrafter. Zemax's Zernike terms, read inside RayCrafter's circle and fitted again there, give RayCrafter's to 1.4e-4 waves, a match."
+   "detail": "<!--more-->The focal length is 5.004 mm in both: 5.004 / 7.35 = 0.6808 in Zemax, 5.004 / 4.9 = 1.021 in RayCrafter. Zemax's own wavefront (its Wavefront Map), fitted inside RayCrafter's circle, gives RayCrafter's Zernike terms to 2.7e-5 waves, a match."
   },
   {
    "what": "Ray slope at the image (Partial, 1.3e-7).",

@@ -6,7 +6,7 @@
   "use strict";
   var SVG = "http://www.w3.org/2000/svg";
   var DAY = 86400000;
-  var MARGIN = { top: 12, right: 118, bottom: 26, left: 44 };
+  var MARGIN = { top: 12, right: 130, bottom: 26, left: 44 };
 
   function element(tag, className, text) {
     var made = document.createElement(tag);

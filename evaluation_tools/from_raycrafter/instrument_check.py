@@ -403,12 +403,14 @@ def focus_behind_objective_mm(name: str) -> tuple[float, float]:
 
 def checked_numbers(name: str) -> list[dict[str, Any]]:
     """The predictions a reader cares for beside Zemax's numbers: ``what``, ``unit``,
-    ``predicted``, ``zemax`` and ``limit`` (None for the shift: each focus has its own)."""
+    ``predicted``, ``zemax`` and ``limit`` (None for the shift: each focus has its own). An
+    instrument without a moving mirror has its focus from the image plane."""
     folder = FROM_RAYCRAFTER / name
     predicted = load_json(folder / PREDICTIONS)
     away_mm = DESIGNS[name].defocus_mm
     numbers = zemax_numbers(folder / OUTPUT, name, predicted)
-    chief_x, chief_y, worst_strehl, at_rest, *_ = number_rows("", away_mm, *numbers, predicted)
+    rows = number_rows("", away_mm, *numbers, predicted)
+    chief_x, chief_y, worst_strehl, at_rest, *_, focus = rows
     chief = max(chief_x, chief_y, key=lambda row: apart(row[1], row[2]))
     indices = zemax_indices(folder / OUTPUT, name, predicted["glass_indices"])
     glass = max(indices, key=lambda each: apart(indices[each], predicted["glass_indices"][each]))
@@ -433,6 +435,11 @@ def checked_numbers(name: str) -> list[dict[str, Any]]:
                 None,
             ),
         ]
+    else:
+        what = "Focus, from the image plane, scanners at rest"
+        _, theirs_mm, ours_mm, _ = focus
+        limit_um = 1000.0 * FOCUS_TOLERANCE_MM
+        entries.append(entry(what, "µm", 1000.0 * ours_mm, 1000.0 * theirs_mm, limit_um))
     return entries + [
         entry("Strehl ratio, scanners at rest", "", at_rest[2], at_rest[1], STREHL_TOLERANCE),
         entry(

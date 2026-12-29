@@ -12,3 +12,5 @@ RayCrafter (at the version and commit recorded in the results) on the `.raycraft
 | `figs/mtf_field_1.png` | RayCrafter's own plot, with Zemax's points over it |
 | `figs/colour_mtf_field_1.png` | RayCrafter's own plot, with Zemax's points over it |
 | `wave_check.json` | Written by `from_raycrafter/diesel2p_wave_check.py` |
+| `predictions_check.json` | Zemax against the numbers predicted before its run, written by `from_raycrafter/scan_positions_check.py` |
+| `scan_positions_check.json` | Strehl ratio and RMS wavefront at every scan position, both programs' and a plain trace's, written by `from_raycrafter/scan_positions_check.py` |

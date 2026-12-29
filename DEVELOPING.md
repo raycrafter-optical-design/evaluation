@@ -105,8 +105,8 @@ evaluation_tools/
     pupil_overlap.py         its integral: a pupil's overlap with itself, between its edges
     zemax_light.py           its edges: Zemax's rays taken back through the apertures of saved_by_zemax.zmx
     zemax_beam.py            the width of the on-axis beam by RayCrafter's definition, from Zemax's output alone (Gaussian
-                             beam, filled stop, or cut by apertures), and Zemax's Zernike terms on a circle of that
-                             width: what lets `pages/definitions.py` set an f-number or Zernike row aside
+                             beam, filled stop, or cut by apertures), and the Zernike terms of Zemax's wavefront on a circle
+                             of that width: what lets `pages/definitions.py` set an f-number or Zernike row aside
     exact_mtf_comparison.py  RayCrafter's and Zemax's MTFs against it, for both comparisons
     mtf_at_zemax_frequencies.py   RayCrafter's MTF at the frequencies Zemax printed, where Zemax's own FFT or Huygens MTF is
                              the reference (raycrafter #440)
@@ -268,6 +268,9 @@ evaluation_tools/
     remote_focusing_check.py their predicted focus, RMS wavefront and Strehl ratio against a plain trace of the exported
                              files (no Zemax), and against Zemax's run once there is one
     scan_lens_pair_designs.py  two LSM54-850 scan lenses back to back between two scan mirrors (raycrafter #608)
+    scan_lens_pair_check.py  its Strehl ratios with one focus for all angles, from Zemax's own rays, against the predictions
+    scan_positions_check.py  the Diesel2p's and Twinkle's Strehl ratio and RMS wavefront at every scan position beside Zemax's and a
+                             plain trace's, and the Diesel2p's Zernike terms fitted in each program's circle
     instrument_designs.py    RayCrafter's instruments as a user gets them: Twinkle (raycrafter #606) and three remote focusing
                              microscopes, the mirror at rest and moved (#605): their .raycrafter and zemax_analyses.json
                              (run to rebuild them)
@@ -441,7 +444,7 @@ designs/from_raycrafter/<name>/   (designs/from_raycrafter/README.md has more)
   raycrafter_layout.png    folded designs: RayCrafter's picture of the same
   thorlabs_file/           clipped_negative_lens only: Zemax on the vendor's file of the lens
   raycrafter_analysis/     RayCrafter against that output (README.md lists the files; the instruments also have
-                           predictions_check.json and causes_check.json)
+                           predictions_check.json, causes_check.json and scan_positions_check.json)
   HTML_summary/index.html  generated page; zemax_view_*.png beside it, Zemax_layouts/ cut to the drawing (generated)
 
 designs/blackbox/<lens>/   (a vendor's black-box lens, e.g. Thorlabs SL50-2P2, or a system built

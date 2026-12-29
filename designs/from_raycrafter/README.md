@@ -373,7 +373,8 @@ of the Diesel2p two-photon mesoscope, from the lenses published by Yu et al. 202
 doi 10.1038/s41467-021-26736-4 (CC BY 4.0): two galvos with a relay between them, scan lens, polarising cube, tube lens,
 objective and coverslip, 0.5 mm of sea water, 3 x 3 scan points (a Zemax configuration each). Run in Zemax on
 2026-12-27 with an evenly lit beam: every ray of all nine agreed; the MTF at rest was Partial (raycrafter #601). Since 2026-12-29 the
-instrument has a Gaussian beam, and the design waits for a run of that. Its `zemax_analyses.md` has the predictions, and the first run.
+instrument has a Gaussian beam, and Zemax was run on that the same day: every counted row matches, the MTF too. Its
+`zemax_analyses.md` has the predictions and both runs.
 `python -m evaluation_tools.from_raycrafter.diesel2p_designs` rebuilds its project.
 
 `tissue_emitter_bare` and `tissue_emitter_under_coverslip` (added 2026-12-27, group "Immersion: media and coverslips") are the unscattered light of
@@ -395,11 +396,12 @@ RayCrafter's instruments as a user gets them: Twinkle, the open-source two-photo
 20(2), e0318924, doi 10.1371/journal.pone.0318924 (CC BY 4.0), at its defaults, and three remote focusing microscopes, each with its mirror
 at rest and moved. The first of those has the focal lengths of Rupprecht et al. 2016, doi 10.1364/BOE.7.001656. Run in
 Zemax on 2026-12-28: on the six remote focusing designs every prediction held; **Zemax refused `twinkle`**, as RayCrafter exported
-the glass E-FKH1 by name and uses it outside the range of its formula. It is a model glass in the export of 2026-12-29, which waits for its run. The predictions are in each one's `predictions.json`, and
+the glass E-FKH1 by name and uses it outside the range of its formula. It is a model glass in the export of 2026-12-29, which Zemax opens: every prediction held. The predictions are in each one's `predictions.json`, and
 in the `zemax_analyses.md` of each design with the mirror at rest, and of `twinkle`, with what they mean and the result; a plain trace of the exported files gives the same
 (`from_raycrafter/instrument_check.py`). `python -m evaluation_tools.from_raycrafter.instrument_designs` rebuilds their projects and settings.
 
 `two_LSM54_850_back_to_back` (added 2026-12-29, raycrafter #608, group "Scanning mirrors part way along the path") is two Thorlabs LSM54-850
 scan lenses, the second turned round, as a 1:1 relay between two scan mirrors. RayCrafter's relay search compares its designs with this
-pair. Zemax gets the vendor's two files, Forward and Reverse. It waits for its run; the predictions are in its `zemax_analyses.md`.
+pair. Zemax gets the vendor's two files, Forward and Reverse. Run in Zemax on 2026-12-29: every prediction held (they and the result are in its
+`zemax_analyses.md`), also of the Strehl ratio with one focus for all angles, worked out from Zemax's rays (`from_raycrafter/scan_lens_pair_check.py`).
 `python -m evaluation_tools.from_raycrafter.scan_lens_pair_designs` rebuilds its project.

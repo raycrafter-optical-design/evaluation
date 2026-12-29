@@ -3,7 +3,7 @@
  "group": "scanners",
  "title": "Two LSM54-850 scan lenses back to back, a 1:1 relay between scan mirrors",
  "summary": "Two of Thorlabs' LSM54-850 scan lenses, the second turned round, take the light from one scan mirror's place to the next at the same size. Evenly lit 4 mm beams at 980 nm cross at the first mirror's place at 0, 6.5 and 13 degrees and leave the second lens parallel. RayCrafter uses its surrogate of the vendor's black box twice; Zemax the vendor's own two files.",
- "tests": "RayCrafter's search for a relay between scan mirrors tells its user that this pair does better than every design it finds (raycrafter #608). Is it as good in Zemax: how flat the wavefront is at each angle, whether all the light gets through, and whether the beams stay on the second mirror? The turned-round lens is the inverse of RayCrafter's surrogate; Zemax has the vendor's file for that direction.",
+ "tests": "RayCrafter's search for a relay between scan mirrors tells its user that this pair does better than every design it finds (raycrafter #608). Is it as good in Zemax: is the wavefront flat at each angle, does all the light get through, and do the beams stay on the second mirror? The turned-round lens is the inverse of RayCrafter's surrogate; Zemax has the vendor's file for that direction.",
  "raycrafter_issues": [
   608
  ],
@@ -11,5 +11,7 @@
  "zmx": "two_LSM54_850_back_to_back.zmx",
  "wavelengths_um": [
   0.98
- ]
+ ],
+ "lede": "Two of Thorlabs' LSM54-850 scan lenses, the second turned round, between two scan mirrors. <strong>Zemax, with the vendor's own two files, confirms what RayCrafter's lens search says of the light behind them</strong>, at 0.98 µm with a 4 mm beam. With one focus for 0, 6.5 and 13° the Strehl ratio (1 is perfect) is 0.954 or more. Not tested: other wavelengths, other beam widths, and errors in building the pair.<!--more-->Every row that is counted matches, and the beam moves by 0.052 mm at most on the second mirror. The Strehl ratio with one focus is behind an ideal lens at the second mirror. Zemax was not asked for it: it is worked out from its rays (<code>from_raycrafter/scan_lens_pair_check.py</code>). Zemax lists those rays 0.663 mm behind the image plane. That is not a wrong distance in the file: with Afocal Image Space ticked its trace ends on its exit pupil, which is there. Carried back to the image plane, the chief rays are at +0.0519 and -0.0388 mm, as predicted.",
+ "not_working": []
 }

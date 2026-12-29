@@ -1,0 +1,556 @@
+{
+ "_what": "evaluation_tools/from_raycrafter/scan_positions_check.py",
+ "at_rest": 13,
+ "positions": [
+  {
+   "configuration": 1,
+   "scan_angles_deg": [
+    -8.0,
+    -8.0
+   ],
+   "strehl": {
+    "zemax": 0.507872671719,
+    "raycrafter": 0.5067826326127655,
+    "raycrafter_on_zemaxs_pixels": 0.5063738189639815
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.23666677791258273,
+    "raycrafter": 0.17848367355059558,
+    "traced": {
+     "from_a_plane": 0.17791445943165646,
+     "from_zemaxs_exit_pupil": 0.1849724047712,
+     "and_counting_stopped_rays": 0.23687521739880404,
+     "share_through": 0.7447765341399329
+    }
+   }
+  },
+  {
+   "configuration": 2,
+   "scan_angles_deg": [
+    -8.0,
+    -4.0
+   ],
+   "strehl": {
+    "zemax": 0.64116835205,
+    "raycrafter": 0.6395171474722504,
+    "raycrafter_on_zemaxs_pixels": 0.6392944860575989
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.12482366588768697,
+    "raycrafter": 0.12091945984578918,
+    "traced": {
+     "from_a_plane": 0.12091703285855918,
+     "from_zemaxs_exit_pupil": 0.12478012074537587,
+     "and_counting_stopped_rays": 0.12478012074537587,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 3,
+   "scan_angles_deg": [
+    -8.0,
+    0.0
+   ],
+   "strehl": {
+    "zemax": 0.833937645156,
+    "raycrafter": 0.8332308331750974,
+    "raycrafter_on_zemaxs_pixels": 0.8325130300444386
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.07201606124448055,
+    "raycrafter": 0.07039399918650913,
+    "traced": {
+     "from_a_plane": 0.0703827168723761,
+     "from_zemaxs_exit_pupil": 0.07196253040659463,
+     "and_counting_stopped_rays": 0.07196253040659463,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 4,
+   "scan_angles_deg": [
+    -8.0,
+    4.0
+   ],
+   "strehl": {
+    "zemax": 0.707885513344,
+    "raycrafter": 0.7060570373376536,
+    "raycrafter_on_zemaxs_pixels": 0.7057906517928572
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.10414395441926891,
+    "raycrafter": 0.10120794373509041,
+    "traced": {
+     "from_a_plane": 0.10120037096304565,
+     "from_zemaxs_exit_pupil": 0.10408252078991714,
+     "and_counting_stopped_rays": 0.10408252078991714,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 5,
+   "scan_angles_deg": [
+    -8.0,
+    8.0
+   ],
+   "strehl": {
+    "zemax": 0.546639495917,
+    "raycrafter": 0.5458135609965253,
+    "raycrafter_on_zemaxs_pixels": 0.5457067633447827
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.1970259195279519,
+    "raycrafter": 0.16415429003738066,
+    "traced": {
+     "from_a_plane": 0.16366492455354945,
+     "from_zemaxs_exit_pupil": 0.16972619249020734,
+     "and_counting_stopped_rays": 0.1970725366114919,
+     "share_through": 0.751898071659963
+    }
+   }
+  },
+  {
+   "configuration": 6,
+   "scan_angles_deg": [
+    -4.0,
+    -8.0
+   ],
+   "strehl": {
+    "zemax": 0.471793957644,
+    "raycrafter": 0.4713273979140578,
+    "raycrafter_on_zemaxs_pixels": 0.47117324083223205
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.22997641993048068,
+    "raycrafter": 0.15433530545390328,
+    "traced": {
+     "from_a_plane": 0.15352768077890716,
+     "from_zemaxs_exit_pupil": 0.16026398578784845,
+     "and_counting_stopped_rays": 0.23022603311519949,
+     "share_through": 0.8820645693294926
+    }
+   }
+  },
+  {
+   "configuration": 7,
+   "scan_angles_deg": [
+    -4.0,
+    -4.0
+   ],
+   "strehl": {
+    "zemax": 0.76814472322,
+    "raycrafter": 0.7671012542228233,
+    "raycrafter_on_zemaxs_pixels": 0.7664974615830926
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.0919130452656238,
+    "raycrafter": 0.08908010830597464,
+    "traced": {
+     "from_a_plane": 0.08906335901345992,
+     "from_zemaxs_exit_pupil": 0.09186883052380848,
+     "and_counting_stopped_rays": 0.09186883052380848,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 8,
+   "scan_angles_deg": [
+    -4.0,
+    0.0
+   ],
+   "strehl": {
+    "zemax": 0.969795430534,
+    "raycrafter": 0.9699765451289502,
+    "raycrafter_on_zemaxs_pixels": 0.9692381643785476
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.028826376025516656,
+    "raycrafter": 0.02818678914323502,
+    "traced": {
+     "from_a_plane": 0.028183889815434293,
+     "from_zemaxs_exit_pupil": 0.02880144487683724,
+     "and_counting_stopped_rays": 0.02880144487683724,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 9,
+   "scan_angles_deg": [
+    -4.0,
+    4.0
+   ],
+   "strehl": {
+    "zemax": 0.851753384412,
+    "raycrafter": 0.8513796986201747,
+    "raycrafter_on_zemaxs_pixels": 0.8502133615448025
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.0687805413179564,
+    "raycrafter": 0.06675861863834491,
+    "traced": {
+     "from_a_plane": 0.06674620254644623,
+     "from_zemaxs_exit_pupil": 0.06872896682063474,
+     "and_counting_stopped_rays": 0.06872896682063474,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 10,
+   "scan_angles_deg": [
+    -4.0,
+    8.0
+   ],
+   "strehl": {
+    "zemax": 0.52063832363,
+    "raycrafter": 0.5198689007269598,
+    "raycrafter_on_zemaxs_pixels": 0.5195845690875014
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.1807822135648153,
+    "raycrafter": 0.14584804056857734,
+    "traced": {
+     "from_a_plane": 0.14547813100042392,
+     "from_zemaxs_exit_pupil": 0.15155894298835587,
+     "and_counting_stopped_rays": 0.18085463390518242,
+     "share_through": 0.9400233065148889
+    }
+   }
+  },
+  {
+   "configuration": 11,
+   "scan_angles_deg": [
+    0.0,
+    -8.0
+   ],
+   "strehl": {
+    "zemax": 0.496165378626,
+    "raycrafter": 0.4963547173941448,
+    "raycrafter_on_zemaxs_pixels": 0.4963462845186953
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.2284832582867093,
+    "raycrafter": 0.1454654969488304,
+    "traced": {
+     "from_a_plane": 0.14431769906798253,
+     "from_zemaxs_exit_pupil": 0.1507935638390002,
+     "and_counting_stopped_rays": 0.22872253300815712,
+     "share_through": 0.8678033341108542
+    }
+   }
+  },
+  {
+   "configuration": 12,
+   "scan_angles_deg": [
+    0.0,
+    -4.0
+   ],
+   "strehl": {
+    "zemax": 0.817190262145,
+    "raycrafter": 0.815704456629374,
+    "raycrafter_on_zemaxs_pixels": 0.8156958785369962
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.07923200278208192,
+    "raycrafter": 0.0769014569941678,
+    "traced": {
+     "from_a_plane": 0.07688005276768263,
+     "from_zemaxs_exit_pupil": 0.07918846837380049,
+     "and_counting_stopped_rays": 0.07918846837380049,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 13,
+   "scan_angles_deg": [
+    0.0,
+    0.0
+   ],
+   "strehl": {
+    "zemax": 0.991662540138,
+    "raycrafter": 0.9917719010578867,
+    "raycrafter_on_zemaxs_pixels": 0.9915169984642201
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.014696731065484527,
+    "raycrafter": 0.014539239548145719,
+    "traced": {
+     "from_a_plane": 0.014541560436832085,
+     "from_zemaxs_exit_pupil": 0.014694535238325052,
+     "and_counting_stopped_rays": 0.014694535238325052,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 14,
+   "scan_angles_deg": [
+    0.0,
+    4.0
+   ],
+   "strehl": {
+    "zemax": 0.898026278734,
+    "raycrafter": 0.8967968308927583,
+    "raycrafter_on_zemaxs_pixels": 0.8967891416688982
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.0562139023858226,
+    "raycrafter": 0.05455787574500386,
+    "traced": {
+     "from_a_plane": 0.054547342126040184,
+     "from_zemaxs_exit_pupil": 0.05617080699328697,
+     "and_counting_stopped_rays": 0.05617080699328697,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 15,
+   "scan_angles_deg": [
+    0.0,
+    8.0
+   ],
+   "strehl": {
+    "zemax": 0.546847537284,
+    "raycrafter": 0.5457201866364833,
+    "raycrafter_on_zemaxs_pixels": 0.5457115951707733
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.1777043339527833,
+    "raycrafter": 0.13657014009325522,
+    "traced": {
+     "from_a_plane": 0.1359045803830219,
+     "from_zemaxs_exit_pupil": 0.14171884011190025,
+     "and_counting_stopped_rays": 0.17779079863457967,
+     "share_through": 0.9278092488822135
+    }
+   }
+  },
+  {
+   "configuration": 16,
+   "scan_angles_deg": [
+    4.0,
+    -8.0
+   ],
+   "strehl": {
+    "zemax": 0.471800574931,
+    "raycrafter": 0.4713653659955347,
+    "raycrafter_on_zemaxs_pixels": 0.4712126751918276
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.23001861866575513,
+    "raycrafter": 0.15438847477263792,
+    "traced": {
+     "from_a_plane": 0.15352053045798217,
+     "from_zemaxs_exit_pupil": 0.1602613485291065,
+     "and_counting_stopped_rays": 0.23026859691281096,
+     "share_through": 0.8820645693294926
+    }
+   }
+  },
+  {
+   "configuration": 17,
+   "scan_angles_deg": [
+    4.0,
+    -4.0
+   ],
+   "strehl": {
+    "zemax": 0.767928339091,
+    "raycrafter": 0.7668495173506756,
+    "raycrafter_on_zemaxs_pixels": 0.7662809428470406
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.0919799894836495,
+    "raycrafter": 0.08914281173859807,
+    "traced": {
+     "from_a_plane": 0.08912607861942944,
+     "from_zemaxs_exit_pupil": 0.09193577327902663,
+     "and_counting_stopped_rays": 0.09193577327902663,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 18,
+   "scan_angles_deg": [
+    4.0,
+    0.0
+   ],
+   "strehl": {
+    "zemax": 0.969567962838,
+    "raycrafter": 0.9697946746447041,
+    "raycrafter_on_zemaxs_pixels": 0.9690063116619496
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.028918042376380976,
+    "raycrafter": 0.028274894525412705,
+    "traced": {
+     "from_a_plane": 0.028271952541987288,
+     "from_zemaxs_exit_pupil": 0.02889298642444046,
+     "and_counting_stopped_rays": 0.02889298642444046,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 19,
+   "scan_angles_deg": [
+    4.0,
+    4.0
+   ],
+   "strehl": {
+    "zemax": 0.851547955102,
+    "raycrafter": 0.8511485447941886,
+    "raycrafter_on_zemaxs_pixels": 0.8500052148038462
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.0688419915406391,
+    "raycrafter": 0.066816545281495,
+    "traced": {
+     "from_a_plane": 0.06680412265054637,
+     "from_zemaxs_exit_pupil": 0.0687903636220549,
+     "and_counting_stopped_rays": 0.0687903636220549,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 20,
+   "scan_angles_deg": [
+    4.0,
+    8.0
+   ],
+   "strehl": {
+    "zemax": 0.520641472381,
+    "raycrafter": 0.5197032582366842,
+    "raycrafter_on_zemaxs_pixels": 0.5194196275177183
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.18080051621911367,
+    "raycrafter": 0.1457902550792874,
+    "traced": {
+     "from_a_plane": 0.1454301254226362,
+     "from_zemaxs_exit_pupil": 0.15151084774683304,
+     "and_counting_stopped_rays": 0.18087303140473696,
+     "share_through": 0.9398790372312085
+    }
+   }
+  },
+  {
+   "configuration": 21,
+   "scan_angles_deg": [
+    8.0,
+    -8.0
+   ],
+   "strehl": {
+    "zemax": 0.508726553409,
+    "raycrafter": 0.5072246011622034,
+    "raycrafter_on_zemaxs_pixels": 0.5068685332718617
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.23658633166905774,
+    "raycrafter": 0.1783680005615271,
+    "traced": {
+     "from_a_plane": 0.1775770553060184,
+     "from_zemaxs_exit_pupil": 0.18463194546580405,
+     "and_counting_stopped_rays": 0.23679436193970446,
+     "share_through": 0.7415983092916414
+    }
+   }
+  },
+  {
+   "configuration": 22,
+   "scan_angles_deg": [
+    8.0,
+    -4.0
+   ],
+   "strehl": {
+    "zemax": 0.640137030762,
+    "raycrafter": 0.6385255751617113,
+    "raycrafter_on_zemaxs_pixels": 0.6382583063943617
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.12504816918599476,
+    "raycrafter": 0.12112354104436565,
+    "traced": {
+     "from_a_plane": 0.12112120369042349,
+     "from_zemaxs_exit_pupil": 0.12500422815496187,
+     "and_counting_stopped_rays": 0.12500422815496187,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 23,
+   "scan_angles_deg": [
+    8.0,
+    0.0
+   ],
+   "strehl": {
+    "zemax": 0.832655847514,
+    "raycrafter": 0.8318695111197005,
+    "raycrafter_on_zemaxs_pixels": 0.8312121877048843
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.07234998032493499,
+    "raycrafter": 0.07071118312533327,
+    "traced": {
+     "from_a_plane": 0.07069959856141263,
+     "from_zemaxs_exit_pupil": 0.07229569188687632,
+     "and_counting_stopped_rays": 0.07229569188687632,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 24,
+   "scan_angles_deg": [
+    8.0,
+    4.0
+   ],
+   "strehl": {
+    "zemax": 0.706804616645,
+    "raycrafter": 0.7050343013538938,
+    "raycrafter_on_zemaxs_pixels": 0.7046962889441144
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.10434121086632465,
+    "raycrafter": 0.10139088476748725,
+    "traced": {
+     "from_a_plane": 0.10138317555876564,
+     "from_zemaxs_exit_pupil": 0.10427917234945949,
+     "and_counting_stopped_rays": 0.10427917234945949,
+     "share_through": 1.0
+    }
+   }
+  },
+  {
+   "configuration": 25,
+   "scan_angles_deg": [
+    8.0,
+    8.0
+   ],
+   "strehl": {
+    "zemax": 0.54744433827,
+    "raycrafter": 0.5467469654050765,
+    "raycrafter_on_zemaxs_pixels": 0.5466150913382708
+   },
+   "rms_wavefront_waves": {
+    "zemax": 0.19687049756188849,
+    "raycrafter": 0.16353684743061353,
+    "traced": {
+     "from_a_plane": 0.16342820587231607,
+     "from_zemaxs_exit_pupil": 0.1694878283357359,
+     "and_counting_stopped_rays": 0.19691597149955556,
+     "share_through": 0.7487198468116716
+    }
+   }
+  }
+ ]
+}

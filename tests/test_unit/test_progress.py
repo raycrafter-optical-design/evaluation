@@ -1,6 +1,7 @@
 """The verdict history behind the progress charts (evaluation #225)."""
 
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -49,6 +50,7 @@ def test_only_the_small_files_a_verdict_needs_are_read():
     "design",
     [
         "from_raycrafter/scan_system_SL50_TL200_Cousa",  # a Gaussian beam, its Zernike terms too
+        "from_raycrafter/diesel2p",  # the same, and it needs Zemax's Wavefront Map
         "from_raycrafter/send_light_back_tilted",  # a beam that apertures cut
         "from_raycrafter/partly_filled_stop_lens_back_face",  # a filled stop
         "from_zemax/US005899585_Example01P",  # made in Zemax
@@ -230,3 +232,24 @@ def test_a_design_that_was_removed_is_not_held():
     held = progress.with_gaps_held([point(lens), point(lens | removed), point(lens)])
 
     assert [set(each["designs"]) for each in held] == [{LENS}, {LENS, OTHER}, {LENS}]
+
+
+def test_a_large_file_is_copied_where_links_are_not_allowed(tmp_path, monkeypatch):
+    """An ordinary Windows account may not make a symbolic link."""
+
+    def refuse(*_):
+        raise OSError(1314, "A required privilege is not held by the client")
+
+    class Reader:
+        def read(self, _blob):
+            return b"0.5"
+
+    seen = []
+    monkeypatch.setattr(Path, "symlink_to", refuse)
+    monkeypatch.setattr(progress, "NEEDED_FOR_DEFINITIONS", re.compile("large"))
+    monkeypatch.setattr(
+        progress, "score", lambda folder: seen.append((folder / "large.csv").read_bytes())
+    )
+    files = {"designs/from_zemax/one/large.csv": "blob"}
+    progress._score_version(tmp_path, Reader(), tmp_path, "from_zemax/one", files)
+    assert seen == [b"0.5"]
