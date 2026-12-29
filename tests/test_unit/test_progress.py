@@ -1,6 +1,7 @@
 """The verdict history behind the progress charts (evaluation #225)."""
 
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -230,3 +231,24 @@ def test_a_design_that_was_removed_is_not_held():
     held = progress.with_gaps_held([point(lens), point(lens | removed), point(lens)])
 
     assert [set(each["designs"]) for each in held] == [{LENS}, {LENS, OTHER}, {LENS}]
+
+
+def test_a_large_file_is_copied_where_links_are_not_allowed(tmp_path, monkeypatch):
+    """An ordinary Windows account may not make a symbolic link."""
+
+    def refuse(*_):
+        raise OSError(1314, "A required privilege is not held by the client")
+
+    class Reader:
+        def read(self, _blob):
+            return b"0.5"
+
+    seen = []
+    monkeypatch.setattr(Path, "symlink_to", refuse)
+    monkeypatch.setattr(progress, "NEEDED_FOR_DEFINITIONS", re.compile("large"))
+    monkeypatch.setattr(
+        progress, "score", lambda folder: seen.append((folder / "large.csv").read_bytes())
+    )
+    files = {"designs/from_zemax/one/large.csv": "blob"}
+    progress._score_version(tmp_path, Reader(), tmp_path, "from_zemax/one", files)
+    assert seen == [b"0.5"]

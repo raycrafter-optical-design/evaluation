@@ -28,6 +28,7 @@ import contextlib
 import io
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -236,7 +237,10 @@ def _score_version(
                 if not once.exists():
                     once.parent.mkdir(exist_ok=True)
                     once.write_bytes(reader.read(blob))
-                target.symlink_to(once)
+                try:
+                    target.symlink_to(once)
+                except OSError:  # an ordinary Windows account may not make links
+                    shutil.copyfile(once, target)
                 continue
             content = reader.read(blob)
             today = root / path
