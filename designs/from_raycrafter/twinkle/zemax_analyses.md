@@ -1,6 +1,6 @@
 # Zemax analyses: RayCrafter's instrument Twinkle
 
-What Zemax is asked for and why. The settings are in `zemax_analyses.json`. **Zemax was run on 2026-12-28, after this was written, and refused the file** ("The first run", below). It was exported again on 2026-12-29 and waits for its run. A person runs
+What Zemax is asked for and why. The settings are in `zemax_analyses.json`. **Zemax was run on 2026-12-28, after this was written, and refused the file** ("The first run", below). It was exported again and run on 2026-12-29 ("Measured", at the end). A person runs
 `evaluation_tools/from_zemax/run_zemax_session.py` (`RUN_ZEMAX.md` beside it); nothing is set by hand in OpticStudio.
 
 ## The design
@@ -110,3 +110,23 @@ E-FKH1 is now a model glass (`GLAS ___BLANK`, n_d 1.497833, V_d 82.88), with its
   index is wrong, and `instrument_check.py` says whether that explains the rest, as above.
 - At 0.5876 and 0.7 µm a model glass need not be E-FKH1: it was fitted at the design's wavelength. `glass_indices.csv` tests nothing there.
 - 25 configurations, and no warning.
+
+## Measured (Zemax OpticStudio 24.1.3, 2026-12-29)
+
+Zemax opens the file. No warning, no failed step, 25 configurations. **Every prediction is met** (`instrument_check.py`, `scan_positions_check.py`):
+
+| | Predicted | Zemax | Limit |
+|---|---|---|---|
+| Index of E-FKH1 at 0.92 µm | 1.4919579 | 1.4919580 | 1e-6 |
+| Index, the medium that differs most (the water) | 1.3266789 | 1.3266790 | 1e-6 |
+| Where the light lands, the scan position that differs most | | 9.5e-8 mm away | 1e-4 mm |
+| Strehl ratio, scanners at rest | 0.9918 | 0.9917 | 0.01 |
+| Strehl ratio, the scan position that differs most (4) | 0.7061 | 0.7079 | 0.01 |
+| Focus from the image, scanners at rest | -0.019 µm | -0.015 µm | 0.2 µm |
+
+- **Rays:** at all 25 scan positions the same ones are stopped, and the others are within 2.4e-7 mm.
+- **Strehl ratio:** up to 0.0018 apart. The cause of that is not known; it is less than a match allows.
+- **RMS wavefront away from rest:** Zemax's is up to 0.004 waves higher where no ray is stopped, and up to 0.083 where some are. It measures from its exit
+  pupil, 0.14 to 0.18 mm from the image, and counts the stopped rays (evaluation #72). A plain trace of the file that does both gives Zemax's number
+  within 0.0003 in all 25.
+- **RMS spot:** where rays are stopped Zemax's operand counts them too, so it is larger there; elsewhere the two agree within 0.0002 µm.

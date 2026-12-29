@@ -6,3 +6,10 @@ RayCrafter (at the version and commit recorded in the results) on the `.raycraft
 |---|---|
 | `zemax_comparison.json` | Versions, and every number beside Zemax's |
 | `figs/layout.png` | RayCrafter's ray diagram |
+| `figs/spots.png` | Spot diagrams about the chief ray, both programs |
+| `figs/ray_differences.png` | Rays both traced: worst difference at the image |
+| `figs/layout_3d.png` | RayCrafter's 3D scene from three sides |
+| `figs/mtf_field_1.png` | RayCrafter's own plot, with Zemax's points over it |
+| `figs/colour_mtf_field_1.png` | RayCrafter's own plot, with Zemax's points over it |
+| `predictions_check.json` | Zemax against the numbers predicted before its run, written by `from_raycrafter/instrument_check.py` |
+| `scan_positions_check.json` | Strehl ratio and RMS wavefront at every scan position, both programs' and a plain trace's, written by `from_raycrafter/scan_positions_check.py` |

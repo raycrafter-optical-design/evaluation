@@ -2,7 +2,7 @@
  "name": "diesel2p",
  "group": "scanners",
  "title": "Diesel2p mesoscope: one scan path, from the X galvo to the sample",
- "summary": "One of the two scan paths of the Diesel2p two-photon mesoscope (Yu et al. 2021, Nature Communications 12, 6639, doi 10.1038/s41467-021-26736-4, Supplementary Figures 2 to 4, CC BY 4.0): X galvo, 1:1 relay, Y galvo, scan lens, polarising cube, tube lens, objective and coverslip, focused 0.5 mm deep in sea water. A 5.33 mm (1/e²) Gaussian beam at 910 nm, cut at 8 mm; 3 x 3 scan points, 2.5 mm each way at the sample.",
+ "summary": "One of the two scan paths of the Diesel2p two-photon mesoscope (Yu et al. 2021, Nature Communications 12, 6639, Supplementary Figures 2 to 4, CC BY 4.0): X galvo, 1:1 relay, Y galvo, scan lens, polarising cube, tube lens, objective and coverslip, focused 0.5 mm deep in sea water. A 5.33 mm (1/e²) Gaussian beam at 910 nm, cut at 8 mm; 3 x 3 scan points, 2.5 mm each way at the sample.",
  "tests": "RayCrafter's Diesel2p instrument at its defaults: 30 lenses, most cemented in pairs, of nine glasses behind two galvos, at NA 0.52 into sea water. Every scan position is a Zemax configuration: where the light lands, which rays the 15 to 30 mm faces of the lenses stop at the corners of the scan, and how sharp the focus is.",
  "raycrafter_project": "diesel2p.raycrafter",
  "zmx": "diesel2p.zmx",
@@ -18,6 +18,19 @@
   "- the polarisation of the light",
   "- the coatings given to lenses"
  ],
- "lede": "RayCrafter's instrument Diesel2p, one scan path of the mesoscope of Yu et al. 2021. It waits for Zemax: the instrument now has a Gaussian beam. With the evenly lit 8 mm beam it had before, run on 2026-12-27, every ray of the nine scan positions agreed within 1e-12 mm; the rays are the same now.<!--more-->The lenses are from Yu et al. 2021, Nature Communications 12, 6639, <a href=\"https://doi.org/10.1038/s41467-021-26736-4\">doi 10.1038/s41467-021-26736-4</a>, Supplementary Figures 2 to 4 (CC BY 4.0).",
- "not_working": []
+ "lede": "RayCrafter's instrument Diesel2p, one scan path of the mesoscope of Yu et al. 2021. <strong>One row fails, the Zernike terms</strong>: the two programs describe the same wavefront inside circles of different size. All else that is counted matches, also the MTF. At all nine scan positions the same rays get through and land within 1e-12 mm of each other.<!--more-->Zemax was run on this file, with its Gaussian beam, on 2026-12-29. With the evenly lit 8 mm beam the instrument had before, the MTF was only a partial match: a beam with a sharp edge spreads on its way to the lenses, which neither program follows (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/601\">raycrafter #601</a>). The lenses are from Yu et al. 2021, Nature Communications 12, 6639, <a href=\"https://doi.org/10.1038/s41467-021-26736-4\">doi 10.1038/s41467-021-26736-4</a>, Supplementary Figures 2 to 4 (CC BY 4.0).",
+ "not_working": [
+  {
+   "what": "Zernike terms Z2 to Z21, galvos at rest (Fail, 0.018 waves).",
+   "cause": "The wavefront is the same, the circle it is described in is not: Zemax takes the whole 8 mm opening, RayCrafter the beam's own 1/e² width, 5.33 mm. Zemax's terms cannot be read exactly inside the smaller circle, as they leave out up to 0.022 waves of its wavefront. A plain trace of the file, fitted in each circle, gives each program's terms within 1e-5 waves.",
+   "name": "the pupil of a Gaussian beam in a wider stop",
+   "kind": "definition",
+   "rows": {
+    "raycrafter": [
+     "Zernike terms Z2 to Z21 (Zernike Standard)"
+    ]
+   },
+   "detail": "<!--more-->Zemax fits 37 terms and says itself that they miss its wavefront by 0.0072 waves RMS and 0.022 at most. Read inside RayCrafter's circle they are still 0.0023 waves from RayCrafter's terms, more than a match allows, so the row stays a Fail (<code>from_raycrafter/scan_positions_check.py</code>)."
+  }
+ ]
 }

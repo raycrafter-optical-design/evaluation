@@ -208,12 +208,7 @@
   "0.295": "mm, the tissue between the object and RayCrafter's source plane, which is 5 um in front of the coverslip"
  },
  "twinkle": {
-  "20": "the citation of Schottdorf et al. 2025, PLoS ONE 20(2), e0318924, CC BY 4.0, a name",
-  "2": "the citation of Schottdorf et al. 2025, PLoS ONE 20(2), e0318924, CC BY 4.0, a name",
-  "2025": "the citation of Schottdorf et al. 2025, PLoS ONE 20(2), e0318924, CC BY 4.0, a name",
-  "4.0": "the citation of Schottdorf et al. 2025, PLoS ONE 20(2), e0318924, CC BY 4.0, a name",
-  "0.4": "um, an end of the range the formula of E-FKH1 is given for (Optiland's glass database, hikari/E-FKH1.yml); Zemax's refusal names no range",
-  "0.7": "um, an end of the range the formula of E-FKH1 is given for (Optiland's glass database, hikari/E-FKH1.yml); Zemax's refusal names no range"
+  "2025": "the citation of Schottdorf et al. 2025, PLoS ONE 20(2), e0318924, CC BY 4.0, a name"
  },
  "remote_focusing_rupprecht_2x": {
   "2016": "the citation of Rupprecht et al. 2016, Biomed. Opt. Express 7, 1656, a name",

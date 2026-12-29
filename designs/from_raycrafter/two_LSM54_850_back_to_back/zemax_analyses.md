@@ -1,6 +1,6 @@
 # Zemax analyses: two LSM54-850 scan lenses back to back
 
-What Zemax is asked for and why. The settings are in `zemax_analyses.json`. **Written before any run of Zemax.** A person runs
+What Zemax is asked for and why. The settings are in `zemax_analyses.json`. **Written before any run of Zemax**, but for "Measured" at the end. A person runs
 `evaluation_tools/from_zemax/run_zemax_session.py` (`RUN_ZEMAX.md` beside it); nothing is set by hand in OpticStudio.
 
 ## The design
@@ -67,3 +67,25 @@ ratio within 0.01.
 - **The rays are off by the same length times their slope:** a plane is in the wrong place; 4.7 mm would be the thread's.
 - **The rays differ otherwise:** what the search tells its user rests on the surrogate's inverse, and is to be withdrawn until that is
   explained.
+
+## Measured (Zemax OpticStudio 24.1.3, 2026-12-29)
+
+No warning and no failed step; Zemax held the two boxes, in this order. Every part of the pass is met. All 331 rays get through at each angle, and
+RayCrafter's are within 6.2e-11 mm of Zemax's.
+
+| Angle (deg) | RMS wavefront (waves) | predicted | Strehl | predicted | Strehl, refocused by itself | predicted | Strehl, one focus for all | predicted | Chief ray y (mm) | predicted |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.0005 | 0.0006 | 1.000 | 1.000 | 1.000 | 1.000 | 0.955 | 0.958 | 0 | 0 |
+| 6.5 | 0.0233 | 0.0233 | 0.979 | 0.979 | 1.000 | 1.000 | 0.995 | 0.996 | +0.0519 | +0.0519 |
+| 13 | 0.0637 | 0.0637 | 0.851 | 0.851 | 0.980 | 0.984 | 0.955 | 0.953 | -0.0388 | -0.0388 |
+
+The Strehl ratios are worked out from the places and phases of Zemax's own rays (`python -m evaluation_tools.from_raycrafter.scan_lens_pair_check`).
+Zemax's Huygens PSF prints 1.000, 0.979 and 0.855.
+
+**What RayCrafter's search tells its user is confirmed**: with one focus for the three angles, behind an ideal lens, the Strehl ratio is 0.955 or more, and
+the beam moves by 0.052 mm at most on the second mirror, 1.3 % of its width. This is for 980 nm and a 4 mm beam, the only light tested.
+
+**The 0.663 mm.** `rays_at_image.csv` has every ray at Z = 0.663 mm, with the chief rays at Y = -0.0236 and -0.1919 mm. No plane is in the wrong
+place. With Afocal Image Space ticked Zemax's ray trace ends on its exit pupil, which `fields.csv` and `prescription.txt` put 0.6630 mm behind the
+image. `surfaces.csv` has the image at 263.9995 mm from the first mirror, where the file has it, and the chief rays there at +0.0519 and -0.0388 mm, as
+predicted. The same holds in every afocal run (`compare_zemax.rays_on_image`).
