@@ -383,7 +383,7 @@ top, in air. Run in Zemax on 2026-12-27: Zemax reads both, but fills a telecentr
 RayCrafter in the sine, so four rows of each are a different definition. `python -m evaluation_tools.from_raycrafter.tissue_emitter_designs` rebuilds their projects.
 
 `remote_focusing`, `remote_focusing_mirror_0p60mm` and `remote_focusing_mirror_0p80mm` (added 2026-12-28, raycrafter #603, group
-"Folds") are RayCrafter's example "Remote focusing" with its mirror at three positions: a beam goes through a cube and an asphere to the mirror and
+"Folds") are what was RayCrafter's example "Remote focusing" (removed since) with its mirror at three positions: a beam goes through a cube and an asphere to the mirror and
 comes back, and a 1:1 relay takes it to a second asphere, whose focus moves twice as far as the mirror. Run in Zemax on 2026-12-28:
 every prediction held (they and the result are in the first one's `zemax_analyses.md`). A plain trace of the exported files
 gives the same (`from_raycrafter/remote_focusing_check.py`). `python -m

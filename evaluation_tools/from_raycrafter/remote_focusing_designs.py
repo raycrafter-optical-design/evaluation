@@ -1,6 +1,6 @@
 """Remote focusing at three positions of its mirror (raycrafter #603), so it can be rebuilt.
 
-RayCrafter's example "Remote focusing": a 6 mm beam at 920 nm goes straight through a polarising
+A 6 mm beam at 920 nm goes straight through a polarising
 cube and a quarter-wave plate, a 354240-B asphere focuses it on a small mirror, and it comes back
 through all of them, out of the cube's side, through a 1:1 relay of two AC254-100-B and a second
 354240-B that stands still. When the mirror moves, the focus of the second lens moves twice as far,
@@ -9,12 +9,12 @@ and one lens undoes the spherical aberration the other has away from its focus.
 One design for each position of the mirror, named by the gap between the first lens's window and the
 mirror:
 
-- ``remote_focusing``: the mirror as in the example, at the lens's focus (0.697 mm);
+- ``remote_focusing``: the mirror at the lens's focus (0.697 mm);
 - ``remote_focusing_mirror_0p60mm``, ``remote_focusing_mirror_0p80mm``: the mirror nearer and
   farther.
 
-The beam is evenly bright, as the example's was when Zemax was run; the example's is Gaussian since
-raycrafter commit 0b3a81ad, so ``remote_focusing`` sets it.
+The bench was RayCrafter's example "Remote focusing" until RayCrafter 99a1ac17 removed it; it is built
+here since, element by element as it was. The beam is evenly bright, as when Zemax was run.
 
 They cannot be configurations of one file: RayCrafter writes a Zemax configuration only for each
 scan position, and an exported file is never edited by hand. The image is at the smallest spot in
@@ -34,14 +34,33 @@ from pathlib import Path
 from typing import Any
 
 from raycrafter import Bench
+from raycrafter.core import (
+    assemblies,
+    beam_splitter_cube,
+    focusing,
+    fold_mirrors,
+    key_planes,
+    media,
+    placement,
+    polarisation,
+    polarisation_plates,
+    return_pass,
+)
 from raycrafter.core.model import OpticalModel
+from raycrafter.core.state import AnyElement, BeamField, BeamProfile, OpticalState
+from raycrafter.lenscatalog import vendors
 
 from evaluation_tools.designs import REPO_ROOT
 
 FROM_RAYCRAFTER = REPO_ROOT / "designs" / "from_raycrafter"
-EXAMPLE = "Remote focusing"
+ASPHERE = "354240-B"  # f 8 mm, NA 0.5: the lens at the mirror and the one over the sample
+RELAY_LENS = "AC254-100-B"
+CUBE_Z_MM = 30.0
+CUBE_MM = 12.7  # also the diameter of the wave plate and the mirror
+COATING = "Thorlabs B"
+GAP_MM = 5.0  # between the cube, the wave plate and the first lens
 WINDOW_BEFORE_MIRROR = 3  # its place among the elements
-# By design: the gap between the first lens's window and the mirror (mm); None leaves the example's
+# By design: the gap between the first lens's window and the mirror (mm); None leaves it at the focus
 MIRROR_GAPS_MM = {
     "remote_focusing": None,
     "remote_focusing_mirror_0p60mm": 0.6,
@@ -56,16 +75,89 @@ TO_WAVEFRONT_FOCUS_MM = {
 }
 BEAM_DIAMETER_MM = 6.0
 WAVELENGTH_UM = 0.92
+WAVELENGTH_NM = 920.0
 HUYGENS_PIXEL_UM = 0.05  # the first dark ring is 1.5 um from the peak
 
 
+def mirror_at_focus() -> OpticalState:
+    """The bench with the mirror at the first lens's focus, and the image at the smallest spot.
+
+    Linear light goes straight through the cube, comes back through the plate at right angles to how it
+    went in, and leaves by the side. The relay images the front focal plane of the first lens on that
+    of the second: there each ray keeps its height as the mirror moves.
+    """
+    state = OpticalState(
+        fields=[BeamField(diameter_mm=BEAM_DIAMETER_MM, wavelength_nm=WAVELENGTH_NM)],
+        beam_profile=BeamProfile.GAUSSIAN,  # until the mirror is set: ``remote_focusing``
+        source_z=CUBE_Z_MM,
+    )
+    polarisation.set_source(state, "linear", 90.0)  # straight through a cube that turns to +y
+    cube = beam_splitter_cube.make_cube(
+        CUBE_MM,
+        coating=COATING,
+        kind="polarising",
+        p_transmitted=1.0,
+        s_turned=1.0,
+        z=CUBE_Z_MM,
+    )
+    plate = polarisation_plates.make_plate(
+        "quarter_wave_plate",
+        45.0,
+        WAVELENGTH_NM,
+        diameter_mm=CUBE_MM,
+        coating=COATING,
+        z=cube.back_z + GAP_MM,
+    )
+    placement.insert_elements(state, [cube, plate])
+    catalogue = vendors.load_catalog()
+    first_lens, name = placement.make_catalogue_elements(catalogue.find(ASPHERE))
+    placement.place_run(state, first_lens, plate.back_z + GAP_MM, name)
+    front_focus, back_focus = key_planes.own_focal_planes(
+        state, state.elements.index(first_lens[0])
+    )
+    mirror = fold_mirrors.make_mirror(back_focus.z_mm, incidence_deg=0.0, diameter_mm=CUBE_MM)
+    placement.insert_elements(state, [mirror])
+    return_pass.send_light_back(state, state.elements.index(mirror), 0)
+
+    # The first lens's front focal plane as the light coming back sees it from behind the glass of
+    # the plate and the cube, which brings it nearer.
+    pupil_z = 2.0 * mirror.z - front_focus.z_mm
+    for glass in (plate, cube):
+        index = media.medium_index(glass.surfaces[0].material_after, WAVELENGTH_NM)
+        pupil_z += (glass.back_z - glass.z) * (1.0 - 1.0 / index)
+    # The first lens of the relay focuses parallel light, as catalogued; the second is turned round.
+    for turned_round in (False, True):
+        lens = placement.make_lens(catalogue.find(RELAY_LENS, "Thorlabs"), CUBE_Z_MM)
+        if turned_round:
+            assemblies.flip_lens(OpticalState(elements=[lens]), 0)
+        pupil_z = _place_front_focus_at(state, [lens], None, pupil_z)
+    second_lens, name = placement.make_catalogue_elements(catalogue.find(ASPHERE))
+    state.image_z = _place_front_focus_at(state, second_lens, name, pupil_z)
+    focusing.autofocus(state)
+    return state
+
+
+def _place_front_focus_at(
+    state: OpticalState, new_elements: list[AnyElement], assembly_name: str | None, focus_z: float
+) -> float:
+    """Put a lens (with its window, if it has one) behind everything else, its front focal point at
+    ``focus_z``. Returns the z of its back focal point."""
+    placement.place_run(state, new_elements, None, assembly_name)
+    index = state.elements.index(new_elements[0])
+    front_focus, back_focus = key_planes.own_focal_planes(state, index)
+    shift_mm = focus_z - front_focus.z_mm
+    for element in new_elements:
+        element.z += shift_mm
+    return back_focus.z_mm + shift_mm
+
+
 def remote_focusing(mirror_gap_mm: float | None) -> Bench:
-    """The example, evenly lit, with the mirror this far behind the first lens's window (None: as in
-    the example), the image at the smallest spot."""
+    """The bench, evenly lit, with the mirror this far behind the first lens's window (None: at the
+    lens's focus), the image at the smallest spot."""
     model = OpticalModel()
-    model.new_design_from_example(EXAMPLE)
+    model.state = mirror_at_focus()
     with tempfile.TemporaryDirectory() as folder:
-        path = str(Path(folder) / "example.raycrafter")
+        path = str(Path(folder) / "bench.raycrafter")
         model.save_project(path)
         bench = Bench.from_project(path)
     bench.set_beam_profile("uniform")
