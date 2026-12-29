@@ -1,33 +1,33 @@
 {
  "_what": "evaluation_tools/from_raycrafter/scan_lens_pair_check.py, from Zemax's rays",
  "predicted_by_raycrafter": "77055fa0627814aeb0c62c86f1bf3ceeb521e385",
- "note": "<b>What RayCrafter's lens search says of this pair is confirmed.</b> Behind an ideal lens, with one focus for the three angles, Zemax's own rays give a Strehl ratio of 0.955 or more. The beam moves by 0.052 mm at most on the second mirror, 1.3 % of its width.",
+ "note": "<b>Zemax confirms what RayCrafter's lens search says of the light behind this pair</b>, at 980 nm with a 4 mm beam. Behind an ideal lens, with one focus for the three angles, the Strehl ratio is 0.954 or more (1 is perfect). The beam moves by 0.052 mm at most on the second mirror, 1.3 % of its width.</p>\n  <p>The Strehl ratios are worked out from Zemax's rays. Its own PSF, as the light leaves at 13°, gives 0.855: it is less exact there (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/287\">evaluation #287</a>). Not tested: other wavelengths, other beam widths, and errors in building the pair.",
  "from_zemaxs_rays": {
   "rays_listed_behind_image_mm": 0.6630006096598736,
-  "one_focus_dioptres": -0.057721029150008485,
+  "one_focus_dioptres": -0.05825826919631948,
   "by_angle_deg": {
    "0": {
     "rms_wavefront_waves": 0.0005471191509775478,
     "strehl_as_it_leaves": 0.9999881826153928,
     "strehl_refocused_by_itself": 0.9999881826453293,
-    "strehl_in_one_focus": 0.9551651349282791,
+    "strehl_in_one_focus": 0.9543424178153659,
     "focused_by_itself_dioptres": -1.478423418595394e-06,
     "chief_ray_y_mm": 0.0
    },
    "6.5": {
     "rms_wavefront_waves": 0.02331049814846561,
     "strehl_as_it_leaves": 0.9787320732127573,
-    "strehl_refocused_by_itself": 0.9998659016655609,
-    "strehl_in_one_focus": 0.9952976414471667,
-    "focused_by_itself_dioptres": -0.039443707033393643,
+    "strehl_refocused_by_itself": 0.9998336751195471,
+    "strehl_in_one_focus": 0.9953529388607135,
+    "focused_by_itself_dioptres": -0.03992304850371476,
     "chief_ray_y_mm": 0.051942385075557373
    },
    "13": {
     "rms_wavefront_waves": 0.06367641414935042,
     "strehl_as_it_leaves": 0.8506603608616294,
-    "strehl_refocused_by_itself": 0.9801011268645894,
-    "strehl_in_one_focus": 0.9551654753021986,
-    "focused_by_itself_dioptres": -0.10109496706821187,
+    "strehl_refocused_by_itself": 0.98375792753277,
+    "strehl_in_one_focus": 0.9543427310170868,
+    "focused_by_itself_dioptres": -0.10778090921303575,
     "chief_ray_y_mm": -0.038819353797800105
    }
   }
@@ -37,43 +37,49 @@
    "what": "Strehl ratio, one focus for all angles, 0°",
    "unit": "",
    "predicted": 0.958,
-   "zemax": 0.9551651349282791,
-   "limit": 0.01
+   "zemax": 0.9543424178153659,
+   "limit": null,
+   "limit_note": "none was set"
   },
   {
    "what": "Strehl ratio, one focus for all angles, 6.5°",
    "unit": "",
    "predicted": 0.996,
-   "zemax": 0.9952976414471667,
-   "limit": 0.01
+   "zemax": 0.9953529388607135,
+   "limit": null,
+   "limit_note": "none was set"
   },
   {
    "what": "Strehl ratio, one focus for all angles, 13°",
    "unit": "",
    "predicted": 0.953,
-   "zemax": 0.9551654753021986,
-   "limit": 0.01
+   "zemax": 0.9543427310170868,
+   "limit": null,
+   "limit_note": "none was set"
   },
   {
    "what": "Strehl ratio, each angle in its own focus, 0°",
    "unit": "",
    "predicted": 1.0,
    "zemax": 0.9999881826453293,
-   "limit": 0.01
+   "limit": null,
+   "limit_note": "none was set"
   },
   {
    "what": "Strehl ratio, each angle in its own focus, 6.5°",
    "unit": "",
    "predicted": 1.0,
-   "zemax": 0.9998659016655609,
-   "limit": 0.01
+   "zemax": 0.9998336751195471,
+   "limit": null,
+   "limit_note": "none was set"
   },
   {
    "what": "Strehl ratio, each angle in its own focus, 13°",
    "unit": "",
    "predicted": 0.984,
-   "zemax": 0.9801011268645894,
-   "limit": 0.01
+   "zemax": 0.98375792753277,
+   "limit": null,
+   "limit_note": "none was set"
   },
   {
    "what": "Strehl ratio, as the light leaves, 0°",
@@ -122,21 +128,24 @@
    "unit": "mm",
    "predicted": 0.0,
    "zemax": 0.0,
-   "limit": 0.0001
+   "limit": null,
+   "limit_note": "in the table above"
   },
   {
    "what": "Middle of the beam on the second mirror, 6.5°",
    "unit": "mm",
    "predicted": 0.0519,
    "zemax": 0.051942385075557373,
-   "limit": 0.0001
+   "limit": null,
+   "limit_note": "in the table above"
   },
   {
    "what": "Middle of the beam on the second mirror, 13°",
    "unit": "mm",
    "predicted": -0.0388,
    "zemax": -0.038819353797800105,
-   "limit": 0.0001
+   "limit": null,
+   "limit_note": "in the table above"
   }
  ]
 }

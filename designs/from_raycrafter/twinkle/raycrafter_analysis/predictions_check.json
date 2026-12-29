@@ -2,6 +2,13 @@
  "predicted_by_raycrafter": "1e829f792429e1a5b63a0a39321aeb056c2f3774",
  "numbers": [
   {
+   "what": "Focus, from the image plane, scanners at rest",
+   "unit": "\u00b5m",
+   "predicted": -0.019380452299905256,
+   "zemax": -0.014711032206171235,
+   "limit": 0.2
+  },
+  {
    "what": "Strehl ratio, scanners at rest",
    "unit": "",
    "predicted": 0.9917719010578867,

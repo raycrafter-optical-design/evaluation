@@ -297,8 +297,8 @@ def diesel2p_predictions(positions: list[dict[str, Any]]) -> list[dict[str, Any]
     def entry(what: str, ours: float, theirs: float, limit: float | None, unit: str = "") -> dict:
         return {"what": what, "unit": unit, "predicted": ours, "zemax": theirs, "limit": limit}
 
-    def strehl_entry(what: str, number: int) -> dict:
-        return entry(what, PREDICTED[number][1], strehl[number], STREHL_LIMIT)
+    def strehl_entry(what: str, number: int, limit: float | None = STREHL_LIMIT) -> dict:
+        return entry(what, PREDICTED[number][1], strehl[number], limit)
 
     side = max(sides, key=lambda each: abs(PREDICTED[each][1] - strehl[each]))
     corner = max(corners, key=lambda each: abs(PREDICTED[each][1] - strehl[each]))
@@ -313,7 +313,8 @@ def diesel2p_predictions(positions: list[dict[str, Any]]) -> list[dict[str, Any]
         ),
         strehl_entry("Strehl ratio, galvos at rest", AT_REST[DIESEL2P]),
         strehl_entry("Strehl ratio, the side position that differs most", side),
-        strehl_entry("Strehl ratio, the corner that differs most", corner),
+        strehl_entry("Strehl ratio, the corner that differs most", corner, None)
+        | {"limit_note": "none was set"},
         entry(
             "RMS wavefront, the side position that differs most",
             PREDICTED[side_waves][0],

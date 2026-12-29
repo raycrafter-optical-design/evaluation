@@ -78,11 +78,12 @@ def scan_positions_note(design_dir: Path) -> str:
     left = max(abs(each["traced"]["and_counting_stopped_rays"] - each["zemax"]) for each in given)
     stopped = any(each["traced"]["share_through"] < 1.0 for each in given)
     counts = f", and counts the rays that openings stop ({COUNTS_STOPPED_RAYS})" if stopped else ""
+    explained = on_pixels < off_pixels
     between = (
         f": Zemax gives its highest pixel, and the peak lies between two. Read on Zemax's pixels too, it "
         f"differs by up to {on_pixels:.4f}"
-        if on_pixels < off_pixels
-        else ""
+        if explained
+        else f", or {on_pixels:.4f} read on Zemax's pixels"
     )
     missing = len(waves) - len(given)
     plural = "s" if missing > 1 else ""
@@ -94,7 +95,7 @@ def scan_positions_note(design_dir: Path) -> str:
     return f"""
   <p>The table above scores the Strehl ratio and the RMS wavefront only with the scanners at rest. At
   the other scan positions the Strehl ratio differs by up to {off_pixels:.4f}{between}. <b>The cause of
-  {"what is left" if between else "that"} is not known.</b></p>
+  {"what is left" if explained else "that"} is not known.</b></p>
   <p>The RMS wavefront differs there by up to {differs:.4f} waves. Zemax measures it from its exit
   pupil, a fraction of a millimetre from the image{counts}. A plain trace of the file that does the
   same gives Zemax's numbers within {left:.4f} waves.{none}</p>"""
@@ -115,14 +116,15 @@ def predictions_html(design_dir: Path) -> str:
     ]
     rows = "\n".join(lines)
     focus = (
-        " Zemax's focus is where\n  its Strehl ratio is highest, from its image plane and 1 µm either side."
+        " Zemax's focus is where\n  its Strehl ratio is highest, worked out from its image plane and "
+        "1 or 2 µm either side."
         if any(entry["what"].startswith("Focus") for entry in record["numbers"])
         else ""
     )
     note = f"\n  <p>{record['note']}</p>" if "note" in record else ""
     return f"""<section id="predictions">
   <h2>Predicted before Zemax was run</h2>
-  <p>RayCrafter's numbers and the limits were written down before the run.{focus} These rows are not
+  <p>RayCrafter's numbers, and the limits given, were written down before the run.{focus} These rows are not
   counted.</p>{note}{strehl_note(design_dir)}{scan_positions_note(design_dir)}
   <div class="scroll"><table>
   <thead><tr><th>Quantity</th><th class="num">RayCrafter, predicted</th><th class="num">Zemax</th>

@@ -27,7 +27,8 @@
    "unit": "",
    "predicted": 0.089,
    "zemax": 0.0853354838391,
-   "limit": 0.01
+   "limit": null,
+   "limit_note": "none was set"
   },
   {
    "what": "RMS wavefront, the side position that differs most",

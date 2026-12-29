@@ -94,9 +94,9 @@ No warning, no failed step, nine configurations. **Every part of the pass is met
 
 - **MTF at rest: it matches**, as predicted, within 0.0005 of Zemax's Huygens MTF (0.0076 with the even beam).
 - **Strehl ratio, side positions.** The old 0.02 to 0.039 was Zemax's pixels, as found then. On the same pixels the two are now within 0.0015.
-- **Corners.** Zemax's Strehl ratio is 0.003 to 0.004 lower than predicted, inside the limit. The cause of that is not known. Its RMS operands are 0
+- **Corners.** Zemax's Strehl ratio is 0.003 to 0.004 lower than predicted. No limit was set for them. The cause is not known. Its RMS operands are 0
   there, as before, so there is no RMS wavefront to compare.
-- **RMS wavefront, configurations 4 and 6**: 0.003 higher in Zemax, as expected. A plain trace of the file that measures from Zemax's exit pupil
+- **RMS wavefront, configurations 4 and 6**: 0.003 higher in Zemax, as expected. (Its exit pupil is 0.594 mm behind the image, not the 0.79 mm written above.) A plain trace of the file that measures from Zemax's exit pupil
   gives Zemax's number in all five configurations it has one for, within 0.0001.
 - **Zernike terms at rest: a difference that was not foreseen**, 0.018 waves in Z4. Zemax fits them over the whole 8 mm opening, RayCrafter over the beam's
   5.33 mm. The plain trace, fitted over 8 mm, gives Zemax's terms within 1e-5 waves, and over 5.33 mm RayCrafter's within 1e-6: the circle is the

@@ -125,7 +125,7 @@ Zemax opens the file. No warning, no failed step, 25 configurations. **Every pre
 | Focus from the image, scanners at rest | -0.019 µm | -0.015 µm | 0.2 µm |
 
 - **Rays:** at all 25 scan positions the same ones are stopped, and the others are within 2.4e-7 mm.
-- **Strehl ratio:** up to 0.0018 apart. The cause of that is not known; it is less than a match allows.
+- **Strehl ratio:** up to 0.0018 apart, or 0.0021 with RayCrafter's read on Zemax's pixels. The cause of that is not known; it is less than a match allows.
 - **RMS wavefront away from rest:** Zemax's is up to 0.004 waves higher where no ray is stopped, and up to 0.083 where some are. It measures from its exit
   pupil, 0.14 to 0.18 mm from the image, and counts the stopped rays (evaluation #72). A plain trace of the file that does both gives Zemax's number
   within 0.0003 in all 25.

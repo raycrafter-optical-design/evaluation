@@ -60,3 +60,9 @@ def test_what_is_left_unexplained_of_the_strehl_ratios_is_said(tmp_path):
     scan["raycrafter"] = 0.4246
     path.write_text(json.dumps({"strehl": scan, "strehl_through_focus": focus}))
     assert "of a Match" not in predictions_section.predictions_html(tmp_path)
+
+
+def test_an_instrument_without_a_moving_mirror_shows_its_focus_too():
+    focus = instrument_check.checked_numbers("twinkle")[0]
+    assert focus["what"].startswith("Focus") and focus["unit"] == "µm"
+    assert abs(focus["predicted"] - focus["zemax"]) < focus["limit"] == 0.2

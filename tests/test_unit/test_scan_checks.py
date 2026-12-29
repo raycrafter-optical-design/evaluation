@@ -13,13 +13,18 @@ from evaluation_tools.pages import predictions_section
 
 def afocal_rays(dioptres: float, slope: float, exit_pupil_mm: float) -> dict[str, np.ndarray]:
     """Zemax's rays of a 4 mm beam at a slope along y whose chief ray crosses the image plane at 0.05 mm,
-    listed on the exit pupil, with a wavefront of this curvature."""
+    listed on the exit pupil. It comes from a point of a plane 1 / dioptres in front (0: from far away)."""
     steps = np.linspace(-1.0, 1.0, 21)
     px, py = (each.ravel() for each in np.meshgrid(steps, steps))
     inside = np.hypot(px, py) <= 1.0
     px, py = px[inside], py[inside]
     x_mm, y_mm = 2.0 * px, 2.0 * py
     along = 1.0 / np.hypot(1.0, slope)
+    curved_mm = np.zeros_like(px)
+    if dioptres:
+        plane_mm = 1000.0 / dioptres
+        path_mm = np.sqrt(plane_mm**2 + x_mm**2 + (y_mm + slope * plane_mm) ** 2)
+        curved_mm = path_mm - plane_mm / along - slope * along * y_mm  # but for its tilt
     return {
         "px": px,
         "py": py,
@@ -29,7 +34,7 @@ def afocal_rays(dioptres: float, slope: float, exit_pupil_mm: float) -> dict[str
         "L": np.zeros_like(px),
         "M": np.full_like(px, slope * along),
         "N": np.full_like(px, along),
-        "opd": dioptres * (x_mm**2 + y_mm**2) / 2.0 / (pair.WAVELENGTH_NM * 1e-3),
+        "opd": curved_mm / (pair.WAVELENGTH_NM * 1e-6),
     }
 
 
@@ -45,6 +50,14 @@ def test_a_curved_wavefront_is_flat_in_its_own_focus():
     alone = pair.best_focus([light])
     assert alone == pytest.approx(-0.1, abs=1e-4)
     assert pair.strehl(pair.refocused(light, alone)) == pytest.approx(1.0, abs=1e-6)
+
+
+def test_light_from_one_flat_plane_has_one_focus_at_every_angle():
+    """An ideal lens images a plane onto a plane, so no angle may be left with a blur."""
+    lights = [pair.leaving_light(afocal_rays(0.4, slope, 0.663)) for slope in (0.0, -0.11, -0.4)]
+    for light in lights:
+        assert pair.strehl(light.waves) < 0.6
+        assert pair.strehl(pair.refocused(light, -0.4)) == pytest.approx(1.0, abs=1e-6)
 
 
 def test_one_focus_for_two_curvatures_is_halfway():
@@ -95,7 +108,31 @@ def test_the_page_says_what_differs_away_from_rest_and_what_is_not_known(tmp_pat
     assert "by up to 0.0100 waves" in text and "within 0.0001 waves" in text  # not at rest: 9 waves
     assert "issues/72" not in text and "Zemax gives none" not in text
 
+    record["positions"][1]["strehl"]["raycrafter_on_zemaxs_pixels"] = 0.925
+    path.write_text(json.dumps(record))
+    text = predictions_section.scan_positions_note(tmp_path)
+    assert "by up to 0.0200, or 0.0250 read on Zemax's pixels" in text and "highest" not in text
+
     record["positions"] += [position(3, None, 0.7), position(4, 0.05, 0.8)]
     path.write_text(json.dumps(record))
     text = predictions_section.scan_positions_note(tmp_path)
     assert "issues/72" in text and "Zemax gives none at 1 position" in text
+
+
+def test_only_a_limit_that_was_set_before_the_run_is_called_one():
+    """``zemax_analyses.md`` sets none for the Strehl ratios that Zemax was not asked for."""
+    numbers = dict.fromkeys(
+        (
+            "strehl_in_one_focus",
+            "strehl_refocused_by_itself",
+            "strehl_as_it_leaves",
+            "rms_wavefront_waves",
+            "chief_ray_y_mm",
+        ),
+        0.5,
+    )
+    found = {"by_angle_deg": {f"{angle:g}": numbers for angle in pair.PREDICTED}}
+    for entry in pair.compared(found):
+        asked = entry["what"].startswith(("Strehl ratio, as the light leaves", "RMS wavefront"))
+        assert (entry["limit"] is not None) == asked
+        assert ("limit_note" in entry) != asked
