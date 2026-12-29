@@ -449,8 +449,8 @@
    "kind": "file"
   },
   "58": {
-   "status": "unfiled",
-   "note": "Draft ready, for the human coder to file; no duplicate found 2026-12-25. No design uses these glasses; RayCrafter works round it.",
+   "status": "filed",
+   "note": "Our report #1592, filed 2026-12-29, open; the fix is the maintainer's choice. No design uses these glasses; RayCrafter works round it.",
    "found": "2026-12-25",
    "complexity": "low",
    "importance": "medium",

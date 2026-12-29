@@ -1011,7 +1011,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro:** [`repro_floating_stop_clear_aperture.py`](repro_floating_stop_clear_aperture.py), the first two Zemax files built by hand: the real aimers reach 12.700 and 5.000 mm on the stop, where Zemax's rays reach 5.000 and 12.700 mm. A third Zemax file, with the stop on the lens's back (`floating_stop_back_face_diam5_clap12p7`), gives the same answer.
 
-**Fix (tried on `master` 2c59d383 and ee9bd032):** for a floating stop, return half the aperture value whatever aperture the stop has. Both aimers then give every ray of the three files within 2e-7 mm of Zemax's at the image, and the same number stopped (0, 408 and 0 of 469). Five of Optiland's tests hold the present rule. Only circular apertures were checked in Zemax.
+**Fix (tried on `master` 2c59d383 and ee9bd032):** for a floating stop, return half the aperture value whatever aperture the stop has. Both aimers then give every ray of the three files within 2e-7 mm of Zemax's at the image, and the same number stopped (0, 408 and 0 of 469). Eight of Optiland's tests hold the present rule (on ee9bd032; #1590 names the five in `test_ray_aiming_initialization.py`). Only circular apertures were checked in Zemax.
 
 ## 53. The Seidel coefficients of an ideal lens are not 0 — CONFIRMED against Zemax, cause located
 
@@ -1082,17 +1082,17 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 ## 58. Database tables with a wavelength written twice or out of order cannot be used — CONFIRMED (cause located)
 
-**Tracked in:** [#338](https://github.com/raycrafter-optical-design/evaluation/issues/338) (the issue to file is drafted there).
+**Tracked in:** [#338](https://github.com/raycrafter-optical-design/evaluation/issues/338).
 
-**Upstream:** not filed; no report found (issues, PRs and discussions searched 2026-12-25). The database Optiland copies has the same rows; its [issue 92](https://github.com/polyanskiy/refractiveindex.info-database/issues/92) (another person's) reports many of the out-of-order ones.
+**Upstream:** filed 2026-12-29 (ours): [optiland#1592](https://github.com/optiland/optiland/issues/1592), open; no PR, as the fix is the maintainer's choice. No other report found (issues, PRs and discussions searched 2026-12-29). The database Optiland copies has the same rows; its [issue 92](https://github.com/polyanskiy/refractiveindex.info-database/issues/92) (another person's) reports many of the out-of-order ones.
 
-**Symptom:** 44 files, 10 of them glasses (L-BAL35P, Hikari's NICF and NIFS, LZOS's CTK8 and OF1), load but raise `ValueError: Sample wavelengths must remain distinct and increasing` when asked for n or k, and so when a ray is traced. 0.6.3, 0.7.0, 0.7.1 and `master` 2c59d383.
+**Symptom:** 44 files, 10 of them glasses (L-BAL35P, Hikari's NICF and NIFS, LZOS's CTK8 and OF1), load but raise `ValueError: Sample wavelengths must remain distinct and increasing` when asked for n or k, and so when a ray is traced. 0.6.3, 0.7.0, 0.7.1 and `master` ee9bd032.
 
 **Cause:** slips in the source tables, which `interpolate_linear` refuses. Dropping exact copies and sorting makes 29 files readable, all 10 glasses among them; 15 have two values at one wavelength.
 
 **Workaround:** none here (no design uses these glasses). RayCrafter tidies the rows itself (`glass_catalogues.rows_in_order`).
 
-**Repro:** [`repro_glass_tables.py`](repro_glass_tables.py) (0.7.1 and `master` 2c59d383), with N-BK7 as the control.
+**Repro:** [`repro_glass_tables.py`](repro_glass_tables.py) (0.7.1 and `master` ee9bd032), with N-BK7 as the control.
 
 ## Meanings that differ from Zemax's (not bugs), found with the TWINKLE designs
 
