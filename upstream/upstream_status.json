@@ -395,8 +395,8 @@
    "kind": "file"
   },
   "52": {
-   "status": "unfiled",
-   "note": "Issue ready in evaluation #259 (no PR until the maintainer agrees); no duplicate found 2026-12-25. No scored row; RayCrafter's import works around it (raycrafter #557).",
+   "status": "filed",
+   "note": "Our report #1590, filed 2026-12-29, open; no PR until the maintainer agrees. No scored row; RayCrafter's import works around it (raycrafter #557).",
    "found": "2026-12-23",
    "complexity": "low",
    "importance": "medium",

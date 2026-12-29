@@ -1001,9 +1001,9 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 ## 52. Real ray aiming with "float by stop size" fills the stop's clear aperture, not its semi-diameter — CONFIRMED in Zemax
 
-**Tracked in:** [#259](https://github.com/raycrafter-optical-design/evaluation/issues/259) (the issue to file is drafted there); the Zemax evidence is [#244](https://github.com/raycrafter-optical-design/evaluation/issues/244).
+**Tracked in:** [#259](https://github.com/raycrafter-optical-design/evaluation/issues/259); the Zemax evidence is [#244](https://github.com/raycrafter-optical-design/evaluation/issues/244).
 
-**Upstream:** not filed. The issue to file is ready in #259 (second reading done 2026-12-25); no PR until the maintainer agrees. No duplicate found (issues, PRs and discussions, searched again 2026-12-25). Related, closed: [#1303](https://github.com/optiland/optiland/issues/1303) (whose fix kept the stop's own aperture first), [#928](https://github.com/optiland/optiland/issues/928) (the reader's floating-stop pupil) and [#1479](https://github.com/optiland/optiland/pull/1479), where the maintainer wrote on 2026-12-24, about an offset aperture, that an aperture on a surface should only define where rays may pass and should not move the pupil. Still so on `master` 2c59d383.
+**Upstream:** filed 2026-12-29 (ours): [optiland#1590](https://github.com/optiland/optiland/issues/1590), open; no PR until the maintainer agrees. No duplicate found (issues, PRs and discussions, searched again 2026-12-29). Related, closed: [#1303](https://github.com/optiland/optiland/issues/1303) (whose fix kept the stop's own aperture first), [#928](https://github.com/optiland/optiland/issues/928) (the reader's floating-stop pupil) and [#1479](https://github.com/optiland/optiland/pull/1479), where the maintainer wrote on 2026-12-24, about an offset aperture, that an aperture on a surface should only define where rays may pass and should not move the pupil. Still so on `master` ee9bd032.
 
 **File:** `FloatByStopStrategy.calculate_stop_radius` returns the stop surface's physical aperture (`r_max`, or the mean of `x_max` and `y_max`) before half the aperture value.
 
@@ -1011,7 +1011,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Repro:** [`repro_floating_stop_clear_aperture.py`](repro_floating_stop_clear_aperture.py), the first two Zemax files built by hand: the real aimers reach 12.700 and 5.000 mm on the stop, where Zemax's rays reach 5.000 and 12.700 mm. A third Zemax file, with the stop on the lens's back (`floating_stop_back_face_diam5_clap12p7`), gives the same answer.
 
-**Fix (tried on `master` 2c59d383):** for a floating stop, return half the aperture value whatever aperture the stop has. Both aimers then give every ray of the three files within 2e-7 mm of Zemax's at the image, and the same number stopped (0, 408 and 0 of 469). Five of Optiland's tests hold the present rule. Only circular apertures were checked in Zemax.
+**Fix (tried on `master` 2c59d383 and ee9bd032):** for a floating stop, return half the aperture value whatever aperture the stop has. Both aimers then give every ray of the three files within 2e-7 mm of Zemax's at the image, and the same number stopped (0, 408 and 0 of 469). Five of Optiland's tests hold the present rule. Only circular apertures were checked in Zemax.
 
 ## 53. The Seidel coefficients of an ideal lens are not 0 — CONFIRMED against Zemax, cause located
 
