@@ -373,7 +373,7 @@ of the Diesel2p two-photon mesoscope, from the lenses published by Yu et al. 202
 doi 10.1038/s41467-021-26736-4 (CC BY 4.0): two galvos with a relay between them, scan lens, polarising cube, tube lens,
 objective and coverslip, 0.5 mm of sea water, 3 x 3 scan points (a Zemax configuration each). Run in Zemax on
 2026-12-27 with an evenly lit beam: every ray of all nine agreed; the MTF at rest was Partial (raycrafter #601). Since 2026-12-29 the
-instrument has a Gaussian beam, and Zemax was run on that the same day: the MTF matches, and one row fails, the Zernike terms (by definition). Its
+instrument has a Gaussian beam, and Zemax was run on that the same day: every counted row matches, the MTF too. Its
 `zemax_analyses.md` has the predictions and both runs.
 `python -m evaluation_tools.from_raycrafter.diesel2p_designs` rebuilds its project.
 

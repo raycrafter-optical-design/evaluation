@@ -11,7 +11,8 @@ of ``zmx_plain_trace``, which follows the exported file and is neither program's
   from the image here, and counts the rays that openings stop (evaluation #72). The plain trace is
   given both, and Zemax's weight for each ray, the beam's amplitude.
 - **Zernike terms at rest** (``zernike_numbers``, the Diesel2p). Zemax's 37 terms leave part of its
-  wavefront out, so they cannot be read exactly inside RayCrafter's smaller circle.
+  wavefront out, so they cannot be read exactly inside RayCrafter's smaller circle; its Wavefront Map
+  can (``zemax_beam.zernike_inside_circle``).
 
 Run from the repository root (under a minute a design)::
 
@@ -44,7 +45,10 @@ from evaluation_tools.from_raycrafter.zmx_plain_trace import (
     trace,
 )
 from evaluation_tools.from_zemax import zemax_reference as zemax
-from evaluation_tools.from_zemax.zemax_beam import zernike_on_smaller_circle
+from evaluation_tools.from_zemax.zemax_beam import (
+    zernike_inside_circle,
+    zernike_on_smaller_circle,
+)
 
 FROM_RAYCRAFTER = REPO_ROOT / "designs" / "from_raycrafter"
 OUTPUT = "Zemax_reference_output"
@@ -218,7 +222,7 @@ def zernike_numbers(name: str) -> dict[str, Any]:
     """At rest, on the axis: Zemax's round Zernike terms and those of the plain trace fitted as Zemax
     fits them; how far the 37 terms are from the wavefront, by Zemax's own word; and RayCrafter's
     terms against the plain trace's fitted inside RayCrafter's circle, and against Zemax's printed
-    terms read inside it."""
+    terms and its Wavefront Map read inside it."""
     folder = FROM_RAYCRAFTER / name
     beam, indices = beam_of(folder), index_reader(folder)
     details = folder / OUTPUT / "as_exported" / "field_+0_deg" / "zernike_standard.txt"
@@ -256,6 +260,7 @@ def zernike_numbers(name: str) -> dict[str, Any]:
     both = ROUND_TERMS[ROUND_TERMS < len(ours)]
     whole, small = traced_terms(beam.radius_mm), traced_terms(share * beam.radius_mm)
     read_inside = zernike_on_smaller_circle(theirs, share)
+    of_map, _ = zernike_inside_circle(details, share)
     return {
         "zemax": theirs[ROUND_TERMS].tolist(),
         "traced_as_zemax": whole.tolist(),
@@ -269,6 +274,9 @@ def zernike_numbers(name: str) -> dict[str, Any]:
         ),
         "raycrafter_worst_difference_from_zemaxs_terms_read_inside": float(
             np.abs(read_inside[both] - ours[both])[1:].max()
+        ),
+        "raycrafter_worst_difference_from_zemaxs_map_fitted_inside": float(
+            np.abs(of_map[both] - ours[both])[1:].max()
         ),
     }
 

@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -44,6 +45,9 @@ FEWEST_RAYS = 100  # a fit of degree 8 has 45 terms
 HALF_LINES = 1440  # directions from the middle of the beam in which the edge is found
 STEPS = 200  # places along each at which the light is looked for, before the edge is halved
 HALVINGS = 30
+ZERNIKE_TERMS = 37  # fitted to the map inside a circle, as many as Zemax fits to the whole pupil
+PRINTED_WAVES = 1e-6  # what the eight decimals of 37 printed terms can add up to
+_MAXIMUM_FIT_ERROR = re.compile(r"Maximum fit error\s*:\s*([\d.]+)")
 
 
 class NotKnown(ValueError):
@@ -257,6 +261,49 @@ def zemax_f_number_is_as_defined(folder: Path, f_number: float, basis: str) -> f
         focal_length_mm = abs(float(field["effective_focal_length_mm"]))
         expected = focal_length_mm / float(field["entrance_pupil_diameter_mm"])
     return abs(abs(f_number) / expected - 1.0)
+
+
+def zernike_inside_circle(listing: Path, radius: float) -> tuple[np.ndarray, bool]:
+    """Zernike Standard terms (waves, Z1 on) of Zemax's own wavefront inside a circle about the
+    pupil's middle, and whether they are from its Wavefront Map.
+
+    Zemax's 37 printed terms leave part of its wavefront out, so they do not say exactly what it is
+    inside a smaller circle. Its Wavefront Map (``wavefront_map_grid.csv``) is the wavefront itself.
+    37 terms are fitted to the map's points inside the circle, though RayCrafter gives 21: with 21
+    alone, what they leave out gets into them, as the points do not fill the circle to its edge. On a
+    plain trace of the Diesel2p, whose exact terms are known, 21 are wrong by 1.6e-4 waves and 37 by
+    1.5e-6 (``tests/test_unit/test_zernike_inside_circle.py``).
+
+    The map is used only if it is the wavefront of the printed terms: at each of its points inside
+    the circle the two may differ by what Zemax prints as its terms' "Maximum fit error", no more.
+    Off the axis Zemax spaces the map's columns differently (``wavefront_map_nodes``) and this does
+    not hold. The printed terms are then read inside the circle (``zernike_on_smaller_circle``).
+
+    Parameters
+    ----------
+    listing : pathlib.Path
+        A field's ``zernike_standard.txt``; its map is beside it.
+    radius : float
+        The circle's radius, in Zemax's pupil radii.
+    """
+    printed = zemax.zernike_coefficients(listing)
+    from_terms = zernike_on_smaller_circle(printed, radius)
+    path = listing.parent / "wavefront_map_grid.csv"
+    most = _MAXIMUM_FIT_ERROR.search(listing.read_text(encoding="utf-8"))
+    if most is None or not path.exists():
+        return from_terms, False
+    values = zemax.grid(path)
+    middle = len(values) // 2  # the chief ray's node; the pupil's edge is middle - 1 nodes away
+    places = (np.arange(len(values)) - middle) / (middle - 1)
+    x, y = np.meshgrid(places, places)
+    inside = np.hypot(x, y) <= radius * (1 + 1e-9)
+    x, y, waves = x[inside], y[inside], values[inside]
+    apart = np.abs(waves - zernike_wave(printed)(x, y))
+    if not np.all(apart <= float(most.group(1)) + PRINTED_WAVES):  # also where a point has no light
+        return from_terms, False
+    x, y = x / radius, y / radius
+    terms = np.column_stack([zernike_wave(each)(x, y) for each in np.eye(ZERNIKE_TERMS)])
+    return np.linalg.lstsq(terms, waves, rcond=None)[0], True
 
 
 def zernike_on_smaller_circle(coefficients: np.ndarray, radius: float) -> np.ndarray:

@@ -243,13 +243,16 @@ ZERNIKE_CIRCLE_DEFINITION = (
     "{beam} mm. Inside the same circle, all terms agree to within {leftover} waves (evaluation #303)"
 )
 ZERNIKE_SAME_CIRCLE_NOTE = (
-    "The same comparison on one circle, RayCrafter's: Zemax's printed terms describe one "
-    "wavefront, which is read inside the smaller circle and fitted again there"
+    "The same comparison on one circle, RayCrafter's: the terms are fitted again there, to {}"
 )
+ZEMAX_WAVEFRONT = {
+    True: "Zemax's own wavefront (its Wavefront Map)",
+    False: "the wavefront that Zemax's printed terms describe",
+}
 # Starts the note of that row where the like-for-like row is not a match ({} is its difference).
 ZERNIKE_CIRCLE_NOT_ALL = (
-    "Only part of the difference is shown to be the size of the circle: taken over to RayCrafter's "
-    "circle, Zemax's printed terms are still {} waves apart. "
+    "Only part of the difference is the size of the circle: fitted inside RayCrafter's circle, "
+    "Zemax's terms are still {} waves apart. "
 )
 
 
@@ -605,8 +608,8 @@ def f_number_definition(rows: list[dict], first_order: dict, folder: Path) -> li
 
 def gaussian_zernike(rows: list[dict], entries: list[dict] | None, reference: Path) -> list[dict]:
     """RayCrafter's rows, with the Zernike terms of a Gaussian beam set aside as a different
-    definition where Zemax's own terms, taken over to RayCrafter's circle, match RayCrafter's
-    (evaluation #303).
+    definition where the terms of Zemax's own wavefront inside RayCrafter's circle match RayCrafter's
+    (evaluation #303; ``zemax_beam.zernike_inside_circle``).
 
     The size of the circle is read from the file Zemax traced (its apodization factor), never
     from RayCrafter. The like-for-like row's difference is what the size of the circle leaves
@@ -627,7 +630,7 @@ def gaussian_zernike(rows: list[dict], entries: list[dict] | None, reference: Pa
     compared = [entry for entry in entries or [] if "declined" not in entry]
     if own is None or own["result"] not in ("partial", "fail") or not compared:
         return rows
-    same_circle, beam = [], None
+    same_circle, beam, from_map = [], None, True
     for entry in compared:
         listing = reference / entry["source"]
         try:
@@ -637,8 +640,8 @@ def gaussian_zernike(rows: list[dict], entries: list[dict] | None, reference: Pa
         if beam.kind != zemax_beam.GAUSSIAN:
             return rows
         radius = beam.diameter_mm / beam.pupil_diameter_mm
-        coefficients = zemax.zernike_coefficients(listing)
-        theirs = zemax_beam.zernike_on_smaller_circle(coefficients, radius)
+        theirs, is_map = zemax_beam.zernike_inside_circle(listing, radius)
+        from_map = from_map and is_map
         theirs = theirs[: len(entry["raycrafter_waves"])]
         differences = np.abs(np.asarray(entry["raycrafter_waves"]) - theirs)[1:]  # not piston
         same_circle.append(
@@ -650,7 +653,8 @@ def gaussian_zernike(rows: list[dict], entries: list[dict] | None, reference: Pa
             }
         )
     partner = zernike_rows(same_circle, ZERNIKE_SAME_CIRCLE_LABEL)[0]
-    found = f"{ZERNIKE_SAME_CIRCLE_NOTE}. {summary_of(partner['note'])}"
+    how = ZERNIKE_SAME_CIRCLE_NOTE.format(ZEMAX_WAVEFRONT[from_map])
+    found = f"{how}. {summary_of(partner['note'])}"
     partner["note"] = with_detail(found, detail_of(partner["note"]))
     leftover = f"{partner['delta']:.2g}"
     if partner["result"] != "match":

@@ -105,8 +105,8 @@ evaluation_tools/
     pupil_overlap.py         its integral: a pupil's overlap with itself, between its edges
     zemax_light.py           its edges: Zemax's rays taken back through the apertures of saved_by_zemax.zmx
     zemax_beam.py            the width of the on-axis beam by RayCrafter's definition, from Zemax's output alone (Gaussian
-                             beam, filled stop, or cut by apertures), and Zemax's Zernike terms on a circle of that
-                             width: what lets `pages/definitions.py` set an f-number or Zernike row aside
+                             beam, filled stop, or cut by apertures), and the Zernike terms of Zemax's wavefront on a circle
+                             of that width: what lets `pages/definitions.py` set an f-number or Zernike row aside
     exact_mtf_comparison.py  RayCrafter's and Zemax's MTFs against it, for both comparisons
     mtf_at_zemax_frequencies.py   RayCrafter's MTF at the frequencies Zemax printed, where Zemax's own FFT or Huygens MTF is
                              the reference (raycrafter #440)

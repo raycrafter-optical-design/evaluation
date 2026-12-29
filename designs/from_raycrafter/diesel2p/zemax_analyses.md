@@ -98,10 +98,11 @@ No warning, no failed step, nine configurations. **Every part of the pass is met
   there, as before, so there is no RMS wavefront to compare.
 - **RMS wavefront, configurations 4 and 6**: 0.003 higher in Zemax, as expected. A plain trace of the file that measures from Zemax's exit pupil
   gives Zemax's number in all five configurations it has one for, within 0.0001.
-- **Zernike terms at rest: a Fail that was not foreseen**, 0.018 waves in Z4. Zemax fits them over the whole 8 mm opening, RayCrafter over the beam's
+- **Zernike terms at rest: a difference that was not foreseen**, 0.018 waves in Z4. Zemax fits them over the whole 8 mm opening, RayCrafter over the beam's
   5.33 mm. The plain trace, fitted over 8 mm, gives Zemax's terms within 1e-5 waves, and over 5.33 mm RayCrafter's within 1e-6: the circle is the
-  whole difference. The page cannot show that from Zemax's printed terms: they leave out up to 0.022 waves of its wavefront, and read inside the
-  smaller circle they are still 0.0023 off.
+  whole difference. Zemax's printed terms cannot show it: they leave out up to 0.022 waves of its wavefront, and read inside the smaller circle they
+  are still 0.0023 off, a Fail. Its Wavefront Map, fitted inside that circle, gives RayCrafter's terms within 2e-6 waves, so the row is shown as a
+  different definition (`zemax_beam.zernike_inside_circle`).
 
 ## The run with an even beam (2026-12-27)
 
