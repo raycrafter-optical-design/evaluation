@@ -248,8 +248,8 @@ ZERNIKE_SAME_CIRCLE_NOTE = (
 )
 # Starts the note of that row where the like-for-like row is not a match ({} is its difference).
 ZERNIKE_CIRCLE_NOT_ALL = (
-    "Only part of the difference is the size of the circle: taken over to RayCrafter's circle, "
-    "Zemax's terms are still {} waves apart. "
+    "Only part of the difference is shown to be the size of the circle: taken over to RayCrafter's "
+    "circle, Zemax's printed terms are still {} waves apart. "
 )
 
 

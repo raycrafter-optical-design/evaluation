@@ -160,6 +160,11 @@ from evaluation_tools.zemax_spread import mtf_two_methods
 SYSTEM = "as_exported"
 OUTPUT = "raycrafter_analysis"
 COMPARISON = "zemax_comparison.json"
+# Which script writes a design's predictions_check.json, where it is not ``instrument_check.py``
+PREDICTIONS_WRITTEN_BY = {
+    "diesel2p": "scan_positions_check.py",
+    "two_LSM54_850_back_to_back": "scan_lens_pair_check.py",
+}
 ZEMAX = ZEMAX_MARKS
 ZEMAX_SECOND = {**ZEMAX, "marker": "s"}
 
@@ -2001,9 +2006,15 @@ def write_readme(design_dir: Path, figures: dict[str, str]) -> None:
     if (design_dir / OUTPUT / "wave_check.json").exists():
         lines.append("| `wave_check.json` | Written by `from_raycrafter/diesel2p_wave_check.py` |")
     if (design_dir / OUTPUT / "predictions_check.json").exists():
+        written_by = PREDICTIONS_WRITTEN_BY.get(design_dir.name, "instrument_check.py")
         lines.append(
             "| `predictions_check.json` | Zemax against the numbers predicted before its run, "
-            "written by `from_raycrafter/instrument_check.py` |"
+            f"written by `from_raycrafter/{written_by}` |"
+        )
+    if (design_dir / OUTPUT / "scan_positions_check.json").exists():
+        lines.append(
+            "| `scan_positions_check.json` | Strehl ratio and RMS wavefront at every scan position, both "
+            "programs' and a plain trace's, written by `from_raycrafter/scan_positions_check.py` |"
         )
     if (design_dir / OUTPUT / "causes_check.json").exists():
         lines.append(
