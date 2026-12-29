@@ -50,6 +50,7 @@ def test_only_the_small_files_a_verdict_needs_are_read():
     "design",
     [
         "from_raycrafter/scan_system_SL50_TL200_Cousa",  # a Gaussian beam, its Zernike terms too
+        "from_raycrafter/diesel2p",  # the same, and it needs Zemax's Wavefront Map
         "from_raycrafter/send_light_back_tilted",  # a beam that apertures cut
         "from_raycrafter/partly_filled_stop_lens_back_face",  # a filled stop
         "from_zemax/US005899585_Example01P",  # made in Zemax

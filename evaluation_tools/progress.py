@@ -54,7 +54,7 @@ NEEDED_SUFFIXES = (".json", ".zmx", ".ZMX")
 NEEDED_FOR_DEFINITIONS = re.compile(
     r"/Zemax_reference_output/(as_exported|own_fields)/"
     r"(rays_at_image\.csv|surfaces\.csv|saved_by_zemax\.zmx"
-    r"|field_\+0_[a-z]+/ray_fan_curves\.csv|field_[^/]+/zernike_standard\.txt)$"
+    r"|field_\+0_[a-z]+/ray_fan_curves\.csv|field_[^/]+/(zernike_standard\.txt|wavefront_map_grid\.csv))$"
 )
 # Zemax's own numbers that newer comparisons store beside a difference: {name: where it is needed}
 REFERENCE_VALUES = {
