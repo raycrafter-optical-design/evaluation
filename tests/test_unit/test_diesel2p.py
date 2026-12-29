@@ -15,6 +15,11 @@ from evaluation_tools.from_raycrafter import (
     zmx_plain_trace,
 )
 
+# The run with an evenly lit beam is in superseded/, which a sparse checkout may leave out
+reads_the_even_beam = pytest.mark.skipif(
+    not (diesel2p_wave_check.EVEN_BEAM / "diesel2p.zmx").exists(), reason="superseded/ is left out"
+)
+
 # The makers' catalogue values: n_d and V_d
 CATALOGUE = {
     "S-PHM52": (1.61800, 63.3),
@@ -115,6 +120,7 @@ def test_the_plain_trace_refuses_what_it_does_not_follow():
         zmx_plain_trace.read_file(FOLDED.replace("TYPE STANDARD\n  STOP", "TYPE TOROIDAL\n  STOP"))
 
 
+@reads_the_even_beam
 def test_the_plane_waves_mtf_is_that_of_the_beams_na_and_a_little_below_a_perfect_lens():
     """``diesel2p_wave_check``: 1 at 0, nothing past 2 NA / wavelength, under the limit between."""
     end_per_mm = 2 * 0.5229478 / 0.91e-3
@@ -127,6 +133,7 @@ def test_the_plane_waves_mtf_is_that_of_the_beams_na_and_a_little_below_a_perfec
     assert 0.85 * limit < middle < limit  # a Strehl ratio of 0.92
 
 
+@reads_the_even_beam
 def test_zemaxs_pixels_miss_the_peak_at_a_side_position_but_not_at_rest():
     peak, on_pixels = diesel2p_wave_check.strehl_ratios(diesel2p_wave_check.traced_pupil(5))
     assert peak == pytest.approx(on_pixels, abs=1e-4)
@@ -135,6 +142,7 @@ def test_zemaxs_pixels_miss_the_peak_at_a_side_position_but_not_at_rest():
     assert peak - on_pixels > 0.03
 
 
+@reads_the_even_beam
 @pytest.mark.parametrize("configuration", diesel2p_wave_check.SIDES)
 def test_zemaxs_strehl_ratio_at_the_side_positions_is_its_highest_pixel(configuration):
     """The PSF of a plain trace at Zemax's pixels is Zemax's, and more so with the reference sphere
@@ -146,6 +154,7 @@ def test_zemaxs_strehl_ratio_at_the_side_positions_is_its_highest_pixel(configur
     assert turned["worst_difference"] < min(0.005, found["worst_difference"])
 
 
+@reads_the_even_beam
 def test_the_lenses_act_on_the_light_at_their_front_focal_plane():
     """What ``diffracted_stop`` needs: rays at an angle get the direction and the phase of those
     along the axis that cross that plane at the same height."""
@@ -188,6 +197,7 @@ def test_a_defocused_disc_carried_by_diffraction_has_goodmans_mtf():
     assert np.abs(carried(-distance_mm) - exact).max() > 0.004
 
 
+@reads_the_even_beam
 def test_the_edge_carried_by_diffraction_is_above_the_programs_mtfs_at_rest():
     frequencies = np.array([160.0])
     lens = diesel2p_wave_check.lens_as_a_plane()
@@ -195,3 +205,22 @@ def test_the_edge_carried_by_diffraction_is_above_the_programs_mtfs_at_rest():
 
     assert diffracted - diesel2p_wave_check.plane_wave_mtf(frequencies) > 0.025
     assert diffracted - diesel2p_wave_check.raycrafter_mtf(frequencies, None) > 0.015
+
+
+def test_a_glass_written_as_a_model_glass_goes_by_the_name_in_its_comment():
+    block = """SURF 1
+  COMM {comment}
+  TYPE STANDARD
+  CURV 0.0
+  GLAS ___BLANK 1 0 1.4978 82.9 0.03 0 0 0 0 0
+  DISZ 1.0
+"""
+    text = "ENPD 2.0\n" + "".join(
+        block.format(comment=comment)
+        for comment in (
+            "RayCrafter material E-FKH1",
+            "RayCrafter material WATER - RayCrafter medium",
+        )
+    )
+    glasses = [surface.glass for surface in zmx_plain_trace.read_file(text).surfaces]
+    assert glasses == ["E-FKH1", "___BLANK"]

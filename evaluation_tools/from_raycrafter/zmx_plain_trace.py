@@ -37,6 +37,8 @@ RINGS = 10  # as Zemax's own ray trace of the designs
 AGREE_MM = 1e-7
 ALLOWED_TYPES = ("STANDARD", "EVENASPH", "COORDBRK")
 EVEN_ASPHERE_TERMS = 8  # Zemax's: parameter n is the factor of r^(2n)
+MODEL_GLASS = "___BLANK"  # Zemax's name for one given by its index and Abbe number
+NAMED_GLASS = ["RayCrafter", "material"]  # how a surface's comment begins that names it
 NEWTON_STEPS = 20  # far more than an asphere needs; the last ones change nothing
 
 
@@ -86,6 +88,19 @@ def read_file(text: str) -> ExportedFile:
     return ExportedFile(beam_mm, surfaces, tilts or {1: []})
 
 
+def _glass_name(rows: dict[str, list[str]]) -> str:
+    """The surface's glass, "" for air. A glass that Zemax would refuse at the design's wavelength is
+    written as a model glass, with its name in the comment: it goes by that name here too."""
+    comment = rows.get("COMM", [])
+    if (
+        rows.get("GLAS", [""])[0] == MODEL_GLASS
+        and comment[:2] == NAMED_GLASS
+        and len(comment) == 3
+    ):
+        return comment[2]
+    return rows["GLAS"][0] if "GLAS" in rows else ""
+
+
 def _read_surface(block: str) -> Surface:
     words = [line.split() for line in block.splitlines()]
     rows = {row[0]: row[1:] for row in words if row and row[0] != "PARM"}
@@ -104,7 +119,7 @@ def _read_surface(block: str) -> Surface:
         kind,
         float(rows["CURV"][0]),
         float(rows["DISZ"][0]) if rows["DISZ"][0] != "INFINITY" else math.inf,
-        rows["GLAS"][0] if "GLAS" in rows else "",
+        _glass_name(rows),
         " ".join(rows.get("COMM", [])),
         parameters,
         conic=conic,

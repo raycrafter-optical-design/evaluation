@@ -11,6 +11,10 @@
   ],
   "aperture_type": "EntrancePupilDiameter",
   "aperture_value": 8.0,
+  "apodization": {
+   "type": "Gaussian",
+   "factor": 2.25
+  },
   "also_each_configuration": true,
   "configurations": 9
  },

@@ -12,6 +12,7 @@ import pytest
 from raycrafter import Bench
 from raycrafter.lenscatalog import whitebox
 
+from evaluation_tools.blackbox import turned_round_check
 from evaluation_tools.designs import DESIGNS_FOLDER, FROM_RAYCRAFTER, REPO_ROOT
 from evaluation_tools.from_raycrafter import black_box_export, compare_zemax, export_zmx, folds
 from evaluation_tools.from_zemax import black_box_splice as splice
@@ -401,6 +402,86 @@ def test_the_vendors_own_files_splice_into_the_scan_systems_export_and_match_its
     project = json.loads(project_of(SCAN_SYSTEM).read_text(encoding="utf-8"))
     result = compare_zemax.compare_prescription(project, system_of(text))
     assert result["thickness_worst_difference_mm"] == pytest.approx(0.0, abs=1e-9)
+
+
+# ---- one lens twice, the second turned round (two_LSM54_850_back_to_back)
+
+LENS_PAIR = "two_LSM54_850_back_to_back"
+SCAN_LENS = "Thorlabs LSM54-850"
+PAIR_FILES = {
+    SCAN_LENS: ("LSM54-850-Zemax-ZAR---Forward-Black-Box.zar", "STN012326-S02.zmx"),
+    SCAN_LENS + splice.TURNED_ROUND_SUFFIX: (
+        "LSM54-850-Zemax-ZAR---Reverse-Black-Box.zar",
+        "STN012326-S04.ZMX",
+    ),
+}
+SCAN_LENS_VENDOR = REPO_ROOT / DESIGNS_FOLDER / "blackbox/LSM54-850/vendor"
+
+
+def test_one_lens_twice_has_a_placeholder_for_each_way_round_with_the_vendors_planes():
+    """The vendor's plane beside the lens on its scanner's side is the mount's thread, 4.7 mm from it, in
+    both of its files: in front of the first lens, behind the second."""
+    bench = loaded(LENS_PAIR)
+    first, second = black_box_export.black_boxes(bench)
+    text = export_zmx.export_text(project_of(LENS_PAIR))
+    assert splice.placeholder_parts(text) == list(PAIR_FILES)
+
+    gaps = [splice.thickness_of(block) for block in splice.split_surfaces(text)[1]]
+    assert gaps[1:8] == pytest.approx(
+        [
+            first.front_z_mm - bench.elements[0].back_z_mm - 4.7,
+            4.7,
+            48.3,
+            second.front_z_mm - first.back_z_mm,
+            0.0,
+            48.3 + 4.7,
+            bench.image_z_mm - second.back_z_mm - 4.7,
+        ],
+        abs=1e-9,
+    )
+
+
+def test_the_lens_pairs_beams_turn_about_the_first_mirror_in_the_file():
+    """The stop is the opening at the mirror's place. With the source plane in front of it the file would have
+    the beams turn about that plane, and miss the opening."""
+    text = export_zmx.export_text(project_of(LENS_PAIR))
+    stop = splice.split_surfaces(text)[1][1]
+    assert any(line.strip() == "STOP" for line in stop)
+    assert splice.value_of(stop, "CLAP").split()[1].startswith("5.0")
+    angles = next(line for line in text.split("\n") if line.startswith("YFLN")).split()[1:]
+    assert [float(angle) for angle in angles] == [0.0, 6.5, 13.0]
+    assert next(line for line in text.split("\n") if line.startswith("FTYP")).split()[7] == "1"
+
+
+@pytest.mark.skipif(
+    not all((SCAN_LENS_VENDOR / archive).is_file() for archive, _ in PAIR_FILES.values()),
+    reason="the vendor's files are not in git",
+)
+def test_the_vendors_two_files_of_the_scan_lens_splice_into_the_pairs_export():
+    from evaluation_tools.from_zemax import zar_file
+
+    text = splice.read_zmx_text(project_of(LENS_PAIR).with_suffix(".zmx"))
+    for part, (archive, name) in PAIR_FILES.items():
+        files = zar_file.read_archive(SCAN_LENS_VENDOR / archive)
+        text = splice.spliced(text, zmx_text_of(files[name]), part)
+    assert not splice.has_placeholder(text)
+    boxes = [
+        splice.comment_of(block)
+        for block in splice.split_surfaces(text)[1]
+        if splice.value_of(block, "TYPE") == splice.BOX_TYPE
+    ]
+    assert boxes == ["LSM54-850.ZBB", "LSM54-850 reversed.ZBB"]
+    project = json.loads(project_of(LENS_PAIR).read_text(encoding="utf-8"))
+    result = compare_zemax.compare_prescription(project, system_of(text))
+    assert result["thickness_worst_difference_mm"] == pytest.approx(0.0, abs=1e-9)
+
+
+@pytest.mark.skipif(not turned_round_check.PROBE.is_file(), reason="Zemax's probe is not in git")
+def test_zemaxs_rays_through_the_turned_round_file_are_the_surrogates_inverse():
+    found = turned_round_check.largest_differences(turned_round_check.PROBE, 4.7)
+    assert found["position_mm"] < 1e-9 and found["slope"] < 1e-11 and found["path_waves"] < 1e-6
+    misplaced = turned_round_check.largest_differences(turned_round_check.PROBE, 0.0)
+    assert misplaced["position_mm"] > 1.0
 
 
 def zmx_text_of(data: bytes) -> str:

@@ -1,6 +1,6 @@
 # Zemax analyses: RayCrafter's instrument Twinkle
 
-What Zemax is asked for and why. The settings are in `zemax_analyses.json`. **Zemax was run on 2026-12-28, after this was written, and refused the file** ("Result", below). A person runs
+What Zemax is asked for and why. The settings are in `zemax_analyses.json`. **Zemax was run on 2026-12-28, after this was written, and refused the file** ("The first run", below). It was exported again on 2026-12-29 and waits for its run. A person runs
 `evaluation_tools/from_zemax/run_zemax_session.py` (`RUN_ZEMAX.md` beside it); nothing is set by hand in OpticStudio.
 
 ## The design
@@ -95,8 +95,18 @@ The exported file was traced by `zmx_plain_trace.py`, which uses neither RayCraf
 chief rays, Strehl ratios and focus pass the same limits; the largest Strehl difference in the seven designs is 0.004. It takes RayCrafter's
 indices, so it says nothing about the glasses, and it is not a Zemax result.
 
-## Result (Zemax run of 2026-12-28): refused
+## The first run (2026-12-28): refused
 
 Zemax stopped before any analysis: "Wavelength 0.92000000 is not within valid range of dispersion formula for glass E-FKH1!" This is the first of the outcomes
-foreseen above. It was called "not a fault of the export" there; we now count it as one: a file that Zemax will not open is of no use to a user, so it is the design's one Fail. No
-prediction has been tested. The export is to be changed, and Zemax run again.
+foreseen above. It was called "not a fault of the export" there; we count it as one: a file that Zemax will not open is of no use to a user. No
+prediction was tested.
+
+## The second export (RayCrafter 77055fa0, 2026-12-29), written before its run
+
+E-FKH1 is now a model glass (`GLAS ___BLANK`, n_d 1.497833, V_d 82.88), with its name in the comment. Nothing else in the file changed.
+**The predictions above stay**: RayCrafter gives every one of them again, to the last digit, and the plain trace of the new file passes too.
+
+- **Zemax's index of the model glass at 0.92 µm should be 1.491958**, within 1e-6 (`system.json`, surfaces 56 and 61). If not, the export's
+  index is wrong, and `instrument_check.py` says whether that explains the rest, as above.
+- At 0.5876 and 0.7 µm a model glass need not be E-FKH1: it was fitted at the design's wavelength. `glass_indices.csv` tests nothing there.
+- 25 configurations, and no warning.

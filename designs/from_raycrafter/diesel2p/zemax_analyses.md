@@ -2,7 +2,8 @@
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs
 `evaluation_tools/from_zemax/make_zemax_reference.py` (`RUN_ZEMAX.md` beside it), which writes
-`Zemax_reference_output/`. It was run on 2026-12-27 ("Measured", below).
+`Zemax_reference_output/`. **It waits for a run**: since
+2026-12-29 the instrument has a Gaussian beam. The run of 2026-12-27 was of an evenly lit 8 mm beam (below).
 
 ## The design
 
@@ -12,7 +13,8 @@ Yu, C.-H., Stirman, J. N., Yu, Y., Hira, R. & Smith, S. L., "Diesel2p mesoscope 
 flexible capture of dynamics in distributed neural circuitry", Nature Communications 12, 6639 (2021),
 doi 10.1038/s41467-021-26736-4, Supplementary Figures 2 to 4 (CC BY 4.0). In the order the light meets them:
 
-- a uniform collimated beam at 910 nm, 8 mm wide (`ENPD 8`), 100 mm in front of the X galvo. There is no aperture stop:
+- a collimated Gaussian beam at 910 nm, 5.33 mm wide at 1/e² and cut at 8 mm (`ENPD 8`, `GFAC 2.25 1`), from 100 mm in
+  front of the X galvo. There is no aperture stop:
   the beam's own edge is the pupil, and the file's stop is a flat surface with no opening at the source plane;
 - the X galvo (a Thorlabs QS10X-AG, standing for the microscope's own), the 1:1 relay (six cemented doublets), the
   Y galvo (QS10Y-AG), both turning the light by 90 degrees and scanning -19.037, 0 and +19.037 degrees (optical);
@@ -34,7 +36,50 @@ breaks. Each lens face has its own opening, the printed semi-diameter, as a `CLA
   missing (a maker may have withdrawn it since), the script stops with its name and no numbers are written: a result,
   to be reported as it is.
 
-## Expected (RayCrafter 43b3ba85), written before any run
+## Expected (RayCrafter 77055fa0), written before any run with this beam
+
+**The rays are those of the first run.** The file differs from the first in one line, `GFAC 2.25 1`: Zemax's Gaussian apodization, intensity
+exp(-2 x 2.25 r²) at r of the pupil's radius, so 1/e² at 2.667 mm. It weights the rays and moves none. So the chief rays, the rays through and
+each ray's landing point must be the first run's, digit for digit, and so must the focal length, 7.6487 mm, and the f-number, 0.9561.
+
+| Config | Galvos X, Y (deg) | Chief ray x, y (mm) | Rays through, of 331 | RMS spot (um) | RMS wavefront (waves) | Strehl | at Zemax's pixels |
+|---|---|---|---|---|---|---|---|
+| 1 | -19.037, -19.037 | -2.533106, +2.394493 | 238 | 6.740 | 0.537 | 0.086 | 0.086 |
+| 2 | -19.037, 0 | -2.498665, 0 | 331 | 0.505 | 0.0430 | 0.931 | 0.915 |
+| 3 | -19.037, +19.037 | -2.533035, -2.394545 | 242 | 6.685 | 0.536 | 0.089 | 0.088 |
+| 4 | 0, -19.037 | 0, +2.498622 | 331 | 0.571 | 0.0385 | 0.945 | 0.930 |
+| 5 | 0, 0 | 0, 0 | 331 | 0.447 | 0.0437 | 0.928 | 0.928 |
+| 6 | 0, +19.037 | 0, -2.498756 | 331 | 0.563 | 0.0384 | 0.945 | 0.916 |
+| 7 | +19.037, -19.037 | +2.532998, +2.394427 | 243 | 6.675 | 0.537 | 0.087 | 0.086 |
+| 8 | +19.037, 0 | +2.498652, 0 | 331 | 0.495 | 0.0430 | 0.931 | 0.910 |
+| 9 | +19.037, +19.037 | +2.532928, -2.394480 | 241 | 6.636 | 0.535 | 0.090 | 0.089 |
+
+"At Zemax's pixels" is the highest on a grid of 0.25 um with one pixel at the chief ray, which is what Zemax gives. A plain trace of the file
+(`zmx_plain_trace`, neither RayCrafter nor Optiland) with the same weights has 0.915, 0.929, 0.928, 0.915 and 0.910 there in configurations
+2, 4, 5, 6 and 8, and 0.079 to 0.081 in the corners.
+
+What we expect to be hard:
+
+- **MTF at rest.** With the even beam it was Partial: the programs sum the light from different places, and the beam's sharp edge spreads on its
+  way to the lenses (raycrafter #601). The Gaussian is down to 1.1 % of its peak at its edge. RayCrafter's MTF now hardly depends on where the
+  light is summed from (2e-5 between the exit pupil and 1 m away), so it should match Zemax's Huygens MTF. It is 0.945, 0.817, 0.486, 0.208
+  and 0.057 at 100, 200, 400, 600 and 800 cycles/mm.
+- **The exit pupil is 0.79 mm behind the image.** Zemax's RMS wavefront is about a sphere that small: with the even beam it was 0.006 waves
+  above RayCrafter's in configurations 4 and 6, and 0.07 below in the corners. Something like it is expected here, and is not by itself a fault.
+- **The Huygens integral is set to planar** for the same reason (raycrafter #558).
+- **Vignetting.** At the corners the lenses' openings stop a quarter of the rays, but only 7 % of the light. Zemax's RMS operands were 0 there
+  (evaluation #294).
+
+**Pass:** no `as_exported:` warning (the apodization is checked: Gaussian, 2.25) and nine configurations; every ray within 1e-4 mm of
+RayCrafter's and the same rays stopped; at rest the RMS spot within 1 %, the Strehl ratio within 0.01 and the MTF within the site's limit for a
+match; in the four side positions the Strehl ratio of `huygens_psf.txt` within 0.01 of the last column.
+
+## The run with an even beam (2026-12-27)
+
+All of this is of the evenly lit 8 mm beam that the instrument had until 2026-12-29. The file and Zemax's output are in
+`superseded/43b3ba85_1fad9cf0/` and stay there: `diesel2p_wave_check` reads them, as the evidence for raycrafter #601.
+
+### Expected then (RayCrafter 43b3ba85), written before that run
 
 | Config | Galvos X, Y (deg) | Chief ray x, y (mm) | Rays through, of 331 | RMS spot (um) | RMS wavefront (waves) | Strehl |
 |---|---|---|---|---|---|---|
@@ -76,7 +121,7 @@ the chief ray and the rays one by one within 1e-4 mm of RayCrafter's, and the sa
 length within 0.01 %, the RMS spot radius within 1 % and the Strehl ratio within 0.01; in the four side positions the
 Strehl ratio of `huygens_psf.txt` within 0.01 of the table.
 
-## Measured (Zemax OpticStudio 24.1.3, 2026-12-27)
+### Measured (Zemax OpticStudio 24.1.3, 2026-12-27)
 
 No warning and no failed step. Zemax found every glass. In all nine configurations the chief ray is the predicted one to every
 digit above, the same rays get through, and the rays agree one by one within 7e-13 mm.
@@ -123,6 +168,8 @@ Map's with the tilt taken away. Neither is the same sum as the prediction's.
 - **Zemax's FFT MTF** was expected to have a wrong frequency scale. It does not.
 
 ## Checked without Zemax (2026-12-27)
+
+These are of the rays, which the Gaussian beam does not change. The second was made again on the new file, with the same result.
 
 Neither check replaces Zemax: both read the design as we believe Zemax does.
 
