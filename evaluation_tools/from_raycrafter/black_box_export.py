@@ -17,11 +17,16 @@ plane may be in front of the last part before it (a scan lens's back aperture li
 scanner's mirrors): the gap to it is then negative, as the vendor's own file has it for a box
 whose box surface lies in front of its input plane.
 
+The first plane is not always where the surrogate was fitted: the vendor's file may have another
+plane of its own between the two (``PLANE_BEFORE_LENS_MM``). All between the bench and the box is air, so
+where the plane is changes no ray, but the placeholder has the vendor's gaps or is refused.
+
 A box turned round on the bench (``flipped``: a tube lens used from its focus side, whose
 surrogate is then used as its inverse) is the vendor's other file of the same lens. Light
 enters at the box's front, which is where the vendor's black-box surface is in that file, and
 leaves ``output_plane_z_mm - lens_front_z_mm`` behind it. Its placeholder is named for the part
-with ``TURNED_ROUND_SUFFIX``, has no gap before its box, and the gap behind it runs from there.
+with ``TURNED_ROUND_SUFFIX``, has no gap before its box, and the gap behind it runs from there. A
+file that has its last plane at ``PLANE_BEFORE_LENS_MM`` too is that much longer.
 """
 
 from __future__ import annotations
@@ -37,6 +42,10 @@ from raycrafter.lenscatalog import whitebox
 from evaluation_tools.from_zemax import black_box_splice as splice
 
 NEAREST_IMAGE_MM = 1.0  # RayCrafter keeps its image plane at least this far behind the last part
+# Where both of a lens's vendor files (light in at the scanner's side, and turned round) have a plane
+# beside the lens on its scanner's side: the thread of its mount, this far from the lens. Zemax's
+# rays through the turned-round file say so too (``blackbox/turned_round_check.py``).
+PLANE_BEFORE_LENS_MM = {"Thorlabs LSM54-850": 4.7}
 GAP_TOLERANCE_MM = 1e-6  # how well the export's last gap must be the one expected
 
 
@@ -62,20 +71,26 @@ def black_boxes(bench: Bench) -> list[Any]:
 
 def planes_of(box: Any) -> Planes:
     """Where a box's placeholder surfaces are (see the module's text for a box turned round)."""
-    surrogate = whitebox.surrogate(box.part_number)
-    if box.flipped:
+    return planes_at(box.part_number, box.front_z_mm, box.flipped)
+
+
+def planes_at(part_number: str, front_z_mm: float, flipped: bool) -> Planes:
+    """``planes_of`` a part whose first face on the bench is at ``front_z_mm``."""
+    surrogate = whitebox.surrogate(part_number)
+    before_mm = PLANE_BEFORE_LENS_MM.get(part_number)
+    body_mm = surrogate.output_plane_z_mm - surrogate.lens_front_z_mm
+    if flipped:
         return Planes(
-            box.part_number + splice.TURNED_ROUND_SUFFIX,
-            box.front_z_mm,
-            box.front_z_mm,
-            box.front_z_mm + surrogate.output_plane_z_mm - surrogate.lens_front_z_mm,
+            part_number + splice.TURNED_ROUND_SUFFIX,
+            front_z_mm,
+            front_z_mm,
+            front_z_mm + body_mm + (before_mm or 0.0),
         )
-    input_z_mm = box.front_z_mm - surrogate.lens_front_z_mm
     return Planes(
-        box.part_number,
-        input_z_mm,
-        box.front_z_mm,
-        input_z_mm + surrogate.output_plane_z_mm,
+        part_number,
+        front_z_mm - (surrogate.lens_front_z_mm if before_mm is None else before_mm),
+        front_z_mm,
+        front_z_mm + body_mm,
     )
 
 

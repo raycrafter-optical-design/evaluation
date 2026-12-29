@@ -1,6 +1,9 @@
 """The Diesel2p's MTF, Strehl ratio and RMS wavefront worked out from a plain ray trace, beside
 Zemax's and RayCrafter's: what makes the two differ where they do.
 
+All of it is of the Diesel2p with an evenly lit 8 mm beam, as exported and run in Zemax on 2026-12-27
+(``EVEN_BEAM``). The design has had a Gaussian beam since 2026-12-29, whose own run this does not read.
+
 The rays are ``zmx_plain_trace``'s, of the exported file, so nothing here is RayCrafter's or
 Zemax's. In the "plane wave" numbers each ray stands for a plane wave, whose phase is the ray's path
 to the foot of the perpendicular from the chief ray's point; the MTF is that pupil laid over itself.
@@ -41,7 +44,9 @@ from evaluation_tools.from_raycrafter.zmx_plain_trace import in_configuration, r
 from evaluation_tools.from_zemax import zemax_reference as zemax
 
 FOLDER = REPO_ROOT / "designs" / "from_raycrafter" / "diesel2p"
-CONFIGURATIONS = FOLDER / "Zemax_reference_output" / "as_exported_configurations"
+# The run with an evenly lit 8 mm beam (WHY_KEPT.md there): the design has a Gaussian beam since
+EVEN_BEAM = FOLDER / "superseded" / "43b3ba85_1fad9cf0"
+CONFIGURATIONS = EVEN_BEAM / "Zemax_reference_output" / "as_exported_configurations"
 WAVELENGTH_MM = 0.91e-3
 BEAM_RADIUS_MM = 4.0
 AT_REST, SIDES = 5, (2, 4, 6, 8)  # configurations; no ray is stopped in these
@@ -68,7 +73,7 @@ def traced_pupil(configuration: int, sphere_mm: float | None = None) -> Pupil:
     """The pupil of a scan position where no ray is stopped, the first ray the chief ray. With
     ``sphere_mm`` the phases are those on a sphere that far behind the image (in front if
     negative) and not the plane waves'."""
-    file = read_file((FOLDER / "diesel2p.zmx").read_text(encoding="utf-8"))
+    file = read_file((EVEN_BEAM / "diesel2p.zmx").read_text(encoding="utf-8"))
     x, y, weight = (np.concatenate([[0.0], each]) for each in pupil_quadrature())
     rays = trace(in_configuration(file, configuration), BEAM_RADIUS_MM * x, BEAM_RADIUS_MM * y)
     from_chief = rays.points - rays.points[0]
@@ -108,7 +113,7 @@ def plane_wave_mtf(frequencies_per_mm: np.ndarray) -> np.ndarray:
 def _on_axis_rays(height_mm: np.ndarray, angle_rad: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
     """At rest: the optical cosine at the image, and the phase there (waves) as a plane wave, of rays
     that leave the source plane at these heights along x, at an angle to the axis."""
-    file = read_file((FOLDER / "diesel2p.zmx").read_text(encoding="utf-8"))
+    file = read_file((EVEN_BEAM / "diesel2p.zmx").read_text(encoding="utf-8"))
     directions = np.tile([math.sin(angle_rad), 0.0, math.cos(angle_rad)], (len(height_mm), 1))
     rays = trace(
         in_configuration(file, AT_REST), height_mm, np.zeros_like(height_mm), directions=directions
@@ -169,7 +174,7 @@ def diffracted_mtf(frequencies_per_mm: np.ndarray, lens: LensAsAPlane) -> np.nda
 
 def _edge_cosine() -> float:
     """The optical cosine (the NA) of the ray at the beam's edge, at rest."""
-    file = read_file((FOLDER / "diesel2p.zmx").read_text(encoding="utf-8"))
+    file = read_file((EVEN_BEAM / "diesel2p.zmx").read_text(encoding="utf-8"))
     edge = trace(
         in_configuration(file, AT_REST), np.array([0.0, BEAM_RADIUS_MM]), np.array([0.0, 0.0])
     )
@@ -218,7 +223,7 @@ def zemax_pixels_differ(configuration: int, reversed_sphere: bool = False) -> di
 def rms_wavefront(configuration: int, radius_mm: float) -> float:
     """RMS wavefront (waves), tilt taken away, on a sphere about the chief ray's point that
     crosses the axis ``radius_mm`` behind the image."""
-    file = read_file((FOLDER / "diesel2p.zmx").read_text(encoding="utf-8"))
+    file = read_file((EVEN_BEAM / "diesel2p.zmx").read_text(encoding="utf-8"))
     x, y, weight = (np.concatenate([[0.0], each]) for each in pupil_quadrature())
     rays = trace(in_configuration(file, configuration), BEAM_RADIUS_MM * x, BEAM_RADIUS_MM * y)
     from_chief = rays.points - rays.points[0]
@@ -235,7 +240,7 @@ def raycrafter_mtf(frequencies_per_mm: np.ndarray, summed_from_mm: float | None)
     """RayCrafter's MTF at rest; with ``summed_from_mm``, its light summed from a sphere that far
     behind the image instead of the exit pupil's (a test of the cause, not a way to use it)."""
     bench = Bench(empty=True)
-    bench.load_project(FOLDER / "diesel2p.raycrafter")
+    bench.load_project(EVEN_BEAM / "diesel2p.raycrafter")
     put_scanners_at_rest(bench)
     if summed_from_mm is None:
         return np.asarray(compute_mtf(bench.state(), 0, frequencies=frequencies_per_mm).tangential)
@@ -279,7 +284,7 @@ def position_results() -> list[dict]:
     """At rest and in the side positions: Strehl ratio and RMS wavefront (waves), each program's
     and the plain trace's."""
     scanning = Bench(empty=True)
-    scanning.load_project(FOLDER / "diesel2p.raycrafter")  # its fields are the configurations
+    scanning.load_project(EVEN_BEAM / "diesel2p.raycrafter")  # its fields are the configurations
     numbers = {
         int(entry["configuration"]): entry
         for entry in zemax.read_table(CONFIGURATIONS / "configurations.csv")

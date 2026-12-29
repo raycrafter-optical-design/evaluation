@@ -1,0 +1,38 @@
+{
+ "zmx": "two_LSM54_850_back_to_back.zmx",
+ "black_box_files": {
+  "Thorlabs LSM54-850": "../../blackbox/LSM54-850",
+  "Thorlabs LSM54-850 (turned round)": {
+   "design": "../../blackbox/LSM54-850",
+   "zar": "vendor/LSM54-850-Zemax-ZAR---Reverse-Black-Box.zar",
+   "zmx": "STN012326-S04.ZMX"
+  }
+ },
+ "as_exported": {
+  "field_type": "Angle",
+  "fields_y": [
+   0.0,
+   6.5,
+   13.0
+  ],
+  "afocal_image_space": true,
+  "wavelengths_um": [
+   0.98
+  ],
+  "aperture_type": "EntrancePupilDiameter",
+  "aperture_value": 4.0,
+  "apodization": {
+   "type": "Uniform"
+  }
+ },
+ "sampling": {
+  "ray_rings": 10,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_256x256",
+  "huygens_image_delta_um": 0.01,
+  "mtf_max_per_mm": 0.0,
+  "focus_range_mm": 10.0
+ }
+}

@@ -267,6 +267,7 @@ evaluation_tools/
                              zemax_analyses.json (run to rebuild them)
     remote_focusing_check.py their predicted focus, RMS wavefront and Strehl ratio against a plain trace of the exported
                              files (no Zemax), and against Zemax's run once there is one
+    scan_lens_pair_designs.py  two LSM54-850 scan lenses back to back between two scan mirrors (raycrafter #608)
     instrument_designs.py    RayCrafter's instruments as a user gets them: Twinkle (raycrafter #606) and three remote focusing
                              microscopes, the mirror at rest and moved (#605): their .raycrafter and zemax_analyses.json
                              (run to rebuild them)
@@ -284,6 +285,7 @@ evaluation_tools/
                              pages/zmx_round_trip_rows.py)
     diesel2p_designs.py      RayCrafter's Diesel2p mesoscope at its defaults: its .raycrafter (run to rebuild it)
     diesel2p_wave_check.py   its MTF, Strehl ratio and RMS wavefront from that trace, beside Zemax's and RayCrafter's
+                             (of the evenly lit beam's run, kept in diesel2p/superseded/)
     diffracted_stop.py       the MTF of a hard-edged beam whose edge goes to the lenses by diffraction, not by rays
     tissue_cones.py          a tissue phantom's emitter: the tissue's top surface, and RayCrafter's rays at Zemax's angles
     tissue_emitter_designs.py   the unscattered light of a tissue phantom's emitter, in air and under a coverslip: their
@@ -323,6 +325,7 @@ evaluation_tools/
     probe_blackbox.py        on the Zemax PC: what OpticStudio's API gives through a vendor's box
                              (`--transmission`: only what Zemax says of its loss, raycrafter #289)
     transmission_probe.py    the `--transmission` steps: polarised and unpolarised intensity through the box, with controls
+    turned_round_check.py    Zemax's rays through a vendor's file of a lens turned round against the surrogate's inverse
     reference_overlap.py     two Zemax runs of a lens compared at the field they share (Cousa_wide_field against Cousa at 3 deg)
     pupil.py                 a file's entrance pupil: a diameter, or Float By Stop Size (Cousa)
     sample_blackbox.py       on the Zemax PC: rays through the forward boxes, for fitting (#31); Cousa in two bands, 0.40 to 1.30 um

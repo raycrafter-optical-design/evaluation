@@ -851,8 +851,10 @@ names compares the rest. Each design's `zemax_analyses.md` has the numbers expec
 
 ## The Diesel2p mesoscope; a tissue phantom's emitter
 
-Run on 2026-12-27, with no warning: `diesel2p` (the file at rest, then its nine scan positions), `tissue_emitter_bare` and
-`tissue_emitter_under_coverslip`. Nothing is left to do. Each design's `zemax_analyses.md` has what was measured.
+`diesel2p` waits for a run with its Gaussian beam: see the last section.
+
+Run on 2026-12-27, with no warning: `diesel2p` with an evenly lit beam (the file at rest, then its nine scan positions), `tissue_emitter_bare` and
+`tissue_emitter_under_coverslip`. Each design's `zemax_analyses.md` has what was measured.
 
 ## Remote focusing (raycrafter #603)
 
@@ -873,7 +875,7 @@ names compares the rest. `designs/from_raycrafter/remote_focusing/zemax_analyses
 
 ## RayCrafter's instruments: Twinkle and remote focusing (raycrafter #606, #605)
 
-Not run yet. Seven designs, ordinary runs in every configuration (25 for Twinkle, 9 for each of the others), with the glass indices and the step
+Run on 2026-12-28; Zemax refused Twinkle, whose new export is in the next section. Seven designs, ordinary runs in every configuration (25 for Twinkle, 9 for each of the others), with the glass indices and the step
 `huygens_defocus`, which have both run before; then Zemax's layout pictures of four. About 20 minutes together, going by the
 Diesel2p's 11 seconds a configuration:
 
@@ -889,3 +891,18 @@ result. The other six do not have that glass, and run all the same.
 Afterwards, on any machine, `uv run python -m evaluation_tools.from_raycrafter.instrument_check` compares the run with the predictions,
 and says whether a glass explains a difference; `uv run python -m evaluation_tools.from_raycrafter.compare_zemax` with the
 seven names compares the rest.
+
+## Twinkle again, the Diesel2p's Gaussian beam, two scan lenses back to back (raycrafter #606, #608)
+
+Three designs. The PC needs one more of the vendor's files, `LSM54-850-Zemax-ZAR---Reverse-Black-Box.zar`, beside the Forward one in
+`designs\blackbox\LSM54-850\vendor\`. In the `from_zemax` folder:
+
+```
+uv run run_zemax_session.py two_LSM54_850_back_to_back twinkle diesel2p --list
+uv run run_zemax_session.py two_LSM54_850_back_to_back twinkle diesel2p
+```
+
+`--list` names two steps: the three runs in one command, and Twinkle's layout pictures. About 12 minutes, going by the 19 seconds a
+configuration of the instruments' last run; Twinkle, with 25, is most of it. The only new
+thing is the vendor's second file for one lens: Zemax must hold two black boxes, `LSM54-850.ZBB` and `LSM54-850 reversed.ZBB`. Each design's
+`zemax_analyses.md` has the numbers expected and what counts as a pass.

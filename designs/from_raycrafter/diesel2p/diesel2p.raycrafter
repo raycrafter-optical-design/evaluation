@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
   "format_version": 35,
-  "written_by": "RayCrafter 0.1.9.dev413+g43b3ba858",
+  "written_by": "RayCrafter 0.1.9.dev547+g77055fa06",
   "elements": [
     {
       "type": "fold_mirror",
@@ -1166,7 +1166,7 @@
   "fields": [
     {
       "kind": "beam",
-      "diameter_mm": 8.0,
+      "diameter_mm": 5.333333333333333,
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
@@ -1190,7 +1190,7 @@
     },
     {
       "kind": "beam",
-      "diameter_mm": 8.0,
+      "diameter_mm": 5.333333333333333,
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
@@ -1214,7 +1214,7 @@
     },
     {
       "kind": "beam",
-      "diameter_mm": 8.0,
+      "diameter_mm": 5.333333333333333,
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
@@ -1238,7 +1238,7 @@
     },
     {
       "kind": "beam",
-      "diameter_mm": 8.0,
+      "diameter_mm": 5.333333333333333,
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
@@ -1262,7 +1262,7 @@
     },
     {
       "kind": "beam",
-      "diameter_mm": 8.0,
+      "diameter_mm": 5.333333333333333,
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
@@ -1286,7 +1286,7 @@
     },
     {
       "kind": "beam",
-      "diameter_mm": 8.0,
+      "diameter_mm": 5.333333333333333,
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
@@ -1310,7 +1310,7 @@
     },
     {
       "kind": "beam",
-      "diameter_mm": 8.0,
+      "diameter_mm": 5.333333333333333,
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
@@ -1334,7 +1334,7 @@
     },
     {
       "kind": "beam",
-      "diameter_mm": 8.0,
+      "diameter_mm": 5.333333333333333,
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
@@ -1358,7 +1358,7 @@
     },
     {
       "kind": "beam",
-      "diameter_mm": 8.0,
+      "diameter_mm": 5.333333333333333,
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
@@ -1397,7 +1397,7 @@
   "detector": null,
   "fields_fill_stop": false,
   "stop_fill_fraction": 1.0,
-  "beam_profile": "uniform",
+  "beam_profile": "gaussian",
   "gaussian_fill_factor": 1.0,
   "source_medium": "air",
   "evaluation_plane_separate": false,

@@ -1,0 +1,15 @@
+{
+ "name": "two_LSM54_850_back_to_back",
+ "group": "scanners",
+ "title": "Two LSM54-850 scan lenses back to back, a 1:1 relay between scan mirrors",
+ "summary": "Two of Thorlabs' LSM54-850 scan lenses, the second turned round, take the light from one scan mirror's place to the next at the same size. Evenly lit 4 mm beams at 980 nm cross at the first mirror's place at 0, 6.5 and 13 degrees and leave the second lens parallel. RayCrafter uses its surrogate of the vendor's black box twice; Zemax the vendor's own two files.",
+ "tests": "RayCrafter's search for a relay between scan mirrors tells its user that this pair does better than every design it finds (raycrafter #608). Is it as good in Zemax: how flat the wavefront is at each angle, whether all the light gets through, and whether the beams stay on the second mirror? The turned-round lens is the inverse of RayCrafter's surrogate; Zemax has the vendor's file for that direction.",
+ "raycrafter_issues": [
+  608
+ ],
+ "raycrafter_project": "two_LSM54_850_back_to_back.raycrafter",
+ "zmx": "two_LSM54_850_back_to_back.zmx",
+ "wavelengths_um": [
+  0.98
+ ]
+}

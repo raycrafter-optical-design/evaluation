@@ -1,0 +1,11 @@
+{
+ "raycrafter": "two_LSM54_850_back_to_back.raycrafter",
+ "raycrafter_sha256": "18db88b161565a06bdf3a979b5e97ae0901015c0a031ab35a49d31e87cbeee4e",
+ "zmx": "two_LSM54_850_back_to_back.zmx",
+ "zmx_sha256": "75fd2a0d113745923779a78fae950ec3bd68f32c018ef4ceece2ff3fee29292f",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.9.dev547+g77055fa06",
+  "raycrafter_commit": "77055fa0627814aeb0c62c86f1bf3ceeb521e385"
+ }
+}
