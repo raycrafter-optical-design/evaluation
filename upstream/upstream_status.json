@@ -423,7 +423,7 @@
   },
   "55": {
    "status": "accepted",
-   "note": "Our report #1589, filed 2026-12-29, open; on 2026-12-30 the maintainer chose the fix and asked for a PR, which is ready. Offsets the distortion rows of SMOD4.5 and scan_and_tube_lens_20240508 behind their fold; RayCrafter is not affected.",
+   "note": "Our report #1589, filed 2026-12-29, open; on 2026-12-30 the maintainer chose the fix and asked for a PR: ours, #1640, filed that day, open. Offsets the distortion rows of SMOD4.5 and scan_and_tube_lens_20240508 behind their fold; RayCrafter is not affected.",
    "found": "2026-12-25",
    "complexity": "low",
    "importance": "medium",
