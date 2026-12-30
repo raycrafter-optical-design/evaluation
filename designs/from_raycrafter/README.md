@@ -295,6 +295,10 @@ and the cube turns it out of its side on the way back. The cube must be one cube
 (`from_raycrafter/cube_pass_check.py` decides).
 Run in Zemax on 2026-12-26. `python -m evaluation_tools.from_raycrafter.beam_splitter_cube_designs` rebuilds their projects.
 
+`polarisation_*` (added 2026-12-30, raycrafter #623, group "Polarised light") are a lens and, behind it, a wave plate, a
+polariser, a tilted plate or two folds. The central ray's polarisation is compared by `from_raycrafter/polarisation_check.py`.
+Not yet run in Zemax. `python -m evaluation_tools.from_raycrafter.polarisation_designs` rebuilds their projects.
+
 ```
 <name>/
   <name>.raycrafter        the design, as saved by RayCrafter

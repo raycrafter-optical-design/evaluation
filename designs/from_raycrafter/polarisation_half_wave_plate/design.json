@@ -1,0 +1,21 @@
+{
+ "name": "polarisation_half_wave_plate",
+ "group": "polarisation",
+ "title": "A half-wave plate at 22.5 degrees",
+ "summary": "A Thorlabs AC254-100-A focusing a 5 mm beam of 633 nm light, and in its focusing beam a half-wave plate for 633 nm, its fast axis 22.5 degrees from x.",
+ "tests": "What the part does to linear light (raycrafter #623): the light left, the angle and the ellipse.",
+ "raycrafter_issues": [
+  623
+ ],
+ "raycrafter_project": "polarisation_half_wave_plate.raycrafter",
+ "zmx": "polarisation_half_wave_plate.zmx",
+ "wavelengths_um": [
+  0.633
+ ],
+ "lede": "The polarisation is compared along the central ray by polarisation_check.py; the rows here are the ordinary ones.",
+ "findings": [],
+ "export_leaves_out": [
+  "- what wave plates and polarisers do to the polarisation (each is written as its plate of glass, and comes back as a window)",
+  "- the polarisation of the light"
+ ]
+}

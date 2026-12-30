@@ -1,0 +1,11 @@
+{
+ "raycrafter": "polarisation_quarter_wave_plate_532nm.raycrafter",
+ "raycrafter_sha256": "17a4952fe022a6007b9855845834584afc7c37678be5f5392e1b6a13b10524c6",
+ "zmx": "polarisation_quarter_wave_plate_532nm.zmx",
+ "zmx_sha256": "8b9436df456473e46608f891b9ad41d4dd3826ceb7e2f9599847931d41952fd7",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.9.dev555+gf5b170a9d",
+  "raycrafter_commit": "f5b170a9d1f2f0aef3ea6382d97393c6a2f8b23c"
+ }
+}

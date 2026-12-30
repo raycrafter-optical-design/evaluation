@@ -90,6 +90,9 @@ WIDE_FIELDS = "wide_fields"
 # Huygens PSFs with the image out of focus, the integral or the stop changed
 # (``zemax_huygens_defocus.py``, raycrafter #558): opt-in and added like POP.
 HUYGENS_DEFOCUS = "huygens_defocus"
+# The central ray's polarisation, with a Jones Matrix surface or coated mirrors
+# (``zemax_polarisation.py``, raycrafter #623): opt-in and added like POP.
+POLARISATION = "polarisation"
 # Steps that ``--only`` adds to a design already run, and that do not make it pending.
 ADDED_STEPS = (
     POP,
@@ -110,6 +113,7 @@ ADDED_STEPS = (
     TANGENT_PLANE_IMAGE,
     RELATIVE_ILLUMINATION,
     HUYGENS_DEFOCUS,
+    POLARISATION,
 )
 # Zemax's setting of the Huygens integral (System Explorer, Advanced): the name in a design's
 # ``sampling.huygens_integral``, and the member of ZOSAPI's ``HuygensIntegralSettings`` it sets.
@@ -1046,6 +1050,17 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
             )
             for analysis, given in settings[IMAGE_SIMULATION].get("settings", {}).items():
                 print(f"      {analysis}: " + ", ".join(f"{k} {v}" for k, v in given.items()))
+            continue
+        if name == POLARISATION:
+            plan = settings[POLARISATION]
+            change = "a Jones Matrix surface" if "jones" in plan else "coated mirrors"
+            if not {"jones", "mirror_coating"} & set(plan):
+                change = "no change to the file"
+            print(
+                f"    the central ray's polarisation, in linear light at {plan['launches_deg']} "
+                f"degrees, with {change}: polarisation/ (or alone, on a design already run: "
+                "--only polarisation). Not yet run in Zemax"
+            )
             continue
         if name == SPIDER:
             spider = settings[SPIDER]

@@ -155,6 +155,8 @@ evaluation_tools/
                              rays, RWCE through focus at RayCrafter's field points; also the step `"tolerancing_builds"`
     zemax_tolerancer.py      the opt-in step `"zemax_tolerancer"` (raycrafter #257, stage B): Zemax's own Tolerancing tool,
                              a sensitivity table of a few operands with every cell and setting read back (not yet run in Zemax)
+    zemax_polarisation.py    the opt-in polarisation step (`"polarisation"`, raycrafter #623): the central ray's field, with
+                             a Jones Matrix surface or coated mirrors
     zemax_spider.py          the opt-in spider step (`"spider"`, raycrafter #393): the on-axis light through over a
                              fine pupil grid, and single rays aimed either side of a vane's edge (not yet run in Zemax)
     zemax_seidel.py          S1 to S5 of each surface read finely from a run's seidel.txt (its waves table), and CL, CT (its mm table)
@@ -263,6 +265,9 @@ evaluation_tools/
                              their .raycrafter
     cube_pass_check.py       from Zemax's run of those two: whether the cube is one cube in space, the image where RayCrafter
                              has it, and the chief rays at RayCrafter's x and y
+    polarisation_designs.py  wave plates, a polariser, a tilted plate and two folds in polarised light (raycrafter #623):
+                             their .raycrafter
+    polarisation_check.py    from Zemax's run of those: the light left, its angle and its ellipse against RayCrafter's
     remote_focusing_designs.py   remote focusing at three positions of its mirror (raycrafter #603): their .raycrafter and
                              zemax_analyses.json (run to rebuild them)
     remote_focusing_check.py their predicted focus, RMS wavefront and Strehl ratio against a plain trace of the exported

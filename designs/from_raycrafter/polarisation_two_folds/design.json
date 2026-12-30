@@ -1,0 +1,20 @@
+{
+ "name": "polarisation_two_folds",
+ "group": "polarisation",
+ "title": "Two fold mirrors out of one plane, in polarised light",
+ "summary": "A Thorlabs AC254-100-A focusing a 5 mm beam of 633 nm light, and in its focusing beam a mirror that turns the light to +y and, 30 mm on, one that turns it to +x.",
+ "tests": "The direction of the polarisation in space behind each of two mirrors (raycrafter #623).",
+ "raycrafter_issues": [
+  623
+ ],
+ "raycrafter_project": "polarisation_two_folds.raycrafter",
+ "zmx": "polarisation_two_folds.zmx",
+ "wavelengths_um": [
+  0.633
+ ],
+ "lede": "The polarisation is compared along the central ray by polarisation_check.py; the rows here are the ordinary ones.",
+ "findings": [],
+ "export_leaves_out": [
+  "- the polarisation of the light"
+ ]
+}

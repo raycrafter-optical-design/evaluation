@@ -1,0 +1,11 @@
+{
+ "raycrafter": "polarisation_two_folds.raycrafter",
+ "raycrafter_sha256": "582debf74eec02d3683b67b1bcfea483224bd1e696e294d6a36df8d1792ec0a8",
+ "zmx": "polarisation_two_folds.zmx",
+ "zmx_sha256": "a47ed87ed5201cdcc3cec4e28a8e426463507cd570283fb62fe2ac39d570ea28",
+ "versions": {
+  "optiland": "0.7.1",
+  "raycrafter": "0.1.9.dev555+gf5b170a9d",
+  "raycrafter_commit": "f5b170a9d1f2f0aef3ea6382d97393c6a2f8b23c"
+ }
+}

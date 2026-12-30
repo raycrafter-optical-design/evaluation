@@ -175,6 +175,10 @@ from evaluation_tools.from_zemax.zemax_light_sheet import do_light_sheet  # noqa
 from evaluation_tools.from_zemax.zemax_mtf_reference import do_mtf_reference  # noqa: E402
 from evaluation_tools.from_zemax.zemax_optimise import do_optimise, optimise_plan  # noqa: E402
 from evaluation_tools.from_zemax.zemax_perturbed import do_perturbed  # noqa: E402
+from evaluation_tools.from_zemax.zemax_polarisation import (  # noqa: E402
+    do_polarisation,
+    polarisation_plan,
+)
 from evaluation_tools.from_zemax.zemax_pop import do_pop, pop_plan  # noqa: E402
 from evaluation_tools.from_zemax.zemax_probe import do_probe  # noqa: E402
 from evaluation_tools.from_zemax.zemax_rays import (  # noqa: E402
@@ -208,6 +212,7 @@ from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     OUTPUT_FOLDER,
     PARAXIAL_OPD_MODE_0,
     PERTURBED,
+    POLARISATION,
     POP,
     PROBE,
     QUICK_FOCUS,
@@ -1187,6 +1192,12 @@ def do_spider_step(run: Run, source: Path) -> None:
     do_spider(run, spider_plan(run.settings))
 
 
+def do_polarisation_step(run: Run, source: Path) -> None:
+    """The central ray's polarisation (``zemax_polarisation.py``; not yet run in Zemax)."""
+    open_design(run, source)
+    do_polarisation(run, polarisation_plan(run.settings))
+
+
 def do_chromatic_step(run: Run, source: Path) -> None:
     """Each wavelength's focus in the file as it is (``zemax_chromatic.py``, raycrafter #420)."""
     open_design(run, source)
@@ -1560,6 +1571,7 @@ def do_design(
         POP: lambda: do_pop_step(run, source),
         IMAGE_SIMULATION: lambda: do_image_simulation_step(run, source),
         SPIDER: lambda: do_spider_step(run, source),
+        POLARISATION: lambda: do_polarisation_step(run, source),
         CHROMATIC: lambda: do_chromatic_step(run, source),
         SECTIONS: lambda: do_sections_step(run, source),
         OPTIMISE: lambda: do_optimise_step(run, source),
@@ -1669,6 +1681,7 @@ ADDED_STEP_FUNCTIONS = {
     POP: do_pop_step,
     IMAGE_SIMULATION: do_image_simulation_step,
     SPIDER: do_spider_step,
+    POLARISATION: do_polarisation_step,
     CHROMATIC: do_chromatic_step,
     SECTIONS: do_sections_step,
     OPTIMISE: do_optimise_step,

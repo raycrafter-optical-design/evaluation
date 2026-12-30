@@ -16,6 +16,7 @@ RAYCRAFTER_GROUPS = {
     "singlets_achromats": "Singlets and achromats at infinity",
     "aspheres": "Aspheres",
     "folds": "Folds",
+    "polarisation": "Polarised light",
     "curved_mirrors": "Curved mirrors",
     "refractor_objectives": "Refractor objectives RayCrafter designs",
     "schmidt_cassegrains": "Schmidt-Cassegrains RayCrafter designs",

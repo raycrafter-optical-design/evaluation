@@ -1,0 +1,21 @@
+{
+ "name": "polarisation_tilted_plate",
+ "group": "polarisation",
+ "title": "An uncoated plate turned 45 degrees, in polarised light",
+ "summary": "A Thorlabs AC254-100-A focusing a 5 mm beam of 633 nm light, and in its focusing beam a 2 mm uncoated N-BK7 plate turned 45 degrees about x.",
+ "tests": "How much polarisation RayCrafter leaves out by taking a tilted plate to pass s and p alike (raycrafter #623).",
+ "raycrafter_issues": [
+  623
+ ],
+ "raycrafter_project": "polarisation_tilted_plate.raycrafter",
+ "zmx": "polarisation_tilted_plate.zmx",
+ "wavelengths_um": [
+  0.633
+ ],
+ "lede": "The polarisation is compared along the central ray by polarisation_check.py; the rows here are the ordinary ones.",
+ "findings": [],
+ "export_leaves_out": [
+  "- the polarisation of the light"
+ ],
+ "export_expected_first_order_warning": true
+}

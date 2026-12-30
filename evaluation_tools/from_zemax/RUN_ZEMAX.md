@@ -906,3 +906,16 @@ uv run run_zemax_session.py two_LSM54_850_back_to_back twinkle diesel2p
 configuration of the instruments' last run; Twinkle, with 25, is most of it. The only new
 thing is the vendor's second file for one lens: Zemax must hold two black boxes, `LSM54-850.ZBB` and `LSM54-850 reversed.ZBB`. Each design's
 `zemax_analyses.md` has the numbers expected and what counts as a pass.
+
+## Polarised light (raycrafter #623)
+
+Six small designs, with a step that is new and not yet run in Zemax (`polarisation`: the central ray's polarisation). About five
+minutes together, going by similar designs. In the `from_zemax` folder:
+
+```
+uv run run_zemax_session.py polarisation_half_wave_plate polarisation_quarter_wave_plate polarisation_quarter_wave_plate_532nm polarisation_polariser polarisation_tilted_plate polarisation_two_folds --list
+uv run run_zemax_session.py polarisation_half_wave_plate polarisation_quarter_wave_plate polarisation_quarter_wave_plate_532nm polarisation_polariser polarisation_tilted_plate polarisation_two_folds
+```
+
+If a step fails, hand it over all the same: `polarisation/polarisation_run.json` and `run.log` say why. Afterwards, on any machine,
+`uv run python -m evaluation_tools.from_raycrafter.polarisation_check` says pass or fail.
