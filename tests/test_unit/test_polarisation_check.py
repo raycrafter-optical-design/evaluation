@@ -125,7 +125,7 @@ class StandIn:
         field, direction = turn @ self.field, turn @ self.direction
         parts = [part for value in field for part in (value.real, value.imag)]
         power = float(np.linalg.norm(field) ** 2)
-        return (True, 1, 0, *parts, power, 0.0, 0.0, 0.0, *direction)
+        return (True, 1, 0, 0.0, 0.0, 0.0, *direction, *parts, power)
 
     def Close(self):
         pass
@@ -162,7 +162,7 @@ def run_step(name, monkeypatch, in_global_axes=False):
         SystemData=SimpleNamespace(Polarization=SimpleNamespace()),
         update_status=lambda: None,
     )
-    run = Written(zos=SimpleNamespace(ZOSAPI=api), oss=oss, wavelength=1, failed=[])
+    run = Written(zos=SimpleNamespace(ZOSAPI=api), oss=oss, wavelength=1, failed=[], warnings=[])
     step.do_polarisation(run, step.polarisation_plan(settings))
     return run.written
 
@@ -204,6 +204,29 @@ def test_a_mirror_that_delays_s_by_half_a_wave_fails(monkeypatch):
             row["exr"], row["exi"] = -row["exr"], -row["exi"]  # x is s at the first mirror
     failed = [row.what for row in rows_of(name, written) if row.judged and not row.passed]
     assert failed == ["coated, light at 30 deg, after 5"]
+
+
+def test_a_window_zemax_does_not_write_is_no_failed_step(caplog):
+    # On 2026-12-30 it was reported as a failure, though every number had been written
+    def refuses(run, *_):
+        run.warnings.append("the text was not written")
+        raise FileNotFoundError("ray_trace.txt")
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(zemax_windows, "run_analysis", refuses)
+        run = SimpleNamespace(warnings=["one from before"])
+        step.write_window(run, "jones")
+    assert run.warnings == ["one from before"]
+    assert "FAILED" not in caplog.text
+
+
+@pytest.mark.parametrize("name", DESIGNS)
+def test_zemaxs_run_agrees_with_raycrafter(name):
+    path = FROM_RAYCRAFTER / name / check.RESULT
+    written = check.with_right_names(json.loads(path.read_text(encoding="utf-8")))
+    judged = [row for row in rows_of(name, written) if row.judged]
+    assert judged
+    assert all(row.passed for row in judged)
 
 
 def test_the_tilted_plate_shows_what_raycrafter_leaves_out(monkeypatch):

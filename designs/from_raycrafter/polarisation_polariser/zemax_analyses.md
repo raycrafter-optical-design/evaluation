@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why ([raycrafter #623](https://github.com/raycrafter-optical-design/raycrafter/issues/623)). The
 settings are in `zemax_analyses.json`. A person runs `evaluation_tools/from_zemax/run_zemax_session.py` (`RUN_ZEMAX.md`
-beside it). Nothing is set by hand. The step `polarisation` (`zemax_polarisation.py`) is new and not yet run in Zemax.
+beside it). Nothing is set by hand. The step `polarisation` (`zemax_polarisation.py`) did the tracing.
 
 ## The design
 
@@ -21,3 +21,7 @@ Angles are from x towards y, along the central ray. 75 % of light at 0 degrees a
 
 `uv run python -m evaluation_tools.from_raycrafter.polarisation_check` says PASS on every row it judges: light left within 0.1
 percentage points, angle within 0.1 degrees, ratio of the ellipse's axes within 0.001, the same hand.
+
+## Result (Zemax run of 2026-12-30)
+
+PASS on every row judged. 75.000 % and 25.000 % are left. The angles are 29.990 and 30.031 degrees: Zemax adds the polariser's leak (1 part in 10 million) in step, RayCrafter out of step.

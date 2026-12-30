@@ -1059,7 +1059,7 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
             print(
                 f"    the central ray's polarisation, in linear light at {plan['launches_deg']} "
                 f"degrees, with {change}: polarisation/ (or alone, on a design already run: "
-                "--only polarisation). Not yet run in Zemax"
+                "--only polarisation)"
             )
             continue
         if name == SPIDER:

@@ -11867,6 +11867,581 @@
 "result": "match",
 "route_b": 0.001
 },
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|Focal length and f-number": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.5469834188379208,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|MTF (all wavelengths), every field": {
+"delta": 1.1235233680378931e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.5469834188379208,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|MTF (one wavelength), every field": {
+"delta": 1.1235233680378931e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|RMS spot against focus, every field": {
+"delta": 4.5770425400243164e-12,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|RMS wavefront, every field": {
+"delta": 2.071390444152027e-11,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|Ray fans, tangential and sagittal": {
+"delta": 4.218847493575595e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|Rays at the image, ray by ray: position": {
+"delta": 5.296590029624932e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|Rays at the image, ray by ray: slope": {
+"delta": 6.02176466944416e-17,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|Refractive index of each glass": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|Strehl ratio, every field": {
+"delta": 1.596436549622382e-08,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/polarisation_half_wave_plate|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 1.4863740664173598e-09,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/polarisation_polariser|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_polariser|Focal length and f-number": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/polarisation_polariser|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.5469834188379208,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/polarisation_polariser|MTF (all wavelengths), every field": {
+"delta": 1.1235233680378931e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_polariser|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.5469834188379208,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/polarisation_polariser|MTF (one wavelength), every field": {
+"delta": 1.1235233680378931e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_polariser|RMS spot against focus, every field": {
+"delta": 4.5770425400243164e-12,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/polarisation_polariser|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/polarisation_polariser|RMS wavefront, every field": {
+"delta": 2.071390444152027e-11,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/polarisation_polariser|Ray fans, tangential and sagittal": {
+"delta": 4.218847493575595e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_polariser|Rays at the image, ray by ray: position": {
+"delta": 5.296590029624932e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_polariser|Rays at the image, ray by ray: slope": {
+"delta": 6.02176466944416e-17,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/polarisation_polariser|Refractive index of each glass": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_polariser|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/polarisation_polariser|Strehl ratio, every field": {
+"delta": 1.596436549622382e-08,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_polariser|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/polarisation_polariser|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/polarisation_polariser|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/polarisation_polariser|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 1.4863740664173598e-09,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|Focal length and f-number": {
+"delta": 3.3306690738754696e-14,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.6782034821989802,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|MTF (all wavelengths), every field": {
+"delta": 1.1234831585105187e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.6782034821989802,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|MTF (one wavelength), every field": {
+"delta": 1.1234831585105187e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|RMS spot against focus, every field": {
+"delta": 2.123698206827711e-12,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|RMS wavefront, every field": {
+"delta": 2.9541754513560253e-11,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|Ray fans, tangential and sagittal": {
+"delta": 2.9976021664879227e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|Rays at the image, ray by ray: position": {
+"delta": 4.674816816191929e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|Rays at the image, ray by ray: slope": {
+"delta": 4.342930112011218e-17,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|Refractive index of each glass": {
+"delta": 2.220446049250313e-16,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|Strehl ratio, every field": {
+"delta": 1.565557850025101e-08,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate_532nm|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 6.63808427930207e-10,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|Chief ray at the image, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|Focal length and f-number": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.5469834188379208,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|MTF (all wavelengths), every field": {
+"delta": 1.1235233680378931e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.5469834188379208,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|MTF (one wavelength), every field": {
+"delta": 1.1235233680378931e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|RMS spot against focus, every field": {
+"delta": 4.5770425400243164e-12,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|RMS wavefront, every field": {
+"delta": 2.071390444152027e-11,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|Ray fans, tangential and sagittal": {
+"delta": 4.218847493575595e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|Rays at the image, ray by ray: position": {
+"delta": 5.296590029624932e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|Rays at the image, ray by ray: slope": {
+"delta": 6.02176466944416e-17,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|Refractive index of each glass": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|Strehl ratio, every field": {
+"delta": 1.596436549622382e-08,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/polarisation_quarter_wave_plate|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 1.4863740664173598e-09,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|Chief ray at the image, every field": {
+"delta": 5.551115123125783e-15,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|Focal length and f-number": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.8142998627480802,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|MTF (all wavelengths), every field": {
+"delta": 1.4045424781700122e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.8142998627480802,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|MTF (one wavelength), every field": {
+"delta": 1.4045424781700122e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|RMS spot against focus, every field": {
+"delta": 3.769226958506775e-12,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|RMS wavefront, every field": {
+"delta": 6.968460530831777e-12,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|Ray fans, tangential and sagittal": {
+"delta": 4.551914400963142e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|Rays at the image, ray by ray: position": {
+"delta": 5.6301554013256323e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|Rays at the image, ray by ray: slope": {
+"delta": 1.1631786594679454e-15,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|Refractive index of each glass": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|Strehl ratio, every field": {
+"delta": 0.0012178668905966639,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 7.105427357601002e-15,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/polarisation_tilted_plate|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 4.686831119276973e-09,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|Chief ray at the image, every field": {
+"delta": 3.944304526105059e-31,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|Focal length and f-number": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0001
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|Fold mirrors (2): distance along the light": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|MTF (all wavelengths), cutoff frequency, every field": {
+"delta": 0.5474255409182449,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|MTF (all wavelengths), every field": {
+"delta": 1.1235025414418898e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|MTF (one wavelength), cutoff frequency, every field": {
+"delta": 0.5474255409182449,
+"result": "match",
+"route_b": 2.0
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|MTF (one wavelength), every field": {
+"delta": 1.1235025414418898e-05,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|RMS spot against focus, every field": {
+"delta": 5.3112277164105356e-12,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|RMS spot radius, every field": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.1
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|RMS wavefront, every field": {
+"delta": 2.7584756798638282e-11,
+"result": "match",
+"route_b": 0.001
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|Ray fans, tangential and sagittal": {
+"delta": 1.3905543383430086e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|Rays at the image, ray by ray: position": {
+"delta": 2.126598803980535e-14,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|Rays at the image, ray by ray: slope": {
+"delta": 2.950713130990432e-16,
+"result": "match",
+"route_b": 1e-08
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|Refractive index of each glass": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-06
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|Share of the pupil's rays that get through the apertures": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.5
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|Strehl ratio, every field": {
+"delta": 1.9891789548864836e-08,
+"result": "match",
+"route_b": 0.005
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|Surfaces: curvatures and conics": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-12
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|Surfaces: thicknesses, gaps and semi-diameters": {
+"delta": 0.0,
+"result": "match",
+"route_b": 1e-09
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
+"delta": 0.0,
+"result": "match",
+"route_b": 0.0
+},
+"raycrafter|from_raycrafter/polarisation_two_folds|Zernike terms Z2 to Z21 (Zernike Standard)": {
+"delta": 4.902794824475105e-09,
+"result": "match",
+"route_b": 0.001
+},
 "raycrafter|from_raycrafter/rectangular_aperture_and_block|Chief ray at the image, every field": {
 "delta": 3.552713678800501e-15,
 "result": "match",

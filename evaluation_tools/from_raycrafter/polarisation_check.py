@@ -42,12 +42,17 @@ from evaluation_tools.from_raycrafter.polarisation_designs import (
     FROM_RAYCRAFTER,
     WAVELENGTH_NM,
 )
+from evaluation_tools.from_zemax.zemax_polarisation import COLUMNS
 
 RESULT = Path("Zemax_reference_output") / "polarisation" / "polarisation_run.json"
 TILTED = "polarisation_tilted_plate"
 TILT_DEG = 45.0
 LIMITS = {"share": 0.001, "angle_deg": 0.1, "axis_ratio": 0.001}
 DIRECTION_TOLERANCE = 1e-6  # of the ray's direction cosines, and of the field along the ray
+FIRST_RUN_NAMES = (
+    *("error", "exr", "exi", "eyr", "eyi", "ezr", "ezi", "intensity"),
+    *("x", "y", "z", "l", "m", "n"),
+)
 CIRCULAR = 0.99  # an ellipse rounder than this has no angle to compare
 
 
@@ -131,7 +136,8 @@ def zemax_field(row: dict[str, Any], axes: np.ndarray) -> np.ndarray:
     direction = np.array([row["l"], row["m"], row["n"]])
     rotation = np.array(row["rotation"]).reshape(3, 3)
     for turn in (rotation, np.eye(3)):  # the surface's own axes, then global ones
-        if np.allclose(turn @ direction, axes[2], atol=DIRECTION_TOLERANCE):
+        # Behind an odd number of mirrors Zemax gives the direction with its sign turned over
+        if abs(abs(turn @ direction @ axes[2]) - 1.0) < DIRECTION_TOLERANCE:
             field = turn @ raw
             if abs(field @ axes[2]) > DIRECTION_TOLERANCE * np.linalg.norm(field):
                 raise ValueError("Zemax's field is not across the ray: its axes are not the ray's")
@@ -166,6 +172,23 @@ def raycrafter_states(bench: Bench, launch_deg: float) -> tuple[list[State], Sta
         [converted(step.state, step.share) for step in result.steps],
         converted(result.final, result.share),
     )
+
+
+def with_right_names(run: dict[str, Any]) -> dict[str, Any]:
+    """The run with each number under its own name.
+
+    The first run in Zemax (2026-12-30) wrote every number, but took the field to come before the
+    ray's place and direction, where Zemax gives it after. Its file has no ``columns``.
+    """
+    if "columns" in run:
+        return run
+
+    def renamed(row: dict[str, Any]) -> dict[str, Any]:
+        values = [row[name] for name in FIRST_RUN_NAMES]
+        return {**row, **dict(zip(COLUMNS, values, strict=True))}
+
+    systems = {name: [renamed(row) for row in rows] for name, rows in run["systems"].items()}
+    return {**run, "systems": systems}
 
 
 def compare_design(name: str, bench: Bench, run: dict[str, Any]) -> list[Row]:
@@ -220,10 +243,12 @@ def main() -> int:
             print(f"{name}: the Zemax output is of another export")
             failed = True
             continue
-        run = load_json(folder / RESULT)
-        for step in run["failed"]:
+        run = with_right_names(load_json(folder / RESULT))
+        # The first run counted Zemax's own window as a step; nothing is compared with it
+        steps = [step for step in run["failed"] if "Zemax's window" not in step]
+        for step in steps:
             print(f"{name}: Zemax's step failed: {step}")
-        failed = failed or bool(run["failed"])
+        failed = failed or bool(steps)
         bench = Bench(empty=True)
         bench.load_project(str(folder / f"{name}.raycrafter"))
         for row in compare_design(name, bench, run):

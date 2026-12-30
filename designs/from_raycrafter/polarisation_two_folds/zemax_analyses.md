@@ -2,7 +2,7 @@
 
 What Zemax is asked for and why ([raycrafter #623](https://github.com/raycrafter-optical-design/raycrafter/issues/623)). The
 settings are in `zemax_analyses.json`. A person runs `evaluation_tools/from_zemax/run_zemax_session.py` (`RUN_ZEMAX.md`
-beside it). Nothing is set by hand. The step `polarisation` (`zemax_polarisation.py`) is new and not yet run in Zemax.
+beside it). Nothing is set by hand. The step `polarisation` (`zemax_polarisation.py`) did the tracing.
 
 ## The design
 
@@ -21,3 +21,7 @@ Angles are from x towards y, along the central ray. In RayCrafter's axes, which 
 
 `uv run python -m evaluation_tools.from_raycrafter.polarisation_check` says PASS on every row it judges: light left within 0.1
 percentage points, angle within 0.1 degrees, ratio of the ellipse's axes within 0.001, the same hand.
+
+## Result (Zemax run of 2026-12-30)
+
+PASS on every row judged. With the ideal coating every angle is RayCrafter's behind both mirrors, light at 30 degrees included: that coating adds no phase between s and p. Without a coating, Zemax's aluminium makes light at 30 degrees slightly elliptical behind the first mirror (1 : 0.085, 29.27 degrees); the second mirror, at right angles to it, undoes that.

@@ -1,0 +1,446 @@
+Polarization Ray Trace Data
+
+File : polarisation_quarter_wave_plate_532nm.zmx
+Title: 
+Date : 30/12/2026
+
+
+Lens units                    :	 Millimeters.
+Wavelength                    :	     0.532000000 µm
+Normalized X Field Coord (Hx) :	     0.000000000
+Normalized Y Field Coord (Hy) :	     0.000000000
+Normalized X Pupil Coord (Px) :	     0.000000000
+Normalized Y Pupil Coord (Py) :	     1.000000000
+
+Input Polarization:
+X-Field   :	  1.000000
+Y-Field   :	  0.000000
+X-Phase   :	  0.000000
+Y-Phase   :	  0.000000
+
+All coordinates and cosines are in surface local coordinates.
+
+
+
+Tracing ray to surface 1: AC254-100-A
+
+Path length through air                (tau):	   4.9820574E-02
+Internal absorption per mm           (alpha):	   0.0000000E+00
+Internal Transmittance of ray           (IT):	  1.000000000000
+Propagation Phase Factors            (pc,ps):	 -0.599433561672	  0.800424515580
+Coordinates on surface               (x,y,z):	   0.0000000E+00	   2.5000000E+00	   4.9820574E-02
+Direction cosines of incident ray (l1,m1,n1):	  0.000000000000	  0.000000000000	  1.000000000000
+Cosine of angle of incident ray             :	  0.999206046623	 (2.283305 deg)
+Cosine of angle of exit ray                 :	  0.999656195555	 (1.502470 deg)
+Direction cosines of exit ray     (l2,m2,n2):	  0.000000000000	 -0.013627713906	  0.999907138395
+Direction cosines of normal       (ln,mn,nn):	  0.000000000000	  0.039840637450	 -0.999206046623
+Direction cosines of S vector     (sx,sy,sz):	  1.000000000000	 -0.000000000000	  0.000000000000
+Direction cosines of P vector     (px,py,pz):	  0.000000000000	  1.000000000000	 -0.000000000000
+E field before coating (xyz)   (Exr,Eyr,Ezr):	 -0.599433561672	 -0.000000000000	 -0.000000000000
+                               (Exi,Eyi,Ezi):	  0.800424515580	  0.000000000000	  0.000000000000
+E field before coating (s&p)       (Esr,Epr):	 -0.599433561672	  0.000000000000
+                                   (Esi,Epi):	  0.800424515580	  0.000000000000
+Ray intensity before coating            (I1):	  1.000000000000
+Coating                                     :	  None defined, assuming bare glass.
+Intensity Reflection coefficients    (Rs,Rp):	  0.042600417313	  0.042422581219
+Intensity Transmission coefficients  (Ts,Tp):	  0.957399582687	  0.957577418781
+Intensity Absorption coefficients    (As,Ap):	  0.000000000000	  0.000000000000
+Diattenuation                            (D):	  0.000092865916
+Field Amplitude Reflection S pol   (rsr,rsi):	 -0.206398685348	  0.000000000000
+Field Amplitude Reflection P pol   (rpr,rpi):	 -0.205967427569	  0.000000000000
+Field Amplitude Transmission S pol (tsr,tsi):	  0.978467977343	 -0.000000000000
+Field Amplitude Transmission P pol (tpr,tpi):	  0.978558847888	 -0.000000000000
+Field Reflection Phase             (Prs,Prp):	  3.141592653590	  3.141592653590
+Field Reflection Retardance (P-S)       (Sr):	  0.000000000000	 (0.000000 deg)
+Field Reflection Retardance (P-S+pi)    (Sr):	  3.141592653590	 (180.000000 deg)
+Field Transmission Phase           (Pts,Ptp):	 -0.000000000000	 -0.000000000000
+Field Transmission Retardance (P-S)     (St):	  0.000000000000	 (0.000000 deg)
+Field Transmission Retardance (P-S+pi)  (St):	  3.141592653590	 (180.000000 deg)
+Ray Amplitude Reflection S pol     (rsr,rsi):	 -0.206398685348	  0.000000000000
+Ray Amplitude Reflection P pol     (rpr,rpi):	 -0.205967427569	  0.000000000000
+Ray Amplitude Transmission S pol   (tsr,tsi):	  0.978467977343	  0.000000000000
+Ray Amplitude Transmission P pol   (tpr,tpi):	  0.978558847888	  0.000000000000
+Ray Reflection Phase               (Prs,Prp):	  3.141592653590	  3.141592653590
+Ray Reflection Retardance (P-S)         (Sr):	  0.000000000000	 (0.000000 deg)
+Ray Reflection Retardance (P-S+pi)      (Sr):	  3.141592653590	 (180.000000 deg)
+Ray Transmission Phase             (Pts,Ptp):	  0.000000000000	  0.000000000000
+Ray Transmission Retardance (P-S)       (St):	  0.000000000000	 (0.000000 deg)
+Ray Transmission Retardance (P-S+pi)    (St):	  3.141592653590	 (180.000000 deg)
+Electric field after coating       (Esr,Epr):	 -0.586526544641	  0.000000000000
+                                   (Esi,Epi):	  0.783189756775	  0.000000000000
+Ray intensity after coating             (I2):	  0.957399582686
+Direction cosines of new S vector (sx,sy,sz):	  1.000000000000	 -0.000000000000	  0.000000000000
+Direction cosines of new P vector (px,py,pz):	  0.000000000000	  0.999907138395	  0.013627713906
+E field after                  (Exr,Eyr,Ezr):	 -0.586526544641	  0.000000000000	  0.000000000000
+                               (Exi,Eyi,Ezi):	  0.783189756775	  0.000000000000	  0.000000000000
+X, Y, and Z direction Amplitude (Ax, Ay, Az):	  0.978467977343	  0.000000000000	  0.000000000000
+X, Y, and Z direction Phase     (Px, Py, Pz):	  2.213589575519	  0.000000000000	  0.000000000000
+Phase difference between X and Y       (Pxy):	  2.213589575519	 (126.829340 deg)
+Major, Minor semi axis XY ellipse   (EM, Em):	  1.000000000000	  0.000000000000
+Angle of XY polarization ellipse        (Ap):	  0.000000000000	 (0.000000 deg)
+Ray intensity out                       (I2):	  0.957399582686
+
+
+Tracing ray to surface 2: 
+
+Path length through N-BK7              (tau):	   3.8849924E+00
+Internal absorption per mm           (alpha):	   1.8477395E-04
+Internal Transmittance of ray           (IT):	  0.999282412192
+Propagation Phase Factors            (pc,ps):	  0.699594599450	 -0.714539989380
+Coordinates on surface               (x,y,z):	   0.0000000E+00	   2.4470564E+00	  -6.5547820E-02
+Direction cosines of incident ray (l1,m1,n1):	  0.000000000000	 -0.013627713906	  0.999907138395
+Cosine of angle of incident ray             :	  0.997743727364	 (3.849596 deg)
+Cosine of angle of exit ray                 :	  0.998153844658	 (3.482079 deg)
+Direction cosines of exit ray     (l2,m2,n2):	  0.000000000000	 -0.007213693966	  0.999973980971
+Direction cosines of normal       (ln,mn,nn):	 -0.000000000000	 -0.053534378373	 -0.998566006998
+Direction cosines of S vector     (sx,sy,sz):	 -1.000000000000	  0.000000000000	  0.000000000000
+Direction cosines of P vector     (px,py,pz):	 -0.000000000000	 -0.999907138395	 -0.013627713906
+E field before coating (xyz)   (Exr,Eyr,Ezr):	  0.149236023614	  0.000000000000	  0.000000000000
+                               (Exi,Eyi,Ezi):	  0.966664974889	  0.000000000000	  0.000000000000
+E field before coating (s&p)       (Esr,Epr):	 -0.149236023614	 -0.000000000000
+                                   (Esi,Epi):	 -0.966664974889	 -0.000000000000
+Ray intensity before coating            (I1):	  0.956712564421
+Coating                                     :	  None defined, assuming bare glass.
+Intensity Reflection coefficients    (Rs,Rp):	  0.002526468852	  0.002485427415
+Intensity Transmission coefficients  (Ts,Tp):	  0.997473531148	  0.997514572585
+Intensity Absorption coefficients    (As,Ap):	  0.000000000000	  0.000000000000
+Diattenuation                            (D):	  0.000020572271
+Field Amplitude Reflection S pol   (rsr,rsi):	 -0.050263991607	  0.000000000000
+Field Amplitude Reflection P pol   (rpr,rpi):	 -0.049854061173	  0.000000000000
+Field Amplitude Transmission S pol (tsr,tsi):	  0.998735966684	 -0.000000000000
+Field Amplitude Transmission P pol (tpr,tpi):	  0.998756513163	 -0.000000000000
+Field Reflection Phase             (Prs,Prp):	  3.141592653590	  3.141592653590
+Field Reflection Retardance (P-S)       (Sr):	  0.000000000000	 (0.000000 deg)
+Field Reflection Retardance (P-S+pi)    (Sr):	  3.141592653590	 (180.000000 deg)
+Field Transmission Phase           (Pts,Ptp):	 -0.000000000000	 -0.000000000000
+Field Transmission Retardance (P-S)     (St):	  0.000000000000	 (0.000000 deg)
+Field Transmission Retardance (P-S+pi)  (St):	  3.141592653590	 (180.000000 deg)
+Ray Amplitude Reflection S pol     (rsr,rsi):	 -0.050263991607	  0.000000000000
+Ray Amplitude Reflection P pol     (rpr,rpi):	 -0.049854061173	  0.000000000000
+Ray Amplitude Transmission S pol   (tsr,tsi):	  0.998735966684	  0.000000000000
+Ray Amplitude Transmission P pol   (tpr,tpi):	  0.998756513163	  0.000000000000
+Ray Reflection Phase               (Prs,Prp):	  3.141592653590	  3.141592653590
+Ray Reflection Retardance (P-S)         (Sr):	  0.000000000000	 (0.000000 deg)
+Ray Reflection Retardance (P-S+pi)      (Sr):	  3.141592653590	 (180.000000 deg)
+Ray Transmission Phase             (Pts,Ptp):	  0.000000000000	  0.000000000000
+Ray Transmission Retardance (P-S)       (St):	  0.000000000000	 (0.000000 deg)
+Ray Transmission Retardance (P-S+pi)    (St):	  3.141592653590	 (180.000000 deg)
+Electric field after coating       (Esr,Epr):	 -0.149047384308	  0.000000000000
+                                   (Esi,Epi):	 -0.965443078155	 -0.000000000000
+Ray intensity after coating             (I2):	  0.954295459927
+Direction cosines of new S vector (sx,sy,sz):	 -1.000000000000	  0.000000000000	  0.000000000000
+Direction cosines of new P vector (px,py,pz):	 -0.000000000000	 -0.999973980971	 -0.007213693966
+E field after                  (Exr,Eyr,Ezr):	  0.149047384308	 -0.000000000000	 -0.000000000000
+                               (Exi,Eyi,Ezi):	  0.965443078155	  0.000000000000	  0.000000000000
+X, Y, and Z direction Amplitude (Ax, Ay, Az):	  0.976880473716	  0.000000000000	  0.000000000000
+X, Y, and Z direction Phase     (Px, Py, Pz):	  1.417623228835	  0.000000000000	  0.000000000000
+Phase difference between X and Y       (Pxy):	  1.417623228835	 (81.223828 deg)
+Major, Minor semi axis XY ellipse   (EM, Em):	  1.000000000000	  0.000000000000
+Angle of XY polarization ellipse        (Ap):	  0.000000000000	 (0.000000 deg)
+Ray intensity out                       (I2):	  0.954295459927
+
+
+Tracing ray to surface 3: 
+
+Path length through SF5                (tau):	   2.5426116E+00
+Internal absorption per mm           (alpha):	   1.9700668E-04
+Internal Transmittance of ray           (IT):	  0.999499213973
+Propagation Phase Factors            (pc,ps):	 -0.974275671289	 -0.225359526832
+Coordinates on surface               (x,y,z):	   0.0000000E+00	   2.4287148E+00	  -2.3002358E-02
+Direction cosines of incident ray (l1,m1,n1):	  0.000000000000	 -0.007213693966	  0.999973980971
+Cosine of angle of incident ray             :	  0.999657972510	 (1.498582 deg)
+Cosine of angle of exit ray                 :	  0.999034802249	 (2.517565 deg)
+Direction cosines of exit ray     (l2,m2,n2):	  0.000000000000	 -0.024995763765	  0.999687557087
+Direction cosines of normal       (ln,mn,nn):	 -0.000000000000	 -0.018940301126	 -0.999820616407
+Direction cosines of S vector     (sx,sy,sz):	 -1.000000000000	  0.000000000000	  0.000000000000
+Direction cosines of P vector     (px,py,pz):	 -0.000000000000	 -0.999973980971	 -0.007213693966
+E field before coating (xyz)   (Exr,Eyr,Ezr):	  0.072340434531	  0.000000000000	  0.000000000000
+                               (Exi,Eyi,Ezi):	 -0.973952988406	  0.000000000000	  0.000000000000
+E field before coating (s&p)       (Esr,Epr):	 -0.072340434531	 -0.000000000000
+                                   (Esi,Epi):	  0.973952988406	  0.000000000000
+Ray intensity before coating            (I1):	  0.953817562094
+Coating                                     :	  None defined, assuming bare glass.
+Intensity Reflection coefficients    (Rs,Rp):	  0.064473368446	  0.064177406095
+Intensity Transmission coefficients  (Ts,Tp):	  0.935526631554	  0.935822593905
+Intensity Absorption coefficients    (As,Ap):	  0.000000000000	  0.000000000000
+Diattenuation                            (D):	  0.000158154527
+Field Amplitude Reflection S pol   (rsr,rsi):	  0.253916065750	  0.000000000000
+Field Amplitude Reflection P pol   (rpr,rpi):	  0.253332599747	  0.000000000000
+Field Amplitude Transmission S pol (tsr,tsi):	  0.967226256650	 -0.000000000000
+Field Amplitude Transmission P pol (tpr,tpi):	  0.967379239960	 -0.000000000000
+Field Reflection Phase             (Prs,Prp):	  0.000000000000	  0.000000000000
+Field Reflection Retardance (P-S)       (Sr):	  0.000000000000	 (0.000000 deg)
+Field Reflection Retardance (P-S+pi)    (Sr):	  3.141592653590	 (180.000000 deg)
+Field Transmission Phase           (Pts,Ptp):	 -0.000000000000	 -0.000000000000
+Field Transmission Retardance (P-S)     (St):	  0.000000000000	 (0.000000 deg)
+Field Transmission Retardance (P-S+pi)  (St):	  3.141592653590	 (180.000000 deg)
+Ray Amplitude Reflection S pol     (rsr,rsi):	  0.253916065750	  0.000000000000
+Ray Amplitude Reflection P pol     (rpr,rpi):	  0.253332599747	  0.000000000000
+Ray Amplitude Transmission S pol   (tsr,tsi):	  0.967226256650	  0.000000000000
+Ray Amplitude Transmission P pol   (tpr,tpi):	  0.967379239960	  0.000000000000
+Ray Reflection Phase               (Prs,Prp):	  0.000000000000	  0.000000000000
+Ray Reflection Retardance (P-S)         (Sr):	  0.000000000000	 (0.000000 deg)
+Ray Reflection Retardance (P-S+pi)      (Sr):	  3.141592653590	 (180.000000 deg)
+Ray Transmission Phase             (Pts,Ptp):	  0.000000000000	  0.000000000000
+Ray Transmission Retardance (P-S)       (St):	  0.000000000000	 (0.000000 deg)
+Ray Transmission Retardance (P-S+pi)    (St):	  3.141592653590	 (180.000000 deg)
+Electric field after coating       (Esr,Epr):	 -0.069969567696	 -0.000000000000
+                                   (Esi,Epi):	  0.942032903130	  0.000000000000
+Ray intensity after coating             (I2):	  0.892321730982
+Direction cosines of new S vector (sx,sy,sz):	 -1.000000000000	  0.000000000000	  0.000000000000
+Direction cosines of new P vector (px,py,pz):	 -0.000000000000	 -0.999687557087	 -0.024995763765
+E field after                  (Exr,Eyr,Ezr):	  0.069969567696	  0.000000000000	  0.000000000000
+                               (Exi,Eyi,Ezi):	 -0.942032903130	  0.000000000000	  0.000000000000
+X, Y, and Z direction Amplitude (Ax, Ay, Az):	  0.944627826703	  0.000000000000	  0.000000000000
+X, Y, and Z direction Phase     (Px, Py, Pz):	 -1.496657384702	  0.000000000000	  0.000000000000
+Phase difference between X and Y       (Pxy):	 -1.496657384702	 (-85.752152 deg)
+Major, Minor semi axis XY ellipse   (EM, Em):	  1.000000000000	  0.000000000000
+Angle of XY polarization ellipse        (Ap):	  0.000000000000	 (0.000000 deg)
+Ray intensity out                       (I2):	  0.892321730982
+
+
+Tracing ray to surface 4: 
+
+Path length through air                (tau):	   3.3533480E+01
+Internal absorption per mm           (alpha):	   0.0000000E+00
+Internal Transmittance of ray           (IT):	  1.000000000000
+Propagation Phase Factors            (pc,ps):	  0.620309699707	  0.784356982787
+Coordinates on surface               (x,y,z):	   0.0000000E+00	   1.5905199E+00	   0.0000000E+00
+Direction cosines of incident ray (l1,m1,n1):	  0.000000000000	 -0.024995763765	  0.999687557087
+Cosine of angle of incident ray             :	  0.999687557087	 (1.432301 deg)
+Cosine of angle of exit ray                 :	  0.999687557087	 (1.432301 deg)
+Direction cosines of exit ray     (l2,m2,n2):	  0.000000000000	 -0.024995763765	  0.999687557087
+Direction cosines of normal       (ln,mn,nn):	  0.000000000000	  0.000000000000	 -1.000000000000
+Direction cosines of S vector     (sx,sy,sz):	 -1.000000000000	 -0.000000000000	 -0.000000000000
+Direction cosines of P vector     (px,py,pz):	  0.000000000000	 -0.999687557087	 -0.024995763765
+E field before coating (xyz)   (Exr,Eyr,Ezr):	  0.782292887111	  0.000000000000	  0.000000000000
+                               (Exi,Eyi,Ezi):	 -0.529471028250	  0.000000000000	  0.000000000000
+E field before coating (s&p)       (Esr,Epr):	 -0.023171192192	 -0.758884512725
+                                   (Esi,Epi):	  0.560834563649	 -0.031353736084
+Ray intensity before coating            (I1):	  0.892321730980
+Surface is a general Jones matrix.
+A real, A imag                              :	  0.353092725406	 -0.477931221695
+B real, B imag                              :	  0.646907274594	  0.477931221695
+C real, C imag                              :	  0.646907274594	  0.477931221695
+D real, D imag                              :	  0.353092725406	 -0.477931221695
+E field after Jones matrix     (Exr,Eyr,Ezr):	  0.023171192192	  0.758647404637	  0.018968898005
+                               (Exi,Eyi,Ezi):	 -0.560834563649	  0.031343939832	  0.000783710580
+Ray intensity after Jones matrix        (Ij):	  0.891961072351
+Coating                                     :	  None defined, assuming bare glass.
+Intensity Reflection coefficients    (Rs,Rp):	  0.000000000000	  0.000000000000
+Intensity Transmission coefficients  (Ts,Tp):	  1.000000000000	  1.000000000000
+Intensity Absorption coefficients    (As,Ap):	  0.000000000000	  0.000000000000
+Diattenuation                            (D):	  0.000000000000
+Field Amplitude Reflection S pol   (rsr,rsi):	  0.000000000000	  0.000000000000
+Field Amplitude Reflection P pol   (rpr,rpi):	  0.000000000000	  0.000000000000
+Field Amplitude Transmission S pol (tsr,tsi):	  1.000000000000	 -0.000000000000
+Field Amplitude Transmission P pol (tpr,tpi):	  1.000000000000	 -0.000000000000
+Field Reflection Phase             (Prs,Prp):	  0.000000000000	  0.000000000000
+Field Reflection Retardance (P-S)       (Sr):	  0.000000000000	 (0.000000 deg)
+Field Reflection Retardance (P-S+pi)    (Sr):	  3.141592653590	 (180.000000 deg)
+Field Transmission Phase           (Pts,Ptp):	 -0.000000000000	 -0.000000000000
+Field Transmission Retardance (P-S)     (St):	  0.000000000000	 (0.000000 deg)
+Field Transmission Retardance (P-S+pi)  (St):	  3.141592653590	 (180.000000 deg)
+Ray Amplitude Reflection S pol     (rsr,rsi):	  0.000000000000	  0.000000000000
+Ray Amplitude Reflection P pol     (rpr,rpi):	  0.000000000000	  0.000000000000
+Ray Amplitude Transmission S pol   (tsr,tsi):	  1.000000000000	  0.000000000000
+Ray Amplitude Transmission P pol   (tpr,tpi):	  1.000000000000	  0.000000000000
+Ray Reflection Phase               (Prs,Prp):	  0.000000000000	  0.000000000000
+Ray Reflection Retardance (P-S)         (Sr):	  0.000000000000	 (0.000000 deg)
+Ray Reflection Retardance (P-S+pi)      (Sr):	  3.141592653590	 (180.000000 deg)
+Ray Transmission Phase             (Pts,Ptp):	  0.000000000000	  0.000000000000
+Ray Transmission Retardance (P-S)       (St):	  0.000000000000	 (0.000000 deg)
+Ray Transmission Retardance (P-S+pi)    (St):	  3.141592653590	 (180.000000 deg)
+Electric field after coating       (Esr,Epr):	 -0.023171192192	 -0.758884512725
+                                   (Esi,Epi):	  0.560834563649	 -0.031353736084
+Ray intensity after coating             (I2):	  0.891961072351
+Direction cosines of new S vector (sx,sy,sz):	 -1.000000000000	 -0.000000000000	 -0.000000000000
+Direction cosines of new P vector (px,py,pz):	  0.000000000000	 -0.999687557087	 -0.024995763765
+E field after                  (Exr,Eyr,Ezr):	  0.023171192192	  0.758647404637	  0.018968898005
+                               (Exi,Eyi,Ezi):	 -0.560834563649	  0.031343939832	  0.000783710580
+X, Y, and Z direction Amplitude (Ax, Ay, Az):	  0.561313024907	  0.759294624719	  0.018985080821
+X, Y, and Z direction Phase     (Px, Py, Pz):	 -1.529504254297	  0.041292072497	  0.041292072497
+Phase difference between X and Y       (Pxy):	 -1.570796326795	 (-90.000000 deg)
+Major, Minor semi axis XY ellipse   (EM, Em):	  0.759294624719	  0.561313024907
+Angle of XY polarization ellipse        (Ap):	  1.570796326795	 (90.000000 deg)
+Ray intensity out                       (I2):	  0.891961072351
+
+
+Tracing ray to surface 5: 
+
+Path length through air                (tau):	   0.0000000E+00
+Internal absorption per mm           (alpha):	   0.0000000E+00
+Internal Transmittance of ray           (IT):	  1.000000000000
+Propagation Phase Factors            (pc,ps):	  1.000000000000	 -0.000000000000
+Coordinates on surface               (x,y,z):	   0.0000000E+00	   1.5905199E+00	   0.0000000E+00
+Direction cosines of incident ray (l1,m1,n1):	  0.000000000000	 -0.024995763765	  0.999687557087
+Cosine of angle of incident ray             :	  0.999687557087	 (1.432301 deg)
+Cosine of angle of exit ray                 :	  0.999853577171	 (0.980499 deg)
+Direction cosines of exit ray     (l2,m2,n2):	  0.000000000000	 -0.017112107362	  0.999853577171
+Direction cosines of normal       (ln,mn,nn):	  0.000000000000	  0.000000000000	 -1.000000000000
+Direction cosines of S vector     (sx,sy,sz):	 -1.000000000000	 -0.000000000000	 -0.000000000000
+Direction cosines of P vector     (px,py,pz):	  0.000000000000	 -0.999687557087	 -0.024995763765
+E field before coating (xyz)   (Exr,Eyr,Ezr):	  0.023171192192	  0.758647404637	  0.018968898005
+                               (Exi,Eyi,Ezi):	 -0.560834563649	  0.031343939832	  0.000783710580
+E field before coating (s&p)       (Esr,Epr):	 -0.023171192192	 -0.758884512725
+                                   (Esi,Epi):	  0.560834563649	 -0.031353736084
+Ray intensity before coating            (I1):	  0.891961072351
+Coating                                     :	  None defined, assuming bare glass.
+Intensity Reflection coefficients    (Rs,Rp):	  0.035083298029	  0.035023297096
+Intensity Transmission coefficients  (Ts,Tp):	  0.964916701971	  0.964976702904
+Intensity Absorption coefficients    (As,Ap):	  0.000000000000	  0.000000000000
+Diattenuation                            (D):	  0.000031090284
+Field Amplitude Reflection S pol   (rsr,rsi):	 -0.187305360386	  0.000000000000
+Field Amplitude Reflection P pol   (rpr,rpi):	 -0.187145123088	  0.000000000000
+Field Amplitude Transmission S pol (tsr,tsi):	  0.982301736724	 -0.000000000000
+Field Amplitude Transmission P pol (tpr,tpi):	  0.982332277238	 -0.000000000000
+Field Reflection Phase             (Prs,Prp):	  3.141592653590	  3.141592653590
+Field Reflection Retardance (P-S)       (Sr):	  0.000000000000	 (0.000000 deg)
+Field Reflection Retardance (P-S+pi)    (Sr):	  3.141592653590	 (180.000000 deg)
+Field Transmission Phase           (Pts,Ptp):	 -0.000000000000	 -0.000000000000
+Field Transmission Retardance (P-S)     (St):	  0.000000000000	 (0.000000 deg)
+Field Transmission Retardance (P-S+pi)  (St):	  3.141592653590	 (180.000000 deg)
+Ray Amplitude Reflection S pol     (rsr,rsi):	 -0.187305360386	  0.000000000000
+Ray Amplitude Reflection P pol     (rpr,rpi):	 -0.187145123088	  0.000000000000
+Ray Amplitude Transmission S pol   (tsr,tsi):	  0.982301736724	  0.000000000000
+Ray Amplitude Transmission P pol   (tpr,tpi):	  0.982332277238	  0.000000000000
+Ray Reflection Phase               (Prs,Prp):	  3.141592653590	  3.141592653590
+Ray Reflection Retardance (P-S)         (Sr):	  0.000000000000	 (0.000000 deg)
+Ray Reflection Retardance (P-S+pi)      (Sr):	  3.141592653590	 (180.000000 deg)
+Ray Transmission Phase             (Pts,Ptp):	  0.000000000000	  0.000000000000
+Ray Transmission Retardance (P-S)       (St):	  0.000000000000	 (0.000000 deg)
+Ray Transmission Retardance (P-S+pi)    (St):	  3.141592653590	 (180.000000 deg)
+Electric field after coating       (Esr,Epr):	 -0.022761102332	 -0.745476751546
+                                   (Esi,Epi):	  0.550908765887	 -0.030799786968
+Ray intensity after coating             (I2):	  0.860702750083
+Direction cosines of new S vector (sx,sy,sz):	 -1.000000000000	 -0.000000000000	 -0.000000000000
+Direction cosines of new P vector (px,py,pz):	  0.000000000000	 -0.999853577171	 -0.017112107362
+E field after                  (Exr,Eyr,Ezr):	  0.022761102332	  0.745367596731	  0.012756678208
+                               (Exi,Eyi,Ezi):	 -0.550908765887	  0.030795277176	  0.000527049261
+X, Y, and Z direction Amplitude (Ax, Ay, Az):	  0.551378759212	  0.746003487494	  0.012767561232
+X, Y, and Z direction Phase     (Px, Py, Pz):	 -1.529504254297	  0.041292072497	  0.041292072497
+Phase difference between X and Y       (Pxy):	 -1.570796326795	 (-90.000000 deg)
+Major, Minor semi axis XY ellipse   (EM, Em):	  0.746003487494	  0.551378759212
+Angle of XY polarization ellipse        (Ap):	  1.570796326795	 (90.000000 deg)
+Ray intensity out                       (I2):	  0.860702750083
+
+
+Tracing ray to surface 6: 
+
+Path length through SILICA             (tau):	   2.0002929E+00
+Internal absorption per mm           (alpha):	  -0.0000000E+00
+Internal Transmittance of ray           (IT):	  1.000000000000
+Propagation Phase Factors            (pc,ps):	  0.417746815642	 -0.908563480458
+Coordinates on surface               (x,y,z):	   0.0000000E+00	   1.5562907E+00	   0.0000000E+00
+Direction cosines of incident ray (l1,m1,n1):	  0.000000000000	 -0.017112107362	  0.999853577171
+Cosine of angle of incident ray             :	  0.999853577171	 (0.980499 deg)
+Cosine of angle of exit ray                 :	  0.999687557087	 (1.432301 deg)
+Direction cosines of exit ray     (l2,m2,n2):	  0.000000000000	 -0.024995763765	  0.999687557087
+Direction cosines of normal       (ln,mn,nn):	  0.000000000000	  0.000000000000	 -1.000000000000
+Direction cosines of S vector     (sx,sy,sz):	 -1.000000000000	 -0.000000000000	 -0.000000000000
+Direction cosines of P vector     (px,py,pz):	  0.000000000000	 -0.999853577171	 -0.017112107362
+E field before coating (xyz)   (Exr,Eyr,Ezr):	 -0.491027207730	  0.339354404230	  0.005807919411
+                               (Exi,Eyi,Ezi):	 -0.250820289012	 -0.664349148930	 -0.011370078801
+E field before coating (s&p)       (Esr,Epr):	  0.491027207730	 -0.339404100739
+                                   (Esi,Epi):	  0.250820289012	  0.664446439057
+Ray intensity before coating            (I1):	  0.860702750085
+Coating                                     :	  None defined, assuming bare glass.
+Intensity Reflection coefficients    (Rs,Rp):	  0.035083298029	  0.035023297096
+Intensity Transmission coefficients  (Ts,Tp):	  0.964916701971	  0.964976702904
+Intensity Absorption coefficients    (As,Ap):	  0.000000000000	  0.000000000000
+Diattenuation                            (D):	  0.000031090284
+Field Amplitude Reflection S pol   (rsr,rsi):	  0.187305360386	  0.000000000000
+Field Amplitude Reflection P pol   (rpr,rpi):	  0.187145123088	  0.000000000000
+Field Amplitude Transmission S pol (tsr,tsi):	  0.982301736724	 -0.000000000000
+Field Amplitude Transmission P pol (tpr,tpi):	  0.982332277238	 -0.000000000000
+Field Reflection Phase             (Prs,Prp):	  0.000000000000	  0.000000000000
+Field Reflection Retardance (P-S)       (Sr):	  0.000000000000	 (0.000000 deg)
+Field Reflection Retardance (P-S+pi)    (Sr):	  3.141592653590	 (180.000000 deg)
+Field Transmission Phase           (Pts,Ptp):	 -0.000000000000	 -0.000000000000
+Field Transmission Retardance (P-S)     (St):	  0.000000000000	 (0.000000 deg)
+Field Transmission Retardance (P-S+pi)  (St):	  3.141592653590	 (180.000000 deg)
+Ray Amplitude Reflection S pol     (rsr,rsi):	  0.187305360386	  0.000000000000
+Ray Amplitude Reflection P pol     (rpr,rpi):	  0.187145123088	  0.000000000000
+Ray Amplitude Transmission S pol   (tsr,tsi):	  0.982301736724	  0.000000000000
+Ray Amplitude Transmission P pol   (tpr,tpi):	  0.982332277238	  0.000000000000
+Ray Reflection Phase               (Prs,Prp):	  0.000000000000	  0.000000000000
+Ray Reflection Retardance (P-S)         (Sr):	  0.000000000000	 (0.000000 deg)
+Ray Reflection Retardance (P-S+pi)      (Sr):	  3.141592653590	 (180.000000 deg)
+Ray Transmission Phase             (Pts,Ptp):	  0.000000000000	  0.000000000000
+Ray Transmission Retardance (P-S)       (St):	  0.000000000000	 (0.000000 deg)
+Ray Transmission Retardance (P-S+pi)    (St):	  3.141592653590	 (180.000000 deg)
+Electric field after coating       (Esr,Epr):	  0.482336878931	 -0.333407603182
+                                   (Esi,Epi):	  0.246381205502	  0.652707183582
+Ray intensity after coating             (I2):	  0.830539860562
+Direction cosines of new S vector (sx,sy,sz):	 -1.000000000000	 -0.000000000000	 -0.000000000000
+Direction cosines of new P vector (px,py,pz):	  0.000000000000	 -0.999687557087	 -0.024995763765
+E field after                  (Exr,Eyr,Ezr):	 -0.482336878931	  0.333303432340	  0.008333777686
+                               (Exi,Eyi,Ezi):	 -0.246381205502	 -0.652503249848	 -0.016314914568
+X, Y, and Z direction Amplitude (Ax, Ay, Az):	  0.541620312767	  0.732701623495	  0.018320160695
+X, Y, and Z direction Phase     (Px, Py, Pz):	 -2.669336620645	 -1.098540293850	 -1.098540293850
+Phase difference between X and Y       (Pxy):	 -1.570796326795	 (-90.000000 deg)
+Major, Minor semi axis XY ellipse   (EM, Em):	  0.732701623495	  0.541620312767
+Angle of XY polarization ellipse        (Ap):	  1.570796326795	 (90.000000 deg)
+Ray intensity out                       (I2):	  0.830539860562
+
+
+Tracing ray to surface 7: 
+
+Path length through air                (tau):	   6.2265454E+01
+Internal absorption per mm           (alpha):	   0.0000000E+00
+Internal Transmittance of ray           (IT):	  1.000000000000
+Propagation Phase Factors            (pc,ps):	 -0.469703023356	 -0.882824484196
+Coordinates on surface               (x,y,z):	   0.0000000E+00	  -8.1937891E-05	   0.0000000E+00
+Direction cosines of incident ray (l1,m1,n1):	  0.000000000000	 -0.024995763765	  0.999687557087
+Cosine of angle of incident ray             :	  0.999687557087	 (1.432301 deg)
+Cosine of angle of exit ray                 :	  0.999687557087	 (1.432301 deg)
+Direction cosines of exit ray     (l2,m2,n2):	  0.000000000000	 -0.024995763765	  0.999687557087
+Direction cosines of normal       (ln,mn,nn):	  0.000000000000	  0.000000000000	 -1.000000000000
+Direction cosines of S vector     (sx,sy,sz):	 -1.000000000000	 -0.000000000000	 -0.000000000000
+Direction cosines of P vector     (px,py,pz):	  0.000000000000	 -0.999687557087	 -0.024995763765
+E field before coating (xyz)   (Exr,Eyr,Ezr):	  0.009043729647	 -0.732599474848	 -0.018317606614
+                               (Exi,Eyi,Ezi):	  0.541544803474	  0.012234318467	  0.000305901711
+E field before coating (s&p)       (Esr,Epr):	 -0.009043729647	  0.732828441902
+                                   (Esi,Epi):	 -0.541544803474	 -0.012238142188
+Ray intensity before coating            (I1):	  0.830539860600
+Coating                                     :	  None defined, assuming bare glass.
+Intensity Reflection coefficients    (Rs,Rp):	  0.000000000000	  0.000000000000
+Intensity Transmission coefficients  (Ts,Tp):	  1.000000000000	  1.000000000000
+Intensity Absorption coefficients    (As,Ap):	  0.000000000000	  0.000000000000
+Diattenuation                            (D):	  0.000000000000
+Field Amplitude Reflection S pol   (rsr,rsi):	  0.000000000000	  0.000000000000
+Field Amplitude Reflection P pol   (rpr,rpi):	  0.000000000000	  0.000000000000
+Field Amplitude Transmission S pol (tsr,tsi):	  1.000000000000	 -0.000000000000
+Field Amplitude Transmission P pol (tpr,tpi):	  1.000000000000	 -0.000000000000
+Field Reflection Phase             (Prs,Prp):	  0.000000000000	  0.000000000000
+Field Reflection Retardance (P-S)       (Sr):	  0.000000000000	 (0.000000 deg)
+Field Reflection Retardance (P-S+pi)    (Sr):	  3.141592653590	 (180.000000 deg)
+Field Transmission Phase           (Pts,Ptp):	 -0.000000000000	 -0.000000000000
+Field Transmission Retardance (P-S)     (St):	  0.000000000000	 (0.000000 deg)
+Field Transmission Retardance (P-S+pi)  (St):	  3.141592653590	 (180.000000 deg)
+Ray Amplitude Reflection S pol     (rsr,rsi):	  0.000000000000	  0.000000000000
+Ray Amplitude Reflection P pol     (rpr,rpi):	  0.000000000000	  0.000000000000
+Ray Amplitude Transmission S pol   (tsr,tsi):	  1.000000000000	  0.000000000000
+Ray Amplitude Transmission P pol   (tpr,tpi):	  1.000000000000	  0.000000000000
+Ray Reflection Phase               (Prs,Prp):	  0.000000000000	  0.000000000000
+Ray Reflection Retardance (P-S)         (Sr):	  0.000000000000	 (0.000000 deg)
+Ray Reflection Retardance (P-S+pi)      (Sr):	  3.141592653590	 (180.000000 deg)
+Ray Transmission Phase             (Pts,Ptp):	  0.000000000000	  0.000000000000
+Ray Transmission Retardance (P-S)       (St):	  0.000000000000	 (0.000000 deg)
+Ray Transmission Retardance (P-S+pi)    (St):	  3.141592653590	 (180.000000 deg)
+Electric field after coating       (Esr,Epr):	 -0.009043729647	  0.732828441902
+                                   (Esi,Epi):	 -0.541544803474	 -0.012238142188
+Ray intensity after coating             (I2):	  0.830539860600
+Direction cosines of new S vector (sx,sy,sz):	 -1.000000000000	 -0.000000000000	 -0.000000000000
+Direction cosines of new P vector (px,py,pz):	  0.000000000000	 -0.999687557087	 -0.024995763765
+E field after                  (Exr,Eyr,Ezr):	  0.009043729647	 -0.732599474848	 -0.018317606614
+                               (Exi,Eyi,Ezi):	  0.541544803474	  0.012234318467	  0.000305901711
+X, Y, and Z direction Amplitude (Ax, Ay, Az):	  0.541620312780	  0.732701623512	  0.018320160696
+X, Y, and Z direction Phase     (Px, Py, Pz):	  1.554098005609	  3.124894332404	  3.124894332404
+Phase difference between X and Y       (Pxy):	 -1.570796326795	 (-90.000000 deg)
+Major, Minor semi axis XY ellipse   (EM, Em):	  0.732701623512	  0.541620312780
+Angle of XY polarization ellipse        (Ap):	  1.570796326795	 (90.000000 deg)
+Ray intensity out                       (I2):	  0.830539860600
+SUMMARY
+
+Total transmitted intensity:	  0.830539860600

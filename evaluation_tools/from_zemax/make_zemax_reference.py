@@ -1193,7 +1193,7 @@ def do_spider_step(run: Run, source: Path) -> None:
 
 
 def do_polarisation_step(run: Run, source: Path) -> None:
-    """The central ray's polarisation (``zemax_polarisation.py``; not yet run in Zemax)."""
+    """The central ray's polarisation (``zemax_polarisation.py``)."""
     open_design(run, source)
     do_polarisation(run, polarisation_plan(run.settings))
 

@@ -909,13 +909,13 @@ thing is the vendor's second file for one lens: Zemax must hold two black boxes,
 
 ## Polarised light (raycrafter #623)
 
-Six small designs, with a step that is new and not yet run in Zemax (`polarisation`: the central ray's polarisation). About five
-minutes together, going by similar designs. In the `from_zemax` folder:
+Run on 2026-12-30, in 28 seconds. Six small designs with the step `polarisation` (the central ray's polarisation). In the `from_zemax` folder:
 
 ```
 uv run run_zemax_session.py polarisation_half_wave_plate polarisation_quarter_wave_plate polarisation_quarter_wave_plate_532nm polarisation_polariser polarisation_tilted_plate polarisation_two_folds --list
 uv run run_zemax_session.py polarisation_half_wave_plate polarisation_quarter_wave_plate polarisation_quarter_wave_plate_532nm polarisation_polariser polarisation_tilted_plate polarisation_two_folds
 ```
 
-If a step fails, hand it over all the same: `polarisation/polarisation_run.json` and `run.log` say why. Afterwards, on any machine,
+That run ended with "FAILED polarisation coated: Zemax's window". Nothing was missing: it was a printout nobody compares, and the
+script no longer asks for it. Any failed step it names now is a real one: hand over `run.log`. Afterwards, on any machine,
 `uv run python -m evaluation_tools.from_raycrafter.polarisation_check` says pass or fail.

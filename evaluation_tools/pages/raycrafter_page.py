@@ -17,6 +17,7 @@ from evaluation_tools.designs import load_json
 from evaluation_tools.differences import largest
 from evaluation_tools.from_raycrafter.export_record import RECORD_FILE
 from evaluation_tools.from_zemax import black_box_splice
+from evaluation_tools.from_zemax.zemax_settings import POLARISATION
 from evaluation_tools.pages import definitions, linear_mapping, tolerances, zemax_spread
 from evaluation_tools.pages.comparison import tally_counts, verdicts
 from evaluation_tools.pages.cut_beam_rows import cut_beam_rows
@@ -135,7 +136,13 @@ def verdict_rows(results: dict) -> list[dict]:
     sampling = [
         text for text in results["zemax_warnings"] if is_unscored_sampling_warning(text, fields)
     ]
-    warnings = [text for text in results["zemax_warnings"] if text not in sampling]
+    # Nor is a printout Zemax did not write (raycrafter #623), with which nothing is compared.
+    printout = f"{POLARISATION}/ray_trace_"
+    warnings = [
+        text
+        for text in results["zemax_warnings"]
+        if text not in sampling and not text.startswith(printout)
+    ]
     explained = []
     if results["afocal"]:
         # With Afocal Image Space ticked, Zemax's ray trace stops on the exit pupil, so the run's

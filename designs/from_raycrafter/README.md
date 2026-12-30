@@ -297,7 +297,7 @@ Run in Zemax on 2026-12-26. `python -m evaluation_tools.from_raycrafter.beam_spl
 
 `polarisation_*` (added 2026-12-30, raycrafter #623, group "Polarised light") are a lens and, behind it, a wave plate, a
 polariser, a tilted plate or two folds. The central ray's polarisation is compared by `from_raycrafter/polarisation_check.py`.
-Not yet run in Zemax. `python -m evaluation_tools.from_raycrafter.polarisation_designs` rebuilds their projects.
+Run in Zemax on 2026-12-30. `python -m evaluation_tools.from_raycrafter.polarisation_designs` rebuilds their projects.
 
 ```
 <name>/

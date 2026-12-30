@@ -1,7 +1,6 @@
 """The polarisation of the central ray in Zemax, for ``make_zemax_reference.py`` (raycrafter #623).
 
-NOT YET RUN IN ZEMAX: written on 2026-12-30 from ZOSPy's interface definitions and Ansys's help,
-without OpticStudio at hand.
+First run in Zemax on 2026-12-30 (OpticStudio 24.1.3).
 
 Opt-in, in a design's ``zemax_analyses.json``::
 
@@ -25,10 +24,11 @@ ratio of the two. Written into ``polarisation/``:
 ``polarisation_run.json``
     For each of the systems ("as_exported", then "jones" or "coated"), each launch and each surface:
     the field (Ex, Ey, Ez, complex), the ray's direction and intensity, as Zemax gives them, and the
-    surface's global rotation matrix. Whether the field is in the surface's own axes or global ones
-    is not in the help; the direction shows it.
+    surface's global rotation matrix. Field and direction are in the surface's own axes; behind an
+    odd number of mirrors the direction has the opposite sign to where the light goes.
 ``ray_trace_<system>.txt``
-    Zemax's own Polarization Ray Trace window, at its default settings: a second look only.
+    Zemax's own Polarization Ray Trace window, at its default settings: a second look only, and not
+    of coated mirrors, for which Zemax wrote none.
 
 **Phase.** Zemax's fields go as cos(w t - k z), so light that is delayed has a negative phase.
 """
@@ -49,8 +49,16 @@ KINDS = {
     "wave_plate": ("fast_axis_deg", "waves"),
     "polariser": ("axis_deg", "extinction_ratio"),
 }
+# What the trace gives after the ray's number, in the order Zemax gave it on 2026-12-30: the ray's
+# place and direction come before its field
 COLUMNS = (
     "error",
+    "x",
+    "y",
+    "z",
+    "l",
+    "m",
+    "n",
     "exr",
     "exi",
     "eyr",
@@ -58,12 +66,6 @@ COLUMNS = (
     "ezr",
     "ezi",
     "intensity",
-    "x",
-    "y",
-    "z",
-    "l",
-    "m",
-    "n",
 )
 READ_BACK_TOLERANCE = 1e-9
 
@@ -105,7 +107,7 @@ def jones_matrix(jones: dict[str, Any]) -> list[complex]:
 
 
 # --------------------------------------------------------------------------------------------
-# The step (Zemax). NOT YET RUN: see the module docstring.
+# The step (Zemax)
 # --------------------------------------------------------------------------------------------
 
 
@@ -113,14 +115,20 @@ def do_polarisation(run: Any, plan: dict[str, Any]) -> None:
     """Write ``polarisation/`` for the design Zemax has loaded; ``run`` is
     ``make_zemax_reference.Run``. Each system is a step of its own."""
     LOG.info("==== %s", FOLDER)
-    record: dict[str, Any] = {"plan": plan, "wavelength_number": run.wavelength, "systems": {}}
+    record: dict[str, Any] = {
+        "plan": plan,
+        "wavelength_number": run.wavelength,
+        "columns": COLUMNS,
+        "systems": {},
+    }
     already_failed = len(run.failed)
 
     def trace(name: str, after: list[int]) -> None:
         rows = run.attempt(f"polarisation {name}", lambda: trace_launches(run, plan, after))
         if rows is not None:
             record["systems"][name] = rows
-        run.attempt(f"polarisation {name}: Zemax's window", lambda: write_window(run, name))
+        if name != "coated":  # Zemax wrote no text of that one (2026-12-30)
+            write_window(run, name)
 
     run.attempt("polarisation: the system's own setting", lambda: polarise_system(run, plan))
     after = [int(surface) for surface in plan["after_surfaces"]]
@@ -156,10 +164,17 @@ def polarise_system(run: Any, plan: dict[str, Any]) -> None:
 
 
 def write_window(run: Any, name: str) -> None:
-    """The text of Zemax's Polarization Ray Trace window at its default settings."""
+    """The text of Zemax's Polarization Ray Trace window at its default settings. Nothing is compared
+    with it, so if Zemax does not give it that is said in the log and is not a failed step."""
     from evaluation_tools.from_zemax.zemax_windows import run_analysis
 
-    run_analysis(run, f"{FOLDER}/ray_trace_{name}", "PolarizationRayTrace", {})
+    warnings_before = list(run.warnings)
+    try:
+        run_analysis(run, f"{FOLDER}/ray_trace_{name}", "PolarizationRayTrace", {})
+    except Exception as error:  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)
+        LOG.info("  (no text of Zemax's own window for %s; it is not needed)", name)
+        LOG.debug("%s", error)
+        run.warnings[:] = warnings_before  # a warning is a result: the file was read otherwise
 
 
 def insert_jones_surface(run: Any, front: int, matrix: list[complex]) -> list[float]:
