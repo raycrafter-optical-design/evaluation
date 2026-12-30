@@ -395,8 +395,8 @@
    "kind": "file"
   },
   "52": {
-   "status": "filed",
-   "note": "Our report #1590, filed 2026-12-29, open; no PR until the maintainer agrees. No scored row; RayCrafter's import works around it (raycrafter #557).",
+   "status": "accepted",
+   "note": "Our report #1590, filed 2026-12-29, open; the maintainer agreed on 2026-12-30 and asked for a PR, which is ready. No scored row; RayCrafter's import works around it (raycrafter #557).",
    "found": "2026-12-23",
    "complexity": "low",
    "importance": "medium",
