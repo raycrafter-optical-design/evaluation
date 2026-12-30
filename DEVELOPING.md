@@ -339,6 +339,7 @@ evaluation_tools/
     sample_blackbox.py       on the Zemax PC: rays through the forward boxes, for fitting (#31); Cousa in two bands, 0.40 to 1.30 um
     sampling_domain.py       how far each box is sampled (field, pupil, rays), and whether its samples are of that
     prepare_box.py           before sampling: mirrors between stop and box removed (FTH100-1064), height fields made angles (TL200-2P2)
+    box_groups.py            before probing and sampling: one box at a time out of a file that holds several (GBE02-B, a beam expander)
     ray_transfer.py          the surrogate: ray-transfer and clipping polynomials (#29)
     surrogate_file.py        the surrogate file, written and read (#30); format in FORMAT.md
     fit_blackbox.py          fits the samples (merging band runs), writes the surrogate file, reports the error and PASS or FAIL

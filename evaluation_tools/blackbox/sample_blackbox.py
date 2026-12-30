@@ -71,6 +71,11 @@ from probe_blackbox import (  # noqa: E402
     read_surfaces,
 )
 
+from evaluation_tools.blackbox.box_groups import (  # noqa: E402
+    group_of,
+    isolate_group,
+    lens_names,
+)
 from evaluation_tools.blackbox.pupil import (  # noqa: E402
     FLOAT_BY_STOP_SIZE,
     STOP_SURFACE,
@@ -84,7 +89,11 @@ from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
     opened_lens_file,
     restore_archive,
 )
-from evaluation_tools.from_zemax.zemax_settings import find_design, load_settings  # noqa: E402
+from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
+    BOX_GROUPS,
+    find_design,
+    load_settings,
+)
 from evaluation_tools.from_zemax.zemax_wide_fields import WIDE_FIELDS, wide_field_points  # noqa: E402
 
 # Per wavelength, times the lens's own ``sampling_domain.RAYS_FACTOR``
@@ -109,6 +118,9 @@ RANGES = {
     "Cousa": (0.80, 1.30, 8),
     "TL200": (0.68, 1.60, 10),
     "FTH100": (1.062, 1.066, 3),  # a 1064 nm lens: its file's three wavelengths
+    # Both groups of the beam expander: its coating's 650 to 1050 nm and a little more, so that a
+    # HeNe laser (633 nm) and 1064 nm are inside
+    "GBE02-B": (0.62, 1.07, 9),
 }
 # Where a lens has its own, these replace ``REQUIRED_UM`` and ``BETWEEN_UM`` (the Thorlabs lists
 # are Rob's, for 780 to 1050 nm; Cousa's box is for 800 to 1300 nm, and the 1.09 to 1.12 um
@@ -116,6 +128,9 @@ RANGES = {
 REQUIRED_BY_LENS = {
     "Cousa": [0.80, 0.91, 0.92, 0.93, 1.09, 1.10, 1.12, 1.30],
     "FTH100": [1.064],
+    # Its file's two (each group is sampled from the file's first configuration, which has only
+    # one of them), and common lasers
+    "GBE02-B": [0.6328, 0.78, 0.80, 0.92, 0.98, 1.03, 1.064],
 }
 BETWEEN_BY_LENS = {
     "Cousa": [0.86, 1.00, 1.20],
@@ -812,39 +827,66 @@ def sample_design(
     only_band: str | None = None,
 ) -> bool:
     """Open a design's vendor files as ``make_zemax_reference.py`` does and sample its box;
-    return whether it worked. Results are in ``output / <design name>``.
+    return whether it worked. Results are in ``output / <design name>``; a design with several
+    boxes has one folder for each (``box_groups.lens_names``).
 
     A lens with ``EXTRA_BANDS`` is sampled over a range in one run per band (the file opened
     afresh for each, as sampling changes the system), each in ``<design name>/<band>/``; with
     ``only_band``, that band only.
     """
-    print(design_dir.name)
+    lenses = lens_names(design_dir.name, load_settings(design_dir))
+    # Every lens is sampled, also after one that failed
+    return all(
+        [sample_lens(zos, oss, design_dir, name, output, over_range, only_band) for name in lenses]
+    )
+
+
+def sample_lens(
+    zos: Any,
+    oss: Any,
+    design_dir: Path,
+    lens_name: str,
+    output: Path,
+    over_range: bool,
+    only_band: str | None,
+) -> bool:
+    """``sample_design`` for its one lens, or for one of its ``box_groups``."""
+    print(lens_name)
     probe = Probe(zos, oss)
-    names = band_names(design_dir.name) if over_range else [INFRARED]
+    names = band_names(lens_name) if over_range else [INFRARED]
     if only_band:
         names = [only_band]
-    banded = over_range and len(band_names(design_dir.name)) > 1
+    banded = over_range and len(band_names(lens_name)) > 1
     worked = True
     for band in names:
         if banded:
             print(f"  band {band}")
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
             new = Path(temporary)
-            information = sample_opened_design(zos, oss, probe, design_dir, new, over_range, band)
+            information = sample_opened_design(
+                zos, oss, probe, design_dir, lens_name, new, over_range, band
+            )
             (new / "info.json").write_text(json.dumps(information, indent=1), encoding="utf-8")
             band_worked = "failed" not in information
-            relative = Path(design_dir.name) / band if banded else Path(design_dir.name)
+            relative = Path(lens_name) / band if banded else Path(lens_name)
             keep_run(output, relative, new, band_worked)
         worked = worked and band_worked
     return worked
 
 
 def sample_opened_design(
-    zos: Any, oss: Any, probe: Probe, design_dir: Path, new: Path, over_range: bool, band: str
+    zos: Any,
+    oss: Any,
+    probe: Probe,
+    design_dir: Path,
+    lens_name: str,
+    new: Path,
+    over_range: bool,
+    band: str,
 ) -> dict[str, Any]:
     """Open a design's vendor files afresh and sample one band into the folder ``new``; return
     what goes in ``info.json``, with ``failed`` (the traceback) if it did not work."""
-    information: dict[str, Any] = {"name": design_dir.name, "opticstudio": str(zos.version)}
+    information: dict[str, Any] = {"name": lens_name, "opticstudio": str(zos.version)}
     try:
         settings = load_settings(design_dir)
         information["archive"] = Path(settings.get("zar") or settings["zmx"]).name
@@ -856,12 +898,13 @@ def sample_opened_design(
                 information["replaced_glass"] = zemax_replaced_glass.replace_glass(
                     zos, probe.oss, plan
                 )
+            group = group_of(design_dir.name, settings, lens_name)
+            if group is not None:
+                information["box_group"] = isolate_group(probe, settings[BOX_GROUPS], group)
             own = settings.get("own_fields", {})
             angles = own["fields_y"] if own.get("unfold_before_box") else None
             wide = wide_field_points(settings) if WIDE_FIELDS in settings else None
-            information.update(
-                sample_system(probe, new, design_dir.name, over_range, band, angles, wide)
-            )
+            information.update(sample_system(probe, new, lens_name, over_range, band, angles, wide))
     except (Exception, SystemExit):  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)
         information["failed"] = traceback.format_exc()
         print(information["failed"])

@@ -591,6 +591,25 @@ expected and what counts as a pass. Afterwards, on any machine:
 uv run python -m evaluation_tools.blackbox.fit_blackbox blackbox_files/samples_range/LSM54-1050 blackbox_files/probe_output/LSM54-1050/probe.json blackbox_files/surrogates_range/LSM54-1050.json --transfer-order 8
 ```
 
+## The GBE02-B
+
+Thorlabs' 2x beam expander (raycrafter #628), never run. Its file holds two black boxes, which are probed and
+sampled one at a time. The PC needs `designs\blackbox\GBE02-B\vendor\GBE02-B-Zemax-ZAR.zar`. One command:
+
+```
+cd "<project folder>\evaluation\evaluation_tools\from_zemax"
+uv run run_zemax_session.py GBE02-B --list     # five steps, all of this part (no Zemax needed)
+uv run run_zemax_session.py GBE02-B
+```
+
+The steps are the probe, the probe's transmission, the samples for the fit, the layout picture, and the reference
+run. It should end with `5 of 5 steps worked`; the design's `zemax_analyses.md` has the numbers expected and what counts as a
+pass. Afterwards, on any machine, for `input` and for `output`:
+
+```
+uv run python -m evaluation_tools.blackbox.fit_blackbox blackbox_files/samples_range/GBE02-B_input blackbox_files/probe_output/GBE02-B_input/probe.json blackbox_files/surrogates_range/GBE02-B_input.json --transfer-order 8
+```
+
 ## Pictures of the layout
 
 `uv run save_zemax_layouts.py` saves Zemax's 3D layout of every folded design made in RayCrafter,

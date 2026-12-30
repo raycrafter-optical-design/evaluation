@@ -1345,3 +1345,7 @@ too, as the results of a run are of the vendor's file as it is.
 **Decision:** Zemax's terms inside RayCrafter's circle are fitted to its own wavefront (the map's points in the circle, 37 terms), no longer to the sum of its 37 printed terms. Limits are unchanged. The map is used only where it is the printed terms' wavefront to within Zemax's printed "Maximum fit error"; otherwise the printed terms are used, as before.
 **Why:** the printed terms leave part of the wavefront out. Expected beforehand: within 1e-4 waves for the Diesel2p, the other eight still a match. Found: 1.8e-6 (was 0.0023), the others 9e-6 to 2.7e-5 (were 5e-6 to 1.6e-4). The method's error on a plain trace of the Diesel2p, whose terms are known, is 1.5e-6 with 37 terms and 1.6e-4 with 21. Off the axis the map's columns have another spacing, and the check refuses it.
 **Supersedes:** in the entry above, that the Diesel2p's Zernike row stays a Fail. It is now a different definition, with a match like for like.
+
+## 2026-12-30: A beam expander's two black boxes are sampled and fitted one at a time
+**Decision:** the GBE02-B's input and output groups each get a surrogate. The sampler takes one box at a time out of the maker's file, in memory (`box_groups` in the settings), and checks that it still sends the same rays. The maker's whole file, in both its configurations, is the check of the two together.
+**Why:** the focus ring changes the gap between the groups (raycrafter #628). One fit of the whole expander would hold one setting of it only.

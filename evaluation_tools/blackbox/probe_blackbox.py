@@ -46,6 +46,11 @@ from typing import Any
 # This is run as a script, so the repository is not installed.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from evaluation_tools.blackbox.box_groups import (  # noqa: E402
+    group_of,
+    isolate_group,
+    lens_names,
+)
 from evaluation_tools.from_zemax import zemax_replaced_glass  # noqa: E402
 from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
     black_box_folder,
@@ -54,7 +59,11 @@ from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
     opened_lens_file,
     restore_archive,
 )
-from evaluation_tools.from_zemax.zemax_settings import find_design, load_settings  # noqa: E402
+from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
+    BOX_GROUPS,
+    find_design,
+    load_settings,
+)
 
 OPERANDS = ["EFFL", "ISFN", "WFNO", "EPDI", "ENPP", "EXPD", "EXPP"]
 PUPIL_POINTS = [(0.0, 0.0), (0.0, 1.0), (0.0, -1.0), (1.0, 0.0), (0.0, 0.5), (0.7, 0.7)]
@@ -545,10 +554,30 @@ def probe_design(
 
     ``probe.json`` names the lens file as its ``archive``, as ``sample_blackbox.py`` does, so
     that ``fit_blackbox.py`` can check the two are of the same file.
+
+    A design with several boxes (``box_groups``) is probed one box at a time, the file opened
+    afresh for each, into a folder for each (``box_groups.lens_names``).
     """
-    print(design_dir.name)
-    probe = Probe(zos, oss)
     settings = load_settings(design_dir)
+    return sum(
+        probe_lens(zos, oss, design_dir, settings, lens_name, output, transmission)
+        for lens_name in lens_names(design_dir.name, settings)
+    )
+
+
+def probe_lens(
+    zos: Any,
+    oss: Any,
+    design_dir: Path,
+    settings: dict[str, Any],
+    lens_name: str,
+    output: Path,
+    transmission: bool,
+) -> int:
+    """``probe_design`` for its one lens, or for one of its ``box_groups``."""
+    print(lens_name)
+    probe = Probe(zos, oss)
+    group = group_of(design_dir.name, settings, lens_name)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
         scratch = Path(temporary)
 
@@ -566,7 +595,13 @@ def probe_design(
                     if replaced is None:  # not the system Zemax's reference is made of
                         return
                     probe.found["replaced glass"] = replaced
-                probe_wanted(probe, scratch, design_dir.name, transmission)
+                if group is not None:
+                    isolated = probe.attempt(
+                        "box group", lambda: isolate_group(probe, settings[BOX_GROUPS], group)
+                    )
+                    if isolated is None:
+                        return
+                probe_wanted(probe, scratch, lens_name, transmission)
 
         try:
             run()
@@ -574,7 +609,7 @@ def probe_design(
             probe.failed["open vendor files"] = str(error)
     name = Path(settings.get("zar") or settings["zmx"]).name
     file_name = "transmission.json" if transmission else "probe.json"
-    return write_probe(probe, name, output / design_dir.name, file_name)
+    return write_probe(probe, name, output / lens_name, file_name)
 
 
 def main() -> int:

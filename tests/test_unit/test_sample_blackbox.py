@@ -235,6 +235,8 @@ def test_an_entrance_pupil_file_is_widened_as_before_and_a_field_by_the_usual_fa
         ("LSM04-BB", 2.0, 10.6, 5.0, 16.0),
         ("LSM54-850", 3.0, 14.5, 6.0, 21.0),
         ("LSM54-1050", 3.0, 14.5, 6.0, 24.0),
+        ("GBE02-B_input", 4.25, 3.0, 6.6, 6.0),
+        ("GBE02-B_output", 8.0, 8.0, 11.5, 18.0),
         ("FTH100-1064", 6.0, 20.0, 9.0, 24.0),  # not widened: as it was sampled
     ],
 )

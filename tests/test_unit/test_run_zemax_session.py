@@ -113,8 +113,9 @@ def test_a_step_that_fails_is_reported_and_leaves_the_next_to_run(tmp_path, monk
 def test_every_box_of_the_session_is_a_design_with_wide_fields_that_can_be_read():
     for name, sets in run_zemax_session.BOXES.items():
         design = run_zemax_session.BLACK_BOX_DESIGNS / name
-        if sets:
-            assert wide_field_points(run_zemax_session.settings_of(design))
+        settings = run_zemax_session.settings_of(design)
+        if sets and "box_groups" not in settings:  # each group has fields of its own
+            assert wide_field_points(settings)
         # Asking for them replaces nothing of the run that exists
         assert "wide_fields" not in (pending_reason(design) or "")
 
@@ -159,3 +160,20 @@ def test_only_the_steps_of_the_designs_named_are_done(monkeypatch):
 def test_a_misspelt_design_is_refused():
     with pytest.raises(SystemExit):
         run_zemax_session.steps_of([], ["send_light_bakc"])
+
+
+def test_a_design_of_several_boxes_waits_until_every_one_is_probed_and_sampled(folders):
+    boxes, _, files = folders
+    groups = [{"name": "input"}, {"name": "output"}]
+    write_json(boxes / "GBE02-B" / "zemax_analyses.json", {"zar": "f.zar", "box_groups": groups})
+    write_json(boxes / "GBE02-B" / "design.json", {})
+
+    def waiting() -> list[str]:
+        steps = run_zemax_session.box_steps(boxes / "GBE02-B", ("samples_range",), files, [])
+        return [step.arguments[0] for step in steps]
+
+    for name in ("GBE02-B_input", "GBE02-B_output"):
+        assert waiting() == ["probe_blackbox.py", "probe_blackbox.py", "sample_blackbox.py"]
+        write_json(files / "probe_output" / name / "probe.json", {})
+        write_samples(files / "samples_range" / name, sampling_request(name))
+    assert waiting() == []

@@ -36,11 +36,19 @@ SAMPLED_FIELD_DEG = {
     # own 6 mm beam at 17 deg and passes 54 % of it at 20.5 deg. A little further, so that most of
     # the fall-off is inside even if this lens's rims are slightly wider.
     "LSM54-1050": 24.0,
+    # A beam expander's input group (raycrafter #628) takes nearly parallel light: a few degrees
+    # for a beam that is not quite straight, or that is scanned
+    "GBE02-B_input": 6.0,
+    # Its output group takes what the input group spreads out: about 11 degrees at the edge of its
+    # 12.7 mm lens (focal length about -33 mm), and the input's 6 on top
+    "GBE02-B_output": 18.0,
 }
 # The pupil margin (mm) of a lens that needs another than ``PUPIL_MARGIN_MM``
 PUPIL_MARGIN_BY_LENS_MM = {
     "SL50": 4.0,  # to 6 mm: the beam walks between two scan mirrors (4.75 mm on one bench)
     "TL200": 6.0,  # to 16 mm: the wings of a Gaussian beam from a scan system pass 13 mm
+    "GBE02-B_input": 2.35,  # to 6.6 mm: just past the rim of its lens (6.35 mm)
+    "GBE02-B_output": 3.5,  # to 11.5 mm: just past the rim of its lens (11 mm)
 }
 # Times the usual number of rays, so that they lie about as close together in the wider domain
 # (its volume goes as field squared times pupil radius squared)
@@ -51,6 +59,7 @@ RAYS_FACTOR = {
     "LSM04": 1.5,
     "LSM54-850": 1.5,
     "LSM54-1050": 2.0,
+    "GBE02-B_output": 2.0,
 }
 
 

@@ -40,6 +40,7 @@ from typing import NamedTuple
 # This is run as a script, so the repository is not installed.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from evaluation_tools.blackbox.box_groups import lens_names  # noqa: E402
 from evaluation_tools.blackbox.sampling_domain import sampled_as_asked  # noqa: E402
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     ADDED_STEPS,
@@ -70,6 +71,7 @@ BOXES: dict[str, tuple[str, ...]] = {
     "LSM04-BB": (RANGE,),
     "LSM54-850": (RANGE,),
     "LSM54-1050": (RANGE,),
+    "GBE02-B": (RANGE,),  # two boxes, each sampled on its own (``box_groups``)
 }
 
 
@@ -92,9 +94,15 @@ def settings_of(design_dir: Path) -> dict:
 
 
 def never_probed(design_dir: Path, files: Path) -> bool:
-    """Whether a box has no probe output, under its design's name or its vendor archive's."""
-    names = [design_dir.name, Path(settings_of(design_dir).get("zar", design_dir.name)).stem]
-    return not any((files / "probe_output" / name / "probe.json").exists() for name in names)
+    """Whether a box has no probe output, under its design's name or its vendor archive's; for a
+    design of several boxes, whether any of them has none."""
+    settings = settings_of(design_dir)
+    archive = Path(settings.get("zar", design_dir.name)).stem
+
+    def probed(name: str) -> bool:
+        return (files / "probe_output" / name / "probe.json").exists()
+
+    return not (all(map(probed, lens_names(design_dir.name, settings))) or probed(archive))
 
 
 def steps_without_output(design_dir: Path) -> list[str]:
@@ -135,7 +143,8 @@ def box_steps(
             arguments = ["probe_blackbox.py", "--design", name, *extra]
             steps.append(Step(BLACKBOX_TOOLS, arguments, "never probed"))
     for samples in sets:
-        if not sampled_as_asked(files / samples / name, name):
+        lenses = lens_names(name, settings_of(design_dir))
+        if not all(sampled_as_asked(files / samples / lens, lens) for lens in lenses):
             arguments = ["sample_blackbox.py", "--design", name]
             arguments += ["--range"] if samples == RANGE else []
             steps.append(Step(BLACKBOX_TOOLS, arguments, f"{samples}: not of the domain asked for"))

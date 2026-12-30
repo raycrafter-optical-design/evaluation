@@ -143,6 +143,7 @@ from evaluation_tools.from_zemax.duplicate_fields import (  # noqa: E402
 )
 from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
     has_spliced_box,
+    is_black_box,
     opened_lens_file,
     vendor_file_problem,
 )
@@ -1097,9 +1098,11 @@ def do_each_configuration(run: Run, source: Path, name: str) -> None:
 def do_each_own_configuration(run: Run, source: Path, name: str) -> None:
     """A file made in Zemax in each of its own configurations, read back in each
     (``zemax_configurations.read_back_each_configuration``), and the file as Zemax saves it;
-    the number of configurations is checked against the settings' ``configurations``."""
+    the number of configurations is checked against the settings' ``configurations``. A black
+    box's file is its vendor's, which is never committed, so no copy of it is saved."""
     LOG.info("==== %s", name)
-    run.attempt(f"{name} saved by Zemax", lambda: save_as_zemax_writes_it(run, source, name))
+    if not is_black_box(run.settings):
+        run.attempt(f"{name} saved by Zemax", lambda: save_as_zemax_writes_it(run, source, name))
     system = open_design(run, source)
     run.write_json(f"{name}/system.json", system)
     expected = run.settings["own_fields"].get("configurations")

@@ -87,6 +87,10 @@ RELATIVE_ILLUMINATION = "relative_illumination"
 # Fields beyond a black box's own file, which ``sample_blackbox.py`` traces
 # (``zemax_wide_fields.py``): read by the sampling only, so asking for them needs no run.
 WIDE_FIELDS = "wide_fields"
+# The black boxes of a file that holds several, which are probed and sampled one at a time
+# (``blackbox/box_groups.py``, raycrafter #628): read by the probe and the sampling only.
+BOX_GROUPS = "box_groups"
+SAMPLING_ONLY = (WIDE_FIELDS, BOX_GROUPS)
 # Huygens PSFs with the image out of focus, the integral or the stop changed
 # (``zemax_huygens_defocus.py``, raycrafter #558): opt-in and added like POP.
 HUYGENS_DEFOCUS = "huygens_defocus"
@@ -268,9 +272,11 @@ def pending_reason(design_dir: Path) -> str | None:
     current = {
         key: value
         for key, value in json.loads(settings_path.read_text(encoding="utf-8")).items()
-        if key not in (*ADDED_STEPS, WIDE_FIELDS)
+        if key not in (*ADDED_STEPS, *SAMPLING_ONLY)
     }
-    earlier = {key: value for key, value in used.items() if key not in (*ADDED_STEPS, WIDE_FIELDS)}
+    earlier = {
+        key: value for key, value in used.items() if key not in (*ADDED_STEPS, *SAMPLING_ONLY)
+    }
     # An analysis added to ``skip`` asks Zemax for nothing new: the run already holds more than
     # the settings now want (cylinder_pcx's Wavefront Map, whose sampling Zemax called too low).
     # Only a skip that loses names makes a run pending.
@@ -971,8 +977,12 @@ def list_plan(design_dir: Path, settings: dict[str, Any]) -> None:
             print(
                 f"    each of the file's {expected} configurations in turn, the system read back "
                 "in each (configuration_<n>/system.json), and the numbers and rays of its own "
-                "fields (configurations.csv, rays_at_image.csv); the file as Zemax saves it "
-                "(saved_by_zemax.zmx)"
+                "fields (configurations.csv, rays_at_image.csv)"
+                + (
+                    ""
+                    if is_black_box(settings)
+                    else "; the file as Zemax saves it (saved_by_zemax.zmx)"
+                )
             )
             continue
         if name == QUICK_FOCUS:
