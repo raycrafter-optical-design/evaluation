@@ -1,0 +1,180 @@
+diff --git a/optiland/analysis/distortion.py b/optiland/analysis/distortion.py
+index af10aada..66b53548 100644
+--- a/optiland/analysis/distortion.py
++++ b/optiland/analysis/distortion.py
+@@ -18,11 +18,14 @@ from optiland.fields import AngleField
+ from ._lost_fields import lost_fields_silenced, warn_lost_fields
+ from .base import BaseAnalysis, _to_list
+ from .distortion_strategies import DistortionModel, create_distortion_model
++from .distortion_strategies.model import NEAR_AXIS_FIELD
+ 
+ if TYPE_CHECKING:
+     from matplotlib.axes import Axes
+     from matplotlib.figure import Figure
+ 
++    from optiland._types import BEArray
++
+ 
+ class Distortion(BaseAnalysis):
+     """Represents a distortion analysis for an optic.
+@@ -99,8 +102,7 @@ class Distortion(BaseAnalysis):
+             current_fig, ax = plt.subplots(figsize=figsize)
+ 
+         ax.axvline(x=0, color="k", linewidth=1, linestyle="--")
+-        field = be.linspace(1e-10, self.optic.fields.max_field, self.num_points)
+-        field_np = be.to_numpy(field)
++        field_np = be.to_numpy(self._normalized_fields() * self.optic.fields.max_field)
+ 
+         for k, wp in enumerate(self.wavelengths):
+             dist_k_np = be.to_numpy(self.data[k])
+@@ -131,7 +133,7 @@ class Distortion(BaseAnalysis):
+             along y, as plotted by ``view``) and ``distortion``, one list of
+             percentages per wavelength, matching ``field``.
+         """
+-        field = be.linspace(1e-10, self.optic.fields.max_field, self.num_points)
++        field = self._normalized_fields() * self.optic.fields.max_field
+         return {
+             "distortion_type": self.distortion_type,
+             "field": _to_list(field),
+@@ -144,6 +146,10 @@ class Distortion(BaseAnalysis):
+         angle = isinstance(definition, AngleField)
+         return {"field": "deg" if angle else "mm", "distortion": "%"}
+ 
++    def _normalized_fields(self) -> BEArray:
++        """Return the normalized y fields, from next to the axis to the edge."""
++        return be.linspace(NEAR_AXIS_FIELD, 1, self.num_points)
++
+     def _generate_data(self):
+         """Generate data for analysis.
+ 
+@@ -158,7 +164,7 @@ class Distortion(BaseAnalysis):
+         )
+ 
+         Hx = be.zeros(self.num_points)
+-        Hy = be.linspace(1e-10, 1, self.num_points)
++        Hy = self._normalized_fields()
+ 
+         silent = lost_fields_silenced()
+         data, lost = [], []
+diff --git a/optiland/analysis/distortion_strategies/model.py b/optiland/analysis/distortion_strategies/model.py
+index fff5ae71..faa69bef 100644
+--- a/optiland/analysis/distortion_strategies/model.py
++++ b/optiland/analysis/distortion_strategies/model.py
+@@ -50,6 +50,13 @@ if TYPE_CHECKING:
+     # Maps normalized (Hx, Hy) to the variables the ideal image is linear in.
+     _Projection = Callable[[BEArray, BEArray], tuple[BEArray, BEArray]]
+ 
++# Normalized field used in place of the axis, where the ratio of real to ideal
++# image height is 0/0. Rays are stored in global coordinates, so the image
++# height here must stay well above their rounding when the image is far from the
++# origin, as behind a fold. Distortion this close to the axis is negligible: it
++# grows with the square of the field.
++NEAR_AXIS_FIELD = 1e-5
++
+ 
+ def _field_projection(optic: Optic, projection: str) -> _Projection:
+     """Map normalized field coordinates to the variables the ideal is linear in.
+@@ -180,7 +187,7 @@ class RotationalDistortionModel(DistortionModel):
+             object at infinity.
+         near_axis: Normalized field of the near-axis reference ray. A larger
+             value keeps the plate scale accurate in 32-bit precision when the
+-            image is off the axis.
++            image is off the axis. Defaults to 1e-5.
+ 
+     Raises:
+         ValueError: If ``distortion_type`` is not ``"f-tan"`` or ``"f-theta"``.
+@@ -190,7 +197,7 @@ class RotationalDistortionModel(DistortionModel):
+         self,
+         reference_point: ReferencePointStrategy | None = None,
+         distortion_type: str = "f-tan",
+-        near_axis: float = 1e-10,
++        near_axis: float = NEAR_AXIS_FIELD,
+     ):
+         if distortion_type not in ("f-tan", "f-theta"):
+             raise ValueError('distortion_type must be "f-tan" or "f-theta"')
+diff --git a/tests/analysis/test_distortion_strategies.py b/tests/analysis/test_distortion_strategies.py
+index 1ed60116..9840d08a 100644
+--- a/tests/analysis/test_distortion_strategies.py
++++ b/tests/analysis/test_distortion_strategies.py
+@@ -70,10 +70,9 @@ def _fold_relay(fold: bool, back: bool = False) -> Optic:
+     return op
+ 
+ 
+-# Folded and unfolded traces agree to ~3e-6 relative in the plate scale: the
+-# 1e-10 near-axis probe is resolved in global coordinates, which sit ~43 mm from
++# The near-axis probe is resolved in global coordinates, which sit ~43 mm from
+ # the origin along the folded axis. That float64 floor shifts every distortion
+-# value by ~3e-4 percentage points, so compare in absolute percentage points.
++# value slightly, so compare in absolute percentage points.
+ _FOLD_RTOL = 1e-5
+ _FOLD_ATOL_PCT = 1e-3
+ 
+@@ -272,6 +271,45 @@ class TestFoldedSystems:
+         )
+ 
+ 
++def _ideal_lens_far_from_origin(folded: bool) -> Optic:
++    """A paraxial lens 5 m from the origin, its image optionally behind a fold.
++
++    The lens has no distortion. Behind the 45 deg mirror the image's y axis lies
++    along global z, where the coordinates are about 5000 mm.
++    """
++    fold_z, focal_length, lens_to_fold = 5000.0, 12.5, 6.0
++    lens_z = fold_z - lens_to_fold
++    op = Optic()
++    op.surfaces.add(index=0, thickness=be.inf)
++    op.surfaces.add(index=1, z=0.0)
++    op.surfaces.add(
++        index=2, z=lens_z, surface_type="paraxial", f=focal_length, is_stop=True
++    )
++    if folded:
++        op.surfaces.add(index=3, z=fold_z, rx=np.pi / 4, material="mirror")
++        op.surfaces.add(index=4, z=fold_z, y=focal_length - lens_to_fold, rx=np.pi / 2)
++    else:
++        op.surfaces.add(index=3, z=lens_z + focal_length)
++    op.set_aperture("EPD", 2.0)
++    op.fields.set_type("angle")
++    for y in (0.0, 5.0):
++        op.fields.add(y=y)
++    op.wavelengths.add(0.55, is_primary=True)
++    return op
++
++
++@pytest.mark.parametrize("folded", [False, True])
++def test_no_distortion_far_from_the_origin(set_test_backend, folded):
++    # A near-axis field of 1e-10 was lost in the rounding of the coordinates
++    # behind the fold, which gave 0.05 % at every field.
++    op = _ideal_lens_far_from_origin(folded)
++    line = analysis.Distortion(op, num_points=11)
++    grid = analysis.GridDistortion(op)
++    # All samples, so that the one next to the axis is checked too.
++    assert_allclose(be.to_numpy(line.data[0]), 0.0, atol=1e-5)
++    assert_allclose(be.to_numpy(grid.data["max_distortion"]), 0.0, atol=1e-5)
++
++
+ class _NaNModel(RotationalDistortionModel):
+     """Rotational model whose distortion is undefined everywhere."""
+ 
+@@ -325,8 +363,7 @@ def test_f_tan_is_linear_for_height_fields(
+     assert float(be.to_numpy(grid.data["max_distortion"])) < 1e-4
+     if method == "paraxial":
+         line = analysis.Distortion(op, num_points=5)
+-        # The first point sits at Hy = 1e-10, where the ratio is all round-off.
+-        assert_allclose(be.to_numpy(line.data[0])[1:], 0.0, atol=1e-4)
++        assert_allclose(be.to_numpy(line.data[0]), 0.0, atol=1e-4)
+ 
+ 
+ @pytest.mark.parametrize("field_type", ["paraxial_image_height", "real_image_height"])
+diff --git a/tests/public_api.txt b/tests/public_api.txt
+index 9e9c1c90..b96f3d83 100644
+--- a/tests/public_api.txt
++++ b/tests/public_api.txt
+@@ -127,7 +127,7 @@ optiland.analysis.distortion_strategies.model.DistortionResult.x_real: field
+ optiland.analysis.distortion_strategies.model.DistortionResult.y_ideal: field
+ optiland.analysis.distortion_strategies.model.DistortionResult.y_real: field
+ optiland.analysis.distortion_strategies.model.RotationalDistortionModel: class(DistortionModel)
+-optiland.analysis.distortion_strategies.model.RotationalDistortionModel.__init__: (self, reference_point=None, distortion_type='f-tan', near_axis=1e-10)
++optiland.analysis.distortion_strategies.model.RotationalDistortionModel.__init__: (self, reference_point=None, distortion_type='f-tan', near_axis=NEAR_AXIS_FIELD)
+ optiland.analysis.distortion_strategies.model.RotationalDistortionModel.evaluate: (self, optic, Hx, Hy, wavelength)
+ optiland.analysis.distortion_strategies.model.RotationalDistortionModel.fit: (self, optic, wavelength)
+ optiland.analysis.distortion_strategies.model.RotationalDistortionModel.percent: (self, result, *, signed=False)

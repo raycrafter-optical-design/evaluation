@@ -422,8 +422,8 @@
    "kind": "optics"
   },
   "55": {
-   "status": "filed",
-   "note": "Our report #1589, filed 2026-12-29, open; the choice of fix is the maintainer's. Offsets the distortion rows of SMOD4.5 and scan_and_tube_lens_20240508 behind their fold; RayCrafter is not affected.",
+   "status": "accepted",
+   "note": "Our report #1589, filed 2026-12-29, open; on 2026-12-30 the maintainer chose the fix and asked for a PR, which is ready. Offsets the distortion rows of SMOD4.5 and scan_and_tube_lens_20240508 behind their fold; RayCrafter is not affected.",
    "found": "2026-12-25",
    "complexity": "low",
    "importance": "medium",
@@ -449,8 +449,8 @@
    "kind": "file"
   },
   "58": {
-   "status": "filed",
-   "note": "Our report #1592, filed 2026-12-29, open; the fix is the maintainer's choice. No design uses these glasses; RayCrafter works round it.",
+   "status": "merged",
+   "note": "Our report #1592, closed by another user's PR #1599, merged 2026-12-30, in no release yet: all 10 glasses can be used, and 15 other files, with two values at one wavelength, still raise on purpose. No design uses these glasses; RayCrafter works round it.",
    "found": "2026-12-25",
    "complexity": "low",
    "importance": "medium",
