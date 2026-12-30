@@ -94,6 +94,8 @@ designs/**/Zemax_reference_output/**/*.ZDA
 
 # Vendor files (black-box lenses): never committed; each design says where to download them
 designs/blackbox/*/vendor/
+# ... nor the copies that Zemax saves of a vendor's file with a setting changed
+designs/blackbox/*/Zemax_reference_output/**/*.zmx
 # The vendors' archives, with the rays and fits made from them: vendor data, never committed
 /blackbox_files/
 

@@ -40,6 +40,7 @@ from typing import NamedTuple
 # This is run as a script, so the repository is not installed.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from evaluation_tools.blackbox import beam_expanders  # noqa: E402
 from evaluation_tools.blackbox.box_groups import lens_names  # noqa: E402
 from evaluation_tools.blackbox.sampling_domain import sampled_as_asked  # noqa: E402
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
@@ -71,7 +72,8 @@ BOXES: dict[str, tuple[str, ...]] = {
     "LSM04-BB": (RANGE,),
     "LSM54-850": (RANGE,),
     "LSM54-1050": (RANGE,),
-    "GBE02-B": (RANGE,),  # two boxes, each sampled on its own (``box_groups``)
+    # Two boxes each, sampled one at a time (``box_groups``)
+    **{name: (RANGE,) for name in beam_expanders.EXPANDERS},
 }
 
 
@@ -243,8 +245,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--list", action="store_true", help="only print the steps; no Zemax")
     parser.add_argument("designs", nargs="*", help="only these designs' steps (default: all)")
+    parser.add_argument(
+        "--expanders", action="store_true", help="the steps of every beam expander (GBE...)"
+    )
     arguments = parser.parse_args()
-    steps = steps_of(waiting_steps(), arguments.designs)
+    designs = [*arguments.designs, *(beam_expanders.EXPANDERS if arguments.expanders else ())]
+    steps = steps_of(waiting_steps(), designs)
     if not steps:
         print("Nothing is waiting for Zemax.")
         return 0

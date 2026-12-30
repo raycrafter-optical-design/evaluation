@@ -591,20 +591,24 @@ expected and what counts as a pass. Afterwards, on any machine:
 uv run python -m evaluation_tools.blackbox.fit_blackbox blackbox_files/samples_range/LSM54-1050 blackbox_files/probe_output/LSM54-1050/probe.json blackbox_files/surrogates_range/LSM54-1050.json --transfer-order 8
 ```
 
-## The GBE02-B
+## The beam expanders
 
-Thorlabs' 2x beam expander (raycrafter #628), never run. Its file holds two black boxes, which are probed and
-sampled one at a time. The PC needs `designs\blackbox\GBE02-B\vendor\GBE02-B-Zemax-ZAR.zar`. One command:
+Thorlabs' GBE beam expanders, 2x to 20x with three coatings (raycrafter #628). Each file holds two black boxes, which are
+probed and sampled one at a time. The GBE02-B has been run; the other 17 have not. The PC needs each one's archive, e.g.
+`designs\blackbox\GBE05-A\vendor\GBE05-A-Zemax-ZAR.zar`. One command for all of them:
 
 ```
 cd "<project folder>\evaluation\evaluation_tools\from_zemax"
-uv run run_zemax_session.py GBE02-B --list     # five steps, all of this part (no Zemax needed)
-uv run run_zemax_session.py GBE02-B
+uv run run_zemax_session.py --expanders --list     # what is waiting (no Zemax needed)
+uv run run_zemax_session.py --expanders
 ```
 
-The steps are the probe, the probe's transmission, the samples for the fit, the layout picture, and the reference
-run. It should end with `5 of 5 steps worked`; the design's `zemax_analyses.md` has the numbers expected and what counts as a
-pass. Afterwards, on any machine, for `input` and for `output`:
+The steps of each are the probe, the probe's transmission, the samples for the fit and the layout picture; one more step
+does the reference runs of them all. For the 17 that is 69 steps, and it should end with `69 of 69 steps worked` (the
+GBE02-B alone took four minutes). A step that fails does not stop the others, and the command can be run
+again: it does only what is still waiting. To run only some, name them instead: `run_zemax_session.py GBE05-A GBE05-B`.
+Each design's `zemax_analyses.md` has the numbers expected and what counts as a pass. Afterwards, on any machine,
+for `input` and for `output` of each:
 
 ```
 uv run python -m evaluation_tools.blackbox.fit_blackbox blackbox_files/samples_range/GBE02-B_input blackbox_files/probe_output/GBE02-B_input/probe.json blackbox_files/surrogates_range/GBE02-B_input.json --transfer-order 8

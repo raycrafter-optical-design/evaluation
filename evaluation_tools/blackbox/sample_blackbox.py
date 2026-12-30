@@ -71,6 +71,7 @@ from probe_blackbox import (  # noqa: E402
     read_surfaces,
 )
 
+from evaluation_tools.blackbox import beam_expanders  # noqa: E402
 from evaluation_tools.blackbox.box_groups import (  # noqa: E402
     group_of,
     isolate_group,
@@ -118,9 +119,7 @@ RANGES = {
     "Cousa": (0.80, 1.30, 8),
     "TL200": (0.68, 1.60, 10),
     "FTH100": (1.062, 1.066, 3),  # a 1064 nm lens: its file's three wavelengths
-    # Both groups of the beam expander: its coating's 650 to 1050 nm and a little more, so that a
-    # HeNe laser (633 nm) and 1064 nm are inside
-    "GBE02-B": (0.62, 1.07, 9),
+    **beam_expanders.RANGES_UM,  # both groups of each beam expander, by its coating
 }
 # Where a lens has its own, these replace ``REQUIRED_UM`` and ``BETWEEN_UM`` (the Thorlabs lists
 # are Rob's, for 780 to 1050 nm; Cousa's box is for 800 to 1300 nm, and the 1.09 to 1.12 um
@@ -128,13 +127,15 @@ RANGES = {
 REQUIRED_BY_LENS = {
     "Cousa": [0.80, 0.91, 0.92, 0.93, 1.09, 1.10, 1.12, 1.30],
     "FTH100": [1.064],
-    # Its file's two (each group is sampled from the file's first configuration, which has only
-    # one of them), and common lasers
-    "GBE02-B": [0.6328, 0.78, 0.80, 0.92, 0.98, 1.03, 1.064],
+    # Common lasers (each group is sampled from the file's first configuration, which has only one
+    # of the file's wavelengths)
+    **beam_expanders.LASERS_UM,
 }
 BETWEEN_BY_LENS = {
     "Cousa": [0.86, 1.00, 1.20],
     "FTH100": [],
+    # None of the usual ones, 0.84 to 0.88 um, is in the range of these coatings
+    **{name: [] for name in beam_expanders.EXPANDERS if not name.endswith("-B")},
     # The usual ones, and one in each of the two wide steps from 0.95 um to its file's 1.15 um
     "LSM54-1050": [*BETWEEN_UM, 1.00, 1.10],
 }

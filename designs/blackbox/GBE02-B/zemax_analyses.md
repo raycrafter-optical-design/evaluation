@@ -1,7 +1,7 @@
 # Zemax analyses: Thorlabs GBE02-B beam expander (two black boxes)
 
 What Zemax is asked for and why (raycrafter #628). The settings are in `zemax_analyses.json`. A person runs one
-command (`evaluation_tools/from_zemax/RUN_ZEMAX.md`, "The GBE02-B").
+command (`evaluation_tools/from_zemax/RUN_ZEMAX.md`, "The beam expanders").
 
 ## The design
 
