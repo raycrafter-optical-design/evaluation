@@ -1349,3 +1349,8 @@ too, as the results of a run are of the vendor's file as it is.
 ## 2026-12-30: A beam expander's two black boxes are sampled and fitted one at a time
 **Decision:** the GBE02-B's input and output groups each get a surrogate. The sampler takes one box at a time out of the maker's file, in memory (`box_groups` in the settings), and checks that it still sends the same rays. The maker's whole file, in both its configurations, is the check of the two together.
 **Why:** the focus ring changes the gap between the groups (raycrafter #628). One fit of the whole expander would hold one setting of it only.
+
+## 2026-12-31: The Olympus 40x run with a rectangular array finished, and is the reference (#294)
+**Decision:** the run of `objective_olympus_lumplfln40xw` that ended on 2026-12-30 (`RectArray`, no failed step) replaces the one of 2026-12-22. Its Fail, Zemax's aborted RMS analyses, is gone. "RMS wavefront against field" goes too: it was scored from the field scan only where RMSField cannot run. No verdict rule changed; the pin stays f5b170a9.
+**Why:** the file is the same one, and Zemax now gives the whole curve (0.27434 waves at 0.33 mm, RayCrafter 0.27433). The new curve is not scored: object-height designs are compared field by field.
+**Supersedes:** in the entries of 2026-12-24, that `RectArray` hangs Zemax on this file. It takes about 3.5 hours a step, and days for RMS spot against focus; a later run skips all four for that reason.

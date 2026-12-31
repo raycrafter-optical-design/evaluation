@@ -460,16 +460,21 @@ def test_the_designs_of_evaluation_288_keep_auto_and_their_forced_test_runs(desi
 
 
 @pytest.mark.parametrize(
-    "design", ["objective_olympus_xlumplfln20xw", "objective_olympus_lumplfln40xw"]
+    ("design", "method"),
+    [
+        ("objective_olympus_xlumplfln20xw", "GaussQuad"),
+        ("objective_olympus_lumplfln40xw", "RectArray"),
+    ],
 )
-def test_the_olympus_objectives_skip_zemaxs_rms_against_field(design):
-    # RectArray hung Zemax on these files (2026-12-24, #294): the sweep is skipped instead,
-    # and the other RMS steps keep Zemax's Gaussian quadrature.
+def test_the_olympus_objectives_skip_zemaxs_rms_against_field(design, method):
+    # Zemax's Gaussian quadrature aborts the sweep on these files, and RectArray takes hours a
+    # step (#294), so a later run skips it. The 40x's run was made with RectArray, and its
+    # settings must say so, or the run would be redone.
     sampling = settings_of(design)["sampling"]
     assert {"rms_spot_vs_field", "rms_wavefront_vs_field", "strehl_vs_field"} <= set(
         sampling["skip"]
     )
-    assert rms_settings(sampling)["Method"] == "GaussQuad"
+    assert rms_settings(sampling)["Method"] == method
 
 
 def test_the_added_steps_of_the_designs_are_valid_plans():

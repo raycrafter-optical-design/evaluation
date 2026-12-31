@@ -2,8 +2,8 @@
  "design": "objective_olympus_lumplfln40xw",
  "zmx": "objective_olympus_lumplfln40xw.zmx",
  "zmx_sha256": "6a74c2e02b07e7c6d19d015d21b2d0fc219440b460883a7748274a1c27b09cd1",
- "date": "2026-12-22",
- "time": "23:06",
+ "date": "2026-12-30",
+ "time": "00:40",
  "versions": {
   "zospy": "2.2.0",
   "opticstudio": "24.1.3"
@@ -32,7 +32,8 @@
    "huygens_image": "S_128x128",
    "huygens_image_delta_um": 0.0,
    "mtf_max_per_mm": 0.0,
-   "focus_range_mm": 10.0
+   "focus_range_mm": 10.0,
+   "rms_method": "RectArray"
   },
   "footprint": [
    {
@@ -53,16 +54,8 @@
    }
   ]
  },
- "failed_steps": [
-  "as_exported/rms_spot_vs_field (RMSField)",
-  "as_exported/rms_wavefront_vs_field (RMSField)",
-  "as_exported/strehl_vs_field (RMSField)"
- ],
- "warnings": [
-  "as_exported/rms_spot_vs_field: Zemax says 'Computation aborted; invalid results!'",
-  "as_exported/rms_wavefront_vs_field: Zemax says 'Computation aborted; invalid results!'",
-  "as_exported/strehl_vs_field: Zemax says 'Computation aborted; invalid results!'"
- ],
+ "failed_steps": [],
+ "warnings": [],
  "duplicate_fields_skipped": [],
  "zmx_export": {
   "raycrafter": "objective_olympus_lumplfln40xw.raycrafter",

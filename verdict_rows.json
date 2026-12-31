@@ -10313,12 +10313,12 @@
 "route_b": 0.005
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Divergence of the leaving light, fields with no ray stopped": {
-"delta": 3.6717625717663793e-06,
+"delta": 3.6718022955462004e-06,
 "result": "match",
 "route_b": 0.1
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Divergence of the leaving light, fields with no ray stopped, RayCrafter's definition on Zemax's own rays": {
-"delta": 1.3286154132430283e-05,
+"delta": 1.3286154110225823e-05,
 "result": "match",
 "route_b": 0.1
 },
@@ -10372,13 +10372,8 @@
 "result": "match",
 "route_b": 0.005
 },
-"raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|RMS wavefront against field": {
-"delta": 1.6653918937861723e-06,
-"result": "match",
-"route_b": 0.001
-},
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|RMS wavefront, every field": {
-"delta": 1.1079879246034263e-07,
+"delta": 1.1079911452910318e-07,
 "result": "match",
 "route_b": 0.001
 },
@@ -10408,7 +10403,7 @@
 "route_b": 0.5
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Strehl ratio, every field": {
-"delta": 0.0021766011904227334,
+"delta": 0.002176601183053295,
 "result": "match",
 "route_b": 0.005
 },
@@ -10423,12 +10418,12 @@
 "route_b": 1e-09
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Zemax reads the aperture, fields, wavelength and afocal setting that were meant": {
-"delta": 3.0,
-"result": "fail",
+"delta": 0.0,
+"result": "match",
 "route_b": 0.0
 },
 "raycrafter|from_raycrafter/objective_olympus_lumplfln40xw|Zernike terms Z2 to Z21 (Zernike Standard)": {
-"delta": 9.919430432788964e-06,
+"delta": 9.91943214028422e-06,
 "result": "match",
 "route_b": 0.001
 },

@@ -80,3 +80,7 @@ step in `run.json`; if one still aborts, the three names go under `sampling.skip
 ## RMS against field: skipped (#294, 2026-12-24)
 
 `rms_method: RectArray` (the #294 proposal) made Zemax hang in `as_exported/rms_spot_vs_field` on objective_olympus_lumplfln40xw (Rob's run of 2026-12-24, stopped after about 45 minutes). The three RMSField steps (`rms_spot_vs_field`, `rms_wavefront_vs_field`, `strehl_vs_field`) are therefore skipped, #294's fallback: Zemax's Gaussian quadrature aborts on this file because rays beyond Hy ≈ 0.35 miss surface 2, and the rectangular array does not finish. RMS against field can be scored from Zemax's field scan up to 0.231 mm (Hy 0.35), as for FTH100-1064 (follow-up, #294). Skipping steps does not supersede the run.
+
+## RMS against field: it was slow, not hung (#294, run of 2026-12-24 to 2026-12-30)
+
+A `RectArray` run started on 2026-12-24 was left to go on, and finished on 2026-12-30 with no failed step and no abort message (`run.log`). Each of the three RMSField steps took about 3.5 hours, and RMS spot against focus nearly five days. That run is the reference. Its RMS wavefront against field is 0.0479, 0.0854 and 0.2743 waves at 0, 0.165 and 0.33 mm, as RayCrafter's at those fields. `sampling.rms_method` is `RectArray` again, as this run used, so the design is not pending. All four steps are under `sampling.skip`, because of the time they would take a later run.

@@ -12,17 +12,6 @@
  "wavelengths_um": [
   0.52
  ],
- "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>One row fails</strong>, Zemax's settings row (RMSField aborts). At the front face, which stops some rays, the footprints are compared over the rays that get through.<!--more-->RMS wavefront against field is scored from Zemax's field scan up to 0.0165 mm: from 0.033 mm rays are stopped and Zemax's operand counts them (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>). Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>). The prescription, glass and focal length match.",
- "not_working": [
-  {
-   "what": "Zemax's settings row (Fail).",
-   "cause": "Zemax aborts its three RMS analyses against field, on rays it cannot trace (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>). The row's three warnings are those messages.",
-   "ref": "evaluation #294",
-   "rows": {
-    "raycrafter": [
-     "Zemax reads the aperture, fields, wavelength and afocal setting that were meant"
-    ]
-   }
-  }
- ]
+ "lede": "A patent water-immersion objective from RayCrafter's Other catalogue, object in water, imaged at infinity. <strong>No row fails.</strong> At the front face, which stops some rays, the footprints are compared over the rays that get through.<!--more-->Zemax's RMS analyses against field aborted with Gaussian quadrature; with a rectangular array they run (<a href=\"https://github.com/raycrafter-optical-design/evaluation/issues/294\">evaluation #294</a>). Rays ray by ray and rays stopped match since the pupil-sign fix (<a href=\"https://github.com/raycrafter-optical-design/raycrafter/issues/325\">raycrafter #325</a>). The prescription, glass and focal length match.",
+ "not_working": []
 }
