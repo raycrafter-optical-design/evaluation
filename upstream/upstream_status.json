@@ -335,8 +335,8 @@
    "kind": "optics"
   },
   "45": {
-   "status": "filed",
-   "note": "Our report #1665, filed 2026-12-31, open.",
+   "status": "accepted",
+   "note": "Our report #1665, filed 2026-12-31, open; the maintainer agreed to the fix that day: our PR #1681, open.",
    "found": "2026-12-05",
    "complexity": "high",
    "importance": "medium",
