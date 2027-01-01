@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -36,9 +37,10 @@ from optiland.physical_apertures import RadialAperture
 
 from evaluation_tools.blackbox import surrogate_file
 from evaluation_tools.blackbox.optiland_import import BlackBoxInteraction
-from evaluation_tools.blackbox.pupil import entrance_pupil_diameter_of_run_mm
+from evaluation_tools.blackbox.pupil import aimed_beams, entrance_pupil_diameter_of_run_mm
 from evaluation_tools.from_zemax import zemax_reference
 from evaluation_tools.from_zemax.zemax_inserted_surfaces import SETTING
+from evaluation_tools.from_zemax.zemax_settings import BOXES_AS_ONE
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SURROGATES = REPO_ROOT / "blackbox_files" / "surrogates_range"
@@ -79,7 +81,10 @@ def surface_positions_mm(folder: Path) -> dict[int, float]:
 
 
 def build_like_zemax(
-    surrogate: surrogate_file.Surrogate, folder: Path, lenses_inserted: bool = False
+    surrogate: surrogate_file.Surrogate,
+    folder: Path,
+    lenses_inserted: bool = False,
+    as_one: list[int] | None = None,
 ) -> Optic:
     """The system of one Zemax run folder in Optiland, with ``surrogate`` for its black box.
 
@@ -93,25 +98,31 @@ def build_like_zemax(
         True if the design inserted lenses behind the box (``inserted_surfaces``), or its own
         file has glass there (``design.json``'s ``image_beyond_box_air_gap``: Cousa's coverslip
         and water), so that the image is no longer where the surrogate's file had it.
+    as_one : list of int, optional
+        The surfaces of the boxes that ``surrogate`` stands for together (``boxes_as_one.py``). It
+        goes on the first; those after it, up to the last box, are then empty planes with no
+        aperture, as the stop between them is in the fit. Zemax aims its beams at that stop, so
+        surface 1 is moved to where its chief rays cross the axis (``entrance_pupil_z_mm``) and is
+        the stop here: the rays go back from it to the box.
 
     Returns
     -------
     optiland.optic.Optic
-        Surface ``i`` is Zemax's surface ``i``.
+        Surface ``i`` is Zemax's surface ``i`` (but for surface 1 with ``as_one``).
 
     Raises
     ------
     ValueError
-        If the system has no black box, more than one, or its surfaces are not where the
+        If the system has no black box, others than it should, or its surfaces are not where the
         surrogate was sampled (the input plane on the stop, the output plane after the box,
         and, for the box alone, the image).
     """
     description = json.loads((folder / "system.json").read_text(encoding="utf-8"))
     surfaces = zemax_reference.traced_surfaces(description)
     boxes = [row["surface"] for row in surfaces if row["type"] == BLACK_BOX]
-    if len(boxes) != 1:
-        raise ValueError(f"expected one black box surface, found {boxes}")
-    box = boxes[0]
+    if len(boxes) != 1 and boxes != as_one:
+        raise ValueError(f"expected one black box surface, or {as_one}, found {boxes}")
+    box, last_box = boxes[0], boxes[-1]
     z = surface_positions_mm(folder)
     numbers = [row["surface"] for row in surfaces]
 
@@ -119,10 +130,14 @@ def build_like_zemax(
     # its output plane is the surface after the box. Where lenses were inserted behind the
     # output plane (#34) the image has moved, so it is checked only for the box alone.
     input_z = z[1]
-    expected = {"output plane": (z[box + 1] - input_z, surrogate.output_plane_z_mm)}
+    expected = {"output plane": (z[last_box + 1] - input_z, surrogate.output_plane_z_mm)}
     if not lenses_inserted:
         expected["image"] = (z[numbers[-1]] - input_z, surrogate.image_z_mm)
-    pupil_mm = entrance_pupil_diameter_of_run_mm(description)
+    if as_one:
+        pupil_mm = aimed_beams(folder).diameter_mm
+        z = z | {1: input_z + entrance_pupil_z_mm(folder)}
+    else:
+        pupil_mm = entrance_pupil_diameter_of_run_mm(description)
     for name, (zemax_mm, surrogate_mm) in expected.items():
         if abs(zemax_mm - surrogate_mm) > GEOMETRY_TOLERANCE_MM:
             raise ValueError(
@@ -136,12 +151,13 @@ def build_like_zemax(
         following = numbers[index + 1] if index + 1 < len(numbers) else None
         thickness = z[following] - z[number] if following is not None else 0.0
         aperture = None
-        if number != box and not (following is None and image_aperture_stops_nothing(folder, row)):
+        in_fit = box <= number <= last_box
+        if not in_fit and not (following is None and image_aperture_stops_nothing(folder, row)):
             aperture = surface_aperture(row, pupil_mm)
         optic.surfaces.add(
             index=index,
             thickness=thickness,
-            is_stop=bool(row["is_stop"]),
+            is_stop=number == 1 if as_one else bool(row["is_stop"]),
             aperture=aperture,
             **surface_shape(row),
         )
@@ -162,6 +178,17 @@ def build_like_zemax(
         optic.wavelengths.add(float(entry["wavelength"]), is_primary=bool(entry["primary"]))
     set_apodization(optic, description["apodization"], float(description["apodization_factor"]))
     return optic
+
+
+def entrance_pupil_z_mm(folder: Path) -> float:
+    """How far behind surface 1 (mm) the chief ray of the run's widest field along y crosses the
+    axis, going straight on from surface 1: where Zemax's beams pivot when it aims them at a stop
+    inside the lens."""
+    with (folder / "surfaces.csv").open(encoding="utf-8") as handle:
+        rows = [row for row in csv.DictReader(handle) if int(row["surface"]) == 1]
+    widest = max(rows, key=lambda row: abs(float(row["field_y_deg"])))
+    slope = math.tan(math.radians(float(widest["field_y_deg"])))
+    return -float(widest["chief_Y"]) / slope
 
 
 def surface_shape(row: dict[str, Any]) -> dict[str, Any]:
@@ -265,6 +292,7 @@ def loader(surrogates: Path = SURROGATES) -> Any:
         settings = json.loads((design_dir / "zemax_analyses.json").read_text(encoding="utf-8"))
         design = json.loads((design_dir / "design.json").read_text(encoding="utf-8"))
         moved = SETTING in settings or bool(design.get("image_beyond_box_air_gap"))
-        return build_like_zemax(surrogate, folder, lenses_inserted=moved)
+        as_one = settings.get(BOXES_AS_ONE, {}).get("boxes")
+        return build_like_zemax(surrogate, folder, lenses_inserted=moved, as_one=as_one)
 
     return load

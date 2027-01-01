@@ -162,6 +162,45 @@ def test_a_box_that_starts_before_its_input_plane_is_put_after_the_source_and_be
     assert "1 mm inside the box" in notes[-1]
 
 
+def two_boxes(design_dir: Path) -> None:
+    """Make surface 3 of a ``design_folder`` a second box, and have Zemax aim its beams at a stop
+    between the two: 6 mm wide at surface 1, the 5 degree beam crossing it 0.4 mm below its middle."""
+    folder = design_dir / "Zemax_reference_output" / "own_fields"
+    description = json.loads((folder / "system.json").read_text(encoding="utf-8"))
+    description["surfaces"][3]["type"] = "Black Box Lens"
+    description["aperture_type"] = "FloatByStopSize"
+    (folder / "system.json").write_text(json.dumps(description), encoding="utf-8")
+    with (folder / "surfaces.csv").open(encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    beams = [(0.0, 0.0, 3.0), (5.0, -0.4, 3.5)]
+    extra = ["field_y_deg", "chief_X", "chief_Y", "chief_L", "chief_M", "max_radius_mm"]
+    with (folder / "surfaces.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, [*rows[0], *extra])
+        writer.writeheader()
+        for number, (angle, height, reach) in enumerate(beams, start=1):
+            values = [angle, 0.0, height, 0.0, math.sin(math.radians(angle)), reach]
+            for row in rows:
+                writer.writerow(row | {"field": number} | dict(zip(extra, values, strict=True)))
+
+
+def test_two_boxes_taken_as_one_are_one_part_with_beams_aimed_as_zemaxs(tmp_path, synthetic_box):
+    positions = {1: 0.0, 2: 5.0, 3: 7.0, 4: 10.0, 5: 44.0, 6: 100.0}
+    extra = {"raycrafter_lenses": []}
+    design_dir = design_folder(tmp_path, positions=positions, design_extra=extra)
+    two_boxes(design_dir)
+    with pytest.raises(ValueError, match="black boxes on surfaces"):
+        raycrafter_bench.build(design_dir)  # the design does not say that they are one
+
+    plan = {"boxes_as_one": {"boxes": [2, 3]}}
+    (design_dir / "zemax_analyses.json").write_text(json.dumps(plan), encoding="utf-8")
+    bench, _ = raycrafter_bench.build(design_dir)
+
+    (box,) = bench.elements
+    assert (box.front_z_mm, box.back_z_mm) == (5.0, 10.0)
+    assert {field.diameter_mm for field in bench.fields} == {6.0}
+    assert [field.offset_mm for field in bench.fields] == [0.0, -0.4, 0.0]
+
+
 def test_the_chief_ray_offset_is_that_which_crosses_the_axis_where_zemax_does():
     assert raycrafter_bench.chief_ray_offset_mm(0.0, 3.0) == 0.0
     offset = raycrafter_bench.chief_ray_offset_mm(10.0, 2.0)

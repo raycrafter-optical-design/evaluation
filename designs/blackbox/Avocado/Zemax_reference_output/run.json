@@ -1,0 +1,153 @@
+{
+ "design": "Avocado",
+ "zmx": "Avocado_20261231_BB_confidential.zmx",
+ "zmx_sha256": "662904b897f4c058ffecd012ba0981932efbadb37ce4d6508b20bee4fc86e9f2",
+ "date": "2027-01-01",
+ "time": "09:48",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "settings": {
+  "zar": "vendor/Avocado_20261231_BB_confidential.zar",
+  "zar_source": "Pacific Optica, by hand (not a public download)",
+  "zmx": "Avocado_20261231_BB_confidential.zmx",
+  "replaced_glass": {
+   "from": "SEAWATER",
+   "surfaces": [
+    7,
+    8
+   ],
+   "nd": 1.3337519158512512,
+   "vd": 68.74980740819277,
+   "dpgf": -0.2401314782129419,
+   "to": "RayCrafter's water (Daimon and Masumura, 20 C) as a model glass fitted at 0.91, 0.92 and 0.93 um",
+   "reason": "the file's SEAWATER stands for the tissue behind the coverslip, not an immersion medium; as for the Cousa, Zemax is given the water RayCrafter has, so that both use one medium"
+  },
+  "boxes_as_one": {
+   "boxes": [
+    2,
+    4
+   ],
+   "stop_surface": 3,
+   "stop_semi_diameter_mm": 17.062
+  },
+  "own_fields": {
+   "field_type": "Angle",
+   "wavelengths_um": [
+    1.06,
+    1.05,
+    1.04,
+    0.93,
+    0.92,
+    0.91
+   ],
+   "fields_y": [
+    0,
+    1.7320508,
+    2.4494897,
+    3.2,
+    4
+   ],
+   "configurations": 2,
+   "also_each_configuration": true
+  },
+  "index_wavelengths_um": [
+   0.91,
+   0.92,
+   0.93,
+   1.04,
+   1.05,
+   1.06
+  ],
+  "sampling": {
+   "wavelength": 5,
+   "ray_rings": 10,
+   "fft_pupil": "S_256x256",
+   "wavefront_map": "S_64x64",
+   "huygens_pupil": "S_128x128",
+   "huygens_image": "S_128x128",
+   "huygens_image_delta_um": 0.15,
+   "mtf_max_per_mm": 1300.0,
+   "focus_range_mm": 0.04,
+   "scan_wavelengths": [
+    4,
+    6
+   ]
+  },
+  "footprint": [
+   {
+    "surface": 1,
+    "label": "in front of the objective (input plane)"
+   },
+   {
+    "surface": 3,
+    "label": "stop, between the two black boxes"
+   },
+   {
+    "surface": 5,
+    "label": "just after the second black box"
+   }
+  ],
+  "image_simulation": {
+   "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
+  },
+  "wide_fields": {
+   "fields": [
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     13
+    ]
+   ],
+   "reason": "Rays beyond the file's 4 deg, up to near the edge of the sampling (14 deg); how far the lens passes light is not known."
+  }
+ },
+ "failed_steps": [],
+ "warnings": [
+  "Glass SEAWATER on surfaces [7, 8] replaced by RayCrafter's water (Daimon and Masumura, 20 C) as a model glass fitted at 0.91, 0.92 and 0.93 um (nd 1.3337519158512512, Vd 68.74980740819277, dPgF -0.2401314782129419): the file's SEAWATER stands for the tissue behind the coverslip, not an immersion medium; as for the Cousa, Zemax is given the water RayCrafter has, so that both use one medium"
+ ],
+ "duplicate_fields_skipped": [],
+ "archive": {
+  "zar": "vendor/Avocado_20261231_BB_confidential.zar",
+  "zar_sha256": "e7c954be08b8a0d8bc358259c1d74709347f4f2f86cb35f821c74eb96bff9d37",
+  "status": "Okay",
+  "files_in_archive": [
+   "Avocado_20261231_BB_confidential.zmx",
+   "Avocado_20261231_BB_confidential.ZDA",
+   "SCHOTT.AGF",
+   "MISC.AGF",
+   "COATING.DAT",
+   "ABG_DATA.DAT",
+   "Avo_FrontGroup_BB.ZBB",
+   "Avo_BackGroup_BB.ZBB"
+  ],
+  "error": null,
+  "restored": [
+   "Avocado_20261231_BB_confidential.ZDA",
+   "Avocado_20261231_BB_confidential.zmx"
+  ],
+  "black_boxes": {
+   "placed": [],
+   "in_zemax": [
+    {
+     "name": "Avo_FrontGroup_BB.ZBB",
+     "bytes": 30180,
+     "sha256": "98f00a1d4e7ffc3bb57d5659788e1b368aa0b02745b704ef3990c87fb285d48f"
+    },
+    {
+     "name": "Avo_BackGroup_BB.ZBB",
+     "bytes": 60360,
+     "sha256": "95d47a5899480532613678f9b63f16da53d31db21ec36db1f7032e583cd3e3a1"
+    }
+   ]
+  }
+ }
+}

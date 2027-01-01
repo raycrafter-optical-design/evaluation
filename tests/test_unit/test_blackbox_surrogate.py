@@ -7,6 +7,7 @@ import pytest
 
 from evaluation_tools.blackbox import fit_blackbox, surrogate_file
 from evaluation_tools.blackbox.fit_blackbox import (
+    acceptance,
     box_length_mm,
     choose_order,
     edge_rays,
@@ -280,12 +281,44 @@ def test_the_check_against_zemaxs_reference_rays_runs_and_finds_the_lens_right()
     wide["reference_wide_w1_f1_vignette"] = np.where(blocked, 0, [0, 2, 0])
     before = reference_check(surrogate, info, wide, "reference_wide")
     assert before["rays_wrongly_passed_or_blocked"] == 1
+    assert before["worst_cut_beam_percent"] == pytest.approx(100 / 3)
+    assert before["rays_wrong_in_whole_beams"] == 0
+
+    # The fit stops a ray (the last, at the rim) of a beam that Zemax passes whole
+    at_rim = np.array([[0.0, 0.0], [0.5, 0.0], [0.0, 1.0]])
+    whole = dict(data, reference_pupil=at_rim, reference_w1_f1_error=np.zeros(3, int))
+    stopped = reference_check(surrogate, info, whole)
+    assert stopped["rays_wrong_in_whole_beams"] == 1
+    assert "worst_cut_beam_percent" not in stopped
 
     # Zemax gives no ray at all of a field whose chief ray is stopped: nothing to judge by
     wide["reference_wide_w1_f1_error"] = np.full(3, 6)
     none = reference_check(surrogate, info, wide, "reference_wide")
     assert none["rays"] == none["rays_wrongly_passed_or_blocked"] == 0
     assert none["fields_without_rays"] == 1
+
+
+def test_a_few_rays_at_the_edge_may_be_wrong_only_where_the_lens_cuts_the_beam():
+    """The Avocado's stop is as wide as its beam, so rays 0.006 mm from the edge failed its fit."""
+
+    def failed(**reference):
+        surrogate = synthetic()
+        good = {"image_max_mm": 0.0, "path_max_waves": 0.0}
+        for entry in surrogate.wavelengths:
+            entry.fit_error = {"sampled": good}
+        surrogate.source = {
+            "zemax_reference_rays": {"image_max_mm": 0.0, "rays_wrongly_passed_or_blocked": 6}
+            | reference
+        }
+        return [row["name"] for row in acceptance(surrogate) if not row["ok"]]
+
+    assert failed(rays_wrong_in_whole_beams=0, worst_cut_beam_percent=0.6) == []
+    (name,) = failed(rays_wrong_in_whole_beams=0, worst_cut_beam_percent=5.0)
+    assert "cuts the beam" in name
+    (name,) = failed(rays_wrong_in_whole_beams=1, worst_cut_beam_percent=0.6)
+    assert "passes the whole beam" in name
+    (name,) = failed()  # not known where: none may be wrong
+    assert "passes the whole beam" in name
 
 
 def test_the_files_own_fields_are_the_angles_zemax_was_given(tmp_path, monkeypatch):

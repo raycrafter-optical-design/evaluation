@@ -1,0 +1,456 @@
+System/Prescription Data
+
+File : Avocado_20261231_BB_confidential.zmx
+Title: 
+Date : 01/01/2027
+Configuration 1 of 2
+
+GENERAL LENS DATA:
+
+Surfaces                : 	               8
+Stop                    : 	               3
+System Aperture         : 	Float By Stop Size = 	17.062
+Clear Semi Diameter Margin    : 	Millimeters             = 	2 
+Fast Semi-Diameters     :	On 
+Field Unpolarized       :	On
+Convert thin film phase to ray equivalent :	On 
+J/E Conversion Method   :	X Axis Reference  
+Glass Catalogs          : 	SCHOTT MISC 
+Ray Aiming              :	Real Reference, Cache On
+Automatically Calculate Pupil Shifts : On
+X Pupil Shift           :               0
+Y Pupil Shift           :               0
+Z Pupil Shift           :     -0.02570663
+X Pupil Compress        :               0
+Y Pupil Compress        :               0
+Apodization             : 	Uniform, factor = 	   0.00000E+00
+Reference OPD           :	Exit Pupil  
+Paraxial Rays Setting   :	Ignore Coordinate Breaks  
+Method to Compute F/#   :	Tracing Rays  
+Method to Compute Huygens Integral   : Auto
+Print Coordinate Breaks :	On
+Multi-Threading         :	On
+OPD Modulo 2 Pi         :	Off
+Temperature (C)         : 	    2.00000E+01
+Pressure (ATM)          : 	    1.00000E+00
+Adjust Index Data To Environment  :	Off
+Effective Focal Length  :	        16.86037	(in air at system temperature and pressure)
+Effective Focal Length  :	        22.36829	(in image space)
+Back Focal Length       :	    0.0001198791
+Total Track             :	        110.0001
+Image Space F/#         :	       0.7673464
+Paraxial Working F/#    :	       0.7673464
+Working F/#             :	       0.8435757
+Image Space NA          :	       0.5848614
+Object Space NA         :	    1.098616e-09
+Stop Radius             :	          17.062
+Paraxial Image Height   :	        1.178992
+Paraxial Magnification  :	               0
+Entrance Pupil Diameter :	        21.97231
+Entrance Pupil Position :	         9.91688
+Exit Pupil Diameter     :	         220.329
+Exit Pupil Position     :	       -224.2991
+Field Type              : 	Angle in degrees
+Maximum Radial Field    :	               4
+Primary Wavelength [µm] :	            0.92
+Angular Magnification   :	        0.075172
+Lens Units              :	   Millimeters
+Source Units            :	   Watts 
+Analysis Units          :	   Watts/cm^2 
+Afocal Mode Units       :	   milliradians
+MTF Units               :	   cycles/millimeter 
+Include Calculated Data in Session File  :	On 
+Include Calculated Data in Session File  :	On 
+ 
+Fields          : 5
+Field Type              : 	Angle in degrees
+ #  	   X-Value     	  Y-Value     	   Weight
+ 1 	      0.000000 	      0.000000 	      1.000000
+ 2 	      0.000000 	      1.732051 	      1.000000
+ 3 	      0.000000 	      2.449490 	      1.000000
+ 4 	      0.000000 	      3.200000 	      1.000000
+ 5 	      0.000000 	      4.000000 	      2.000000
+ 
+Vignetting Factors
+ #     	VDX     	VDY     	VCX     	VCY     	VAN
+ 1 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 2 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 3 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 4 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 5 	 0.000000 	 0.000000 	 0.000000 	 0.000000 	 0.000000
+ 
+Wavelengths     : 6
+Units: µm
+ #       	Value       	Weight
+ 1 	      1.060000 	      0.000000
+ 2 	      1.050000 	      0.000000
+ 3 	      1.040000 	      0.000000
+ 4 	      0.930000 	      1.000000
+ 5 	      0.920000 	      1.000000
+ 6 	      0.910000 	      1.000000
+ 
+Predicted coordinate ABCD matrix:
+A = 	       16.86
+B = 	           0
+C = 	           0
+D = 	       16.86
+ 
+SURFACE DATA SUMMARY:
+
+Surf       	Type        	Radius        	Thickness           	Glass      	  Clear Diam   	  Chip Zone  	  Mech Diam       	   Conic        	Comment
+ OBJ	 STANDARD	       Infinity	       Infinity	                     	             0	             0	             0	              0	 
+   1	 STANDARD	       Infinity	              0	                     	      24.79923	             0	      24.79923	              0	 
+   2	 BLACKBOX	              -	       23.97696	                    -	      34.93622	             0	      34.93622	              -	 Avo_FrontGroup_BB.ZBB
+ STO	 STANDARD	       Infinity	              0	                     	        34.124	             0	        34.124	              0	 
+   4	 BLACKBOX	              -	       75.86726	                    -	      47.29632	             0	      47.29632	              -	 Avo_BackGroup_BB.ZBB
+   5	 STANDARD	       Infinity	       9.685549	                     	      21.54307	             0	      21.54307	              0	 Working distance
+   6	 STANDARD	       Infinity	           0.17	                N-BK7	      6.799777	             0	      6.799778	              0	 Coverglass
+   7	 STANDARD	       Infinity	      0.3003619	 1.333752, 68.749807	       6.65052	             0	      6.799778	              0	 Imaging Depth
+ IMA	 STANDARD	       Infinity	               	 1.333752, 68.749807	       2.34804	             0	      6.799778	              0	 
+ 
+
+
+SURFACE DATA DETAIL:
+
+Surface OBJ STANDARD 
+
+Surface   1 STANDARD 
+
+Surface   2 BLACKBOX Avo_FrontGroup_BB.ZBB
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :        17.468111
+
+Surface STO STANDARD 
+
+Surface   4 BLACKBOX Avo_BackGroup_BB.ZBB
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :        23.648158
+
+Surface   5 STANDARD Working distance
+
+Surface   6 STANDARD Coverglass
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :         3.399889
+
+Surface   7 STANDARD Imaging Depth
+Aperture                 : Circular Aperture
+Minimum Radius           :                0
+Maximum Radius           :        3.3252601
+
+Surface IMA STANDARD 
+ 
+EDGE THICKNESS DATA:
+
+Surf           	Edge
+   1 	      0.000000
+   2 	     23.976959
+ STO 	      0.000000
+   4 	     75.867258
+   5 	      9.685549
+   6 	      0.170000
+   7 	      0.300362
+ IMA 	      0.000000
+ 
+MULTI-CONFIGURATION DATA:
+
+Configuration   1:
+
+  1 Comment       :                  920nm 
+  2 Wave wgt    1 :             0 
+  3 Wave wgt    2 :             0 
+  4 Wave wgt    3 :             0 
+  5 Wave wgt    4 :             1 
+  6 Wave wgt    5 :             1 
+  7 Wave wgt    6 :             1 
+  8 Thickness   7 :     0.3003619 
+  9 Comment       :                        
+ 10 Comment       :                        
+ 11 Comment       :                        
+
+Configuration   2:
+
+  1 Comment       :                 1050nm 
+  2 Wave wgt    1 :             1 
+  3 Wave wgt    2 :             1 
+  4 Wave wgt    3 :             1 
+  5 Wave wgt    4 :             0 
+  6 Wave wgt    5 :             0 
+  7 Wave wgt    6 :             0 
+  8 Thickness   7 :      0.301281 
+  9 Comment       :                        
+ 10 Comment       :                        
+ 11 Comment       :                        
+ 
+SOLVE AND VARIABLE DATA:
+
+ Semi Diameter   0      : Fixed
+ Mech Semi Diameter   0 : Fixed
+ Semi Diameter   2      : Fixed
+ Semi Diameter   3      : Fixed
+ Semi Diameter   4      : Fixed
+ 
+INDEX OF REFRACTION DATA:
+
+System Temperature:   20.0000 Celsius
+System Pressure   :    1.0000 Atmospheres
+Absolute air index:    1.000270 at wavelength 0.920000 µm
+Index data is relative to air at the system temperature and pressure.
+Wavelengths are measured in air at the system temperature and pressure.
+ 
+Surf                 	 Glass 	   Temp      	Pres  	   1.06000000	   1.05000000	   1.04000000	   0.93000000	   0.92000000	   0.91000000
+   0 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	
+   1 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	
+   2 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	
+   3 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	
+   4 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	
+   5 	                       	  20.00 	    1.00  	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	  1.0000000000	
+   6 	                 N-BK7 	  20.00 	    1.00  	  1.5066875569	  1.5068202081	  1.5069540061	  1.5085255929	  1.5086801609	  1.5088372023	 step 0.5 available        
+   7              	   <MODEL>	  20.00 	   1.00 	  1.3247962125	  1.3249158157	  1.3250374848	  1.3265274636	  1.3266782229	  1.3268318106	
+   8              	   <MODEL>	  20.00 	   1.00 	  1.3247962125	  1.3249158157	  1.3250374848	  1.3265274636	  1.3266782229	  1.3268318106	
+ 
+THERMAL COEFFICIENT OF EXPANSION DATA:
+
+Surf                  	 Glass     	   TCE * 10E-6
+  0  	                         	  0.0000000000
+  1  	                         	  0.0000000000
+  2  	                         	  0.0000000000
+  3  	                         	  0.0000000000
+  4  	                         	  0.0000000000
+  5  	                         	  0.0000000000
+  6  	                 N-BK7   	  7.1000000000	 step 0.5 available        
+  7                 	 <MODEL> 	  0.0000000000
+  8                 	 <MODEL> 	  0.0000000000
+ 
+GLOBAL VERTEX COORDINATES, ORIENTATIONS, AND ROTATION/OFFSET MATRICES:
+
+Reference Surface: 2
+
+Surf           	R11           	R12            	R13                 	X          	   Tilt X
+               	R21            	R22            	R23                 	Y          	   Tilt Y
+               	R31            	R32            	R33                 	Z          	   Tilt Z
+
+  1 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  2 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	Avo_FrontGroup_BB.ZBB
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  0.000000000E+00 	  0.000000000E+00
+
+  3 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  2.397695862E+01 	  0.000000000E+00
+
+  4 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	Avo_BackGroup_BB.ZBB
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  2.397695862E+01 	  0.000000000E+00
+
+  5 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	Working distance
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  9.984421651E+01 	  0.000000000E+00
+
+  6 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	Coverglass
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.095297654E+02 	  0.000000000E+00
+
+  7 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	Imaging Depth
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.096997654E+02 	  0.000000000E+00
+
+  8 	  1.0000000000 	  0.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00 	
+    	  0.0000000000 	  1.0000000000 	  0.0000000000 	  0.000000000E+00 	  0.000000000E+00
+    	  0.0000000000 	  0.0000000000 	  1.0000000000 	  1.100001274E+02 	  0.000000000E+00
+
+ 
+GLOBAL SURFACE CENTER OF CURVATURE POINTS:
+
+Reference Surface: 2
+
+Surf             	X              	Y              	Z
+  1              	-              	-              	- 	
+  2              	-              	-              	- 	Avo_FrontGroup_BB.ZBB
+  3              	-              	-              	- 	
+  4              	-              	-              	- 	Avo_BackGroup_BB.ZBB
+  5              	-              	-              	- 	Working distance
+  6              	-              	-              	- 	Coverglass
+  7              	-              	-              	- 	Imaging Depth
+  8              	-              	-              	- 	
+ 
+ELEMENT VOLUME DATA:
+
+For centered elements with plane or spherical circular faces, exact
+volumes are computed by assuming edges are squared up to the larger
+of the front and back radial aperture.
+
+For all other elements, approximate volumes are numerically integrated
+to 0.1% accuracy. Zero volume means the volume cannot be accurately computed.
+
+Single elements that are duplicated in the Lens Data Editor
+for ray tracing purposes may be listed more than once yielding
+incorrect total mass estimates.
+
+                            	 Volume cc   	Density g/cc       	Mass g
+Element surf   6 to 7   	      0.006173 	      2.510000 	      0.015495
+Element surf   7 to 8   	      0.010907 	      0.000000 	      0.000000
+Total Mass:                                           	      0.015495
+ 
+F/# DATA:
+
+F/# calculations consider vignetting factors and ignore surface apertures.
+
+     Wavelength:	     	    1.060000    	     	    1.050000    	     	    1.040000    	
+#	            Field       	Tan       	Sag      	Tan       	Sag      	Tan       	Sag
+1	        0.0000 (deg):	   0.8434 	   0.8434	   0.8434 	   0.8434	   0.8434 	   0.8434
+2	        1.7321 (deg):	   0.8423 	   0.8430	   0.8423 	   0.8430	   0.8423 	   0.8430
+3	        2.4495 (deg):	   0.8412 	   0.8426	   0.8412 	   0.8426	   0.8412 	   0.8426
+4	        3.2000 (deg):	   0.8395 	   0.8421	   0.8395 	   0.8421	   0.8395 	   0.8421
+5	        4.0000 (deg):	   0.8373 	   0.8413	   0.8373 	   0.8413	   0.8373 	   0.8413
+
+     Wavelength:	     	    0.930000    	     	    0.920000    	     	    0.910000    	
+#	            Field       	Tan       	Sag      	Tan       	Sag      	Tan       	Sag
+1	        0.0000 (deg):	   0.8436 	   0.8436	   0.8436 	   0.8436	   0.8436 	   0.8436
+2	        1.7321 (deg):	   0.8424 	   0.8431	   0.8424 	   0.8432	   0.8425 	   0.8432
+3	        2.4495 (deg):	   0.8413 	   0.8427	   0.8413 	   0.8428	   0.8413 	   0.8428
+4	        3.2000 (deg):	   0.8396 	   0.8422	   0.8397 	   0.8422	   0.8397 	   0.8422
+5	        4.0000 (deg):	   0.8374 	   0.8414	   0.8374 	   0.8414	   0.8375 	   0.8414
+ 
+CARDINAL POINTS:
+
+Object space positions are measured with respect to surface 1.
+Image space positions are measured with respect to the image surface.
+The index in both the object space and image space is considered.
+
+                                 	Object Space           	Image Space
+W = 	1.060000	
+Focal Length          : 	         -16.875912 	          22.357144
+Focal Planes          : 	           8.273943 	           0.003907
+Principal Planes      : 	          25.149855 	         -22.353237
+Anti-Principal Planes : 	          -8.601968 	          22.361051
+Nodal Planes          : 	          30.631087 	         -16.872005
+Anti-Nodal Planes     : 	         -14.083201 	          16.879819
+
+W = 	1.050000	
+Focal Length          : 	         -16.874553 	          22.357362
+Focal Planes          : 	           8.271676 	           0.003507
+Principal Planes      : 	          25.146228 	         -22.353855
+Anti-Principal Planes : 	          -8.602877 	          22.360868
+Nodal Planes          : 	          30.629037 	         -16.871046
+Anti-Nodal Planes     : 	         -14.085686 	          16.878059
+
+W = 	1.040000	
+Focal Length          : 	         -16.873226 	          22.357657
+Focal Planes          : 	           8.269347 	           0.003120
+Principal Planes      : 	          25.142573 	         -22.354537
+Anti-Principal Planes : 	          -8.603879 	          22.360777
+Nodal Planes          : 	          30.627004 	         -16.870106
+Anti-Nodal Planes     : 	         -14.088310 	          16.876346
+
+W = 	0.930000	
+Focal Length          : 	         -16.861189 	          22.366830
+Focal Planes          : 	           8.238754 	           0.000208
+Principal Planes      : 	          25.099943 	         -22.366623
+Anti-Principal Planes : 	          -8.622435 	          22.367038
+Nodal Planes          : 	          30.605584 	         -16.860981
+Anti-Nodal Planes     : 	         -14.128076 	          16.861396
+
+W = 	0.920000	(Primary)
+Focal Length          : 	         -16.860375 	          22.368292
+Focal Planes          : 	           8.235411 	           0.000120
+Principal Planes      : 	          25.095785 	         -22.368172
+Anti-Principal Planes : 	          -8.624964 	          22.368412
+Nodal Planes          : 	          30.603703 	         -16.860255
+Anti-Nodal Planes     : 	         -14.132881 	          16.860494
+
+W = 	0.910000	
+Focal Length          : 	         -16.859618 	          22.369877
+Focal Planes          : 	           8.231951 	           0.000074
+Principal Planes      : 	          25.091569 	         -22.369803
+Anti-Principal Planes : 	          -8.627667 	          22.369951
+Nodal Planes          : 	          30.601828 	         -16.859543
+Anti-Nodal Planes     : 	         -14.137926 	          16.859692
+ 
+PHYSICAL OPTICS PROPAGATION SETTINGS SUMMARY:
+
+ OBJ STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   1 STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   2 BLACKBOXAvo_FrontGroup_BB.ZBB
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ STO STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   4 BLACKBOXAvo_BackGroup_BB.ZBB
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   5 STANDARD    Working distance
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   6 STANDARD          Coverglass
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+   7 STANDARD       Imaging Depth
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ IMA STANDARD                    
+Use Rays To Propagate To Next Surface  : Off
+Recompute Pilot Beam                   : Off
+Do Not Rescale Beam Size Using Ray Data: Off
+Use Angular Spectrum Propagator        : Off
+Use X-Axis Reference                   : Off
+Output Pilot Radius                    : Best Fit
+ 
+FILES USED:
+
+Zemax File
+  Avocado_20261231_BB_confidential.zmx
+Session File
+  Avocado_20261231_BB_confidential.ZDA
+Glass Catalogs
+  SCHOTT.AGF
+  MISC.AGF
+Coating Data
+  COATING.DAT
+ABg Data
+  ABG_DATA.DAT
+Black Box Lens File
+  Avo_FrontGroup_BB.ZBB
+  Avo_BackGroup_BB.ZBB

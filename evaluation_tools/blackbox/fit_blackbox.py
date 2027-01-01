@@ -74,6 +74,11 @@ DESIGNS = Path(__file__).resolve().parents[2] / "designs" / "blackbox"
 # against Zemax's own reference rays
 IMAGE_LIMIT_MM = 1e-4
 PATH_LIMIT_WAVES = 1e-2
+# The share (%) of rays that the fit may wrongly pass or stop at a field where the lens cuts the beam.
+# The fitted edge is a smooth curve through scattered rays, so a few rays beside it always fall on the
+# wrong side (at most 0.28 % in nine fits of seven lenses). The limit is there to fail a fit whose edge
+# is somewhere else altogether. The same rule and limit as whitebox-maker's.
+RIM_LIMIT_PERCENT = 2.0
 
 
 def own_field_angles_deg(info: dict[str, Any]) -> list[float]:
@@ -583,7 +588,9 @@ def acceptance(surrogate: Surrogate) -> list[dict[str, Any]]:
 
     The rows: every wavelength's error on the held-out rays of the whole sampled domain, the
     leave-one-out error of interpolating, and Zemax's own reference rays at the file's pupil and
-    fields (no ray wrongly passed or blocked, and the image within the limit).
+    fields (the image within the limit, and no ray wrongly blocked where the lens passes the whole
+    beam). At the wide fields, and at those of the file's own where the lens cuts the beam, a small
+    share of the rays may be on the wrong side of the fitted edge (``RIM_LIMIT_PERCENT``).
     """
     sampled = [entry.fit_error["sampled"] for entry in surrogate.wavelengths]
     rows = [
@@ -638,19 +645,34 @@ def acceptance(surrogate: Surrogate) -> list[dict[str, Any]]:
         ]
     if "zemax_reference_rays" in surrogate.source:
         reference = surrogate.source["zemax_reference_rays"]
+        wrong = reference["rays_wrongly_passed_or_blocked"]
         rows += [
             ("Zemax reference rays: image max (mm)", reference["image_max_mm"], IMAGE_LIMIT_MM),
             (
-                "Zemax reference rays: wrongly passed or blocked",
-                reference["rays_wrongly_passed_or_blocked"],
+                "Zemax reference rays: wrongly blocked where the lens passes the whole beam",
+                reference.get("rays_wrong_in_whole_beams", wrong),
                 0,
             ),
         ]
+        if "worst_cut_beam_percent" in reference:
+            rows.append(
+                (
+                    "Zemax reference rays: wrongly passed or blocked where the lens cuts the beam (%)",
+                    reference["worst_cut_beam_percent"],
+                    RIM_LIMIT_PERCENT,
+                )
+            )
     if "zemax_wide_reference_rays" in surrogate.source:
-        # The rays wrongly passed or blocked there are printed, not judged: the lens cuts those
-        # fields, and how close a fitted edge must follow the cut is not decided yet.
         wide = surrogate.source["zemax_wide_reference_rays"]
         rows.append(("Zemax wide fields: image max (mm)", wide["image_max_mm"], IMAGE_LIMIT_MM))
+        if wide.get("rays"):
+            rows.append(
+                (
+                    "Zemax wide fields: wrongly passed or blocked (%)",
+                    100.0 * wide["rays_wrongly_passed_or_blocked"] / wide["rays"],
+                    RIM_LIMIT_PERCENT,
+                )
+            )
     return [
         {"name": name, "value": float(value), "limit": float(limit), "ok": bool(value <= limit)}
         for name, value, limit in rows
@@ -669,14 +691,20 @@ def reference_check(
     did get through the box, so it is not counted as wrongly passed. A field of which Zemax gave no
     ray at all is left out, and counted (``fields_without_rays``): these rays go to the image, for
     which Zemax needs the chief ray, and where that is stopped every other ray is an error too,
-    though some do pass the box (the LSM04-BB at 15 degrees)."""
+    though some do pass the box (the LSM04-BB at 15 degrees).
+
+    The rays on the wrong side are also counted by kind of field: ``rays_wrong_in_whole_beams``,
+    where Zemax passes every ray, and ``worst_cut_beam_percent``, the largest share at a field and
+    wavelength where the lens cuts the beam, if there is one (the Avocado: its stop is as wide as
+    the beam at 0.92 um, so at 0.91 um the outermost rays just miss it)."""
     pupil = data["reference_pupil"]
     authored = info["settings_as_authored"]
     radius = entrance_pupil_radius_mm(authored, info["surfaces"])
     largest_field_deg = max(own_field_angles_deg(info))
     to_image_mm = surrogate.image_z_mm - surrogate.output_plane_z_mm
     result = {"rays": 0, "rays_compared": 0, "image_max_mm": 0.0}
-    result["rays_wrongly_passed_or_blocked"] = 0
+    result["rays_wrongly_passed_or_blocked"] = result["rays_wrong_in_whole_beams"] = 0
+    cut_beams_percent = []
     without_rays = 0
     for row in info[kind]:
         prefix = f"{kind}_w{row['wavelength']}_f{row['field']}_"
@@ -695,7 +723,14 @@ def reference_check(
         result["rays"] += len(pupil)
         result["rays_compared"] += int(both.sum())
         result["image_max_mm"] = max(result["image_max_mm"], largest(miss[both]))
-        result["rays_wrongly_passed_or_blocked"] += int((good != passed_box).sum())
+        wrong = int((good != passed_box).sum())
+        result["rays_wrongly_passed_or_blocked"] += wrong
+        if passed_box.all():
+            result["rays_wrong_in_whole_beams"] += wrong
+        else:
+            cut_beams_percent.append(100.0 * wrong / len(pupil))
+    if cut_beams_percent:
+        result["worst_cut_beam_percent"] = max(cut_beams_percent)
     return result | ({"fields_without_rays": without_rays} if without_rays else {})
 
 
