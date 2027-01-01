@@ -1,11 +1,11 @@
-# Zemax analyses: Avocado objective (two black boxes)
+# Zemax analyses: Pacific Optica Avocado objective (two black boxes)
 
 What Zemax is asked for and why. The settings are in `zemax_analyses.json`. A person runs one
 command (`evaluation_tools/from_zemax/RUN_ZEMAX.md`, "The Avocado").
 
 ## The design
 
-Its maker's archive, `Avocado_20261231_BB_confidential.zar`, unchanged, with the STEP file of its
+Pacific Optica's archive, `Avocado_20261231_BB_confidential.zar`, unchanged, with the STEP file of its
 outside. They are not public downloads and not in git: both go in `vendor/`. The archive's SHA-256 is
 `e7c954be08b8a0d8bc358259c1d74709347f4f2f86cb35f821c74eb96bff9d37`.
 
@@ -24,6 +24,11 @@ The beam is whatever fills the stop (Float By Stop Size), with real ray aiming. 
 3.2 and 4 degrees. Two configurations, named "920nm" and "1050nm", differ in which wavelengths count
 (0.91 to 0.93, or 1.04 to 1.06 um) and in the depth in tissue (0.3004 or 0.3013 mm). The primary
 wavelength is 0.92 um in both.
+
+Pacific Optica states NA 0.6, a 10 mm working distance, and a two-photon spot of 4.4 um (axial) by 0.65 um
+(lateral), full width at half maximum. The file agrees on the distance: 9.686 mm of air, the coverslip
+and the tissue are 10.16 mm together. The spot's wavelength and how full the beam was are not stated, so
+it is a check by eye of RayCrafter's two-photon spot, not a row with a verdict.
 
 ## The one change to the file
 
@@ -61,7 +66,7 @@ Worked out from the ray heights saved in the maker's file, which hold for its wi
 | | Expected | Why |
 |---|---|---|
 | Effective focal length in air | 16.8 mm (within 0.3) | the image is 1.173 mm off the axis at 4 degrees |
-| NA | 0.60 (within 0.02) | the slope of the outermost ray between surfaces 5 and 6 |
+| NA | 0.60 (within 0.02) | the slope of the outermost ray between surfaces 5 and 6; the maker says 0.6 |
 | Beam diameter at surface 1 | 20.2 mm (within 0.8) | 2 x focal length x NA |
 | Length of the two boxes | 99.844 mm (within 0.001) | the file's own two lengths |
 | RMS wavefront on axis, 0.92 um | under 0.07 waves | a diffraction-limited design; not known for this file |
