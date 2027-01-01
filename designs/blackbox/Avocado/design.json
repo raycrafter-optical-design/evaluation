@@ -24,6 +24,7 @@
   "two_photon_fwhm_axial_um": 4.4,
   "two_photon_fwhm_lateral_um": 0.65,
   "two_photon_fwhm_note": "the wavelength, the filling of the back aperture, and whether measured or calculated are not stated",
-  "wavelengths_nm": "800 to 1300, as the Cousa"
+  "wavelengths_nm": "800 to 1300, as the Cousa",
+  "correction_collar_cover_glass_mm": "not confirmed that it has one; if so, assumed 0 to 1, as the Cousa"
  }
 }

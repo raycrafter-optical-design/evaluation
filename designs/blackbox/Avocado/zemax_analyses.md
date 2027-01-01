@@ -87,6 +87,6 @@ A row above that is outside its range is a finding to explain, not a failure.
 - **1.05 um in its own focus:** the file's primary wavelength is 0.92 um in both configurations, so Zemax
   gives the second one's numbers at 0.92 um. The surrogate itself is checked at 1.04 to 1.06 um
   against rays traced with the samples. The whole system at 1.05 um would be a second design.
-- **The correction collar:** the Cousa has one, for 0 to 1 mm of glass. Whether the Avocado's is the same is
-  not confirmed; this file holds one setting, for 0.17 mm of glass.
+- **The correction collar:** the Cousa has one, for 0 to 1 mm of glass. If the Avocado has one, it is
+  assumed to be the same (Rob, 2027-01-01); this file holds one setting, for 0.17 mm of glass.
 - **Transmission** is only probed: Zemax may not model the loss in a black box.
