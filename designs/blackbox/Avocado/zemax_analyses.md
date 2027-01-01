@@ -56,7 +56,7 @@ with the numbers and rays of both configurations.
 | Wavelengths | 0.40 to 0.78 and 0.80 to 1.30 um | two-photon light, and fluorescence going back, as the Cousa |
 | Rays | 4 times the usual number | the wider angle |
 
-The maker's range of wavelengths is not known. If the boxes refuse the shortest, the script starts at the
+The objective's range is the Cousa's, 0.80 to 1.30 um (Rob, 2027-01-01). If the boxes refuse the shortest, the script starts at the
 shortest they take, and says so. Rays that the lens stops before 14 degrees are a result, not a fault.
 
 ## Expected, written before the run
@@ -87,5 +87,6 @@ A row above that is outside its range is a finding to explain, not a failure.
 - **1.05 um in its own focus:** the file's primary wavelength is 0.92 um in both configurations, so Zemax
   gives the second one's numbers at 0.92 um. The surrogate itself is checked at 1.04 to 1.06 um
   against rays traced with the samples. The whole system at 1.05 um would be a second design.
-- **The correction collar:** if the real objective has one, this file holds it at one setting.
+- **The correction collar:** the Cousa has one, for 0 to 1 mm of glass. Whether the Avocado's is the same is
+  not confirmed; this file holds one setting, for 0.17 mm of glass.
 - **Transmission** is only probed: Zemax may not model the loss in a black box.

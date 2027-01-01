@@ -23,6 +23,7 @@
   "working_distance_mm": 10,
   "two_photon_fwhm_axial_um": 4.4,
   "two_photon_fwhm_lateral_um": 0.65,
-  "two_photon_fwhm_note": "the wavelength, the filling of the back aperture, and whether measured or calculated are not stated"
+  "two_photon_fwhm_note": "the wavelength, the filling of the back aperture, and whether measured or calculated are not stated",
+  "wavelengths_nm": "800 to 1300, as the Cousa"
  }
 }

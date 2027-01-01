@@ -120,7 +120,7 @@ RANGES = {
     # Cousa's full range (Pacific Optica: 800 to 1300 nm; its primary band is 910 to 930 nm)
     "Cousa": (0.80, 1.30, 8),
     "TL200": (0.68, 1.60, 10),
-    # Its maker's range is not known: the Cousa's, which holds its file's 0.91 to 1.06 um
+    # The same range as the Cousa (Rob, 2027-01-01)
     "Avocado": (0.80, 1.30, 8),
     "FTH100": (1.062, 1.066, 3),  # a 1064 nm lens: its file's three wavelengths
     **beam_expanders.RANGES_UM,  # both groups of each beam expander, by its coating
