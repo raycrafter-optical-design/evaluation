@@ -68,8 +68,8 @@
    "kind": "optics"
   },
   "11": {
-   "status": "unfiled",
-   "note": "The pull request is drafted and waits to be checked and filed: a Python warning in place of the printed one. Everything else that is read privately is public already.",
+   "status": "filed",
+   "note": "Our report #1684 and our PR #1685, both filed 2027-01-01, open: a Python warning in place of the printed one. Everything else that is read privately is public already.",
    "found": "2026-11-29",
    "complexity": "low",
    "importance": "low",

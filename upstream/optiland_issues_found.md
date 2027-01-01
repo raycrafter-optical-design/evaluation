@@ -289,9 +289,9 @@ On the collection optics, `op.draw()` shows rays rising to 45 mm above the axis 
 
 ## 11. A missing `k` is printed to stdout, not given as a Python warning — CONFIRMED
 
-**Tracked in:** [#14](https://github.com/raycrafter-optical-design/evaluation/issues/14) (the issue to file and the pull request are drafted there).
+**Tracked in:** [#14](https://github.com/raycrafter-optical-design/evaluation/issues/14) (with the record of what was filed).
 
-**Upstream:** not filed. A patch is ready: [`patches/material_data_queries.master.patch`](patches/material_data_queries.master.patch) (made on `master` 2c59d383) and [`.0.7.1.patch`](patches/material_data_queries.0.7.1.patch).
+**Upstream:** filed 2027-01-01 (ours): [optiland#1684](https://github.com/optiland/optiland/issues/1684) and our fix, [PR #1685](https://github.com/optiland/optiland/pull/1685), both open. Patches: [`patches/material_data_queries.master.patch`](patches/material_data_queries.master.patch) (on `master` 09eafd76) and [`.0.7.1.patch`](patches/material_data_queries.0.7.1.patch).
 
 **Symptom:** `Material("CaF2").k(0.555)`, which every ray trace through the glass calls, `print`s `WARNING: No extinction coefficient data found for Malitson.yml. Assuming it is 0.` to standard output, not through `warnings`. That corrupts protocols using standard output, such as an MCP server on stdio.
 

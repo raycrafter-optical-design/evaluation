@@ -1,17 +1,24 @@
-From c41bc30a4e63628fa45c22dcb76ff0475667d4a0 Mon Sep 17 00:00:00 2001
+From 29fad83f8656226d34b65f274d89617f05809667 Mon Sep 17 00:00:00 2001
 From: Rob Campbell <git@raacampbell.com>
-Date: Fri, 25 Dec 2026 13:46:08 +0000
+Date: Fri, 1 Jan 2027 09:57:36 +0000
 Subject: [PATCH] fix(materials): warn, do not print, when k data is missing
 
+MaterialFile.k() on a file without extinction data printed a message to
+standard output. It now gives an OptilandMaterialWarning, once per
+material, that names the material rather than its data file.
+
+Fixes #1684
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
  optiland/materials/material_file.py       | 15 ++++---
- optiland/materials/warnings.py            |  2 +-
+ optiland/materials/warnings.py            |  4 +-
  tests/test_material_missing_extinction.py | 50 +++++++++++++++++++++++
- 3 files changed, 60 insertions(+), 7 deletions(-)
+ 3 files changed, 61 insertions(+), 8 deletions(-)
  create mode 100644 tests/test_material_missing_extinction.py
 
 diff --git a/optiland/materials/material_file.py b/optiland/materials/material_file.py
-index 4fa1fac..828fe2d 100644
+index 4fa1face..828fe2d5 100644
 --- a/optiland/materials/material_file.py
 +++ b/optiland/materials/material_file.py
 @@ -11,6 +11,7 @@ from __future__ import annotations
@@ -58,18 +65,21 @@ index 4fa1fac..828fe2d 100644
  
                  # we set it to True to avoid printing the warning again
 diff --git a/optiland/materials/warnings.py b/optiland/materials/warnings.py
-index 70ba992..dbe8275 100644
+index a9681947..ba6fcb60 100644
 --- a/optiland/materials/warnings.py
 +++ b/optiland/materials/warnings.py
-@@ -9,4 +9,4 @@ from __future__ import annotations
- 
- 
+@@ -11,6 +11,6 @@ from __future__ import annotations
  class OptilandMaterialWarning(UserWarning):
--    """Emitted when a material lookup resolves via fuzzy match or has ambiguity."""
-+    """Emitted for an ambiguous or fuzzy material lookup, or for missing data."""
+     """Emitted when a material result may not be what was intended.
+ 
+-    Covers lookups that resolve by fuzzy match or are ambiguous, and refractive
+-    index values outside the material's data range.
++    Covers lookups that resolve by fuzzy match or are ambiguous, refractive index
++    values outside the material's data range, and missing extinction data.
+     """
 diff --git a/tests/test_material_missing_extinction.py b/tests/test_material_missing_extinction.py
 new file mode 100644
-index 0000000..80d642f
+index 00000000..80d642f5
 --- /dev/null
 +++ b/tests/test_material_missing_extinction.py
 @@ -0,0 +1,50 @@
