@@ -64,7 +64,7 @@ from prepare_box import fields_as_angles, set_field_angles, unfold_before_box  #
 from probe_blackbox import (  # noqa: E402
     OPERANDS,
     Probe,
-    box_surface,
+    box_span,
     load_lens_file,
     load_system,
     read_settings,
@@ -77,6 +77,7 @@ from evaluation_tools.blackbox.box_groups import (  # noqa: E402
     isolate_group,
     lens_names,
 )
+from evaluation_tools.blackbox.boxes_as_one import make_one  # noqa: E402
 from evaluation_tools.blackbox.pupil import (  # noqa: E402
     FLOAT_BY_STOP_SIZE,
     STOP_SURFACE,
@@ -92,6 +93,7 @@ from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
 )
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     BOX_GROUPS,
+    BOXES_AS_ONE,
     find_design,
     load_settings,
 )
@@ -118,6 +120,8 @@ RANGES = {
     # Cousa's full range (Pacific Optica: 800 to 1300 nm; its primary band is 910 to 930 nm)
     "Cousa": (0.80, 1.30, 8),
     "TL200": (0.68, 1.60, 10),
+    # Its maker's range is not known: the Cousa's, which holds its file's 0.91 to 1.06 um
+    "Avocado": (0.80, 1.30, 8),
     "FTH100": (1.062, 1.066, 3),  # a 1064 nm lens: its file's three wavelengths
     **beam_expanders.RANGES_UM,  # both groups of each beam expander, by its coating
 }
@@ -126,6 +130,7 @@ RANGES = {
 # wavelengths are the ones its file stores beside its 0.91 to 0.93 um ones).
 REQUIRED_BY_LENS = {
     "Cousa": [0.80, 0.91, 0.92, 0.93, 1.09, 1.10, 1.12, 1.30],
+    "Avocado": [0.80, 0.91, 0.92, 0.93, 1.04, 1.05, 1.06, 1.30],
     "FTH100": [1.064],
     # Common lasers (each group is sampled from the file's first configuration, which has only one
     # of the file's wavelengths)
@@ -133,6 +138,7 @@ REQUIRED_BY_LENS = {
 }
 BETWEEN_BY_LENS = {
     "Cousa": [0.86, 1.00, 1.20],
+    "Avocado": [0.86, 1.00, 1.20],
     "FTH100": [],
     # None of the usual ones, 0.84 to 0.88 um, is in the range of these coatings
     **{name: [] for name in beam_expanders.EXPANDERS if not name.endswith("-B")},
@@ -148,28 +154,10 @@ BETWEEN_BY_LENS = {
 # 0.675 um may be asked for, so that sweep is dense, and denser towards the blue where glass
 # dispersion is steepest. The last three bridge the gap to the infrared band's 0.80 um.
 INFRARED = "infrared"
-EXTRA_BANDS = {
-    "Cousa": {
-        "visible": [
-            0.40,
-            0.42,
-            0.44,
-            0.45,
-            0.47,
-            0.49,
-            0.51,
-            0.535,
-            0.56,
-            0.59,
-            0.62,
-            0.65,
-            0.675,
-            0.71,
-            0.75,
-            0.78,
-        ]  # fmt: skip
-    }
-}
+VISIBLE_UM = [0.40, 0.42, 0.44, 0.45, 0.47, 0.49, 0.51, 0.535, 0.56, 0.59, 0.62, 0.65, 0.675,
+              0.71, 0.75, 0.78]  # fmt: skip
+# The Avocado, a two-photon objective too, collects its fluorescence in the same way.
+EXTRA_BANDS = {"Cousa": {"visible": VISIBLE_UM}, "Avocado": {"visible": VISIBLE_UM}}
 # The shortest wavelength asked of Zemax in a band is tried and, if the black box refuses it,
 # the shortest that works (found in steps of this) is used instead
 FALLBACK_STEP_UM = 0.005
@@ -198,7 +186,9 @@ def random_rays(generator: np.random.Generator, count: int) -> np.ndarray:
     return np.column_stack([x[:, 0], y[:, 0], x[:, 1], y[:, 1]])
 
 
-def trace_samples(probe: Probe, rays: np.ndarray, after: int, wave: int) -> dict[str, np.ndarray]:
+def trace_samples(
+    probe: Probe, rays: np.ndarray, after: int, wave: int, stop_inside: int | None = None
+) -> dict[str, np.ndarray]:
     """Where each ray is at surface 1 and at ``after``, and the optical path between them.
 
     Rays that Zemax could not trace have a non-zero ``error`` and NaN numbers. A ray that a
@@ -206,12 +196,17 @@ def trace_samples(probe: Probe, rays: np.ndarray, after: int, wave: int) -> dict
     ``vignette``; ``fit_blackbox.zemax_blocked`` counts both as blocked. ``error_at_stop`` is the
     error Zemax gave already at surface 1: such a ray was never launched, so the lens did not
     stop it.
+
+    With ``stop_inside``, the surface of a stop between two boxes (``boxes_as_one``), ``stop_xy``
+    is where each ray crosses it (mm); NaN for one that did not get so far.
     """
-    starts, ends = [], []
+    starts, ends, crossings = [], [], []
     for first in range(0, len(rays), CHUNK):
         chunk = [tuple(float(v) for v in ray) for ray in rays[first : first + CHUNK]]
         starts += probe.trace(chunk, 1, wave)
         ends += probe.trace(chunk, after, wave)
+        if stop_inside is not None:
+            crossings += probe.trace(chunk, stop_inside, wave)
 
     error = np.array([a["error"] or b["error"] for a, b in zip(starts, ends)], dtype=np.int32)
 
@@ -220,7 +215,7 @@ def trace_samples(probe: Probe, rays: np.ndarray, after: int, wave: int) -> dict
         values[error != 0] = np.nan
         return values
 
-    return {
+    sampled = {
         "normalised": rays,
         "input": np.column_stack([column(starts, key) for key in RAY_KEYS]),
         "output": np.column_stack([column(ends, key) for key in RAY_KEYS]),
@@ -229,6 +224,15 @@ def trace_samples(probe: Probe, rays: np.ndarray, after: int, wave: int) -> dict
         "error_at_stop": np.array([a["error"] for a in starts], dtype=np.int32),
         "vignette": np.array([b["vignette"] for b in ends], dtype=np.int32),
     }
+    if stop_inside is not None:
+        sampled["stop_xy"] = np.array(
+            [
+                (np.nan, np.nan) if each["error"] or each["x"] is None else (each["x"], each["y"])
+                for each in crossings
+            ],
+            dtype=float,
+        )
+    return sampled
 
 
 def blocked_by_code(sampled: dict[str, np.ndarray]) -> dict[str, int]:
@@ -672,6 +676,7 @@ def sample_system(
     band: str = INFRARED,
     field_angles: list[float] | None = None,
     wide_fields: list[tuple[float, float]] | None = None,
+    stop_inside: int | None = None,
 ) -> dict[str, Any]:
     """Check, then sample, the loaded system at each wavelength.
 
@@ -679,6 +684,7 @@ def sample_system(
     a black box that refuses the shortest ones of a band is sampled from the shortest it takes
     (``fall_back_to_working``), which is written to ``info.json`` as ``wavelength_fall_back``.
     ``wide_fields`` are the design's (``zemax_wide_fields``), in the file's own field unit.
+    ``stop_inside`` is the surface of a stop between boxes that are one lens (``trace_samples``).
     """
     settings_as_authored = read_settings(probe)
     unfolded = unfold_before_box(probe)
@@ -690,7 +696,7 @@ def sample_system(
     field_angles_deg = field_angles or fields_as_angles(probe)
     surfaces = read_surfaces(probe)
     settings = read_settings(probe)
-    box = box_surface(surfaces)
+    box, last = box_span(probe, surfaces)
     first = surfaces[1]
     if not first["is_stop"] or box < 2:
         raise RuntimeError("expected a stop on surface 1, in front of the box")
@@ -702,7 +708,8 @@ def sample_system(
         "sampling_request": sampling_request(name_of_lens),
         "operands": {name: probe.operand(name) for name in OPERANDS},
         "box_surface": box,
-        "output_surface": box + 1,
+        "output_surface": last + 1,
+        "stop_inside": stop_inside,
         "random_seed": RANDOM_SEED,
         "columns": {"input, output": RAY_KEYS, "normalised": ["hx", "hy", "px", "py"]},
         "path_mm": "optical path from the ray's point on surface 1 to the output surface",
@@ -717,7 +724,7 @@ def sample_system(
         counts = {"fit": RANGE_FIT_RAYS, "test": RANGE_TEST_RAYS}
         if band != INFRARED:
             wavelengths_um, fall_back = fall_back_to_working(
-                probe, box, wavelengths_um, FIRST_INFRARED_UM
+                probe, last, wavelengths_um, FIRST_INFRARED_UM
             )
             if fall_back:
                 info["wavelength_fall_back"] = fall_back
@@ -726,13 +733,13 @@ def sample_system(
     rays_factor = info["sampling_request"]["rays_factor"]
     counts = {name: round(count * rays_factor) for name, count in counts.items()}
     # Before the pupil and fields are widened: the file's own
-    if box + 2 >= len(surfaces):
+    if last + 2 >= len(surfaces):
         raise RuntimeError(f"expected a surface behind the box's output plane, not {surfaces[-1]}")
-    reference_rows, reference_arrays = reference(probe, settings, wavelengths_um, box + 2)
+    reference_rows, reference_arrays = reference(probe, settings, wavelengths_um, last + 2)
     info["reference"] = reference_rows
     if wide_angles:
         info["reference_wide"], wide_arrays = reference(
-            probe, settings, wavelengths_um, box + 2, wide_angles
+            probe, settings, wavelengths_um, last + 2, wide_angles
         )
         reference_arrays |= wide_arrays
     info["domain"] = widen(probe, settings, name_of_lens)
@@ -747,13 +754,13 @@ def sample_system(
     # wavelength is checked before any is sampled: a box that refuses one (the end of its range)
     # is found in seconds, not after the others have been sampled.
     checks = {
-        wave: check_samples(probe, 0.6 * random_rays(generator, CHECK_RAYS), box, wave)
+        wave: check_samples(probe, 0.6 * random_rays(generator, CHECK_RAYS), last, wave)
         for wave in range(1, len(wavelengths_um) + 1)
     }
     for wave, wavelength_um in enumerate(wavelengths_um, start=1):
         entry = {"number": wave, "um": wavelength_um, "check": checks[wave]}
         for name, rays in drawn.items():
-            sampled = trace_samples(probe, rays, box + 1, wave)
+            sampled = trace_samples(probe, rays, last + 1, wave, stop_inside)
             entry[f"{name}_rays_traced"] = int((sampled["error"] == 0).sum())
             entry[f"{name}_rays_blocked_by_code"] = blocked_by_code(sampled)
             arrays.update({f"w{wave}_{name}_{key}": value for key, value in sampled.items()})
@@ -902,10 +909,18 @@ def sample_opened_design(
             group = group_of(design_dir.name, settings, lens_name)
             if group is not None:
                 information["box_group"] = isolate_group(probe, settings[BOX_GROUPS], group)
+            stop_inside = None
+            if BOXES_AS_ONE in settings:
+                information[BOXES_AS_ONE] = make_one(probe, settings[BOXES_AS_ONE])
+                stop_inside = settings[BOXES_AS_ONE]["stop_surface"]
             own = settings.get("own_fields", {})
             angles = own["fields_y"] if own.get("unfold_before_box") else None
             wide = wide_field_points(settings) if WIDE_FIELDS in settings else None
-            information.update(sample_system(probe, new, lens_name, over_range, band, angles, wide))
+            information.update(
+                sample_system(
+                    probe, new, lens_name, over_range, band, angles, wide, stop_inside=stop_inside
+                )
+            )
     except (Exception, SystemExit):  # noqa: BLE001  (OpticStudio raises .NET exceptions of many kinds)
         information["failed"] = traceback.format_exc()
         print(information["failed"])

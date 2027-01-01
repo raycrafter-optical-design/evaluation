@@ -614,6 +614,27 @@ for `input` and for `output` of each:
 uv run python -m evaluation_tools.blackbox.fit_blackbox blackbox_files/samples_range/GBE02-B_input blackbox_files/probe_output/GBE02-B_input/probe.json blackbox_files/surrogates_range/GBE02-B_input.json --transfer-order 8
 ```
 
+## The Avocado
+
+An objective whose file holds two black boxes with the stop between them, sampled as one lens
+(`blackbox/boxes_as_one.py`). Not run yet, and the first file of this kind. The PC needs the maker's archive,
+`designs\blackbox\Avocado\vendor\Avocado_20261231_BB_confidential.zar` (not a public download).
+
+```
+cd "<project folder>\evaluation\evaluation_tools\from_zemax"
+uv run run_zemax_session.py Avocado --list     # five steps, all of this lens (no Zemax needed)
+uv run run_zemax_session.py Avocado
+```
+
+The steps are the probe, the probe's transmission, the samples for the fit (to 14 degrees, in two bands), the
+layout picture, and the reference run. It should end with `5 of 5 steps worked`. If "boxes as one" fails, the
+message says what Zemax did not take: hand over the log and change nothing by hand. The design's
+`zemax_analyses.md` has the numbers expected and what counts as a pass. Afterwards, on any machine:
+
+```
+uv run python -m evaluation_tools.blackbox.fit_blackbox blackbox_files/samples_range/Avocado blackbox_files/probe_output/Avocado/probe.json blackbox_files/surrogates_range/Avocado.json
+```
+
 ## Pictures of the layout
 
 `uv run save_zemax_layouts.py` saves Zemax's 3D layout of every folded design made in RayCrafter,

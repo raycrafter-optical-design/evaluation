@@ -33,7 +33,7 @@ import math
 from pathlib import Path
 from typing import Any
 
-from probe_blackbox import PUPIL_POINTS, Probe, box_surface, field_points, plain
+from probe_blackbox import PUPIL_POINTS, Probe, box_span, field_points, plain
 
 # Intensity differs from 1 by less than this: Zemax gives the box no loss at all
 LOSSLESS_TOLERANCE = 1e-6
@@ -128,11 +128,11 @@ def rays_to_trace(settings: dict[str, Any]) -> tuple[list[tuple], list[dict[str,
 
 
 def transmission_rows(
-    probe: Probe, box: int, settings: dict[str, Any], wavelengths_um: list[float]
+    probe: Probe, box: int, last: int, settings: dict[str, Any], wavelengths_um: list[float]
 ) -> list[dict[str, Any]]:
     """One row per wavelength: the box's and the glass behind it's transmission, for every ray."""
     image = probe.oss.LDE.NumberOfSurfaces - 1
-    surfaces = {"before": box - 1, "after_box": box + 1, "image": image}
+    surfaces = {"before": box - 1, "after_box": last + 1, "image": image}
     rays, labels = rays_to_trace(settings)
     rows = []
     for wave, um in enumerate(wavelengths_um, start=1):
@@ -371,9 +371,10 @@ def probe_transmission_loaded(
     """
     from sample_blackbox import range_wavelengths, set_wavelengths
 
-    box = probe.attempt("box surface", lambda: box_surface(surfaces))
-    if not box or box < 2:
+    span = probe.attempt("box span", lambda: box_span(probe, surfaces))
+    if not span or span[0] < 2:
         return
+    box, last = span
     wavelengths_um = probe.attempt(
         "wavelengths", lambda: range_wavelengths(name_of_lens, settings["wavelengths_um"])
     )
@@ -381,11 +382,11 @@ def probe_transmission_loaded(
         return
     probe.attempt("set wavelengths", lambda: set_wavelengths(probe, wavelengths_um) or True)
     rows = probe.attempt(
-        "transmission", lambda: transmission_rows(probe, box, settings, wavelengths_um)
+        "transmission", lambda: transmission_rows(probe, box, last, settings, wavelengths_um)
     )
-    control = probe.attempt("thick glass control", lambda: thick_glass_control(probe, box, 1))
+    control = probe.attempt("thick glass control", lambda: thick_glass_control(probe, last, 1))
     if scratch is not None:  # last: it cuts the system short
-        probe.attempt("transmission analysis", lambda: analyses_of_the_box(probe, scratch, box))
+        probe.attempt("transmission analysis", lambda: analyses_of_the_box(probe, scratch, last))
     if rows:
         lines = reading(rows, control)
         probe.found["reading"] = lines

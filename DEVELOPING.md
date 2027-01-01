@@ -341,6 +341,7 @@ evaluation_tools/
     prepare_box.py           before sampling: mirrors between stop and box removed (FTH100-1064), height fields made angles (TL200-2P2)
     beam_expanders.py        how far and at which wavelengths Thorlabs' 18 beam expanders are sampled
     box_groups.py            before probing and sampling: one box at a time out of a file that holds several (GBE02-B, a beam expander)
+    boxes_as_one.py          before probing and sampling: several boxes that are one lens, the stop between them (Avocado)
     ray_transfer.py          the surrogate: ray-transfer and clipping polynomials (#29)
     surrogate_file.py        the surrogate file, written and read (#30); format in FORMAT.md
     fit_blackbox.py          fits the samples (merging band runs), writes the surrogate file, reports the error and PASS or FAIL

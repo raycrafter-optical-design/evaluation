@@ -110,6 +110,29 @@ def test_box_length_from_the_same_ray_on_two_planes():
     assert box_length_mm(probe) == pytest.approx(50.89)
 
 
+def test_the_length_of_boxes_that_are_one_lens_is_that_of_all_with_the_air_between():
+    def ray(height):
+        return [{"y": height, "m": -0.04, "n": 0.9992, "error": 0}]
+
+    def further(length):
+        return ray(3.0 - 0.04 / 0.9992 * length)
+
+    traces = {"2": ray(3.0), "3": further(24.0), "4": ray(3.0), "5": further(75.9)}
+    kinds = ["Standard", "Standard", "Black Box Lens", "Standard", "Black Box Lens", "Standard"]
+    surfaces = [
+        {"surface": number, "type": kind, "thickness": 0.5 if kind == "Standard" else None}
+        for number, kind in enumerate(kinds)
+    ]
+    found = {
+        "box span": [2, 4],
+        "box surface": 2,
+        "surfaces": surfaces,
+        "ray agreement": {"by_field_and_pupil": traces},
+    }
+
+    assert box_length_mm({"found": found}) == pytest.approx(24.0 + 0.5 + 75.9)
+
+
 def test_launched_rays_follow_zemax_field_angles():
     ray = launched(np.array([[0.0, 1.0, 0.5, 0.0]]), 4.0, 10.0)[0]
 
