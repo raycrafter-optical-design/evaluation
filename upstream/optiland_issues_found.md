@@ -979,13 +979,13 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#223](https://github.com/raycrafter-optical-design/evaluation/issues/223).
 
-**Upstream:** not filed; an issue and a PR are ready (second reading done 2026-12-25). Nothing found on 2026-12-25 (searched "invalid value encountered in sqrt", "RuntimeWarning", "RuntimeWarning sqrt asphere", "EvenAsphere warning", "odd asphere warning", "missed ray warning", "_base_terms"). Same on 0.7.1 and `master` 2c59d383.
+**Upstream:** filed 2027-01-01 (ours): [optiland#1686](https://github.com/optiland/optiland/issues/1686) and our fix, [PR #1687](https://github.com/optiland/optiland/pull/1687), both open. No duplicate was found (searched 2026-12-25 and 2027-01-01: "invalid value encountered in sqrt", "RuntimeWarning", "RuntimeWarning sqrt asphere", "EvenAsphere warning", "odd asphere warning", "missed ray warning", "_base_terms"). Same on 0.7.1 and `master` 09eafd76.
 
 **File:** `optiland/geometries/newton_raphson.py`, `_solve_distance_primal`: the iteration takes the sag beyond the base conic, the square root of a negative number (`EvenAsphere._base_terms`, and the same line in the odd asphere and the polynomial).
 
 **Symptom:** a `RuntimeWarning` on a NumPy trace in which a ray misses an odd asphere, or a polynomial, Chebyshev or Zernike surface. An even asphere is quiet in a trace through the compiled plan (0.7.0 on), and warns once another surface keeps the trace off it, as in RayCrafter. The rays are rightly lost (NaN); only the warning is wrong, and a sphere is quiet. RayCrafter quietens it with `_QuietEvenAsphere` (its `optiland_fix.md`); with the patch its test passes without that class.
 
-**Repro:** [`repro_even_asphere_sqrt_warning.py`](repro_even_asphere_sqrt_warning.py). **Fix:** the iteration under `be.errstate(invalid="ignore")`, one place for all these surfaces: [`newton_missed_ray_warning.master.patch`](patches/newton_missed_ray_warning.master.patch), [`.0.7.1.patch`](patches/newton_missed_ray_warning.0.7.1.patch).
+**Repro:** [`repro_even_asphere_sqrt_warning.py`](repro_even_asphere_sqrt_warning.py). **Fix:** the iteration under `be.errstate(invalid="ignore")`, one place for all these surfaces: [`newton_missed_ray_warning.master.patch`](patches/newton_missed_ray_warning.master.patch) (on `master` 09eafd76; it also covers the retry of an even asphere that optiland PR #1598 added after 0.7.1), [`.0.7.1.patch`](patches/newton_missed_ray_warning.0.7.1.patch).
 
 ## 51. The Zemax reader misreads a legacy `WAVL` line — CONFIRMED, fixed in 0.7.0
 

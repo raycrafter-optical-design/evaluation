@@ -380,8 +380,8 @@
    "kind": "file"
   },
   "50": {
-   "status": "unfiled",
-   "note": "Issue and PR ready in evaluation #223 (one change for every asphere, with a test).",
+   "status": "filed",
+   "note": "Our report #1686 and our PR #1687, both filed 2027-01-01, open (one change for every asphere, with tests).",
    "found": "2026-12-22",
    "complexity": "low",
    "importance": "low",
