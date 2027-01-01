@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
   "format_version": 35,
-  "written_by": "RayCrafter 0.1.9.dev555+gf5b170a9d",
+  "written_by": "RayCrafter 0.1.12.dev14+gbd44338e2",
   "elements": [
     {
       "type": "black_box",
@@ -24,12 +24,12 @@
       "diameter_mm": 4.0,
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
-      "offset_mm": -0.0,
+      "offset_mm": 0.0,
       "wavelength_nm": 850.0,
       "colour": null,
       "round_across_beam": false,
       "angle_x_deg": 0.0,
-      "offset_x_mm": -0.0,
+      "offset_x_mm": 0.0,
       "vignetting": {
         "decenter_x": 0.0,
         "decenter_y": 0.0,
@@ -45,12 +45,12 @@
       "diameter_mm": 4.0,
       "angle_deg": 7.5,
       "vergence_dioptres": 0.0,
-      "offset_mm": -0.0,
+      "offset_mm": 0.0,
       "wavelength_nm": 850.0,
       "colour": null,
       "round_across_beam": false,
       "angle_x_deg": 0.0,
-      "offset_x_mm": -0.0,
+      "offset_x_mm": 0.0,
       "vignetting": {
         "decenter_x": 0.0,
         "decenter_y": 0.0,
@@ -66,12 +66,12 @@
       "diameter_mm": 4.0,
       "angle_deg": 10.6,
       "vergence_dioptres": 0.0,
-      "offset_mm": -0.0,
+      "offset_mm": 0.0,
       "wavelength_nm": 850.0,
       "colour": null,
       "round_across_beam": false,
       "angle_x_deg": 0.0,
-      "offset_x_mm": -0.0,
+      "offset_x_mm": 0.0,
       "vignetting": {
         "decenter_x": 0.0,
         "decenter_y": 0.0,
@@ -149,7 +149,7 @@
   "tolerances": {
     "decentre_mm": 0.15,
     "tilt_deg": 0.16666666666666666,
-    "gap_mm": 0.1,
+    "gap_mm": 0.5,
     "elements": [],
     "compensator_gaps": [],
     "auto_pick_gap": true,

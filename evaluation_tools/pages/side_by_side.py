@@ -91,12 +91,22 @@ QUANTITIES: list[Quantity] = [
     Quantity(
         "Rays at the image, position",
         optiland={"Rays at the image, ray by ray": ""},
-        raycrafter={"Rays at the image, ray by ray: position": ""},
+        raycrafter={
+            "Rays at the image, ray by ray: position": "",
+            "Rays at the image, ray by ray: position, same rays in both": "same rays in both",
+        },
     ),
     Quantity(
         "Rays at the image, direction",
         optiland={"Ray directions at the image": ""},
-        raycrafter={"Rays at the image, ray by ray: slope": ""},
+        raycrafter={
+            "Rays at the image, ray by ray: slope": "",
+            "Rays at the image, ray by ray: slope, same rays in both": "same rays in both",
+        },
+    ),
+    Quantity(
+        "Optical path of each ray",  # a lens with its stop inside (``same_rays_rows``)
+        raycrafter={"Optical path of each ray, same rays in both": "same rays in both"},
     ),
     Quantity(
         "Chief ray at the image",
@@ -110,14 +120,22 @@ QUANTITIES: list[Quantity] = [
     Quantity(
         "Ray fan",
         optiland={"Ray fan (tangential), every field": ""},  # #225, WP5
-        raycrafter={"Ray fan (tangential), every field": ""},
+        raycrafter={
+            "Ray fan (tangential), every field": "",
+            "Ray fan (tangential), every field, same rays in both": "same rays in both",
+        },
     ),
     # The same question, which rays one program stops and the other does not, asked of every
     # traced ray (Optiland's row) and of the ray fan's pupil points (RayCrafter's).
     Quantity(
         "Rays stopped in one program only",
         optiland={"Rays stopped by apertures, ray by ray": "every traced ray"},
-        raycrafter={"Ray fan: pupil points with a ray in one program only, every field": "ray fan"},
+        raycrafter={
+            "Ray fan: pupil points with a ray in one program only, every field": "ray fan",
+            "Edge of the light: share of the beam between the two programs' edges, same rays in both": (
+                "share of the beam between the two edges, same rays in both"
+            ),
+        },
     ),
     # A collection optic's collection and footprints (evaluation #225, WP3d): Optiland's share
     # is of Zemax's own rays, RayCrafter's from its vignetting analysis.
@@ -155,7 +173,13 @@ QUANTITIES: list[Quantity] = [
             "RMS spot against field, RmsSpotSizeVsField as it comes": "RmsSpotSizeVsField",
             "RMS spot of every field, from Optiland's rays": "",
         },
-        raycrafter={"RMS spot against field": ""},
+        raycrafter={
+            "RMS spot against field": "",
+            "RMS spot against field, same rays in both": "same rays in both",
+            "RMS spot against field, RayCrafter's own against its beam traced finely": (
+                "RayCrafter against itself, traced finely"
+            ),
+        },
     ),
     Quantity(
         "RMS spot against focus",
@@ -169,6 +193,7 @@ QUANTITIES: list[Quantity] = [
         raycrafter={
             "RMS spot against focus, every field": "every field",
             "RMS spot against focus, fields with no ray stopped": "fields with no ray stopped",
+            "RMS spot against focus, every field, same rays in both": "same rays in both",
         },
     ),
     Quantity(
@@ -250,7 +275,10 @@ QUANTITIES: list[Quantity] = [
     Quantity(
         "Distortion, f-tan and f-theta",
         optiland={"Distortion, f-tan and f-theta": ""},
-        raycrafter={"Distortion, f-tan and f-theta": ""},
+        raycrafter={
+            "Distortion, f-tan and f-theta": "",
+            "Distortion, f-tan and f-theta, same rays in both": "same rays in both",
+        },
     ),
     Quantity(
         "Grid distortion, largest",

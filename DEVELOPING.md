@@ -355,6 +355,7 @@ evaluation_tools/
                              image plane (the evaluation plane where the image is nearer than RayCrafter allows)
     raycrafter_comparison.py that bench against our Zemax run (compare_raycrafter's rows and figures), RayCrafter's
                              layout at Zemax's scale, and the check that RayCrafter's surrogate is the validated one
+    same_rays.py             for a lens with its stop inside (Avocado): RayCrafter's light sent in along Zemax's own rays
                            (vendor files, samples and surrogates are in the git-ignored blackbox_files/)
   pages/                   downloads.py (the download buttons on a design's page, #154), comparison.py (verdicts from tolerances), zemax_run.py (verdict rows
                            against our own Zemax run: Optiland's), zemax_run_raycrafter.py (RayCrafter's),
@@ -391,6 +392,7 @@ evaluation_tools/
                            raycrafter_image_rows.py (its rows: ray, light and glass; spot, wavefront, MTF), raycrafter_sections.py, cut_beam_rows.py, light_guide_rows.py (a light guide's rows, loss table and method text),
                            row_links.py (each verdict row's label links to the plot or table it comes from),
                            tissue_cone_rows.py (a tissue phantom's emitter: RayCrafter's rays at Zemax's angles, like for like),
+                           same_rays_rows.py (a lens with its stop inside: both programs on the same rays, and which rows that explains),
                            side_by_side.py (a design's two tools in one table, one row per quantity, matched by an
                            explicit list of row titles; each result links to its row in the tool's own table, #225 WP7),
                            working_conditions.py (Zemax's NA and wavelength for the scales S that depend on them),

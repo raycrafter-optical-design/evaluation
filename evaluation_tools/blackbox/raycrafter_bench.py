@@ -270,6 +270,13 @@ def check_box_geometry(
         )
 
 
+def has_boxes_as_one(design_dir: Path) -> bool:
+    """Whether the design's file has several black boxes, with the stop between them, that one
+    surrogate stands for (``boxes_as_one`` in ``zemax_analyses.json``)."""
+    settings = design_dir / SETTINGS_FILE
+    return settings.exists() and BOXES_AS_ONE in json.loads(settings.read_text(encoding="utf-8"))
+
+
 def build(design_dir: Path, system: str = SYSTEM) -> tuple[Bench, list[str]]:
     """The design in RayCrafter, built from parts, and what was done (for the page).
 

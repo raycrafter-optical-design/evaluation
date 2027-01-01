@@ -47,7 +47,7 @@ from raycrafter import Bench
 from raycrafter.lenscatalog import catalog as packaged
 
 from evaluation_tools import plot_style  # noqa: F401 - the site's lettering on every figure
-from evaluation_tools.blackbox import raycrafter_bench, surrogate_system
+from evaluation_tools.blackbox import raycrafter_bench, same_rays, surrogate_system
 from evaluation_tools.from_raycrafter.blocked_rays import through
 from evaluation_tools.from_zemax import compare_raycrafter as comparison
 from evaluation_tools.from_zemax import zemax_reference as zemax
@@ -254,6 +254,10 @@ def compare(design_dir: Path) -> Path:
     if seidel_path.exists():
         sweep["zemax_seidel_warning"] = zemax.seidel_warning(seidel_path)
     sweep["blocked_rays"] = blocked_ray_counts(bench, design_dir, sweep)
+    if raycrafter_bench.has_boxes_as_one(design_dir):  # its stop is inside: how each fills it
+        sweep[same_rays.SAME_RAYS] = same_rays.compare(
+            bench, zemax.reference_folder(design_dir) / system, sweep
+        )
     results[system] = sweep
     results["figs"] = comparison.overlay_figures(bench, design_dir, output, system)
     results["figs"]["layout"] = layout_figure(bench, output)

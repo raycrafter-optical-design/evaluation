@@ -82,6 +82,13 @@ Worked out from the ray heights saved in the maker's file, which hold for its wi
 
 A row above that is outside its range is a finding to explain, not a failure.
 
+## Found (run of 2027-01-01)
+
+All five steps worked. Zemax refused 0.40 um, so the samples start at 0.405 um. The expectations held:
+focal length 16.860 mm, beam 20.0 mm, boxes 99.844 mm. The fit passed (order 11; worst ray of the reference run
+2.2e-7 mm). The boxes stop light at the stop's edge by themselves, so no edge had to be added.
+The comparison with RayCrafter is on the page.
+
 ## Left out, and why
 
 - **1.05 um in its own focus:** the file's primary wavelength is 0.92 um in both configurations, so Zemax
