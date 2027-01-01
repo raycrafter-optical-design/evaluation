@@ -155,7 +155,7 @@ def probe_of(world: FakeWorld) -> probing.Probe:
 
 def test_a_lossless_box_with_a_lossy_control_is_reported_as_lossless_where_zemax_has_loss():
     probe = probe_of(FakeWorld())
-    rows = transmission.transmission_rows(probe, BOX, SETTINGS, [0.91, 0.92])
+    rows = transmission.transmission_rows(probe, BOX, BOX, SETTINGS, [0.91, 0.92])
 
     assert len(rows) == 2 and rows[0]["um"] == 0.91 and rows[0]["errors"] == {}
     box = rows[0]["box"]
@@ -174,7 +174,7 @@ def test_a_lossless_box_with_a_lossy_control_is_reported_as_lossless_where_zemax
 
 def test_a_box_with_loss_is_read_as_having_loss_and_its_numbers_are_kept():
     probe = probe_of(FakeWorld(box_polarised=0.93, box_unpolarised=0.99))
-    rows = transmission.transmission_rows(probe, BOX, SETTINGS, [0.92])
+    rows = transmission.transmission_rows(probe, BOX, BOX, SETTINGS, [0.92])
     assert rows[0]["box"]["polarised"]["chief_rays"]["mean"] == pytest.approx(0.93)
     assert rows[0]["box"]["unpolarised"]["chief_rays"]["mean"] == pytest.approx(0.99)
 
@@ -184,7 +184,7 @@ def test_a_box_with_loss_is_read_as_having_loss_and_its_numbers_are_kept():
 
 def test_a_failed_polarised_trace_is_recorded_and_the_unpolarised_one_still_is():
     probe = probe_of(FakeWorld(polarised_trace_fails=True))
-    rows = transmission.transmission_rows(probe, BOX, SETTINGS, [0.92])
+    rows = transmission.transmission_rows(probe, BOX, BOX, SETTINGS, [0.92])
     assert any("polarised_x" in key for key in rows[0]["errors"])
     assert "RuntimeError" in next(iter(rows[0]["errors"].values()))
     assert rows[0]["box"]["unpolarised"]["all_rays"]["count"] > 0

@@ -47,10 +47,12 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from evaluation_tools.blackbox.box_groups import (  # noqa: E402
+    black_box_surfaces,
     group_of,
     isolate_group,
     lens_names,
 )
+from evaluation_tools.blackbox.boxes_as_one import make_one  # noqa: E402
 from evaluation_tools.from_zemax import zemax_replaced_glass  # noqa: E402
 from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
     black_box_folder,
@@ -61,6 +63,7 @@ from evaluation_tools.from_zemax.zemax_archive import (  # noqa: E402
 )
 from evaluation_tools.from_zemax.zemax_settings import (  # noqa: E402
     BOX_GROUPS,
+    BOXES_AS_ONE,
     find_design,
     load_settings,
 )
@@ -167,6 +170,8 @@ class Probe:
         self.zos, self.oss = zos, oss
         self.found: dict[str, Any] = {}
         self.failed: dict[str, str] = {}
+        # Whether several black boxes are one lens (set by ``boxes_as_one.make_one``)
+        self.boxes_as_one = False
         # How the polarised trace was called (see ``trace_polarised``); kept in the JSON
         self.polarised_choice: str | None = None
         self.polarised_calls: dict[str, str] = {}
@@ -389,21 +394,32 @@ def box_surface(surfaces: list[dict[str, Any]]) -> int:
     return found[0]
 
 
+def box_span(probe: Probe, surfaces: list[dict[str, Any]]) -> tuple[int, int]:
+    """The surfaces of the lens's first and last black box: the same one twice, unless several
+    boxes are one lens (``boxes_as_one.make_one``). Light enters at the surface before the first
+    and is out at the surface after the last."""
+    if not getattr(probe, "boxes_as_one", False):
+        return (box_surface(surfaces),) * 2
+    found = black_box_surfaces(surfaces)
+    return found[0], found[-1]
+
+
 def field_points(settings: dict[str, Any]) -> list[tuple[float, float]]:
     """The file's fields as normalised coordinates (radial normalisation, fields along x and y)."""
     largest = max(math.hypot(f["x"], f["y"]) for f in settings["fields"]) or 1.0
     return [(f["x"] / largest, f["y"] / largest) for f in settings["fields"]]
 
 
-def ray_agreement(probe: Probe, box: int, settings: dict[str, Any]) -> dict[str, Any]:
-    """Trace the same rays by field and pupil, and from their own position and direction."""
+def ray_agreement(probe: Probe, box: int, last: int, settings: dict[str, Any]) -> dict[str, Any]:
+    """Trace the same rays by field and pupil, and from their own position and direction, to each
+    surface from the (first) box to the one after the ``last``, and to the image."""
     image = probe.oss.LDE.NumberOfSurfaces - 1
     wave = settings["primary_wavelength"]
     rays = [(hx, hy, px, py) for hx, hy in field_points(settings) for px, py in PUPIL_POINTS]
     at_launch = probe.trace(rays, box - 1, wave)
     launched = [tuple(r[key] for key in ("x", "y", "z", "l", "m", "n")) for r in at_launch]
     result: dict[str, Any] = {"by_field_and_pupil": {}, "from_position_and_direction": {}}
-    for surface in sorted({box, box + 1, image}):
+    for surface in sorted({*range(box, last + 2), image}):
         by_field = probe.trace(rays, surface, wave)
         direct = probe.trace(launched, surface, wave, from_surface=box - 1)
         result["by_field_and_pupil"][surface] = by_field
@@ -421,7 +437,9 @@ def ray_agreement(probe: Probe, box: int, settings: dict[str, Any]) -> dict[str,
     return result
 
 
-def optical_path(probe: Probe, box: int, settings: dict[str, Any]) -> list[dict[str, Any]]:
+def optical_path(
+    probe: Probe, box: int, last: int, settings: dict[str, Any]
+) -> list[dict[str, Any]]:
     """Zemax's optical path operand at the surfaces around the box, for a few rays."""
     image = probe.oss.LDE.NumberOfSurfaces - 1
     wave = settings["primary_wavelength"]
@@ -429,7 +447,7 @@ def optical_path(probe: Probe, box: int, settings: dict[str, Any]) -> list[dict[
     for hx, hy in field_points(settings):
         for px, py in PUPIL_POINTS:
             row: dict[str, Any] = {"hx": hx, "hy": hy, "px": px, "py": py}
-            for surface in sorted({box - 1, box, box + 1, image}):
+            for surface in sorted({*range(box - 1, last + 2), image}):
                 row[f"opth_{surface}"] = probe.operand("OPTH", surface, wave, hx, hy, px, py)
             rows.append(row)
     return rows
@@ -460,7 +478,9 @@ def zernike_text(probe: Probe, folder: Path) -> str:
         analysis.Close()
 
 
-def accepted_domain(probe: Probe, box: int, settings: dict[str, Any]) -> list[dict[str, Any]]:
+def accepted_domain(
+    probe: Probe, box: int, last: int, settings: dict[str, Any]
+) -> list[dict[str, Any]]:
     """Which meridional rays, beyond the file's own, get through to the surface after the box."""
     rays, labels = [], []
     for angle in DOMAIN_ANGLES_DEG:
@@ -468,15 +488,15 @@ def accepted_domain(probe: Probe, box: int, settings: dict[str, Any]) -> list[di
             radians = math.radians(angle)
             rays.append((0.0, height, 0.0, 0.0, math.sin(radians), math.cos(radians)))
             labels.append({"angle_deg": angle, "height_mm": height})
-    results = probe.trace(rays, box + 1, settings["primary_wavelength"], from_surface=box - 1)
+    results = probe.trace(rays, last + 1, settings["primary_wavelength"], from_surface=box - 1)
     return [{**label, **result} for label, result in zip(labels, results)]
 
 
-def timing(probe: Probe, box: int, settings: dict[str, Any]) -> dict[str, float]:
+def timing(probe: Probe, box: int, last: int, settings: dict[str, Any]) -> dict[str, float]:
     """How long a large batch takes."""
     rays = [(0.0, 1e-4 * (i % 100), 0.0, 0.0, 0.0, 1.0) for i in range(TIMING_RAYS)]
     start = time.perf_counter()
-    probe.trace(rays, box + 1, settings["primary_wavelength"], from_surface=box - 1)
+    probe.trace(rays, last + 1, settings["primary_wavelength"], from_surface=box - 1)
     return {"rays": TIMING_RAYS, "seconds": time.perf_counter() - start}
 
 
@@ -486,14 +506,16 @@ def probe_loaded(probe: Probe, scratch: Path) -> None:
     settings = probe.attempt("settings", lambda: read_settings(probe))
     for name in OPERANDS:
         probe.attempt(f"operand {name}", lambda name=name: probe.operand(name, 0, 0))
-    box = surfaces and probe.attempt("box surface", lambda: box_surface(surfaces))
-    if box and settings:
-        probe.attempt("ray agreement", lambda: ray_agreement(probe, box, settings))
-        probe.attempt("optical path", lambda: optical_path(probe, box, settings))
+    span = surfaces and probe.attempt("box span", lambda: box_span(probe, surfaces))
+    if span and settings:
+        box, last = span
+        probe.found["box surface"] = box
+        probe.attempt("ray agreement", lambda: ray_agreement(probe, box, last, settings))
+        probe.attempt("optical path", lambda: optical_path(probe, box, last, settings))
         probe.attempt("wavefront", lambda: wavefront(probe, settings))
         probe.attempt("zernike text", lambda: zernike_text(probe, scratch))
-        probe.attempt("accepted domain", lambda: accepted_domain(probe, box, settings))
-        probe.attempt("timing", lambda: timing(probe, box, settings))
+        probe.attempt("accepted domain", lambda: accepted_domain(probe, box, last, settings))
+        probe.attempt("timing", lambda: timing(probe, box, last, settings))
 
 
 def probe_wanted(probe: Probe, scratch: Path, name_of_lens: str, transmission: bool) -> None:
@@ -600,6 +622,10 @@ def probe_lens(
                         "box group", lambda: isolate_group(probe, settings[BOX_GROUPS], group)
                     )
                     if isolated is None:
+                        return
+                if BOXES_AS_ONE in settings:
+                    plan = settings[BOXES_AS_ONE]
+                    if probe.attempt("boxes as one", lambda: make_one(probe, plan)) is None:
                         return
                 probe_wanted(probe, scratch, lens_name, transmission)
 

@@ -28,6 +28,7 @@ from typing import Any
 import numpy as np
 from scipy.spatial import cKDTree
 
+from evaluation_tools.blackbox.box_groups import black_box_surfaces
 from evaluation_tools.blackbox.pupil import entrance_pupil_radius_mm
 from evaluation_tools.blackbox.ray_transfer import Clipping, Invariants, RayTransfer
 from evaluation_tools.blackbox.surrogate_file import (
@@ -212,13 +213,27 @@ def corrected_fall_back(fall_back: dict[str, Any]) -> dict[str, Any]:
 
 
 def box_length_mm(probe: dict[str, Any]) -> float:
-    """The distance along the axis from the box surface to the surface after it.
+    """The distance along the axis from the box surface to the surface after it; where several
+    boxes are one lens (``boxes_as_one.py``), from the first to the surface after the last.
 
     Zemax does not give the thickness of a black box. At the box surface its trace gives the
     emerging ray referred to that surface's own plane, and at the next surface the same line
     further on, so the distance between the two planes follows from the two heights.
     """
-    box = probe["found"]["box surface"]
+    found = probe["found"]
+    first, last = found.get("box span") or (found["box surface"],) * 2
+    if first == last:
+        return one_box_length_mm(probe, first)
+    return sum(
+        one_box_length_mm(probe, row["surface"])
+        if row["surface"] in black_box_surfaces(found["surfaces"])
+        else float(row["thickness"])
+        for row in found["surfaces"][first : last + 1]
+    )
+
+
+def one_box_length_mm(probe: dict[str, Any], box: int) -> float:
+    """``box_length_mm`` of the one black box on surface ``box``."""
     traces = probe["found"]["ray agreement"]["by_field_and_pupil"]
     lengths = [
         (b["y"] - a["y"]) * a["n"] / a["m"]

@@ -1,0 +1,102 @@
+{
+ "zar": "vendor/Avocado_20261231_BB_confidential.zar",
+ "zar_source": "Pacific Optica, by hand (not a public download)",
+ "zmx": "Avocado_20261231_BB_confidential.zmx",
+ "replaced_glass": {
+  "from": "SEAWATER",
+  "surfaces": [
+   7,
+   8
+  ],
+  "nd": 1.3337519158512512,
+  "vd": 68.74980740819277,
+  "dpgf": -0.2401314782129419,
+  "to": "RayCrafter's water (Daimon and Masumura, 20 C) as a model glass fitted at 0.91, 0.92 and 0.93 um",
+  "reason": "the file's SEAWATER stands for the tissue behind the coverslip, not an immersion medium; as for the Cousa, Zemax is given the water RayCrafter has, so that both use one medium"
+ },
+ "boxes_as_one": {
+  "boxes": [
+   2,
+   4
+  ],
+  "stop_surface": 3,
+  "stop_semi_diameter_mm": 17.062
+ },
+ "own_fields": {
+  "field_type": "Angle",
+  "wavelengths_um": [
+   1.06,
+   1.05,
+   1.04,
+   0.93,
+   0.92,
+   0.91
+  ],
+  "fields_y": [
+   0,
+   1.7320508,
+   2.4494897,
+   3.2,
+   4
+  ],
+  "configurations": 2,
+  "also_each_configuration": true
+ },
+ "index_wavelengths_um": [
+  0.91,
+  0.92,
+  0.93,
+  1.04,
+  1.05,
+  1.06
+ ],
+ "sampling": {
+  "wavelength": 5,
+  "ray_rings": 10,
+  "fft_pupil": "S_256x256",
+  "wavefront_map": "S_64x64",
+  "huygens_pupil": "S_128x128",
+  "huygens_image": "S_128x128",
+  "huygens_image_delta_um": 0.15,
+  "mtf_max_per_mm": 1300.0,
+  "focus_range_mm": 0.04,
+  "scan_wavelengths": [
+   4,
+   6
+  ]
+ },
+ "footprint": [
+  {
+   "surface": 1,
+   "label": "in front of the objective (input plane)"
+  },
+  {
+   "surface": 3,
+   "label": "stop, between the two black boxes"
+  },
+  {
+   "surface": 5,
+   "label": "just after the second black box"
+  }
+ ],
+ "image_simulation": {
+  "reason": "A chessboard's image beside RayCrafter's image simulation (evaluation #176): the design forms an image."
+ },
+ "wide_fields": {
+  "fields": [
+   [
+    0,
+    7
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    0,
+    13
+   ]
+  ],
+  "reason": "Rays beyond the file's 4 deg, up to near the edge of the sampling (14 deg); how far the lens passes light is not known."
+ }
+}

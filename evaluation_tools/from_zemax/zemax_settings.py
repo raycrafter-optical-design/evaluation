@@ -90,7 +90,10 @@ WIDE_FIELDS = "wide_fields"
 # The black boxes of a file that holds several, which are probed and sampled one at a time
 # (``blackbox/box_groups.py``, raycrafter #628): read by the probe and the sampling only.
 BOX_GROUPS = "box_groups"
-SAMPLING_ONLY = (WIDE_FIELDS, BOX_GROUPS)
+# The black boxes of a file that are one lens, which are probed and sampled as one
+# (``blackbox/boxes_as_one.py``, the Avocado): read by the probe and the sampling only.
+BOXES_AS_ONE = "boxes_as_one"
+SAMPLING_ONLY = (WIDE_FIELDS, BOX_GROUPS, BOXES_AS_ONE)
 # Huygens PSFs with the image out of focus, the integral or the stop changed
 # (``zemax_huygens_defocus.py``, raycrafter #558): opt-in and added like POP.
 HUYGENS_DEFOCUS = "huygens_defocus"

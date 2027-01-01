@@ -67,6 +67,7 @@ RANGE, FILE_WAVELENGTHS = "samples_range", "samples"  # sample_blackbox's folder
 BOXES: dict[str, tuple[str, ...]] = {
     "SL50-2P2": (RANGE, FILE_WAVELENGTHS),
     "Cousa": (RANGE,),
+    "Avocado": (RANGE,),
     "FTH100-1064": (),
     "TL200-2P2": (RANGE,),
     "LSM04-BB": (RANGE,),

@@ -27,6 +27,11 @@ SAMPLED_FIELD_DEG = {
     # 7 deg sampled before. (Used backwards, a point 2 mm off the axis is at 5.7 deg: raycrafter
     # #299.) Both bands: ``fit_blackbox`` merges only bands of one domain.
     "Cousa": 8.5,
+    # Wide on purpose, so that it need not be sampled again (Rob, 2027-01-01): 3.5 times its file's
+    # own 4 deg. The corner of a square scan of +-4 deg is at 5.66 deg, and a point 2 mm off the axis,
+    # for fluorescence going back, at about 6.8 deg. A fit can leave out the widest rays; it cannot
+    # add any.
+    "Avocado": 14.0,
     # A galvo pair at +-11.5 deg (the file's largest field) has its corner at 16.2 deg
     # (raycrafter #575)
     "SL50": 16.5,
@@ -51,6 +56,7 @@ PUPIL_MARGIN_BY_LENS_MM = {
 RAYS_FACTOR = {
     "SL50": 2.0,
     "Cousa": 1.5,
+    "Avocado": 4.0,
     "TL200": 2.5,
     "LSM04": 1.5,
     "LSM54-850": 1.5,
