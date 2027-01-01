@@ -355,6 +355,7 @@ evaluation_tools/
                              image plane (the evaluation plane where the image is nearer than RayCrafter allows)
     raycrafter_comparison.py that bench against our Zemax run (compare_raycrafter's rows and figures), RayCrafter's
                              layout at Zemax's scale, and the check that RayCrafter's surrogate is the validated one
+    same_rays_mtf.py         why the two programs' MTFs differ there, worked out from Zemax's own rays
     same_rays.py             for a lens with its stop inside (Avocado): RayCrafter's light sent in along Zemax's own rays
                            (vendor files, samples and surrogates are in the git-ignored blackbox_files/)
   pages/                   downloads.py (the download buttons on a design's page, #154), comparison.py (verdicts from tolerances), zemax_run.py (verdict rows

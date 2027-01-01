@@ -11,7 +11,7 @@
  "not_working": [
   {
    "what": "Nothing is wrong with the lens model here: each program fills the lens with its own rays (shown, not counted).",
-   "cause": "The stop is inside the lens. Zemax spaces its rays evenly across it and re-centres each beam on it; RayCrafter spaces them evenly across a round beam where it enters. On the same rays every one of these rows agrees.",
+   "cause": "The stop is inside the lens. Zemax spaces its rays evenly across it and re-centres each beam on it; RayCrafter spaces them evenly across a round beam where it enters. On the same rays every one of these agrees, but for the light at the edge: that is scored below.",
    "name": "each program fills a lens with its stop inside in its own way",
    "kind": "definition",
    "rows": {
@@ -28,7 +28,7 @@
   },
   {
    "what": "RayCrafter: MTF, up to 0.010 from Zemax's (Partial).",
-   "cause": "Zemax's FFT MTF takes ray directions as linear across the stop. Worked out that way from Zemax's own rays, the MTF is within 0.0026 of Zemax's. With the true directions and RayCrafter's filling it is within 0.001 of RayCrafter's.",
+   "cause": "Two things that largely cancel: Zemax's FFT MTF takes ray directions as linear across the stop, and the two fill the lens differently. Worked out from Zemax's own rays, the first gives Zemax's MTF to 0.0026 and the second RayCrafter's to 0.001.",
    "ref": "evaluation #263",
    "rows": {
     "raycrafter": [
@@ -49,8 +49,8 @@
   },
   {
    "what": "RayCrafter: its spot size is up to 1.1 % off at 4 degrees (Partial).",
-   "cause": "RayCrafter draws its spot with 127 rays, few where the stop trims the beam. The same beam traced with many more rays gives the difference.",
-   "name": "RMS spot of a beam the lens trims, from 127 rays",
+   "cause": "RayCrafter measures a beam the stop trims on a grid of 65 points across, too coarse for the cut edge. A finer grid removes it.",
+   "name": "RMS spot of a beam the lens trims, on a grid of 65 points",
    "kind": "optics",
    "rows": {
     "raycrafter": [

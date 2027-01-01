@@ -307,7 +307,11 @@ def test_a_few_rays_at_the_edge_may_be_wrong_only_where_the_lens_cuts_the_beam()
         for entry in surrogate.wavelengths:
             entry.fit_error = {"sampled": good}
         surrogate.source = {
-            "zemax_reference_rays": {"image_max_mm": 0.0, "rays_wrongly_passed_or_blocked": 6}
+            "zemax_reference_rays": {
+                "image_max_mm": 0.0,
+                "rays_compared": 900,
+                "rays_wrongly_passed_or_blocked": 6,
+            }
             | reference
         }
         return [row["name"] for row in acceptance(surrogate) if not row["ok"]]
@@ -319,6 +323,32 @@ def test_a_few_rays_at_the_edge_may_be_wrong_only_where_the_lens_cuts_the_beam()
     assert "passes the whole beam" in name
     (name,) = failed()  # not known where: none may be wrong
     assert "passes the whole beam" in name
+
+
+def test_a_fit_fails_if_it_was_not_checked_or_its_edge_is_elsewhere():
+    def failed(sampled=None, wide=None, reference=None):
+        surrogate = synthetic()
+        for entry in surrogate.wavelengths:
+            entry.fit_error = {
+                "sampled": {"image_max_mm": 0.0, "path_max_waves": 0.0} | (sampled or {})
+            }
+        checked = {"image_max_mm": 0.0, "rays_compared": 9, "rays_wrongly_passed_or_blocked": 0}
+        surrogate.source = {"zemax_reference_rays": checked if reference is None else reference}
+        if wide:
+            surrogate.source["zemax_wide_reference_rays"] = {"image_max_mm": 0.0} | wide
+        return [row["name"] for row in acceptance(surrogate) if not row["ok"]]
+
+    assert failed() == []
+    (name,) = failed(reference={})
+    assert "missing" in name
+    (name,) = failed(sampled={"image_max_mm": float("nan")})
+    assert "image max" in name
+    (name,) = failed(sampled={"rays": 100, "rays_wrongly_passed_or_blocked": 3})
+    assert "wrongly passed or blocked" in name
+    # One wide field that is wrong is not hidden by many that are right
+    pooled = {"rays": 1000, "rays_wrongly_passed_or_blocked": 10, "worst_field_percent": 10.0}
+    (name,) = failed(wide=pooled)
+    assert "the worst field" in name
 
 
 def test_the_files_own_fields_are_the_angles_zemax_was_given(tmp_path, monkeypatch):

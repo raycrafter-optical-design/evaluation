@@ -10,14 +10,14 @@
     <li><strong>Zemax</strong> spaces its rays evenly across the stop, and re-centres every beam on it.</li>
     <li><strong>RayCrafter</strong> spaces its rays evenly across a round beam where it enters the lens, as a laser beam arrives on a microscope. Off the axis the stop trims that beam a little.</li>
   </ul>
-  <p>To test the lens alone, we sent RayCrafter's light in along Zemax's own rays, at 5 angles and 3 wavelengths:</p>
+  <p>To test the lens alone, we sent RayCrafter's light in along Zemax's own rays. Where the rays land was compared at 5 angles and 3 wavelengths, spot size at all 21 angles and 3 wavelengths, and the rest at 5 angles at 920 nm:</p>
   <table>
     <thead><tr><th>Quantity</th><th>Each program's own rays</th><th>The same rays in both</th></tr></thead>
     <tbody>
 @@SAME_RAYS@@
     </tbody>
   </table>
-  <p>The tables below show both comparisons. A row is marked “different definition” only if it agrees on the same rays.<!--more-->RayCrafter's own spots were also worked out again from the filling described here, and agree to about 1 %. What is left comes from RayCrafter drawing its spot with 127 rays, few where the stop trims the beam; it has a scored row of its own. Zemax does not list where its rays enter, so that was found from each ray's direction at the image. Three things not used for it then agree: where the ray lands, its optical path, and how far out Zemax says the beam enters. The code is <code>evaluation_tools/blackbox/same_rays.py</code>.</p>
+  <p>The tables below show both comparisons. A row is marked “different definition” only if it agrees on the same rays. The light at the edge is the one exception: no ray inside the edge differs, but the edges are a few µm apart, which is scored as Partial.<!--more-->RayCrafter's own spots were also worked out again from the filling described here, and agree to about 1 %. What is left comes from the grid on which RayCrafter measures a trimmed beam, 65 points across; it has a scored row of its own. Zemax does not list where most of its rays enter, so that was found from each ray's direction at the image; where it lands and its optical path are then tested. Directions are tested on rays whose entry is known: those along the edge of the stop, and rays all over the beam that the model was not fitted to. The MTF was worked out again in <code>same_rays_mtf.py</code>. The code is <code>evaluation_tools/blackbox/same_rays.py</code>.</p>
 </section>
 
 @@ZEMAX_RUN@@

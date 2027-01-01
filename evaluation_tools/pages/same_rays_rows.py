@@ -6,10 +6,14 @@ Zemax's rays). The rows here score that trace. A row of each program's own numbe
 as a different definition, but only where these checks show that the filling is the whole difference:
 
 * its like-for-like row is a match;
-* every like-for-like row of the rays themselves is a match: position, slope and optical path;
-* RayCrafter's own spots are those of the filling the page says it has: what is left is scored in a
-  row of its own (``OWN``), which may not fail;
-* for the light at the edge, no ray inside the stop's edge gets through in one program only.
+* every like-for-like row of the rays themselves is a match: position, slope and optical path. The
+  slopes are of rays whose entry is known, at the edge of the stop and, held out of the fit, all over
+  the beam; without the second, nothing is set aside;
+* RayCrafter's own spots are those of the filling the page says it has, to ``OWN_LIMIT_PERCENT``:
+  what is left is scored in a row of its own (``OWN``).
+
+The light at the edge is the exception to the first: its like-for-like row may be Partial, and is then
+scored as that. It is set aside if no ray inside the stop's edge gets through in one program only.
 
 A row that fails any of them stays scored, and says so.
 """
@@ -38,6 +42,7 @@ POSITION = "Rays at the image, ray by ray: position"
 SLOPE = "Rays at the image, ray by ray: slope"
 PATH = "Optical path of each ray"
 FAN = "Ray fan (tangential), every field"
+EDGE = "Edge of the light: share of the beam between the two programs' edges"
 FAN_EDGE = "Ray fan: pupil points with a ray in one program only, every field"
 SPOT = "RMS spot against field"
 FOCUS = "RMS spot against focus, every field"
@@ -51,14 +56,20 @@ SUMMARY = (
     (FAN, "Ray fan"),
     (SLOPE, "Direction of each ray at the image"),
     (DISTORTION, "Distortion"),
+    (FAN_EDGE, "Light at the edge"),
 )
 OWN = "RMS spot against field, RayCrafter's own against its beam traced finely"
+
+# What may be left of RayCrafter's own spots once its filling is accounted for. The grid it measures a
+# trimmed beam on gives 1.1 %; the differences that the filling must explain are up to 11.6 %.
+OWN_LIMIT_PERCENT = 2.0
 
 FILLING = (
     "Not an error of the lens model: the two programs send in different rays. Zemax spaces them evenly "
     "across the stop inside the lens, RayCrafter across a round beam where it enters. On the same "
     "rays the difference is {}"
 )
+SPOT_FILLING = FILLING + ". RayCrafter's beams also turn about one fixed point"
 PIVOT = (
     "Not an error of the lens model: RayCrafter turns every beam of this curve about one fixed point, "
     "while Zemax re-centres each on the stop, so that its point shifts a little with angle. On "
@@ -73,7 +84,9 @@ def same_rays_rows(found: dict) -> dict[str, dict]:
     primary = [entry for entry in fields if "through_focus" in entry]
     wavelengths = sorted({entry["wavelength_um"] for entry in fields})
     rays = sum(entry["rays"] for entry in fields)
-    spots = [entry["rms_spot_mm"] for entry in fields if "rms_spot_mm" in entry]
+    spots = found["spots"]
+    held_out = found["held_out"] or {"rays": 0, "slope_worst": 0.0}
+    rim_rays = sum(entry["rim_rays"] for entry in primary)
     edges = [entry["edge"] for entry in fields]
     on_edge = sum(edge["rays"] for edge in edges)
     # As a percentage, whatever the row's floor of 1 nm makes of it
@@ -96,9 +109,10 @@ def same_rays_rows(found: dict) -> dict[str, dict]:
         ),
         SLOPE: row(
             SLOPE + SUFFIX,
-            largest_of(primary, "slope_worst"),
+            max(largest_of(primary, "slope_worst"), held_out["slope_worst"]),
             tolerances.RAY_SLOPE,
-            "The rays that enter furthest up, down and across, sent in where Zemax says they enter",
+            f"Rays sent in where Zemax says they enter: {rim_rays} along the edge of the stop, and "
+            f"{held_out['rays']} all over the beam that the model was not fitted to",
         ),
         PATH: row(
             PATH + SUFFIX,
@@ -108,19 +122,21 @@ def same_rays_rows(found: dict) -> dict[str, dict]:
         ),
         FAN: row(FAN + SUFFIX, largest_of(primary, "ray_fan_worst_mm"), tolerances.RAY_POSITION),
         FAN_EDGE: row(
-            "Edge of the light: share of the beam between the two programs' edges" + SUFFIX,
+            EDGE + SUFFIX,
             largest_of(edges, "light_percent"),
             tolerances.BLOCKED_RAYS,
             f"RayCrafter's edge is within {number(1000 * largest_of(edges, 'worst_mm'))} µm of "
             f"Zemax's in a 20 mm beam. Of {on_edge} rays sent along the very edge, RayCrafter stops "
-            f"{sum(edge['stopped'] for edge in edges)}",
+            f"{sum(edge['stopped'] for edge in edges)}. RayCrafter's own round beam loses up to "
+            f"{number(found['own_filling']['trimmed_percent'])} % of its light here off the axis; "
+            "Zemax's, fitted to the stop, loses none",
         ),
         SPOT: spot_row(
             SPOT + SUFFIX,
             [spot["raycrafter"] for spot in spots],
             [spot["zemax"] for spot in spots],
-            f"RayCrafter's spot with the stop filled as Zemax fills it, against the {len(spots)} spots "
-            "Zemax reports at these fields and wavelengths",
+            f"RayCrafter's spot with the stop filled as Zemax fills it, against all {len(spots)} spots "
+            "that Zemax reports (every angle and wavelength)",
         )
         | {"difference": f"{number(spot_percent)} %"},
         OWN: row(
@@ -128,8 +144,8 @@ def same_rays_rows(found: dict) -> dict[str, dict]:
             found["own_filling"]["worst_percent"],
             tolerances.RMS_SPOT,
             f"{found['own_filling']['spots']} spots, RayCrafter against itself: a round beam turning "
-            "about one point, as the page says it has. What is left is its spot's 127 rays, few "
-            "where the lens's edge cuts the beam",
+            "about one point, as the page says it has. What is left is the grid RayCrafter measures a "
+            "trimmed beam on, 65 points across: too coarse for the cut edge",
         ),
         FOCUS: through_focus_row(FOCUS + SUFFIX, [entry["through_focus"] for entry in primary]),
         DISTORTION: distortion,
@@ -142,7 +158,10 @@ def summary_html(rows: list[dict]) -> str:
     by_label = {entry["label"]: entry for entry in rows}
     lines = []
     for label, name in SUMMARY:
-        own, same = by_label.get(label), by_label.get(label + SUFFIX)
+        own, same = (
+            by_label.get(label),
+            by_label.get((EDGE if label == FAN_EDGE else label) + SUFFIX),
+        )
         if own is None or same is None:
             continue
         lines.append(
@@ -166,9 +185,11 @@ def why_not_explained(label: str, partners: dict[str, dict], found: dict) -> str
     for name in RAYS_THEMSELVES:
         if partners[name]["result"] != "match":
             return f"{name[0].lower()}{name[1:]} is not a match on the same rays"
-    own = partners[OWN]
-    if own["result"] not in ("match", "partial"):
-        return f"RayCrafter's own spots are {own['difference']} from those of the filling described"
+    if not found["held_out"]:
+        return "the directions of rays from known entry points were not checked"
+    if not found["own_filling"]["worst_percent"] <= OWN_LIMIT_PERCENT:
+        off = partners[OWN]["difference"]
+        return f"RayCrafter's own spots are {off} from those of the filling described"
     return ""
 
 
@@ -192,7 +213,7 @@ def with_same_rays(rows: list[dict], sweep: dict) -> list[dict]:
                 entry = entry | {"note": NOT_ALL.format(why) + entry["note"]}
             else:
                 partner = partners[DISTORTION if label == GRID else label]
-                text = PIVOT if label in (DISTORTION, GRID) else FILLING
+                text = {DISTORTION: PIVOT, GRID: PIVOT, SPOT: SPOT_FILLING}.get(label, FILLING)
                 detail = entry["note"].replace(DETAIL_MARK, ". ")
                 note = with_detail(text.format(partner["difference"]), detail)
                 entry = set_aside(entry) | {"note": note}

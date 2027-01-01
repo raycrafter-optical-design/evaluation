@@ -6,12 +6,16 @@ round and even where it enters. So the ray at one pupil point is not the same ra
 average over the rays weighs them differently. This module sends RayCrafter's light in along Zemax's
 own rays, so that what is left is the lens's.
 
-Zemax's output does not say where each ray enters. It is found from the ray's direction at the image
-alone (``matching_pupil_points``), and two checks that this does not use have to pass
-(``pages/same_rays_rows.py``):
+Zemax's output does not say where most rays enter. It is found from the ray's direction at the image
+alone (``matching_pupil_points``). That a lens sends rays in the right *direction* must therefore be
+tested on rays whose entry is known, or a lens that is wrong there would pass (review of PR #364):
 
-* the ray's position at the image and its path through the lens are Zemax's;
-* the rays enter the lens as far out as Zemax says they do (``surfaces.csv``, surface 1).
+* the rays along the edge of the stop, at every field (``RIM_FILE``);
+* rays all over the beam, from the samples the surrogate was fitted to but not with
+  (``held_out_directions``; the samples are the vendor's data, and only the result is kept).
+
+Position at the image and optical path are tested on every ray. ``pages/same_rays_rows.py`` decides
+what these may set aside.
 """
 
 from __future__ import annotations
@@ -31,6 +35,7 @@ from raycrafter.core.fields import swung_to_angle
 from raycrafter.core.optic_builder import build_optic
 from raycrafter.core.ray_launch import launch_rays, trace_rays
 
+from evaluation_tools.blackbox import fit_blackbox
 from evaluation_tools.differences import worst_absolute
 from evaluation_tools.from_raycrafter.blocked_rays import through
 from evaluation_tools.from_zemax import zemax_reference as zemax
@@ -41,6 +46,12 @@ SAME_RAYS = "same_rays"
 STEP = 1e-5  # of the pupil's radius, for the slope of the ray's direction with its entry point
 SOLVED = 1e-11  # the last correction, of the pupil's radius
 SOLVING_STEPS_MOST = 40
+RIM_FILE = "footprint_rim_rays_surface_1.csv"
+SAMPLES = Path("blackbox_files/samples_range")
+OWN_BEAM_MM = (
+    10.9  # from the axis where the light enters: the file's own beams, up to 0.7 mm off it
+)
+OWN_FIELD_DEG = 4.05
 FAN_ORDER = 9  # of the polynomial that carries the entry points over to the ray fan's pupil points
 RIM = 0.999  # pupil points beyond this are on the edge of the stop
 EDGE_SEARCH = 0.01  # the edge of the light is looked for within this share of the beam's radius
@@ -63,6 +74,8 @@ class Launcher:
         self.light = replace(light, wavelength_nm=1000 * wavelength_um)
         self.optic = build_optic(self.state)
         self.radius_mm = self.light.diameter_mm / 2
+        # Where the chief ray crosses surface 1, the front of the lens and the start of the bench
+        self.centre_mm = np.array([0.0, self.light.offset_mm])
 
     def __call__(self, pupil: np.ndarray) -> dict[str, np.ndarray]:
         """Trace the rays at ``pupil`` (n, 2).
@@ -226,7 +239,6 @@ def compare_field(
         "wavelength_um": wavelength_um,
         "rays": len(pupil),
         "position_worst_mm": float(np.hypot(*(ours["rays"] - theirs)[:, :2].T).max()),
-        "rms_spot_mm": {"raycrafter": focus_curve_mm(launch, points, pupil, np.zeros(1))[0]},
         "edge": edge_of_the_light(launch, points[np.hypot(*pupil.T) > RIM]),
     }
     sphere = abs(float(number["exit_pupil_position_mm"])), float(number["chief_y_mm"])
@@ -245,26 +257,123 @@ def focus_curve_mm(
     return [area_rms_mm(*(rays[:, :2] + offset * rays[:, 2:]).T, share) for offset in offsets_mm]
 
 
-def reported_spot_mm(
-    number: dict[str, float], um: float, primary: bool, sweep: dict
-) -> float | None:
-    """The RMS spot (mm) Zemax reports for a field: in ``fields.csv`` at the primary wavelength, in
-    its scan against field (as ``sweep`` has it) at another; None where the scan has no such field."""
-    if primary:
-        return float(number["rms_spot_centroid_mm"])
-    scan = next(
-        entry["rms_spot_mm"]
-        for entry in sweep["other_wavelengths"]
-        if abs(entry["wavelength_um"] - um) < 1e-9
-    )
-    # Every wavelength's scan is at the same angles, which are kept with the primary one's
-    angles = np.array(sweep["rms_spot_mm"]["field_deg"])
-    if len(angles) != len(scan["zemax"]):
-        raise ValueError(f"Zemax's scan at {um} um is not at the primary wavelength's angles")
-    place = int(np.argmin(np.abs(angles - number["field_y_deg"])))
-    if abs(angles[place] - number["field_y_deg"]) > 1e-6:
+def spots_at_every_angle(
+    bench: Bench,
+    first: int,
+    entries_mm: dict[float, dict[float, np.ndarray]],
+    scans: dict[float, dict[str, list[float]]],
+    angles: list[float],
+) -> list[dict[str, float]]:
+    """RayCrafter's RMS spot with the stop filled as Zemax fills it, at every angle and wavelength of
+    Zemax's scan against field.
+
+    Zemax's rays are listed at a few fields only, so where its light enters at the angles between is
+    interpolated, by the polynomial in the angle through all of them.
+
+    Parameters
+    ----------
+    bench : Bench
+        The design.
+    first : int
+        Its field on the axis, which is swung to each angle.
+    entries_mm : dict
+        For each wavelength (um) and field (degrees), where the rays of ``even_stop`` enter (n, 2; mm).
+    scans : dict
+        For each wavelength, the scan, with Zemax's spots (mm) as ``zemax``.
+    angles : list of float
+        The scan's angles.
+    """
+    _, share = even_stop()
+    found = []
+    for um, by_field in entries_mm.items():
+        fields = np.array(sorted(by_field))
+        stacked = np.array([by_field[field] for field in fields]).reshape(len(fields), -1)
+        powers = np.linalg.solve(np.vander(fields, len(fields)), stacked)
+        for angle, reported in zip(angles, scans[um]["zemax"], strict=True):
+            entry = (np.vander([angle], len(fields)) @ powers).reshape(-1, 2)
+            launch = Launcher(bench, first, um, swung_to_deg=angle)
+            rays = launch((entry - launch.centre_mm) / launch.radius_mm)["rays"]
+            spot = area_rms_mm(*rays[:, :2].T, share)
+            found.append(
+                {"wavelength_um": um, "field_deg": angle, "raycrafter": spot, "zemax": reported}
+            )
+    return found
+
+
+def directions_from_the_rim(
+    launch: Launcher, rim: dict[str, np.ndarray], traced: dict[str, np.ndarray], slopes: np.ndarray
+) -> dict[str, Any]:
+    """The slopes at the image of the rays along the edge of the stop, launched where Zemax says that
+    they enter, against Zemax's.
+
+    Parameters
+    ----------
+    launch : Launcher
+        The field.
+    rim : dict
+        Zemax's rays of the field on surface 1 (``RIM_FILE``).
+    traced, slopes : dict, numpy.ndarray
+        Its rays at the image, and their slopes (n, 2). Those at the rim's pupil points are compared.
+    """
+    at_image = np.column_stack([traced["px"], traced["py"]])
+    at_entry = np.column_stack([rim["px"], rim["py"]])
+    apart = np.hypot(*(at_image[:, None] - at_entry[None]).transpose(2, 0, 1))
+    rays = np.flatnonzero(apart.min(axis=1) < 1e-6)
+    if not rays.size:
+        raise ValueError("no ray of the rim is among the rays at the image")
+    same = apart[rays].argmin(axis=1)
+    entry_mm = np.column_stack([rim["X"], rim["Y"]])[same]
+    ours = launch((entry_mm - launch.centre_mm) / launch.radius_mm)["rays"][:, 2:]
+    return {
+        "rim_rays": len(rays),
+        "slope_worst": float(np.hypot(*(ours - slopes[rays]).T).max()),
+    }
+
+
+def slopes_of(rays: np.ndarray) -> np.ndarray:
+    """dx/dz and dy/dz (n, 2) of rays ``(x, y, L, M)``."""
+    return rays[:, 2:] / np.sqrt(1.0 - (rays[:, 2:] ** 2).sum(1))[:, None]
+
+
+def held_out_directions(
+    bench: Bench, name: str, wavelengths_um: list[float]
+) -> dict[str, Any] | None:
+    """The slopes of the rays that leave RayCrafter's box, for rays that Zemax traced from known entry
+    points all over the file's own beam and fields, and that the surrogate was not fitted to.
+
+    Returns
+    -------
+    dict, optional
+        ``rays`` and ``slope_worst``. None if the samples are not on this machine.
+    """
+    folder = SAMPLES / name
+    if not folder.exists():
         return None
-    return float(scan["zemax"][place])
+    info, data = fit_blackbox.load_samples(folder)
+    surfaces = build_optic(evaluated_state(bench.state())).surfaces.surfaces
+    box = next(
+        surface.interaction_model.surrogate
+        for surface in surfaces
+        if hasattr(surface.interaction_model, "surrogate")
+    )
+    count, worst = 0, 0.0
+    for entry in info["wavelengths"]:
+        if min(abs(entry["um"] - um) for um in wavelengths_um) > 1e-6:
+            continue
+        number = entry["number"]
+        _, theirs, _, stopped = fit_blackbox.sampled_rays(data, number, "test")
+        entering = fit_blackbox.launched_for(data, info, number, "test")
+        own = (
+            ~stopped
+            & (np.hypot(*entering[:, :2].T) < OWN_BEAM_MM)
+            & (np.hypot(*entering[:, 2:].T) < math.sin(math.radians(OWN_FIELD_DEG)))
+        )
+        ours, _ = box.at(float(entry["um"])).transfer(entering[own])
+        count += int(own.sum())
+        worst = max(worst, float(np.hypot(*(slopes_of(ours) - slopes_of(theirs[own])).T).max()))
+    if not count:
+        raise ValueError(f"{folder} has no ray of the file's own beam at {wavelengths_um}")
+    return {"rays": count, "slope_worst": worst}
 
 
 def entry_heights(launch: Launcher, points: np.ndarray, chief_mm: float) -> dict[str, float]:
@@ -277,13 +386,15 @@ def entry_heights(launch: Launcher, points: np.ndarray, chief_mm: float) -> dict
     }
 
 
-def compare(bench: Bench, folder: Path, sweep: dict[str, Any]) -> dict[str, Any]:
+def compare(bench: Bench, name: str, folder: Path, sweep: dict[str, Any]) -> dict[str, Any]:
     """Every field of a run that the bench has, on Zemax's own rays.
 
     Parameters
     ----------
     bench : Bench
         The design built from parts (``raycrafter_bench.build``).
+    name : str
+        The design's, which its samples go by.
     folder : pathlib.Path
         The run's system folder.
     sweep : dict
@@ -293,12 +404,13 @@ def compare(bench: Bench, folder: Path, sweep: dict[str, Any]) -> dict[str, Any]
     -------
     dict
         ``fields``: for each field at every wavelength, ``compare_field``'s numbers. At the primary
-        wavelength also ``entry_worst_mm``, ``slope_worst``, ``ray_fan_worst_mm``,
+        wavelength also ``entry_worst_mm``, ``rim_rays`` and ``slope_worst``
+        (``directions_from_the_rim``), ``ray_fan_worst_mm``,
         ``fan_points`` and ``fan_points_differ`` (the fan's points inside the edge of the stop, and
         how many get through in one program only), ``through_focus`` (``offset_mm``, ``zemax_mm``,
         ``raycrafter_mm``) and
         ``distortion_points`` (how far apart the chief rays' distortions are, percentage points).
-        ``own_filling``: ``own_filling``'s check of how RayCrafter fills the lens.
+        ``spots``, ``held_out`` and ``own_filling``: what the functions of those checks give.
     """
     description = json.loads((folder / "system.json").read_text(encoding="utf-8"))
     numbers = zemax.read_table(folder / "fields.csv")
@@ -309,7 +421,12 @@ def compare(bench: Bench, folder: Path, sweep: dict[str, Any]) -> dict[str, Any]
             float(row["field"]): row for row in csv.DictReader(handle) if row["surface"] == "1"
         }
     focus = zemax.curves(folder / FOCUS_CURVES)
-    sweep = sweep | {"same_rays_primary_um": float(wavelengths[primary])}
+    rim = zemax.rays_by(folder / RIM_FILE, "field")
+    scans = {float(wavelengths[primary]): sweep["rms_spot_mm"]}
+    scans |= {entry["wavelength_um"]: entry["rms_spot_mm"] for entry in sweep["other_wavelengths"]}
+    angles = sweep["rms_spot_mm"]["field_deg"]
+    first = next(i for i, field in enumerate(bench.state().fields) if not field.angle_deg)
+    entries_mm: dict[float, dict[float, np.ndarray]] = {}
     results = []
     files = {primary: folder / "rays_at_image.csv"} | {
         number: path
@@ -325,67 +442,51 @@ def compare(bench: Bench, folder: Path, sweep: dict[str, Any]) -> dict[str, Any]
             traced = rays[row["field"]]
             found, launch, points = compare_field(bench, index, traced, description, row, um)
             found["field_deg"] = angle
-            reported = reported_spot_mm(row, um, number == primary, sweep)
-            if reported is None:
-                del found["rms_spot_mm"]
-            else:
-                found["rms_spot_mm"]["zemax"] = reported
+            pupil = np.column_stack([traced["px"], traced["py"]])
+            at_stop = carried_to(points, pupil, even_stop()[0])
+            entries_mm.setdefault(um, {})[angle] = at_stop * launch.radius_mm + launch.centre_mm
             if number == primary:
                 slopes = zemax_rays_at_image(traced, description)[:, 2:]
-                found["slope_worst"] = slope_at_zemaxs_entry(
-                    launch, points, slopes, entering[row["field"]]
-                )
+                found |= directions_from_the_rim(launch, rim[row["field"]], traced, slopes)
                 found |= with_zemaxs_curves(
                     (launch, points, traced), entering[row["field"]], folder, focus, row
                 )
             results.append(found)
-    return {"fields": results, "own_filling": own_filling(bench, sweep)}
+    return {
+        "fields": results,
+        "spots": spots_at_every_angle(bench, first, entries_mm, scans, angles),
+        "held_out": held_out_directions(bench, name, list(scans)),
+        "own_filling": own_filling(bench, first, scans, angles),
+    }
 
 
-def own_filling(bench: Bench, sweep: dict[str, Any]) -> dict[str, float]:
+def own_filling(
+    bench: Bench, first: int, scans: dict[float, dict[str, list[float]]], angles: list[float]
+) -> dict[str, Any]:
     """Whether RayCrafter's own RMS spots against field are those of a round beam, evenly filled where
     it enters, that turns about the first field's pivot: what the page says RayCrafter does.
 
     Returns
     -------
     dict
-        ``spots``, how many are compared (every angle of the scan at every wavelength), and
-        ``worst_percent``, the largest difference.
+        ``spots``, how many are compared (every angle of the scan at every wavelength);
+        ``worst_percent``, the largest difference; and ``trimmed_percent``, the largest share of this
+        beam that the lens stops.
     """
-    angles = sweep["rms_spot_mm"]["field_deg"]
-    first = next(i for i, field in enumerate(bench.state().fields) if not field.angle_deg)
-    scans = [(sweep["same_rays_primary_um"], sweep["rms_spot_mm"])]
-    scans += [
-        (entry["wavelength_um"], entry["rms_spot_mm"]) for entry in sweep["other_wavelengths"]
-    ]
     pupil, share = even_stop(CUT_RINGS, CUT_ARMS)
-    worst = []
-    for um, scan in scans:
+    worst, trimmed = [], []
+    for um, scan in scans.items():
         for angle, reported in zip(angles, scan["raycrafter"], strict=True):
             light = Launcher(bench, first, um, swung_to_deg=angle)(pupil)
             lit = light["lit"]
             spot = area_rms_mm(*light["rays"][lit, :2].T, share[lit] / share[lit].sum())
             worst.append(100 * abs(reported / spot - 1))
-    return {"spots": len(worst), "worst_percent": float(max(worst))}
-
-
-def slope_at_zemaxs_entry(
-    launch: Launcher, points: np.ndarray, slopes: np.ndarray, entering: dict[str, str]
-) -> float:
-    """The largest difference in slope (dx/dz, dy/dz) of the rays that enter furthest up, down and
-    across, launched where Zemax says they enter (``surfaces.csv``), not where their slope says."""
-    worst = []
-    for name, axis, furthest in (
-        ("x_max_mm", 0, np.argmax),
-        ("y_min_mm", 1, np.argmin),
-        ("y_max_mm", 1, np.argmax),
-    ):
-        ray = int(furthest(points[:, axis]))
-        entry = points[ray : ray + 1].copy()
-        chief_mm = float(entering["chief_Y"]) if axis else 0.0
-        entry[0, axis] = (float(entering[name]) - chief_mm) / launch.radius_mm
-        worst.append(np.hypot(*(launch(entry)["rays"][0, 2:] - slopes[ray])))
-    return float(max(worst))
+            trimmed.append(100 * (1 - share[lit].sum()))
+    return {
+        "spots": len(worst),
+        "worst_percent": float(max(worst)),
+        "trimmed_percent": float(max(trimmed)),
+    }
 
 
 def with_zemaxs_curves(
