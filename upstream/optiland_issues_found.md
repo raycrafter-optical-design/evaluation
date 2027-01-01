@@ -794,7 +794,7 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Tracked in:** [#79](https://github.com/raycrafter-optical-design/evaluation/issues/79)
 
-**Upstream:** not filed; nothing found (searched 2026-12-25: "SF3", "LASF35", "fuzzy match", "match_policy", "nearest name glass"). Reproduction: [`repro_material_sf3_nearest_name.py`](repro_material_sf3_nearest_name.py), run `python upstream/repro_material_sf3_nearest_name.py`; same on 0.7.1 and `master` 2c59d383.
+**Upstream:** not filed, and will not be (decided 2027-01-01): what is left is documented behaviour. No report found (searched 2026-12-25: "SF3", "LASF35", "fuzzy match", "match_policy", "nearest name glass"). Reproduction: [`repro_material_sf3_nearest_name.py`](repro_material_sf3_nearest_name.py), run `python upstream/repro_material_sf3_nearest_name.py`; same on 0.7.1 and `master` 09eafd76.
 
 **Since 0.7.0 no Zemax file is affected** (optiland#942): the reader models SF3 from the file's n_d and V_d with a warning, or refuses the file. What is left is `Material("SF3")` typed by a user, which warns, as documented (`match_policy`).
 
