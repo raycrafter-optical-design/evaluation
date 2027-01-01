@@ -1070,9 +1070,11 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 ## 57. The Zemax reader fails on a conic pickup from a flat surface — CONFIRMED (cause located)
 
-**Found on:** `double_pass_relay_1300nm` (its own issue is [#5](https://github.com/raycrafter-optical-design/evaluation/issues/5)); no issue tracks this problem alone.
+**Tracked in:** [#363](https://github.com/raycrafter-optical-design/evaluation/issues/363) (the issue to file and the pull request are drafted there).
 
-**Upstream:** not filed; no report found (issues and PRs searched 2026-12-25). Related: [#1254](https://github.com/optiland/optiland/issues/1254) and [PR #1388](https://github.com/optiland/optiland/pull/1388) (merged; added the reader's pickups). Still so on `master` 2c59d383.
+**Found on:** `double_pass_relay_1300nm` ([#5](https://github.com/raycrafter-optical-design/evaluation/issues/5)).
+
+**Upstream:** not filed; the issue and a PR are ready, and wait for the second reading. No report found (issues, PRs and discussions searched 2027-01-01). Related: [#1254](https://github.com/optiland/optiland/issues/1254) and [PR #1388](https://github.com/optiland/optiland/pull/1388) (merged; added the reader's pickups). Still so on `master` 09eafd76.
 
 **Symptom:** `load_zemax_file` raises `AttributeError: 'Plane' object has no attribute 'k'` on a file with a `PKUP` whose source surface is flat, even with a conic of 0.
 
@@ -1080,7 +1082,9 @@ Also: the *Seidel coefficients, sizes* row fails because of the r^4 term (entry 
 
 **Workaround:** none. Optiland's column says it cannot read the file; RayCrafter's own importer loads it.
 
-**Repro:** [`repro_flat_surface_conic_pickup.py`](repro_flat_surface_conic_pickup.py) (0.7.1 and `master` 2c59d383), with the same file without the pickup as a control.
+**Fix in the patch:** [`patches/zemax_flat_conic_pickup.master.patch`](patches/zemax_flat_conic_pickup.master.patch) (on `master` 09eafd76; applies to 0.7.1 too): keep the conic in the file, with a warning unless both surfaces are flat. Reading a plane's conic as 0 was rejected: a curved surface that picks up -1 from a flat one would silently get 0.
+
+**Repro:** [`repro_flat_surface_conic_pickup.py`](repro_flat_surface_conic_pickup.py) (0.7.1 and `master` 09eafd76), with the same file without the pickup as a control.
 
 ## 58. Database tables with a wavelength written twice or out of order cannot be used — CONFIRMED (cause located)
 

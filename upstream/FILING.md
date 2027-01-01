@@ -62,7 +62,7 @@ The agent prepares everything; the human coder reviews, edits and sends it. In o
    its number. Then add the issue and PR links to the evaluation issue (a comment, and the
    "Read this first" box), to `upstream/optiland_issues_found.md` and to the evaluation
    website's page for the problem, so that it shows as filed, and give the evaluation issue the
-   `Issue/PR filed` label (it marks every problem with an upstream issue or PR, ours or another
+   `Issue/PR filed` label in place of `Unfiled` (it marks every problem with an upstream issue or PR, ours or another
    user's, so they can be found on GitHub).
 
 **If an upstream search or fetch is blocked** (a denied `gh` or `git` command, or the
@@ -82,7 +82,8 @@ upstream work is done. Its label says how far the fix has got:
 
 | Label | Meaning | Add it when |
 |---|---|---|
-| `Issue/PR filed` | an upstream issue or PR exists, ours or another user's; kept from then on | it is filed or found |
+| `Unfiled` | the problem, or the part of it that still affects us, has no upstream issue or PR | the evaluation issue is opened |
+| `Issue/PR filed` | an upstream issue or PR exists, ours or another user's; replaces `Unfiled` and is kept from then on | it is filed or found |
 | `Fixed on main` | the whole fix is on Optiland's `master`, in no release | the PR is merged |
 | `released` | the whole fix is in a release on PyPI; replaces `Fixed on main` | the release is out |
 
