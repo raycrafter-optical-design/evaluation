@@ -242,8 +242,8 @@
    "name": "US08964096-2: four causes"
   },
   "34": {
-   "status": "unfiled",
-   "note": "Reading a Zemax file is no longer affected since 0.7.0 (it models or refuses the glass); only Material(\"SF3\") typed by a user, which warns.",
+   "status": "declined",
+   "note": "Decided 2027-01-01: since 0.7.0 no Zemax file is affected (the reader models or refuses the glass). Only Material(\"SF3\") typed by a user is, and that warns, as documented.",
    "found": "2026-12-03",
    "complexity": "medium",
    "importance": "low",
@@ -441,7 +441,7 @@
   },
   "57": {
    "status": "unfiled",
-   "note": "Not drafted as an issue yet; no duplicate found 2026-12-25. Optiland cannot load double_pass_relay_1300nm; RayCrafter's own importer loads it.",
+   "note": "Issue and PR drafted in evaluation #363, waiting for the second reading; no duplicate found 2027-01-01. Optiland cannot load double_pass_relay_1300nm; RayCrafter's own importer loads it.",
    "found": "2026-12-25",
    "complexity": "low",
    "importance": "medium",
