@@ -26,7 +26,7 @@ from pathlib import Path
 
 from evaluation_tools import retired
 from evaluation_tools.designs import load_json
-from evaluation_tools.pages import crop_layout, tolerances, zemax_run_page
+from evaluation_tools.pages import crop_layout, same_rays_rows, tolerances, zemax_run_page
 from evaluation_tools.pages.concise import MORE_MARK
 from evaluation_tools.pages.design_layout import move_section_before
 from evaluation_tools.pages.downloads import insert_downloads
@@ -187,6 +187,8 @@ def ordered_body(design_dir: Path, body: str) -> str:
         body = layouts_html(design_dir) + body
         body = move_section_before(body, "verdict-raycrafter", "surrogate")
         body = move_section_before(body, "side-by-side", "verdict-raycrafter")
+        if 'id="same-rays"' in body:  # why numbers differ, before the numbers
+            body = move_section_before(body, "same-rays", "side-by-side")
     else:
         body = layouts_html(design_dir) + raycrafter_html(design_dir) + generic.sub("", body)
     return move_section_before(body, "zemax-run", "reproduce")
@@ -265,6 +267,10 @@ def build_design(design_dir: Path, write: bool = True) -> dict:
     if not template_path.exists():
         raise SystemExit(f"{template_path} is missing: a page needs its hand-written template")
     template = template_path.read_text(encoding="utf-8")
+    # The table of a lens whose stop is inside (the Avocado): no other template has the mark
+    template = template.replace(
+        "@@SAME_RAYS@@", same_rays_rows.summary_html(run.get("raycrafter_rows", []))
+    )
     body = ordered_body(design_dir, template.replace("@@ZEMAX_RUN@@", run["html"]))
     frame = FRAME_PATH.read_text(encoding="utf-8")
     page = (

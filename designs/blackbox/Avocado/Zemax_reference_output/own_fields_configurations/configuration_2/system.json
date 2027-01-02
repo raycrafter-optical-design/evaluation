@@ -1,0 +1,364 @@
+{
+ "status": "",
+ "aperture_type": "FloatByStopSize",
+ "aperture_value": 17.062,
+ "apodization": "Uniform",
+ "apodization_factor": 0.0,
+ "field_type": "Angle",
+ "field_normalization": "Radial",
+ "fields": [
+  {
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "x": 0.0,
+   "y": 1.7320508
+  },
+  {
+   "x": 0.0,
+   "y": 2.4494897
+  },
+  {
+   "x": 0.0,
+   "y": 3.2
+  },
+  {
+   "x": 0.0,
+   "y": 4.0
+  }
+ ],
+ "wavelengths_um": [
+  {
+   "wavelength": 1.06,
+   "primary": false
+  },
+  {
+   "wavelength": 1.05,
+   "primary": false
+  },
+  {
+   "wavelength": 1.04,
+   "primary": false
+  },
+  {
+   "wavelength": 0.93,
+   "primary": false
+  },
+  {
+   "wavelength": 0.92,
+   "primary": true
+  },
+  {
+   "wavelength": 0.91,
+   "primary": false
+  }
+ ],
+ "afocal_image_space": false,
+ "telecentric_object_space": false,
+ "ray_aiming": "Real",
+ "opd_reference": "ExitPupil",
+ "huygens_integral": "Auto",
+ "configurations": [
+  {
+   "operand": "MOFF",
+   "parameters": [
+    0,
+    0
+   ],
+   "values": [
+    "920nm",
+    "1050nm"
+   ]
+  },
+  {
+   "operand": "WLWT",
+   "parameters": [
+    0,
+    0
+   ],
+   "values": [
+    "0.00000000E+00",
+    "1.00000000E+00"
+   ]
+  },
+  {
+   "operand": "WLWT",
+   "parameters": [
+    1,
+    0
+   ],
+   "values": [
+    "0.00000000E+00",
+    "1.00000000E+00"
+   ]
+  },
+  {
+   "operand": "WLWT",
+   "parameters": [
+    2,
+    0
+   ],
+   "values": [
+    "0.00000000E+00",
+    "1.00000000E+00"
+   ]
+  },
+  {
+   "operand": "WLWT",
+   "parameters": [
+    3,
+    0
+   ],
+   "values": [
+    "1.00000000E+00",
+    "0.00000000E+00"
+   ]
+  },
+  {
+   "operand": "WLWT",
+   "parameters": [
+    4,
+    0
+   ],
+   "values": [
+    "1.00000000E+00",
+    "0.00000000E+00"
+   ]
+  },
+  {
+   "operand": "WLWT",
+   "parameters": [
+    5,
+    0
+   ],
+   "values": [
+    "1.00000000E+00",
+    "0.00000000E+00"
+   ]
+  },
+  {
+   "operand": "THIC",
+   "parameters": [
+    7,
+    0
+   ],
+   "values": [
+    "3.00361928E-01",
+    "3.01281019E-01"
+   ]
+  },
+  {
+   "operand": "MOFF",
+   "parameters": [
+    0,
+    0
+   ],
+   "values": [
+    "",
+    ""
+   ]
+  },
+  {
+   "operand": "MOFF",
+   "parameters": [
+    0,
+    0
+   ],
+   "values": [
+    "",
+    ""
+   ]
+  },
+  {
+   "operand": "MOFF",
+   "parameters": [
+    0,
+    0
+   ],
+   "values": [
+    "",
+    ""
+   ]
+  }
+ ],
+ "surfaces": [
+  {
+   "surface": 0,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": null,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 1,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": 0.0,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 12.399616858542409,
+   "is_stop": false,
+   "semi_diameter_solve": "Automatic",
+   "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 2,
+   "type": "Black Box Lens",
+   "comment": "Avo_FrontGroup_BB.ZBB",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "conic": null,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 17.468110598615162,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "CircularAperture",
+   "aperture_min_radius_mm": 0.0,
+   "aperture_max_radius_mm": 17.468110598615162,
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 3,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": 0.0,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 17.062,
+   "is_stop": true,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 4,
+   "type": "Black Box Lens",
+   "comment": "Avo_BackGroup_BB.ZBB",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "conic": null,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 23.64815807680262,
+   "is_stop": false,
+   "semi_diameter_solve": "Fixed",
+   "aperture_type": "CircularAperture",
+   "aperture_min_radius_mm": 0.0,
+   "aperture_max_radius_mm": 23.64815807680262,
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 5,
+   "type": "Standard",
+   "comment": "Working distance",
+   "radius_mm": null,
+   "thickness_mm": 9.685548930844238,
+   "conic": 0.0,
+   "material": "",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 10.771535613781957,
+   "is_stop": false,
+   "semi_diameter_solve": "Automatic",
+   "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.0
+  },
+  {
+   "surface": 6,
+   "type": "Standard",
+   "comment": "Coverglass",
+   "radius_mm": null,
+   "thickness_mm": 0.17,
+   "conic": 0.0,
+   "material": "N-BK7",
+   "material_catalogue": "SCHOTT.AGF",
+   "coating": "",
+   "semi_diameter_mm": 3.3998886184617296,
+   "is_stop": false,
+   "semi_diameter_solve": "Automatic",
+   "aperture_type": "CircularAperture",
+   "aperture_min_radius_mm": 0.0,
+   "aperture_max_radius_mm": 3.399888963306565,
+   "ignored": "False",
+   "material_solve": "Fixed",
+   "index": 1.5086801609301619
+  },
+  {
+   "surface": 7,
+   "type": "Standard",
+   "comment": "Imaging Depth",
+   "radius_mm": null,
+   "thickness_mm": 0.3012810188637,
+   "conic": 0.0,
+   "material": "1.33,68.7",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 3.3252598702360068,
+   "is_stop": false,
+   "semi_diameter_solve": "Automatic",
+   "aperture_type": "CircularAperture",
+   "aperture_min_radius_mm": 0.0,
+   "aperture_max_radius_mm": 3.325260102739898,
+   "ignored": "False",
+   "material_solve": "MaterialModel",
+   "model_nd": 1.33375191585,
+   "model_vd": 68.7498074082,
+   "model_dpgf": -0.240131478213,
+   "index": 1.3266782228749905
+  },
+  {
+   "surface": 8,
+   "type": "Standard",
+   "comment": "",
+   "radius_mm": null,
+   "thickness_mm": null,
+   "conic": 0.0,
+   "material": "1.33,68.7",
+   "material_catalogue": "AMTIR.AGF",
+   "coating": "",
+   "semi_diameter_mm": 1.1744747855078883,
+   "is_stop": false,
+   "semi_diameter_solve": "Automatic",
+   "aperture_type": "None",
+   "ignored": "False",
+   "material_solve": "MaterialModel",
+   "model_nd": 1.33375191585,
+   "model_vd": 68.7498074082,
+   "model_dpgf": -0.240131478213,
+   "index": 1.3266782228749905
+  }
+ ],
+ "coordinate_break_parameters": {}
+}

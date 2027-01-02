@@ -82,7 +82,8 @@ def ray_by_ray_rows(sweep: dict) -> list[dict]:
                 f"Not compared at {where(by_aperture, unit)}: an aperture stops part of the light, "
                 f"so the two pupil patterns do not have the same points left.{DETAIL_MARK}Where "
                 "the rays do pair, they are scored above; the share of light through is scored "
-                "in the vignetting rows.",
+                "in the vignetting rows, or for a lens with its stop inside with the edge of the "
+                "light.",
             )
         )
     if other_cause:

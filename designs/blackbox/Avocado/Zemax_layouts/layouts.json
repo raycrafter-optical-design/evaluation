@@ -1,0 +1,60 @@
+{
+ "zmx": "Avocado_20261231_BB_confidential.zmx",
+ "zmx_sha256": "662904b897f4c058ffecd012ba0981932efbadb37ce4d6508b20bee4fc86e9f2",
+ "versions": {
+  "zospy": "2.2.0",
+  "opticstudio": "24.1.3"
+ },
+ "replaced_glass": [
+  7,
+  8
+ ],
+ "archive": {
+  "zar": "vendor/Avocado_20261231_BB_confidential.zar",
+  "zar_sha256": "e7c954be08b8a0d8bc358259c1d74709347f4f2f86cb35f821c74eb96bff9d37",
+  "status": "Okay",
+  "files_in_archive": [
+   "Avocado_20261231_BB_confidential.zmx",
+   "Avocado_20261231_BB_confidential.ZDA",
+   "SCHOTT.AGF",
+   "MISC.AGF",
+   "COATING.DAT",
+   "ABG_DATA.DAT",
+   "Avo_FrontGroup_BB.ZBB",
+   "Avo_BackGroup_BB.ZBB"
+  ],
+  "error": null,
+  "restored": [
+   "Avocado_20261231_BB_confidential.ZDA",
+   "Avocado_20261231_BB_confidential.zmx"
+  ],
+  "black_boxes": {
+   "placed": [],
+   "in_zemax": [
+    {
+     "name": "Avo_FrontGroup_BB.ZBB",
+     "bytes": 30180,
+     "sha256": "98f00a1d4e7ffc3bb57d5659788e1b368aa0b02745b704ef3990c87fb285d48f"
+    },
+    {
+     "name": "Avo_BackGroup_BB.ZBB",
+     "bytes": 60360,
+     "sha256": "95d47a5899480532613678f9b63f16da53d31db21ec36db1f7032e583cd3e3a1"
+    }
+   ]
+  }
+ },
+ "mirrors": [],
+ "attempts": [
+  {
+   "name": "cross_section",
+   "unfolded": false,
+   "fields_set": false,
+   "worked": true,
+   "status": "Okay"
+  }
+ ],
+ "views_saved": [
+  "cross_section"
+ ]
+}

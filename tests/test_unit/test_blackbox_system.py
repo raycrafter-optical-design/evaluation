@@ -95,6 +95,40 @@ def test_the_box_traces_the_same_from_where_zemax_puts_it(tmp_path):
         )
 
 
+def test_two_boxes_taken_as_one_are_traced_by_one_surrogate_with_the_beams_zemax_aims(tmp_path):
+    """The stop inside is 4 mm behind surface 1 as seen from the front, so the 5 degree beam crosses
+    surface 1 that much below its middle."""
+    folder = zemax_folder(tmp_path)
+    description = json.loads((folder / "system.json").read_text(encoding="utf-8"))
+    description["surfaces"][2]["type"] = "Black Box Lens"  # the first box; the second is BOX
+    (folder / "system.json").write_text(json.dumps(description), encoding="utf-8")
+    height_mm = -4.0 * np.tan(np.radians(5.0))
+    with (folder / "surfaces.csv").open(encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    with (folder / "surfaces.csv").open("w", newline="", encoding="utf-8") as handle:
+        extra = ["field_y_deg", "chief_X", "chief_Y", "chief_L", "chief_M", "max_radius_mm"]
+        writer = csv.DictWriter(handle, [*rows[0], *extra])
+        writer.writeheader()
+        for row in rows:
+            off_axis = row["field"] == "2"
+            values = [5.0, 0, height_mm, 0, 0.0872, 2.4] if off_axis else [0.0, 0, 0, 0, 0, 2.0]
+            writer.writerow(row | dict(zip(extra, values, strict=True)))
+
+    surrogate = synthetic()
+    with pytest.raises(ValueError, match="expected one black box"):
+        surrogate_system.build_like_zemax(surrogate, folder)
+    rebuilt = surrogate_system.build_like_zemax(surrogate, folder, as_one=[2, BOX])
+
+    px, py = np.array([0.0, 0.3, 0.0]), np.array([0.0, 0.0, -0.5])
+    sine = np.sin(np.radians(5.0))
+    launched = np.column_stack([2 * px, 2 * py + height_mm, 0 * px, 0 * px + sine])
+    out, _, good = surrogate.trace(launched, 0.8)
+    assert good.all()
+    along = 50.0 / np.sqrt(1 - (out[:, 2:] ** 2).sum(1))
+    expected = out[:, :2] + along[:, None] * out[:, 2:]
+    np.testing.assert_allclose(image_points(rebuilt, 1.0, px, py), expected, atol=1e-9)
+
+
 def test_a_system_that_does_not_fit_the_surrogate_is_refused(tmp_path):
     with pytest.raises(ValueError, match="image"):
         surrogate_system.build_like_zemax(synthetic(), zemax_folder(tmp_path, image_z_mm=61.0))

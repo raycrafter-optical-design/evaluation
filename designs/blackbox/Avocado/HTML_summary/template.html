@@ -3,6 +3,23 @@
   <p>Zemax traces the vendor's black box without showing what is inside it, and no other program can trace it. This file has two boxes, the lenses in front of the stop and those behind it, and one surrogate stands for both. It is fitted to rays Zemax traced through them: per wavelength, polynomials give the ray leaving the box and its optical path (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/29">evaluation #29</a>).<!--more-->The format is <code>evaluation_tools/blackbox/FORMAT.md</code>; it also says where the box stops rays. It was fitted on the Zemax PC (<code>sample_blackbox.py</code>, <code>fit_blackbox.py</code>) and is not committed: it is made from the vendor's data. <code>compare_zemax.py</code> still places the surrogate in Optiland (<code>surrogate_system.py</code>), to check the fit against Zemax's rays and to keep Zemax's numbers that RayCrafter's rows use; Optiland is not scored on a black box (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/225">evaluation #225</a>).</p>
 </section>
 
+<section id="same-rays">
+  <h2>Why some numbers differ though the lens is the same</h2>
+  <p>The limiting opening (the stop) of this lens is inside it. Each program has to choose which rays to send in, and they choose differently. An average over the rays, such as a spot size, then comes out differently even through an identical lens.</p>
+  <ul>
+    <li><strong>Zemax</strong> spaces its rays evenly across the stop, and re-centres every beam on it.</li>
+    <li><strong>RayCrafter</strong> spaces its rays evenly across a round beam where it enters the lens, as a laser beam arrives on a microscope. Off the axis the stop trims that beam a little.</li>
+  </ul>
+  <p>To test the lens alone, we sent RayCrafter's light in along Zemax's own rays. Where the rays land was compared at 5 angles and 3 wavelengths, spot size at all 21 angles and 3 wavelengths, and the rest at 5 angles at 920 nm:</p>
+  <table>
+    <thead><tr><th>Quantity</th><th>Each program's own rays</th><th>The same rays in both</th></tr></thead>
+    <tbody>
+@@SAME_RAYS@@
+    </tbody>
+  </table>
+  <p>The tables below show both comparisons. A row is marked “different definition” only if it agrees on the same rays. The light at the edge is the one exception: no ray inside the edge differs, but the edges are a few µm apart, which is scored as Partial.<!--more-->RayCrafter's own spots were also worked out again from the filling described here, and agree to about 1 %. What is left comes from the grid on which RayCrafter measures a trimmed beam, 65 points across; it has a scored row of its own. Zemax does not list where most of its rays enter, so that was found from each ray's direction at the image; where it lands and its optical path are then tested. Directions are tested on rays whose entry is known: those along the edge of the stop, and rays all over the beam that the model was not fitted to. The MTF was worked out again in <code>same_rays_mtf.py</code>. The code is <code>evaluation_tools/blackbox/same_rays.py</code>.</p>
+</section>
+
 @@ZEMAX_RUN@@
 
 <section id="reproduce" style="border-bottom:0">

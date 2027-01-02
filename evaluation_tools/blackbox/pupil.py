@@ -10,7 +10,10 @@ anywhere.
 
 from __future__ import annotations
 
+import csv
 import math
+from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 ENTRANCE_PUPIL_DIAMETER = "EntrancePupilDiameter"
@@ -78,3 +81,32 @@ def entrance_pupil_diameter_of_run_mm(description: dict[str, Any]) -> float:
     ):
         raise ValueError("float by stop size is rebuilt only for a stop on surface 1 of that size")
     return 2.0 * value
+
+
+@dataclass(frozen=True)
+class AimedBeams:
+    """Zemax's beams on surface 1 where it aims them at a stop inside the lens: their width, and the
+    height (x, y) of each field's chief ray there, in the order of the run's fields."""
+
+    diameter_mm: float
+    chief_mm: list[tuple[float, float]]
+
+
+def aimed_beams(folder: Path) -> AimedBeams:
+    """Read ``AimedBeams`` from a run's ``surfaces.csv``: the widest ray of the field on the axis,
+    and the chief rays, at surface 1.
+
+    Raises
+    ------
+    ValueError
+        If no field is on the axis.
+    """
+    with (folder / "surfaces.csv").open(encoding="utf-8") as handle:
+        rows = [row for row in csv.DictReader(handle) if int(row["surface"]) == 1]
+    on_axis = [row for row in rows if float(row["chief_M"]) == float(row["chief_L"]) == 0.0]
+    if not on_axis:
+        raise ValueError("no field on the axis, so the width of Zemax's beam is not known")
+    return AimedBeams(
+        2.0 * float(on_axis[0]["max_radius_mm"]),
+        [(float(row["chief_X"]), float(row["chief_Y"])) for row in rows],
+    )

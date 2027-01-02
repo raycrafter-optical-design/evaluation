@@ -226,6 +226,11 @@ def test_the_check_across_the_shared_edge_fails_where_the_bands_do_not_join(monk
     for entry in surrogate.wavelengths:
         entry.fit_error = {"sampled": {"image_max_mm": 0.0, "path_max_waves": 0.0}}
     surrogate.source["interpolation_band_edges"] = [edge]
+    surrogate.source["zemax_reference_rays"] = {
+        "image_max_mm": 0.0,
+        "rays_compared": 3,
+        "rays_wrongly_passed_or_blocked": 0,
+    }
     failed = [row["name"] for row in fit_blackbox.acceptance(surrogate) if not row["ok"]]
     assert failed == [
         "0.78 um band edge, 0.8 um left out: path max (waves)",

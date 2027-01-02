@@ -181,7 +181,7 @@ def monte_carlo_errors(state, builds: int) -> list[dict[int, dict[str, float]]]:
     recorded: list[dict[int, dict[str, float]]] = []
     kept = analyses._evaluate  # noqa: SLF001
 
-    def record(state, grid, errors, gaps):
+    def record(state, grid, errors, gaps, with_tilted_plane=False):
         recorded.append(
             {
                 index: {name: float(value) for name, value in each.to_dict().items()}

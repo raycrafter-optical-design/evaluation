@@ -19,6 +19,10 @@ Where Zemax's run is the reference (``Zemax_reference_output/<system>/``):
   chief ray to the centre of surface 1, as a user does to centre a beam on the back aperture
   (``chief_ray_offset_mm``). The primary wavelength carries every angle; each other wavelength is
   an on-axis beam, as RayCrafter's own file import does.
+* A file with two boxes and the stop between them (the Avocado, ``boxes_as_one.py``) is one part in
+  RayCrafter. Zemax aims each field's beam at the stop inside, so it crosses surface 1 off its
+  centre: each beam gets the height there of Zemax's own chief ray, and the width of Zemax's
+  on-axis beam (``aimed_beams``).
 * A Gaussian apodization ``exp(-G rho**2)`` of amplitude is a Gaussian beam of fill factor
   ``1 / sqrt(G)`` (RayCrafter's fill factor is the 1/e**2 diameter over the edge's).
 * Lenses a design inserts behind the box (``design.json``'s ``raycrafter_lenses``) are catalogue
@@ -46,9 +50,14 @@ from raycrafter import Bench
 from raycrafter.lenscatalog import whitebox
 
 from evaluation_tools.blackbox import surrogate_system
-from evaluation_tools.blackbox.pupil import entrance_pupil_diameter_of_run_mm
+from evaluation_tools.blackbox.pupil import (
+    AimedBeams,
+    aimed_beams,
+    entrance_pupil_diameter_of_run_mm,
+)
 from evaluation_tools.from_zemax import zemax_reference
 from evaluation_tools.from_zemax.compare_raycrafter import beam_angles_deg
+from evaluation_tools.from_zemax.zemax_settings import BOXES_AS_ONE, SETTINGS_FILE
 
 WHITEBOX = "Whitebox"
 FIRST_LENS_FRONT_MIN_MM = 1.0  # the nearest the bench puts a first lens to the axis's start
@@ -88,18 +97,22 @@ def chief_ray_offset_mm(angle_deg: float, distance_mm: float) -> float:
 
 
 def set_beams(
-    bench: Bench, description: dict, to_surface_1_mm: float = 0.0, folder: Path | None = None
+    bench: Bench,
+    description: dict,
+    to_surface_1_mm: float = 0.0,
+    folder: Path | None = None,
+    aimed: AimedBeams | None = None,
 ) -> None:
     """Give the bench Zemax's beams: its angles at the primary wavelength, each other
     wavelength on axis, all as wide as the entrance pupil. Each angled beam's chief ray crosses
     the axis ``to_surface_1_mm`` after the source plane, at Zemax's surface 1. Fields given as
     real image heights are set as the angles of Zemax's chief rays, read from the run's
-    ``folder``.
+    ``folder``. With ``aimed``, the beams have its width and cross surface 1 at its heights.
 
     Raises
     ------
     ValueError
-        If Zemax's aperture is not an entrance pupil diameter (or float by stop size with the
+        If (without ``aimed``) Zemax's aperture is not an entrance pupil diameter (or float by stop size with the
         stop on surface 1, which is the same), or its fields are neither angles nor real image
         heights along y.
     """
@@ -108,18 +121,22 @@ def set_beams(
         fields = [(0.0, float(angle)) for angle in beam_angles_deg(folder)[1]]
     elif description["field_type"] != "Angle":
         raise ValueError(f"field type {description['field_type']} is not rebuilt")
-    diameter_mm = entrance_pupil_diameter_of_run_mm(description)
+    if aimed is None:
+        diameter_mm = entrance_pupil_diameter_of_run_mm(description)
+        at_surface_1_mm = [(0.0, 0.0)] * len(fields)
+    else:
+        diameter_mm, at_surface_1_mm = aimed.diameter_mm, aimed.chief_mm
     wavelengths = description["wavelengths_um"]
     primary_nm = 1000.0 * next(w["wavelength"] for w in wavelengths if w["primary"])
     beams = [
         {
             "angle_deg": y_deg,
             "angle_x_deg": x_deg,
-            "offset_mm": chief_ray_offset_mm(y_deg, to_surface_1_mm),
-            "offset_x_mm": chief_ray_offset_mm(x_deg, to_surface_1_mm),
+            "offset_mm": y_mm + chief_ray_offset_mm(y_deg, to_surface_1_mm),
+            "offset_x_mm": x_mm + chief_ray_offset_mm(x_deg, to_surface_1_mm),
             "wavelength_nm": primary_nm,
         }
-        for x_deg, y_deg in fields
+        for (x_deg, y_deg), (x_mm, y_mm) in zip(fields, at_surface_1_mm, strict=True)
     ]
     beams += [
         # add_field copies the field before it, so the offsets are set again
@@ -253,6 +270,13 @@ def check_box_geometry(
         )
 
 
+def has_boxes_as_one(design_dir: Path) -> bool:
+    """Whether the design's file has several black boxes, with the stop between them, that one
+    surrogate stands for (``boxes_as_one`` in ``zemax_analyses.json``)."""
+    settings = design_dir / SETTINGS_FILE
+    return settings.exists() and BOXES_AS_ONE in json.loads(settings.read_text(encoding="utf-8"))
+
+
 def build(design_dir: Path, system: str = SYSTEM) -> tuple[Bench, list[str]]:
     """The design in RayCrafter, built from parts, and what was done (for the page).
 
@@ -284,11 +308,18 @@ def build(design_dir: Path, system: str = SYSTEM) -> tuple[Bench, list[str]]:
     z = surrogate_system.surface_positions_mm(folder)
     origin_mm = z[1]
     numbers = [row["surface"] for row in zemax_reference.traced_surfaces(description)]
-    box = next(
+    boxes = [
         row["surface"]
         for row in description["surfaces"]
         if row["type"] == surrogate_system.BLACK_BOX
-    )
+    ]
+    box, last_box = boxes[0], boxes[-1]
+    settings = design_dir / SETTINGS_FILE
+    as_one = None
+    if settings.exists():
+        as_one = json.loads(settings.read_text(encoding="utf-8")).get(BOXES_AS_ONE)
+    if boxes != (as_one["boxes"] if as_one else [box]):
+        raise ValueError(f"Zemax's run has black boxes on surfaces {boxes}, not as the design says")
 
     # Where the box's body starts before surface 1 (its input plane is inside the barrel), the
     # source plane cannot be inside the box, so the bench starts at the box's front instead.
@@ -302,7 +333,8 @@ def build(design_dir: Path, system: str = SYSTEM) -> tuple[Bench, list[str]]:
     bench = Bench(empty=True)
     notes = []
     # First: a box accepts only wavelengths it was fitted at
-    set_beams(bench, description, bench_z(z[1]) - source_z_mm, folder)
+    aimed = aimed_beams(folder) if as_one else None
+    set_beams(bench, description, bench_z(z[1]) - source_z_mm, folder, aimed)
     part = box_part_number(bench, design.get("black_box") or design["name"])
     box_front_mm = bench_z(z[box])
     element = place(bench, part, box_front_mm, WHITEBOX)
@@ -315,10 +347,16 @@ def build(design_dir: Path, system: str = SYSTEM) -> tuple[Bench, list[str]]:
         if abs(element.front_z_mm - box_front_mm) > PLACEMENT_TOLERANCE_MM:
             raise ValueError(f"turning {part} back moved it to {element.front_z_mm}")
         turned_back = " (it comes on the bench flipped: turned back to the way Zemax has it)"
-    check_box_geometry(part, element.back_z_mm, z[box] - z[1], bench_z(z[box + 1]))
+    check_box_geometry(part, element.back_z_mm, z[box] - z[1], bench_z(z[last_box + 1]))
     notes.append(
         f"{part} (vendor {WHITEBOX}) with its front at z = {element.front_z_mm:g} mm{turned_back}"
     )
+    if aimed:
+        notes.append(
+            f"one part for the file's {len(boxes)} boxes and the stop between them; beams "
+            f"{aimed.diameter_mm:.4g} mm wide, each crossing the front where Zemax's chief ray does, as "
+            "Zemax aims them at the stop inside"
+        )
     for lens in design.get("raycrafter_lenses", []):
         front_mm = bench_z(z[lens["first_surface"]])
         element = place(bench, lens["part_number"], front_mm)
