@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diesel2p mesoscope: one scan path, from the X galvo to the sample · RayCrafter evaluation</title>
+<link rel="stylesheet" href="https://raycrafter.org/theme/theme.css">
+<link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+<script src="https://raycrafter.org/theme/topbar.js" data-section="validation"></script>
+<div class="wrap">
+<nav class="rail" aria-label="Contents">
+  <p><a href="../../../../index.html">All designs</a></p>
+  <ol>
+    <li><a href="#layout">The design</a></li>
+    <li><a href="#tested">What is tested</a></li>
+    <li><a href="#verdict">RayCrafter against Zemax</a></li>
+    <li><a href="#predictions">Predicted before Zemax was run</a></li>
+    <li><a href="#rays">Rays</a></li>
+    <li><a href="#plots">RayCrafter's own plots</a></li>
+    <li><a href="#numbers">The numbers behind the rows</a></li>
+    <li><a href="#lens-data">Lens data</a></li>
+    <li><a href="#zemax-run">How Zemax was run</a></li>
+    <li><a href="#reproduce">Reproduce</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <p class="eyebrow">Made in RayCrafter</p>
+  <h1>Diesel2p mesoscope: one scan path, from the X galvo to the sample</h1>
+  <div class="downloads">
+    <a class="download" href="../diesel2p.raycrafter" download="diesel2p.raycrafter" data-repo-path="designs/from_raycrafter/diesel2p/diesel2p.raycrafter"><span class="download-kind">RayCrafter bench</span><span class="download-name">diesel2p.raycrafter</span></a>
+    <a class="download" href="../diesel2p.zmx" download="diesel2p.zmx" data-repo-path="designs/from_raycrafter/diesel2p/diesel2p.zmx"><span class="download-kind">.zmx exported by RayCrafter</span><span class="download-name">diesel2p.zmx</span></a>
+    <div class="open-in-raycrafter" hidden data-repo-path="designs/from_raycrafter/diesel2p/diesel2p.raycrafter"></div>
+  </div>
+  <p class="lede">RayCrafter's instrument Diesel2p, one scan path of the mesoscope of Yu et al. 2021. Every row that is counted matches Zemax, also the MTF. The f-number and the Zernike terms are shown, not counted: the two programs take a different width for the same laser beam. At all nine scan positions the same rays get through and land within 1e-12 mm of each other.</p><details class="more"><summary>More detail</summary>Zemax was run on this file, with its Gaussian beam, on 2026-12-29. With the evenly lit 8 mm beam the instrument had before, the MTF was only a partial match: a beam with a sharp edge spreads on its way to the lenses, which neither program follows (<a href="https://github.com/raycrafter-optical-design/raycrafter/issues/601">raycrafter #601</a>). The lenses are from Yu et al. 2021, Nature Communications 12, 6639, <a href="https://doi.org/10.1038/s41467-021-26736-4">doi 10.1038/s41467-021-26736-4</a>, Supplementary Figures 2 to 4 (CC BY 4.0).</details>
+  <div class="meta">
+    <span>RayCrafter dev <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/3adbf4b96c39ab5eb1b9bbb645f3613b32b61da1">3adbf4b9</a></span>
+    <span>Zemax <b>24.1.3</b></span>
+    <span>λ <b>0.91 µm</b></span>
+    <span>Zemax run <b>2026-12-29 01:37</b></span>
+  </div>
+</header>
+
+
+
+<section id="layout">
+  <h2>The design</h2>
+  <p>One of the two scan paths of the Diesel2p two-photon mesoscope (Yu et al. 2021, Nature Communications 12, 6639, Supplementary Figures 2 to 4, CC BY 4.0): X galvo, 1:1 relay, Y galvo, scan lens, polarising cube, tube lens, objective and coverslip, focused 0.5 mm deep in sea water. A 5.33 mm (1/e²) Gaussian beam at 910 nm, cut at 8 mm; 3 x 3 scan points, 2.5 mm each way at the sample.</p>
+
+  <figure id="fig-layout"><div class="plate"><img src="../raycrafter_analysis/figs/layout.png" alt="RayCrafter: the bench from above (the X scan) and from the side (the Y scan), with the ends and the middle of the scan."></div><figcaption>RayCrafter: the bench from above (the X scan) and from the side (the Y scan), with the ends and the middle of the scan.</figcaption></figure>
+</section>
+
+<section id="tested">
+  <h2>What is tested</h2>
+  <p>RayCrafter&#x27;s Diesel2p instrument at its defaults: 30 lenses, most cemented in pairs, of nine glasses behind two galvos, at NA 0.52 into sea water. Every scan position is a Zemax configuration: where the light lands, which rays the 15 to 30 mm faces of the lenses stop at the corners of the scan, and how sharp the focus is.</p>
+</section>
+
+<section id="verdict">
+  <h2>RayCrafter against Zemax</h2>
+  <div class="callout warn"><strong class="h">This is RayCrafter's development branch</strong>
+  <p>Commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/3adbf4b96c39ab5eb1b9bbb645f3613b32b61da1">3adbf4b9</a> of <code>dev</code>, not the release on PyPI.</p></div>
+  <p>The <code>.zmx</code> was exported at
+  <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/77055fa0627814aeb0c62c86f1bf3ceeb521e385">77055fa0</a>.</p>
+  <p>RayCrafter opens the project itself; Zemax (OpticStudio
+  24.1.3) the <code>.zmx</code> RayCrafter exported from it.
+  So a difference may be in the export, in a calculation, or in what a quantity means. Each row is
+  the largest difference over every field (0°).</p>
+  <div class="tally"><div><b style="color:var(--ok)">23</b><span>matching</span></div><div><b style="color:var(--warn)">0</b><span>partial</span></div><div><b style="color:var(--bad)">0</b><span>failing</span></div><div><b style="color:var(--muted)">2</b><span>different definition</span></div></div>
+  <p class="src">Every scored row matches Zemax.</p>
+  <p class="src">Not scored: the tool defines these differently from Zemax, so the difference is not an error, but expect it if you compare the two numbers; or the row is another view of one that is scored.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Scale</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr id="row-raycrafter-f-number"><td><a class="row-link" href="#numbers">f-number</a><span class="src">The f-number is the focal length over the beam&#x27;s width, and the programs take different widths for the same beam. A laser beam has no hard edge, so the file given to Zemax lets it through an opening 1.5 times its width. Zemax divides by that opening (7.6487 / 8 mm = 0.95609), RayCrafter by the beam&#x27;s own 1/e² width (7.6487 / 5.3333 mm = 1.4341). The 50 % is only this choice of width</span><details class="more"><summary>More detail</summary>Both numbers in the brackets are Zemax&#x27;s: its focal length, and the beam&#x27;s width at 1/e² (14 %) of the intensity in its middle, from the apodization factor in the file it traced. Zemax&#x27;s printed f-number is what its own definition gives, to rounding.</details></td><td class="num">50 %</td><td class="num"><span class="scale" title="Match within 0.01 %, partial within 1 %"><span class="scale-value">S = 1 %</span></span></td><td><span class="chip definition">Different definition</span></td></tr>
+    <tr id="row-raycrafter-zernike-terms-z2-to-z21-zernike-standard"><td><a class="row-link" href="#numbers">Zernike terms Z2 to Z21 (Zernike Standard)</a><span class="src">Same wavefront, described inside two different circles. Zernike terms give a wavefront&#x27;s shape inside a circle, so a wider circle gives other numbers. Zemax&#x27;s circle is the whole 8 mm opening in the file it was given, RayCrafter&#x27;s the laser beam&#x27;s own 1/e² width, 5.333 mm. Inside the same circle, all terms agree to within 1.8e-06 waves (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/303">evaluation #303</a>)</span><details class="more"><summary>More detail</summary>1 fields, the largest difference of any term: Z4 at 0 deg. Piston (Z1) is not scored.. 0 deg: RayCrafter Z1 -0.08775, Z2 0.00000, Z3 -0.00000, Z4 -0.02481, Z5 0.00000, Z6 -0.00000, Z7 0.00000, Z8 -0.00000, Z9 -0.00000, Z10 -0.00000, Z11 0.01530, Z12 0.00000, Z13 0.00000, Z14 0.00000, Z15 -0.00000, Z16 0.00000, Z17 0.00000, Z18 0.00000, Z19 0.00000, Z20 -0.00000, Z21 -0.00000; Zemax Z1 -0.12446, Z2 0.00000, Z3 0.00000, Z4 -0.04262, Z5 0.00000, Z6 0.00000, Z7 0.00000, Z8 0.00000, Z9 0.00000, Z10 0.00000, Z11 0.00092, Z12 0.00000, Z13 0.00000, Z14 -0.00001, Z15 0.00000, Z16 0.00000, Z17 0.00000, Z18 0.00000, Z19 0.00000, Z20 0.00000, Z21 0.00000 (as_exported/field_+0_deg/zernike_standard.txt)</details></td><td class="num">0.0178 waves</td><td class="num"><span class="scale" title="Match within 0.001 waves, partial within 0.01 waves, or 1 % of Zemax&#x27;s value if larger"><span class="scale-value">S = 0.01 waves*</span></span></td><td><span class="chip definition">Different definition</span></td></tr>
+  </tbody></table></div>
+  <p class="table-note">S is the smallest difference that matters: Match within S / 100 (or the numerical precision), Partial within S, Fail beyond: a Discrepancy up to 10 × S, a Failure beyond that or with no number. Hover a scale for its match limit, a Fail for its multiple of S. * S is 1 % of Zemax&#x27;s own value where that is larger.</p>
+  <details class="drilldown"><summary>23 more rows, all matching</summary>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">Largest difference from Zemax</th><th class="num">Scale</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr id="row-raycrafter-zemax-reads-the-aperture-fields-wavelength-and-afocal-setting-that-were-meant"><td><a class="row-link" href="#zemax-run">Zemax reads the aperture, fields, wavelength and afocal setting that were meant</a></td><td class="num">0 warnings</td><td class="num"><span class="scale" title="Match within 0 warnings, partial within 0 warnings"><span class="scale-value">S = 0 warnings</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-surfaces-thicknesses-gaps-and-semi-diameters"><td><a class="row-link" href="#lens-data">Surfaces: thicknesses, gaps and semi-diameters</a><span class="src">The project file against the lens data Zemax holds</span></td><td class="num">0 mm</td><td class="num"><span class="scale" title="Match within 1e−08 mm, partial within 1e−06 mm"><span class="scale-value">S = 1e−06 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-surfaces-curvatures-and-conics"><td><a class="row-link" href="#lens-data">Surfaces: curvatures and conics</a><span class="src">Curvature in 1/mm</span></td><td class="num">0</td><td class="num"><span class="scale" title="Match within 1e−11, partial within 1e−09"><span class="scale-value">S = 1e−09</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-refractive-index-of-each-glass"><td><a class="row-link" href="#lens-data">Refractive index of each glass</a><span class="src">LF5, N-BK7, N-SF57, N-SK2, S-FPL51, S-LAH53, S-PHM52, S-TIH53, S-TIH6, SEAWATER</span></td><td class="num">2.22e−16</td><td class="num"><span class="scale" title="Match within 1e−06, partial within 0.0001"><span class="scale-value">S = 0.0001</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-fold-mirrors-2-distance-along-the-light"><td><a class="row-link" href="#fig-layout">Fold mirrors (2): distance along the light</a></td><td class="num">0 mm</td><td class="num"><span class="scale" title="Match within 1e−08 mm, partial within 1e−06 mm"><span class="scale-value">S = 1e−06 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-rays-at-the-image-ray-by-ray-position"><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: position</a><span class="src">The rays that both programs trace and get through: 331 at 0</span></td><td class="num">6.53e−13 mm</td><td class="num"><span class="scale" title="Match within 1.06e−05 mm, partial within 0.001061 mm"><span class="scale-value">S = 0.001061 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-rays-at-the-image-ray-by-ray-slope"><td><a class="row-link" href="#fig-ray_differences">Rays at the image, ray by ray: slope</a><span class="src">dx/dz and dy/dz</span></td><td class="num">1.01e−14</td><td class="num"><span class="scale" title="Match within 1e−07, partial within 1e−05"><span class="scale-value">S = 1e−05</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-share-of-the-pupil-s-rays-that-get-through-the-apertures"><td><a class="row-link" href="#fig-spots">Share of the pupil&#x27;s rays that get through the apertures</a><span class="src">RayCrafter&#x27;s vignetting analysis against the range that Zemax&#x27;s rings of rays allow: at 0, RayCrafter 100.0 %, Zemax 100.0 to 100.0 % (331 of 331 rays through)</span></td><td class="num">0 % points</td><td class="num"><span class="scale" title="Match within 0.5 % points, partial within 2 % points"><span class="scale-value">S = 2 % points</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-chief-ray-at-the-image-every-field"><td><a class="row-link" href="#fig-ray_differences">Chief ray at the image, every field</a></td><td class="num">4.41e−18 mm</td><td class="num"><span class="scale" title="Match within 1.06e−05 mm, partial within 0.001061 mm"><span class="scale-value">S = 0.001061 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-focal-length"><td><a class="row-link" href="#numbers">Focal length</a></td><td class="num">6.66e−14 %</td><td class="num"><span class="scale" title="Match within 0.01 %, partial within 1 %"><span class="scale-value">S = 1 %</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-f-number-raycrafter-s-definition-on-zemax-s-own-data"><td><a class="row-link" href="#numbers">f-number, RayCrafter&#x27;s definition on Zemax&#x27;s own data</a><span class="src">RayCrafter&#x27;s f-number (1.4341) against its own definition worked out from Zemax&#x27;s output alone (1.4341): the difference is what the different definition leaves unexplained</span></td><td class="num">7.77e−14 %</td><td class="num"><span class="scale" title="Match within 0.01 %, partial within 1 %"><span class="scale-value">S = 1 %</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-rms-spot-radius-every-field"><td><a class="row-link" href="#fig-spots">RMS spot radius, every field</a><span class="src">Zemax by Gaussian quadrature, RayCrafter from its spot diagram</span></td><td class="num">0 %</td><td class="num"><span class="scale" title="Match within 0.1 %, partial within 10 %"><span class="scale-value">S = 10 %</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-ray-fans-tangential-and-sagittal"><td><a class="row-link" href="#fig-ray_differences">Ray fans, tangential and sagittal</a></td><td class="num">4.08e−13 mm</td><td class="num"><span class="scale" title="Match within 1.06e−05 mm, partial within 0.001061 mm"><span class="scale-value">S = 0.001061 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-rms-spot-against-focus-every-field"><td><a class="row-link" href="#fig-spots">RMS spot against focus, every field</a><span class="src">Where the two ranges overlap</span></td><td class="num">0.002516 % of the largest</td><td class="num"><span class="scale" title="Match within 0.1 % of the largest, partial within 10 % of the largest"><span class="scale-value">S = 10</span> % of the largest</span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-rms-wavefront-every-field"><td><a class="row-link" href="#numbers">RMS wavefront, every field</a></td><td class="num">0.000194 waves</td><td class="num"><span class="scale" title="Match within 0.001 waves, partial within 0.01 waves, or 1 % of Zemax&#x27;s value if larger"><span class="scale-value">S = 0.01 waves*</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-strehl-ratio-every-field"><td><a class="row-link" href="#numbers">Strehl ratio, every field</a><span class="src">RayCrafter&#x27;s Strehl ratio on Zemax&#x27;s Huygens pixels</span><details class="more"><summary>More detail</summary>Read as Zemax reads its own (its largest pixel); Zemax&#x27;s prints three decimals. On the axis (0 deg) the reference is Zemax&#x27;s Huygens figure, 0.928: no value converged from its OPD was worked out, as the rays&#x27; places on the exit-pupil sphere are not round the axis.</details></td><td class="num">0.000358</td><td class="num"><span class="scale" title="Match within 0.005, partial within 0.05"><span class="scale-value">S = 0.05</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-mtf-one-wavelength-every-field"><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), every field</a><span class="src">Against Zemax&#x27;s Huygens MTF, not its FFT MTF, at 0 deg (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/260">evaluation #260</a>). Difference from the Huygens MTF 0.000</span><details class="more"><summary>More detail</summary>At the frequencies Zemax printed. No exact MTF at 0 deg: the slope of Zemax&#x27;s OPD misses its own rays at the image by 0.16 um (limit 0.018). The FFT MTF scales its frequencies by the rays&#x27; own angles, not by the reference sphere centred on the image, and takes the pupil index as linear in the direction cosine (Zemax&#x27;s rays depart from that by 0.000, from a plane fit of L and M on px, py, over half their range; uneven over 0.005). The Huygens MTF makes neither approximation, but gives every ray the same amplitude, so it weights the pupil by the density of rays in direction cosine where conservation of energy gives its square root, so it is itself approximate. The difference from the FFT MTF, not scored there, is 0.003 (https://github.com/raycrafter-optical-design/evaluation/issues/86) Zemax&#x27;s own FFT and Huygens MTFs differ from each other by 0.002 at 0 deg (largest of the two azimuths) Zemax&#x27;s curve is read from its plotted series (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/263">evaluation #263</a>).</details></td><td class="num">0.000488</td><td class="num"><span class="scale" title="Match within 0.005, partial within 0.03"><span class="scale-value">S = 0.03</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-mtf-one-wavelength-cutoff-frequency-every-field"><td><a class="row-link" href="#fig-mtf_field_1">MTF (one wavelength), cutoff frequency, every field</a><span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 1135 and 1132</span><details class="more"><summary>More detail</summary>Zemax&#x27;s cutoff is read from its plotted series, at every field (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/263">evaluation #263</a>).</details></td><td class="num">0.2454 %</td><td class="num"><span class="scale" title="Match within 2 %, partial within 5 %"><span class="scale-value">S = 5 %</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-mtf-all-wavelengths-every-field"><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), every field</a><span class="src">Against Zemax&#x27;s Huygens MTF, not its FFT MTF, at 0 deg (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/260">evaluation #260</a>). Difference from the Huygens MTF 0.000</span><details class="more"><summary>More detail</summary>At the frequencies Zemax printed. No exact MTF at 0 deg: the slope of Zemax&#x27;s OPD misses its own rays at the image by 0.16 um (limit 0.018). The FFT MTF scales its frequencies by the rays&#x27; own angles, not by the reference sphere centred on the image, and takes the pupil index as linear in the direction cosine (Zemax&#x27;s rays depart from that by 0.000, from a plane fit of L and M on px, py, over half their range; uneven over 0.005). The Huygens MTF makes neither approximation, but gives every ray the same amplitude, so it weights the pupil by the density of rays in direction cosine where conservation of energy gives its square root, so it is itself approximate. The difference from the FFT MTF, not scored there, is 0.003 (https://github.com/raycrafter-optical-design/evaluation/issues/86) Zemax&#x27;s own FFT and Huygens MTFs differ from each other by 0.002 at 0 deg (largest of the two azimuths) Zemax&#x27;s curve is read from its plotted series (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/263">evaluation #263</a>).</details></td><td class="num">0.000488</td><td class="num"><span class="scale" title="Match within 0.005, partial within 0.03"><span class="scale-value">S = 0.03</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-mtf-all-wavelengths-cutoff-frequency-every-field"><td><a class="row-link" href="#fig-colour_mtf_field_1">MTF (all wavelengths), cutoff frequency, every field</a><span class="src">Of the fields where Zemax&#x27;s table reaches beyond the cutoff. Cycles/mm, RayCrafter then Zemax: 1135 and 1132</span><details class="more"><summary>More detail</summary>Zemax&#x27;s cutoff is read from its plotted series, at every field (<a href="https://github.com/raycrafter-optical-design/evaluation/issues/263">evaluation #263</a>).</details></td><td class="num">0.2454 %</td><td class="num"><span class="scale" title="Match within 2 %, partial within 5 %"><span class="scale-value">S = 5 %</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-scan-positions-chief-ray-at-the-image-x-and-y"><td><a class="row-link" href="#numbers">Scan positions: chief ray at the image, x and y</a><span class="src">Each of Zemax&#x27;s 9 configurations (scan positions) against RayCrafter&#x27;s field at the same scan angles</span></td><td class="num">4.8e−14 mm</td><td class="num"><span class="scale" title="Match within 1.06e−05 mm, partial within 0.001061 mm"><span class="scale-value">S = 0.001061 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-scan-positions-rays-at-the-image-ray-by-ray"><td><a class="row-link" href="#fig-ray_differences">Scan positions: rays at the image, ray by ray</a><span class="src">Each of Zemax&#x27;s 9 configurations (scan positions) against RayCrafter&#x27;s field at the same scan angles</span></td><td class="num">6.66e−13 mm</td><td class="num"><span class="scale" title="Match within 1.06e−05 mm, partial within 0.001061 mm"><span class="scale-value">S = 0.001061 mm</span></span></td><td><span class="chip ok">Match</span></td></tr>
+    <tr id="row-raycrafter-zernike-terms-z2-to-z21-zemax-s-taken-over-to-raycrafter-s-circle"><td><a class="row-link" href="#numbers">Zernike terms Z2 to Z21, Zemax&#x27;s taken over to RayCrafter&#x27;s circle</a><span class="src">The same comparison on one circle, RayCrafter&#x27;s: the terms are fitted again there, to Zemax&#x27;s own wavefront (its Wavefront Map). 1 fields, the largest difference of any term: Z4 at 0 deg. Piston (Z1) is not scored.</span><details class="more"><summary>More detail</summary>0 deg: RayCrafter Z1 -0.08775, Z2 0.00000, Z3 -0.00000, Z4 -0.02481, Z5 0.00000, Z6 -0.00000, Z7 0.00000, Z8 -0.00000, Z9 -0.00000, Z10 -0.00000, Z11 0.01530, Z12 0.00000, Z13 0.00000, Z14 0.00000, Z15 -0.00000, Z16 0.00000, Z17 0.00000, Z18 0.00000, Z19 0.00000, Z20 -0.00000, Z21 -0.00000; Zemax Z1 -0.08775, Z2 0.00000, Z3 0.00000, Z4 -0.02481, Z5 -0.00000, Z6 0.00000, Z7 0.00000, Z8 0.00000, Z9 -0.00000, Z10 0.00000, Z11 0.01530, Z12 0.00000, Z13 -0.00000, Z14 -0.00000, Z15 -0.00000, Z16 -0.00000, Z17 -0.00000, Z18 -0.00000, Z19 -0.00000, Z20 -0.00000, Z21 0.00000 (as_exported/field_+0_deg/zernike_standard.txt)</details></td><td class="num">1.79e−06 waves</td><td class="num"><span class="scale" title="Match within 0.001 waves, partial within 0.01 waves, or 1 % of Zemax&#x27;s value if larger"><span class="scale-value">S = 0.01 waves*</span></span></td><td><span class="chip ok">Match</span></td></tr>
+  </tbody></table></div>
+  <p class="table-note">S is the smallest difference that matters: Match within S / 100 (or the numerical precision), Partial within S, Fail beyond: a Discrepancy up to 10 × S, a Failure beyond that or with no number. Hover a scale for its match limit, a Fail for its multiple of S. * S is 1 % of Zemax&#x27;s own value where that is larger.</p>
+  </details>
+  <div class="callout info"><strong class="h">Not compared</strong><p><strong>Fold mirrors: half widths of the outline</strong>: Not compared: no Zemax_layouts/layouts.json</p><p><strong>Scan positions: RMS spot radius</strong>: Some rays are stopped, and Zemax&#x27;s RMS operands count them all the same, so there is no number of Zemax&#x27;s to compare with</p></div>
+
+</section>
+
+<section id="predictions">
+  <h2>Predicted before Zemax was run</h2>
+  <p>RayCrafter's numbers, and the limits given, were written down before the run. These rows are not
+  counted.</p>
+  <p>The table above scores the Strehl ratio and the RMS wavefront only with the scanners at rest. At
+  the other scan positions the Strehl ratio differs by up to 0.0277: Zemax gives its highest pixel, and the peak lies between two. Read on Zemax's pixels too, it differs by up to 0.0033. <b>The cause of
+  what is left is not known.</b></p>
+  <p>The RMS wavefront differs there by up to 0.0033 waves. Zemax measures it from its exit
+  pupil, a fraction of a millimetre from the image. A plain trace of the file that does the
+  same gives Zemax's numbers within 0.0001 waves. Zemax gives none at 4 positions, where rays are stopped.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>Quantity</th><th class="num">RayCrafter, predicted</th><th class="num">Zemax</th>
+  <th>Limit</th></tr></thead>
+  <tbody>
+      <tr><td>MTF, galvos at rest, at 800 cycles/mm (where it differs most)</td><td class="num">0.0570</td><td class="num">0.0563</td><td>0.005: inside</td></tr>
+      <tr><td>Strehl ratio, galvos at rest</td><td class="num">0.9280</td><td class="num">0.9277</td><td>0.01: inside</td></tr>
+      <tr><td>Strehl ratio, the side position that differs most</td><td class="num">0.9300</td><td class="num">0.9317</td><td>0.01: inside</td></tr>
+      <tr><td>Strehl ratio, the corner that differs most</td><td class="num">0.0890</td><td class="num">0.0853</td><td>none was set</td></tr>
+      <tr><td>RMS wavefront, the side position that differs most</td><td class="num">0.0385 waves</td><td class="num">0.0418 waves</td><td>none: a difference was expected</td></tr>
+  </tbody></table></div>
+</section>
+
+
+<section id="rays">
+  <h2>Rays</h2>
+  <p>Both programs trace a hexapolar pupil, with the first point of each ring at +x, so the rays
+  that both trace can be paired one by one: RayCrafter's rays are launched at the
+  points of Zemax's 10
+  rings.</p>
+  <div class="pair">
+  <figure id="fig-spots" class="wide"><div class="plate"><img src="../raycrafter_analysis/figs/spots.png" alt="Spot diagrams about the chief ray: Zemax&#x27;s rays (red rings) and RayCrafter&#x27;s (blue dots); where they agree each dot sits in a ring."></div><figcaption>Spot diagrams about the chief ray: Zemax&#x27;s rays (red rings) and RayCrafter&#x27;s (blue dots); where they agree each dot sits in a ring.</figcaption></figure>
+  <figure id="fig-ray_differences"><div class="plate"><img src="../raycrafter_analysis/figs/ray_differences.png" alt="The rays both programs trace: worst difference at the image, against field."></div><figcaption>The rays both programs trace: worst difference at the image, against field.</figcaption></figure>
+  </div>
+</section>
+
+<section id="plots">
+  <h2>RayCrafter's own plots</h2>
+  <p>What RayCrafter's window and report draw, with Zemax's points over them (open markers).</p>
+  <div class="pair">
+  <figure id="fig-mtf_field_1"><div class="plate"><img src="../raycrafter_analysis/figs/mtf_field_1.png" alt="MTF (one wavelength) at 0°."></div><figcaption>MTF (one wavelength) at 0°.</figcaption></figure>
+  <figure id="fig-colour_mtf_field_1"><div class="plate"><img src="../raycrafter_analysis/figs/colour_mtf_field_1.png" alt="MTF (all wavelengths) at 0°."></div><figcaption>MTF (all wavelengths) at 0°.</figcaption></figure>
+  </div>
+</section>
+
+
+<section id="numbers">
+  <h2>The numbers behind the rows</h2>
+  <p>For the rows that have no plot of their own. Zemax's values are from our own run;
+  RayCrafter's from its analysis of the project.</p>
+  <div class="scroll"><table>
+  <thead><tr><th>First order</th><th class="num">Zemax</th><th class="num">RayCrafter</th></tr></thead>
+  <tbody>
+      <tr><td>effective focal length mm</td><td class="num">7.649</td><td class="num">7.649</td></tr>
+      <tr><td>f number</td><td class="num">0.9561</td><td class="num">1.434</td></tr>
+  </tbody></table></div>
+  <div class="scroll"><table id="numbers-fields">
+  <thead><tr><th class="num">Field</th><th class="num">Chief ray, Zemax (mm)</th>
+  <th class="num">Chief ray, RayCrafter (mm)</th><th class="num">Share through, Zemax (%)</th>
+  <th class="num">Share through, RayCrafter (%)</th><th class="num">RMS spot, Zemax (mm)</th>
+  <th class="num">RMS spot, RayCrafter (mm)</th>
+  <th class="num">Strehl, Zemax</th><th class="num">Strehl, RayCrafter</th>
+  <th class="num">Worst ray position difference (mm)</th>
+  <th class="num">Worst ray slope difference</th></tr></thead>
+  <tbody>
+      <tr><td class="num">0°</td><td class="num">0</td><td class="num">-4.414e-18</td><td class="num">100</td><td class="num">100</td><td class="num">0.0004471</td><td class="num">0.0004471</td><td class="num">0.928</td><td class="num">0.9276</td><td class="num">6.531e-13</td><td class="num">1.008e-14</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="lens-data">
+  <h2>Lens data</h2>
+  <p>The radius and thickness in the project file beside the radius Zemax holds, with Zemax's
+  catalogue and index for each glass.</p>
+  <details class="drilldown"><summary>Table of 52 surfaces</summary>
+  <div class="scroll"><table>
+  <thead><tr><th class="num">Zemax #</th><th>Type</th><th class="num">Radius, RayCrafter (mm)</th><th class="num">Radius, Zemax (mm)</th><th class="num">Thickness (mm)</th><th>Glass</th><th class="num">Semi-diameter (mm)</th></tr></thead>
+  <tbody>
+      <tr><td class="num">9</td><td>Standard</td><td class="num">-28.758</td><td class="num">-28.758</td><td class="num">18.905</td><td class="mono">S-PHM52 <span class="src">OHARA, n = 1.608767</span></td><td class="num">13</td></tr>
+      <tr><td class="num">10</td><td>Standard</td><td class="num">-15.85</td><td class="num">-15.85</td><td class="num">11.727</td><td class="mono">N-SF57 <span class="src">SCHOTT, n = 1.817251</span></td><td class="num">15</td></tr>
+      <tr><td class="num">11</td><td>Standard</td><td class="num">-35.283</td><td class="num">-35.283</td><td class="num">0.25</td><td class="mono"></td><td class="num">23.5</td></tr>
+      <tr><td class="num">12</td><td>Standard</td><td class="num">92.835</td><td class="num">92.835</td><td class="num">14.141</td><td class="mono">N-SF57 <span class="src">SCHOTT, n = 1.817251</span></td><td class="num">30</td></tr>
+      <tr><td class="num">13</td><td>Standard</td><td class="num">36.302</td><td class="num">36.302</td><td class="num">25.009</td><td class="mono">S-LAH53 <span class="src">OHARA, n = 1.788401</span></td><td class="num">30</td></tr>
+      <tr><td class="num">14</td><td>Standard</td><td class="num">-73.561</td><td class="num">-73.561</td><td class="num">39.995</td><td class="mono"></td><td class="num">30</td></tr>
+      <tr><td class="num">15</td><td>Standard</td><td class="num">-29.129</td><td class="num">-29.129</td><td class="num">15.824</td><td class="mono">N-SF57 <span class="src">SCHOTT, n = 1.817251</span></td><td class="num">25</td></tr>
+      <tr><td class="num">16</td><td>Standard</td><td class="num">-36.881</td><td class="num">-36.881</td><td class="num">9.427</td><td class="mono">N-BK7 <span class="src">SCHOTT, n = 1.508837</span></td><td class="num">30</td></tr>
+      <tr><td class="num">17</td><td>Standard</td><td class="num">-46.98</td><td class="num">-46.98</td><td class="num">20</td><td class="mono"></td><td class="num">30</td></tr>
+      <tr><td class="num">18</td><td>Standard</td><td class="num">46.98</td><td class="num">46.98</td><td class="num">9.427</td><td class="mono">N-BK7 <span class="src">SCHOTT, n = 1.508837</span></td><td class="num">30</td></tr>
+      <tr><td class="num">19</td><td>Standard</td><td class="num">36.881</td><td class="num">36.881</td><td class="num">15.824</td><td class="mono">N-SF57 <span class="src">SCHOTT, n = 1.817251</span></td><td class="num">30</td></tr>
+      <tr><td class="num">20</td><td>Standard</td><td class="num">29.129</td><td class="num">29.129</td><td class="num">39.995</td><td class="mono"></td><td class="num">25</td></tr>
+      <tr><td class="num">21</td><td>Standard</td><td class="num">73.561</td><td class="num">73.561</td><td class="num">25.009</td><td class="mono">S-LAH53 <span class="src">OHARA, n = 1.788401</span></td><td class="num">30</td></tr>
+      <tr><td class="num">22</td><td>Standard</td><td class="num">-36.302</td><td class="num">-36.302</td><td class="num">14.141</td><td class="mono">N-SF57 <span class="src">SCHOTT, n = 1.817251</span></td><td class="num">30</td></tr>
+      <tr><td class="num">23</td><td>Standard</td><td class="num">-92.835</td><td class="num">-92.835</td><td class="num">0.25</td><td class="mono"></td><td class="num">30</td></tr>
+      <tr><td class="num">24</td><td>Standard</td><td class="num">35.283</td><td class="num">35.283</td><td class="num">11.727</td><td class="mono">N-SF57 <span class="src">SCHOTT, n = 1.817251</span></td><td class="num">23.5</td></tr>
+      <tr><td class="num">25</td><td>Standard</td><td class="num">15.85</td><td class="num">15.85</td><td class="num">18.905</td><td class="mono">S-PHM52 <span class="src">OHARA, n = 1.608767</span></td><td class="num">15</td></tr>
+      <tr><td class="num">26</td><td>Standard</td><td class="num">28.758</td><td class="num">28.758</td><td class="num">34.79</td><td class="mono"></td><td class="num">13</td></tr>
+      <tr><td class="num">34</td><td>Standard</td><td class="num">-28.758</td><td class="num">-28.758</td><td class="num">18.905</td><td class="mono">S-PHM52 <span class="src">OHARA, n = 1.608767</span></td><td class="num">13</td></tr>
+      <tr><td class="num">35</td><td>Standard</td><td class="num">-15.85</td><td class="num">-15.85</td><td class="num">11.727</td><td class="mono">N-SF57 <span class="src">SCHOTT, n = 1.817251</span></td><td class="num">15</td></tr>
+      <tr><td class="num">36</td><td>Standard</td><td class="num">-35.283</td><td class="num">-35.283</td><td class="num">0.25</td><td class="mono"></td><td class="num">23.5</td></tr>
+      <tr><td class="num">37</td><td>Standard</td><td class="num">92.835</td><td class="num">92.835</td><td class="num">14.141</td><td class="mono">N-SF57 <span class="src">SCHOTT, n = 1.817251</span></td><td class="num">30</td></tr>
+      <tr><td class="num">38</td><td>Standard</td><td class="num">36.302</td><td class="num">36.302</td><td class="num">25.009</td><td class="mono">S-LAH53 <span class="src">OHARA, n = 1.788401</span></td><td class="num">30</td></tr>
+      <tr><td class="num">39</td><td>Standard</td><td class="num">-73.561</td><td class="num">-73.561</td><td class="num">39.995</td><td class="mono"></td><td class="num">30</td></tr>
+      <tr><td class="num">40</td><td>Standard</td><td class="num">-29.129</td><td class="num">-29.129</td><td class="num">15.824</td><td class="mono">N-SF57 <span class="src">SCHOTT, n = 1.817251</span></td><td class="num">25</td></tr>
+      <tr><td class="num">41</td><td>Standard</td><td class="num">-36.881</td><td class="num">-36.881</td><td class="num">9.427</td><td class="mono">N-BK7 <span class="src">SCHOTT, n = 1.508837</span></td><td class="num">30</td></tr>
+      <tr><td class="num">42</td><td>Standard</td><td class="num">-46.98</td><td class="num">-46.98</td><td class="num">30</td><td class="mono"></td><td class="num">30</td></tr>
+      <tr><td class="num">43</td><td>Standard</td><td class="num">∞</td><td class="num">∞</td><td class="num">75</td><td class="mono">N-BK7 <span class="src">SCHOTT, n = 1.508837</span></td><td class="num">–</td></tr>
+      <tr><td class="num">44</td><td>Standard</td><td class="num">∞</td><td class="num">∞</td><td class="num">110.032</td><td class="mono"></td><td class="num">–</td></tr>
+      <tr><td class="num">45</td><td>Standard</td><td class="num">-54.856</td><td class="num">-54.856</td><td class="num">19.753</td><td class="mono">N-BK7 <span class="src">SCHOTT, n = 1.508837</span></td><td class="num">42.5</td></tr>
+      <tr><td class="num">46</td><td>Standard</td><td class="num">-94.92</td><td class="num">-94.92</td><td class="num">0.25</td><td class="mono"></td><td class="num">50</td></tr>
+      <tr><td class="num">47</td><td>Standard</td><td class="num">471.246</td><td class="num">471.246</td><td class="num">25</td><td class="mono">S-PHM52 <span class="src">OHARA, n = 1.608767</span></td><td class="num">50</td></tr>
+      <tr><td class="num">48</td><td>Standard</td><td class="num">-117.056</td><td class="num">-117.056</td><td class="num">11.366</td><td class="mono">LF5 <span class="src">SCHOTT, n = 1.568767</span></td><td class="num">50</td></tr>
+      <tr><td class="num">49</td><td>Standard</td><td class="num">-134.483</td><td class="num">-134.483</td><td class="num">129.824</td><td class="mono"></td><td class="num">50</td></tr>
+      <tr><td class="num">50</td><td>Standard</td><td class="num">119.545</td><td class="num">119.545</td><td class="num">4.991</td><td class="mono">LF5 <span class="src">SCHOTT, n = 1.568767</span></td><td class="num">45</td></tr>
+      <tr><td class="num">51</td><td>Standard</td><td class="num">53.014</td><td class="num">53.014</td><td class="num">24.765</td><td class="mono">S-FPL51 <span class="src">OHARA, n = 1.491149</span></td><td class="num">45</td></tr>
+      <tr><td class="num">52</td><td>Standard</td><td class="num">167.417</td><td class="num">167.417</td><td class="num">136.47</td><td class="mono"></td><td class="num">45</td></tr>
+      <tr><td class="num">53</td><td>Standard</td><td class="num">-39.472</td><td class="num">-39.472</td><td class="num">14.678</td><td class="mono">S-TIH6 <span class="src">OHARA, n = 1.778828</span></td><td class="num">22</td></tr>
+      <tr><td class="num">54</td><td>Standard</td><td class="num">121.92</td><td class="num">121.92</td><td class="num">11.247</td><td class="mono"></td><td class="num">26.75</td></tr>
+      <tr><td class="num">55</td><td>Standard</td><td class="num">299.796</td><td class="num">299.796</td><td class="num">15.845</td><td class="mono">N-SK2 <span class="src">SCHOTT, n = 1.597327</span></td><td class="num">35.75</td></tr>
+      <tr><td class="num">56</td><td>Standard</td><td class="num">-68.377</td><td class="num">-68.377</td><td class="num">29.202</td><td class="mono"></td><td class="num">35.75</td></tr>
+      <tr><td class="num">57</td><td>Standard</td><td class="num">340.055</td><td class="num">340.055</td><td class="num">25</td><td class="mono">N-SK2 <span class="src">SCHOTT, n = 1.597327</span></td><td class="num">45</td></tr>
+      <tr><td class="num">58</td><td>Standard</td><td class="num">-87.103</td><td class="num">-87.103</td><td class="num">1.379</td><td class="mono"></td><td class="num">45</td></tr>
+      <tr><td class="num">59</td><td>Standard</td><td class="num">118.661</td><td class="num">118.661</td><td class="num">25</td><td class="mono">S-PHM52 <span class="src">OHARA, n = 1.608767</span></td><td class="num">42</td></tr>
+      <tr><td class="num">60</td><td>Standard</td><td class="num">-65.237</td><td class="num">-65.237</td><td class="num">7.171</td><td class="mono">S-TIH53 <span class="src">OHARA, n = 1.817226</span></td><td class="num">42</td></tr>
+      <tr><td class="num">61</td><td>Standard</td><td class="num">352.311</td><td class="num">352.311</td><td class="num">7.637</td><td class="mono"></td><td class="num">42</td></tr>
+      <tr><td class="num">62</td><td>Standard</td><td class="num">47.688</td><td class="num">47.688</td><td class="num">20.378</td><td class="mono">S-PHM52 <span class="src">OHARA, n = 1.608767</span></td><td class="num">35.6</td></tr>
+      <tr><td class="num">63</td><td>Standard</td><td class="num">102.06</td><td class="num">102.06</td><td class="num">17.002</td><td class="mono"></td><td class="num">30.2</td></tr>
+      <tr><td class="num">64</td><td>Standard</td><td class="num">37.297</td><td class="num">37.297</td><td class="num">23.286</td><td class="mono">S-TIH53 <span class="src">OHARA, n = 1.817226</span></td><td class="num">21.1</td></tr>
+      <tr><td class="num">65</td><td>Standard</td><td class="num">30.348</td><td class="num">30.348</td><td class="num">9.695</td><td class="mono"></td><td class="num">10</td></tr>
+      <tr><td class="num">66</td><td>Standard</td><td class="num">∞</td><td class="num">∞</td><td class="num">0.15</td><td class="mono">N-BK7 <span class="src">SCHOTT, n = 1.508837</span></td><td class="num">6</td></tr>
+      <tr><td class="num">67</td><td>Standard</td><td class="num">∞</td><td class="num">∞</td><td class="num">0.5</td><td class="mono">SEAWATER <span class="src">MISC, n = 1.333137</span></td><td class="num">6</td></tr>
+  </tbody></table></div>
+  </details>
+  <script>
+  (function () {
+    function openLensData() {
+      if (location.hash === "#lens-data") {
+        document.querySelector("#lens-data > details").open = true;
+      }
+    }
+    window.addEventListener("hashchange", openLensData);
+    openLensData();
+  })();
+  </script>
+</section>
+
+<section id="zemax-run">
+  <h2>How Zemax was run</h2>
+  <p>By <code>make_zemax_reference.py</code>, the same way for every design, on
+  2026-12-29 01:37, on <code>diesel2p.zmx</code> exactly as exported
+  (0 failed steps). <code>zmx_export.json</code> ties
+  that file to the project, and the run refuses a file that does not fit it. What is asked for, and
+  why: <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_raycrafter/diesel2p/zemax_analyses.md">zemax_analyses.md</a>; every file:
+  <a href="https://github.com/raycrafter-optical-design/evaluation/blob/main/designs/from_raycrafter/diesel2p/Zemax_reference_output">Zemax_reference_output</a>.</p>
+</section>
+
+<section id="reproduce" style="border-bottom:0">
+  <h2>Reproduce</h2>
+<pre>export UV_PROJECT_ENVIRONMENT=~/uv_venvs/evaluation_mac
+uv run python -m evaluation_tools.from_raycrafter.export_zmx --check diesel2p
+uv run python -m evaluation_tools.from_raycrafter.compare_zemax diesel2p
+uv run python -m evaluation_tools.build_summary</pre>
+  <p>25 quantities compared.</p>
+</section>
+
+
+<section id="progress">
+  <details class="drilldown"><summary>Progress</summary>
+  <p>This design's past results, scored with today's rules.</p>
+<div class="progress-charts"><script type="application/json">{"times":[1798409790000,1798517055000],"end":1798850806000,"controls":[],"charts":[{"title":"RayCrafter: rows not matching Zemax","short":"RayCrafter","group":"rows","whole":true,"lines":[{"name":"Failures","colour":"#b3261e"},{"name":"Discrepancies","colour":"#9a4a0c","dashed":true},{"name":"partial","colour":"#d98a00"}],"views":{"":[[0,0],[0,0],[2,0]]}}]}</script><noscript><p>The charts need JavaScript.</p></noscript></div>
+  </details>
+</section>
+
+<footer>Generated 2027-01-02 by <code>evaluation_tools/pages/raycrafter_page.py</code>. Zemax values come from our own Zemax run in <code>Zemax_reference_output/</code>.</footer>
+</main>
+</div>
+
+
+<script src="../../../../lightbox.js"></script>
+<script src="../../../../open_in_raycrafter.js"></script>
+<script src="../../../../progress_charts.js"></script>
+</body>
+</html>

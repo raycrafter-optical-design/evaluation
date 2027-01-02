@@ -1,0 +1,226 @@
+{
+  "format": "raycrafter-project",
+  "format_version": 35,
+  "written_by": "RayCrafter 0.1.8.dev65+g7d02fc043",
+  "elements": [
+    {
+      "type": "cube_section",
+      "front_z_mm": 10.0,
+      "part_number": "DFM1/M",
+      "entry_face": "-z",
+      "roll": 1,
+      "holder": "empty",
+      "turned": false,
+      "from_mm": 0.0,
+      "to_mm": 25.4,
+      "medium_after": "air",
+      "label": "",
+      "assembly": 1,
+      "locked_to_next": true,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "cube_section",
+      "front_z_mm": 35.4,
+      "part_number": "DFM1/M",
+      "entry_face": "-z",
+      "roll": 1,
+      "holder": "empty",
+      "turned": false,
+      "from_mm": 25.4,
+      "to_mm": 50.8,
+      "medium_after": "air",
+      "label": "",
+      "assembly": 1,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AC254-100-A",
+        "mount_type": null,
+        "clear_diameter_mm": 25.4
+      },
+      "front_z_mm": 70.8,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 62.749999999999936,
+          "thickness_after_mm": 4.0,
+          "material_after": "N-BK7",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -45.70999999999993,
+          "thickness_after_mm": 2.5,
+          "material_after": "SF5",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -128.22999999999936,
+          "thickness_after_mm": 97.06800996493,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        }
+      ],
+      "rotation_deg": 0.0,
+      "rectangle_mm": null,
+      "tilt_x_deg": 0.0,
+      "tilt_y_deg": 0.0,
+      "coating": null,
+      "medium_after": "air",
+      "label": "",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "aperture",
+      "front_z_mm": 87.3,
+      "diameter_mm": 8.0,
+      "rectangle_mm": null,
+      "medium_after": "air",
+      "label": "",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": true,
+      "is_back_aperture": false
+    }
+  ],
+  "assemblies": [
+    {
+      "id": 1,
+      "name": "DFM1/M"
+    }
+  ],
+  "next_assembly": 2,
+  "fields": [
+    {
+      "kind": "beam",
+      "diameter_mm": 5.0,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 550.0,
+      "colour": null,
+      "round_across_beam": false,
+      "angle_x_deg": 0.0,
+      "offset_x_mm": 0.0,
+      "vignetting": {
+        "decenter_x": 0.0,
+        "decenter_y": 0.0,
+        "compress_x": 0.0,
+        "compress_y": 0.0,
+        "angle_deg": 0.0
+      },
+      "pivot_z_mm": null,
+      "scan_angles_deg": []
+    },
+    {
+      "kind": "beam",
+      "diameter_mm": 5.0,
+      "angle_deg": 2.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 550.0,
+      "colour": null,
+      "round_across_beam": false,
+      "angle_x_deg": 0.0,
+      "offset_x_mm": 0.0,
+      "vignetting": {
+        "decenter_x": 0.0,
+        "decenter_y": 0.0,
+        "compress_x": 0.0,
+        "compress_y": 0.0,
+        "angle_deg": 0.0
+      },
+      "pivot_z_mm": null,
+      "scan_angles_deg": []
+    }
+  ],
+  "selected_field": 1,
+  "image_z_mm": 172.3,
+  "image_tangential_radius_mm": null,
+  "image_sagittal_radius_mm": null,
+  "image_conic": 0.0,
+  "image_aspheric_coefficients": [],
+  "image_semi_aperture_mm": null,
+  "image_gap_locked": false,
+  "source_z_mm": 10.0,
+  "source_gap_locked": false,
+  "rays_per_field": 5,
+  "colour_rule": "angle",
+  "colour_rule_automatic": true,
+  "detector": null,
+  "fields_fill_stop": true,
+  "stop_fill_fraction": 1.0,
+  "beam_profile": "uniform",
+  "gaussian_fill_factor": 1.0,
+  "source_medium": "WATER",
+  "evaluation_plane_separate": false,
+  "evaluation_z_mm": null,
+  "tolerances": {
+    "decentre_mm": 0.05,
+    "tilt_deg": 0.05,
+    "gap_mm": 0.05,
+    "elements": [],
+    "compensator_gaps": [],
+    "auto_pick_gap": true,
+    "included": [
+      "decentre_mm",
+      "tilt_deg",
+      "gap_mm",
+      "focal_length_percent",
+      "centre_thickness_mm",
+      "wedge_deg",
+      "turn_deg",
+      "source"
+    ],
+    "monte_carlo_builds": 500,
+    "seed": 1,
+    "wavelengths_nm": [],
+    "strehl_drop": 0.02,
+    "source_decentre_mm": 0.1,
+    "source_tilt_deg": 0.08333333333333333,
+    "source_gap_mm": 0.5
+  },
+  "tissue_phantom": null,
+  "emitter": null,
+  "source_medium_before_phantom": null,
+  "source_gap_tissue": null,
+  "light_guide": null,
+  "scan_pattern": "lines_and_corners",
+  "fast_scanner": null,
+  "instruments": [
+    {
+      "assembly": 1,
+      "kind": "cage_cube",
+      "inputs": {
+        "part": "DFM1/M",
+        "insert": "nothing",
+        "entry_face": "-z",
+        "roll": "90",
+        "dichroic_thickness_mm": 1.0
+      }
+    }
+  ],
+  "imported_from": null,
+  "named_designs": []
+}
