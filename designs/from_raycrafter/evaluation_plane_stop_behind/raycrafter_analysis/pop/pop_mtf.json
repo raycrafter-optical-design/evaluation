@@ -37,8 +37,8 @@
      "sagittal": 98.99054547302107
     },
     "pop_mtf_beyond_cutoff": {
-     "tangential": 0.0001717670542270367,
-     "sagittal": 0.00017176705422699935
+     "tangential": 0.00017176705422703643,
+     "sagittal": 0.00017176705422700954
     },
     "problem_kinds": [],
     "problems": []
@@ -47,10 +47,10 @@
     "tangential": {
      "frequencies_compared": 101,
      "highest_frequency_per_mm": 98.87993237092019,
-     "raycrafter_from_pop": 0.004403113828184674,
-     "zemax_fft_from_pop": 0.008568583767138427,
+     "raycrafter_from_pop": 0.0044031138281808435,
+     "zemax_fft_from_pop": 0.008568583767138371,
      "zemax_huygens_from_pop": 0.003810044921637057,
-     "raycrafter_from_zemax_fft": 0.004851355141437308,
+     "raycrafter_from_zemax_fft": 0.004851355141442304,
      "raycrafter_from_zemax_huygens": 0.0020522548484348535,
      "zemax_fft_from_huygens": 0.005279305348550423,
      "closest_to_pop": "Zemax Huygens"
@@ -58,11 +58,11 @@
     "sagittal": {
      "frequencies_compared": 101,
      "highest_frequency_per_mm": 98.87993237092019,
-     "raycrafter_from_pop": 0.004404102936750864,
+     "raycrafter_from_pop": 0.004404102936762855,
      "zemax_fft_from_pop": 0.00856858376713826,
      "zemax_huygens_from_pop": 0.003810044921637501,
-     "raycrafter_from_zemax_fft": 0.004851972174503394,
-     "raycrafter_from_zemax_huygens": 0.00205619011198499,
+     "raycrafter_from_zemax_fft": 0.004851972174493957,
+     "raycrafter_from_zemax_huygens": 0.002056190111985212,
      "zemax_fft_from_huygens": 0.005279305348548924,
      "closest_to_pop": "Zemax Huygens"
     }
@@ -72,7 +72,7 @@
      "frequency_per_mm": 16.923076923076923,
      "zemax_fft": 0.4895097810926471,
      "zemax_huygens": 0.49479169900814896,
-     "raycrafter": 0.4943842622478839,
+     "raycrafter": 0.49438426224788906,
      "gap": 0.005281917915501866,
      "pop": 0.4978992484294714
     },
@@ -80,7 +80,7 @@
      "frequency_per_mm": 16.923076923076923,
      "zemax_fft": 0.4895097810926471,
      "zemax_huygens": 0.49479169900814746,
-     "raycrafter": 0.49438480115534683,
+     "raycrafter": 0.4943848011553367,
      "gap": 0.005281917915500367,
      "pop": 0.4978992484294713
     }
@@ -117,8 +117,8 @@
      "sagittal": 99.11091308473316
     },
     "pop_mtf_beyond_cutoff": {
-     "tangential": 0.0014317551373331549,
-     "sagittal": 0.001303337593148736
+     "tangential": 0.0014317551373331605,
+     "sagittal": 0.001303337593148739
     },
     "problem_kinds": [],
     "problems": []
@@ -127,22 +127,22 @@
     "tangential": {
      "frequencies_compared": 101,
      "highest_frequency_per_mm": 99.66174524435117,
-     "raycrafter_from_pop": 0.005280265251267929,
+     "raycrafter_from_pop": 0.0052802652513622705,
      "zemax_fft_from_pop": 0.004399755548804063,
      "zemax_huygens_from_pop": 0.013236163583043359,
-     "raycrafter_from_zemax_fft": 0.0073360036762063485,
-     "raycrafter_from_zemax_huygens": 0.008176037260889057,
+     "raycrafter_from_zemax_fft": 0.007336003676445935,
+     "raycrafter_from_zemax_huygens": 0.008176037260153979,
      "zemax_fft_from_huygens": 0.012269205093627611,
      "closest_to_pop": "Zemax FFT"
     },
     "sagittal": {
      "frequencies_compared": 101,
      "highest_frequency_per_mm": 99.66174524435117,
-     "raycrafter_from_pop": 0.0016414365473040315,
-     "zemax_fft_from_pop": 0.002783532842053349,
-     "zemax_huygens_from_pop": 0.0028489343091595565,
-     "raycrafter_from_zemax_fft": 0.00400153205338305,
-     "raycrafter_from_zemax_huygens": 0.002051960963109556,
+     "raycrafter_from_pop": 0.0016414365471087433,
+     "zemax_fft_from_pop": 0.00278353284205346,
+     "zemax_huygens_from_pop": 0.0028489343091593344,
+     "raycrafter_from_zemax_fft": 0.004001532053394152,
+     "raycrafter_from_zemax_huygens": 0.0020519609631040048,
      "zemax_fft_from_huygens": 0.0045503048492594456,
      "closest_to_pop": "RayCrafter"
     }
@@ -152,15 +152,15 @@
      "frequency_per_mm": 13.244147157190636,
      "zemax_fft": 0.6554661867271464,
      "zemax_huygens": 0.6677368358282402,
-     "raycrafter": 0.6624314280309715,
+     "raycrafter": 0.662431428031377,
      "gap": 0.012270649101093767,
-     "pop": 0.6578860151060052
+     "pop": 0.6578860151060051
     },
     "sagittal": {
      "frequency_per_mm": 12.14046822742475,
      "zemax_fft": 0.7161567921551742,
      "zemax_huygens": 0.7207159174518863,
-     "raycrafter": 0.7200537406759231,
+     "raycrafter": 0.7200537406759674,
      "gap": 0.0045591252967120965,
      "pop": 0.7189433862414449
     }
